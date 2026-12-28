@@ -1,0 +1,1 @@
+{"captions":[[1.1,"Decomposes a matrix (an MRI slice, a spectrogram image) into approximation and detail sub-bands, or denoises it with per-sub-band BayesShrink thresholds."],[5.87,"For: Compression-style views and noise removal for images."]],"seconds":8.83}

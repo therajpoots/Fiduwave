@@ -1,0 +1,1 @@
+{"captions":[[1.1,"Builds the full wavelet packet tree, selects the best basis by an entropy criterion, and reconstructs the leaves or the best-basis nodes as time signals in frequency order."],[5.87,"For: Finer and adaptive frequency splitting than the plain wavelet transform, for example for EEG band features or compression."]],"seconds":10.73}
