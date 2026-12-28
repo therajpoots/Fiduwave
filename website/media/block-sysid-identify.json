@@ -1,0 +1,1 @@
+{"captions":[[1.1,"Treats the input as an impulse response and fits a rational transfer function to it by Prony's method, the Steiglitz–McBride iteration or a frequency-domain least-squares fit."],[5.87,"For: Modelling a measured system (an electrode, an amplifier, a mechanical response) with a few coefficients so it can be analysed or inverted."]],"seconds":11.17}
