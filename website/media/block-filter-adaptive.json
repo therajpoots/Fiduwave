@@ -1,0 +1,1 @@
+{"captions":[[1.1,"Learns, sample by sample, how a reference signal leaks into your signal and subtracts that estimate (LMS, NLMS, RLS or Wiener)."],[5.25,"For: Removing noise when you have a second recording of the noise itself: motion from an accelerometer, mains from a pick-up wire, the mother's ECG from a fetal one."]],"seconds":10.7}
