@@ -1,0 +1,29 @@
+title: Know when a number is not to be trusted
+group: Home
+order: 3
+level: Film
+summary: A rule stops an analysis of a recording that is too short.
+expect: trouble
+setup: synth ecg
+setup: tab analyse
+setup: clear
+setup: add math.crop as minute after input start_s=0 end_s=60
+setup: add ecg.rpeaks as beats after minute
+setup: add hrv.clean as intervals after beats
+setup: add hrv.frequency_domain as slow_waves after intervals
+setup: fit
+---
+say One minute of heartbeats. Is that enough for the slow waves of heart rate variability?
+zoom canvas 1.7
+wait 0.8
+zoom out
+click "Run"
+wait run
+say No. The program refuses to give a number, and says why.
+click tab:findings
+wait 0.4
+zoom pane:findings
+wait 2
+say Every finding names the rule, the reason and what to do about it.
+wait 1.6
+zoom out

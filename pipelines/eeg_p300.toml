@@ -1,0 +1,84 @@
+# An oddball experiment: the averaged answer to rare and to usual tones, their peaks, a map and the rhythms.
+[pipeline]
+name = "EEG: answer to rare tones (P300)"
+version = 1
+description = "The electrode Pz is filtered from 0.1 to 30 Hz and averaged around the rare and the usual tones. The peaks N1, P2 and P3 are measured, the P3 is drawn on the head, and the rhythms after a rare tone are shown."
+target = "peaks.p3_mean"
+
+[[step]]
+id = "pz"
+block = "source.channel"
+input = "input"
+[step.params]
+other_channel = "Pz"
+
+[[step]]
+id = "clean"
+block = "filter.bandpass"
+input = "pz"
+[step.params]
+low_hz = 0.1
+high_hz = 30.0
+order = 2
+
+[[step]]
+id = "rare"
+block = "eeg.erp"
+input = "clean"
+[step.params]
+event_label = "target"
+before_s = 0.2
+after_s = 0.8
+baseline_s = 0.2
+
+[[step]]
+id = "usual"
+block = "eeg.erp"
+input = "clean"
+[step.params]
+event_label = "standard"
+before_s = 0.2
+after_s = 0.8
+baseline_s = 0.2
+
+[[step]]
+id = "peaks"
+block = "eeg.components"
+input = "rare"
+[step.params]
+windows = "N1 0.07-0.14 -, P2 0.14-0.24 +, P3 0.25-0.50 +"
+
+[[step]]
+id = "peaks_usual"
+block = "eeg.components"
+input = "usual"
+[step.params]
+windows = "N1 0.07-0.14 -, P2 0.14-0.24 +, P3 0.25-0.50 +"
+
+[[step]]
+id = "all"
+block = "source.all_channels"
+input = "input"
+[step.params]
+signal_type = "eeg"
+
+[[step]]
+id = "head"
+block = "eeg.topography"
+input = "all"
+[step.params]
+measure = "response"
+event_label = "target"
+time_s = 0.36
+width_s = 0.08
+
+[[step]]
+id = "rhythms"
+block = "eeg.rhythms"
+input = "pz"
+[step.params]
+event_label = "target"
+before_s = 0.9
+after_s = 1.0
+low_hz = 4.0
+high_hz = 30.0

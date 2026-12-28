@@ -1,0 +1,68 @@
+title: Where the eyes jump
+group: Eyes
+order: 520
+level: Beginner
+summary: Find the jumps, rests and blinks of the eyes, and measure how a pupil answers to light.
+learn: find saccades and fixations | check them with the main sequence | find blinks | measure a pupil
+blocks: eye.saccades, eye.blinks, eye.pupil
+setup: synth eyes
+setup: tab analyse
+setup: run
+setup: fit
+---
+## Jumps
+say The eyes follow a point that jumps. Between the jumps they rest for about two seconds.
+zoom out
+click node:jumps
+click tab:timeline
+do view 0 14
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say 29 jumps are found, 13 degrees wide on average and up to 470 degrees a second fast.
+zoom out
+click node:jumps
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.6
+say The larger a jump, the faster it is. Every healthy eye follows this line, so it is a good check.
+zoom out
+click node:jumps
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 2.0
+## Blinks
+say Electrodes around the eye show a blink as a high wave. Thirteen of them are found and marked.
+zoom out
+click node:blinks
+click tab:timeline
+do view 0 20
+wait 0.4
+zoom pane:timeline
+wait 1.8
+## The pupil
+say Another recording: the size of a pupil, with a light every ten seconds.
+zoom out
+do synth pupil
+do pane timeline
+do run
+wait run
+do fit
+say Blinks leave holes. They are filled only when they are short, and the program says how much was missing.
+zoom out
+click node:answer
+click tab:timeline
+do view 0 40
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say The average answer: after 0.4 seconds the pupil gets smaller, by 1.2 millimetres.
+zoom out
+click node:answer
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 2.2
+zoom out

@@ -1,0 +1,45 @@
+# Time–frequency view of any signal: STFT spectrogram and Morlet scalogram side by side.
+[pipeline]
+name = "Spectrogram & scalogram"
+version = 1
+description = "Band-pass, then an STFT spectrogram (heat map) and a Morlet continuous-wavelet scalogram, plus a full Welch spectrum."
+target = "welch.peak_frequency_hz"
+
+[[step]]
+id = "filt"
+block = "filter.bandpass"
+input = "input"
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+
+[[step]]
+id = "spec"
+block = "timefreq.spectrogram"
+input = "filt"
+[step.params]
+window_s = 2.0
+overlap = 0.75
+window = "hann"
+db = true
+
+[[step]]
+id = "cwt"
+block = "timefreq.cwt"
+input = "filt"
+[step.params]
+wavelet = "morlet"
+f_min_hz = 0.5
+f_max_hz = 40.0
+n_frequencies = 48
+time_step = 4
+
+[[step]]
+id = "welch"
+block = "spectrum.welch_full"
+input = "filt"
+[step.params]
+segment_s = 4.0
+overlap = 0.5
+window = "hann"

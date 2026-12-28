@@ -1,0 +1,23 @@
+title: The command line
+group: Command line
+order: 1400
+level: Researcher
+kind: terminal
+summary: Everything also works without the window. Look at a file, choose a template, run it, and read the trust card as text.
+learn: inspect a file | list the templates | run a pipeline | write the report
+---
+## Look at a file
+say The program fiduwave does everything without a window. First: what is in this file?
+run fiduwave import sample-data/synthetic/wearable.csv
+wait 2.5
+## Choose an analysis
+say The same templates as in the window are ready.
+run fiduwave templates
+wait 2.5
+## Run it
+say Run one on a recording. All results come as text, and the last lines are the trust card.
+run fiduwave run hrv_short_term sample-data/mitdb/100.hea --out report
+wait 3
+say The folder holds the report, all numbers, the pipeline and a Python script that repeats it.
+run dir report
+wait 2

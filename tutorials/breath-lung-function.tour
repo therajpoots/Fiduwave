@@ -1,0 +1,55 @@
+title: A lung function test
+group: Breath and voice
+order: 561
+level: Beginner
+summary: One forced breath gives FEV1 and FVC. Then the CO2 and the volume of quiet breaths.
+learn: read a flow curve | check that the test was done well | read a capnogram | measure tidal volume
+blocks: resp.spirometry, resp.capnogram, resp.volumes
+setup: synth spirometry
+setup: tab analyse
+setup: run
+setup: fit
+---
+## Blow!
+say Quiet breathing, a deep breath in, then everything out as fast as possible.
+zoom pane:timeline
+wait 1.6
+say 4.0 litres in the first second, 4.8 in total. This model gives a ratio of 83 percent. Interpretation needs a reference range.
+zoom out
+click node:test
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 2.2
+say Check the start of the effort and look for a plateau at the end. One effort cannot show repeatability.
+zoom out
+click node:test
+click tab:values
+wait 0.4
+zoom pane:values
+wait 2.0
+## Carbon dioxide
+say Quiet breathing with a CO2 sensor and a flow meter.
+zoom out
+do synth capnogram
+do pane timeline
+do run
+wait run
+do fit
+say Every breath out climbs to a plateau. Its end shows the CO2 of the lung: 38 mmHg.
+zoom out
+click node:co2
+click tab:timeline
+do view 10 34
+wait 0.4
+zoom pane:timeline
+wait 1.8
+say The flow, added up, gives the air of every breath: half a litre, 6.7 litres a minute.
+zoom out
+click node:volume
+click tab:timeline
+do view 10 34
+wait 0.4
+zoom pane:timeline
+wait 1.8
+zoom out

@@ -1,0 +1,249 @@
+# Hover help for processing blocks. One [[entry]] per block id.
+# Placeholders in right_now are filled with live values; nothing is generated.
+
+[[entry]]
+id = "filter.lowpass"
+name = "Low-pass filter"
+what = "Keeps slow changes and removes fast ones."
+purpose = "Removing high-frequency noise, such as muscle noise on an ECG."
+right_now = "This keeps everything below {cutoff_hz} Hz. Your signal is sampled at {fs} Hz, so the highest allowed cutoff is {nyquist} Hz. True order after zero-phase filtering: {true_order}."
+watch_out = "Set too low, it also flattens sharp peaks."
+student = "Smooths the signal by removing the fast wiggles above a chosen frequency."
+expert = "IIR low-pass in second-order sections; zero-phase by default (sosfiltfilt)."
+learn_more = """A low-pass filter attenuates frequencies above the cutoff. Fiduwave designs it as cascaded
+second-order sections (Butterworth, Chebyshev I or II) and applies it forwards and backwards for zero phase,
+which doubles the effective order and gives about 6 dB (not 3 dB) at the cutoff. Reference: Oppenheim & Schafer,
+Discrete-Time Signal Processing; SciPy `sosfiltfilt` documentation."""
+keywords = ["lowpass", "low pass", "smooth", "noise", "high frequency"]
+
+[[entry]]
+id = "filter.highpass"
+name = "High-pass filter"
+what = "Keeps fast changes and removes slow ones."
+purpose = "Removing slow drift caused by breathing or movement."
+right_now = "This removes everything below {cutoff_hz} Hz. Zero-phase: {zero_phase}. True order: {true_order}."
+watch_out = "Set too high, it changes the ST part of an ECG."
+student = "Removes the slow wandering of the baseline."
+expert = "IIR high-pass, SOS; causal use at 0.5 Hz or above distorts the ST segment."
+learn_more = """High-pass filters remove baseline wander. For diagnostic ECG the AHA recommends a 0.05 Hz cutoff for
+causal filters or 0.67 Hz with zero-phase filtering. Fiduwave warns when a causal high-pass at or above 0.5 Hz feeds
+ECG morphology (rule ECG-002)."""
+keywords = ["highpass", "high pass", "drift", "baseline", "wander"]
+
+[[entry]]
+id = "filter.bandpass"
+name = "Band-pass filter"
+what = "Keeps only the range between two frequencies."
+purpose = "Keeping the part of the signal you care about."
+right_now = "This keeps {low_hz} to {high_hz} Hz. Your signal is sampled at {fs} Hz, so the highest allowed cutoff is {nyquist} Hz. True order: {true_order}."
+watch_out = "The right range depends on the signal type. A band-pass of order N is really order 2N."
+student = "Keeps only the frequencies between the two numbers you choose."
+expert = "IIR band-pass, SOS, order doubles in the transform; zero-phase doubles it again."
+learn_more = """A band-pass is a low-pass and a high-pass together. Typical ranges: ECG for HRV 0.5–40 Hz,
+ECG for QRS detection 5–15 Hz (never for ST/QT measurement), surface EMG 20–450 Hz, EEG 0.5–45 Hz."""
+keywords = ["bandpass", "band pass", "range", "filter"]
+
+[[entry]]
+id = "filter.bandstop"
+name = "Band-stop filter"
+what = "Removes the range between two frequencies and keeps the rest."
+purpose = "Removing a band of interference that is wider than one frequency."
+right_now = "This removes {low_hz} to {high_hz} Hz. True order: {true_order}."
+watch_out = "A wide stop band also removes real signal."
+keywords = ["bandstop", "band stop", "reject", "interference"]
+
+[[entry]]
+id = "filter.notch"
+name = "Notch filter"
+what = "Removes one narrow frequency."
+purpose = "Removing the hum from mains electricity."
+right_now = "This removes {mains_hz} Hz with quality factor {q} (width about {bandwidth_hz} Hz). Estimated mains frequency in your file: {mains_estimate}."
+watch_out = "Use 50 Hz in Pakistan and Europe, and 60 Hz in the USA. On EMG it also removes real muscle energy."
+student = "Takes out the buzz that comes from the electricity supply."
+expert = "Second-order IIR notch (SciPy iirnotch form); mismatch with the recording country is flagged by GEN-010."
+keywords = ["notch", "mains", "hum", "50 Hz", "60 Hz", "power line", "buzz", "remove mains hum"]
+
+[[entry]]
+id = "filter.fir"
+name = "FIR filter"
+what = "A filter made from a fixed list of weights, which never shifts the timing."
+purpose = "Linear-phase filtering when exact timing matters and ringing must be predictable."
+right_now = "{kind} with {numtaps} taps and a {window} window; edge frequencies {low_hz}–{high_hz} Hz."
+watch_out = "Many taps give a sharp filter but long edge effects at the start and end."
+expert = "Window-method FIR (firwin-compatible), applied with delay compensation."
+keywords = ["fir", "finite impulse response", "window", "linear phase"]
+
+[[entry]]
+id = "baseline.remove"
+name = "Baseline removal"
+what = "Estimates the slow wandering line under the signal and subtracts it."
+purpose = "Flattening the signal before measuring amplitudes or detecting beats."
+right_now = "Method: {method}. The estimated baseline is shown as the difference between before and after."
+watch_out = "A polynomial fit over a long recording can follow real slow changes."
+keywords = ["baseline", "wander", "drift", "detrend", "polynomial", "median"]
+
+[[entry]]
+id = "smooth"
+name = "Smoothing"
+what = "Averages nearby points to reduce fast noise."
+purpose = "Making a noisy signal easier to read or to detect peaks in."
+right_now = "Method: {method}, window {window_s} s ({window_samples} samples at {fs} Hz)."
+watch_out = "Smoothing lowers and widens sharp peaks."
+keywords = ["smooth", "moving average", "median", "savitzky", "golay", "gaussian"]
+
+[[entry]]
+id = "resample"
+name = "Resample"
+what = "Changes how many points per second the signal has."
+purpose = "Making two signals match, or making a file smaller."
+right_now = "From {fs} Hz to {target_fs} Hz. Anti-aliasing filter: {anti_alias}."
+watch_out = "Lowering the rate without the anti-aliasing filter folds high frequencies into the signal."
+expert = "Polyphase rational resampling (resample_poly-compatible, Kaiser β = 5)."
+keywords = ["resample", "sampling rate", "downsample", "upsample", "decimate", "aliasing"]
+
+[[entry]]
+id = "spectrum.welch"
+name = "Power spectrum (Welch)"
+what = "Shows how much of the signal sits at each frequency, averaged over short windows."
+purpose = "Finding rhythms, or finding noise such as mains hum."
+right_now = "Windows of {window_s} s with {overlap_pct}% overlap give a frequency step of {resolution_hz} Hz."
+watch_out = "Longer windows give finer frequency detail but fewer windows to average."
+student = "A graph that shows which speeds of wiggle are strong in your signal."
+keywords = ["spectrum", "welch", "psd", "fft", "frequency", "fourier"]
+
+[[entry]]
+id = "peaks.general"
+name = "Peak detection"
+what = "Finds the local maxima that stand out."
+purpose = "Marking events such as pulses or bursts in any signal."
+right_now = "Peaks must rise by {prominence_share} times the usual swing of the signal and be {min_distance_s} s apart."
+watch_out = "Prominence is measured against the nearest dips, not the overall baseline."
+keywords = ["peaks", "maxima", "prominence", "events"]
+
+[[entry]]
+id = "ecg.rpeaks"
+name = "R-peak detection (Pan–Tompkins)"
+what = "Finds the heartbeats in an ECG."
+purpose = "Getting heart rate and beat-to-beat times."
+right_now = "Uses a {low_hz}–{high_hz} Hz band, {integration_ms} ms integration and a {refractory_ms} ms refractory period. Your ECG is sampled at {fs} Hz."
+watch_out = "Check the marked beats if the recording is noisy."
+student = "Puts a mark on every heartbeat."
+expert = "Pan & Tompkins 1985 with zero-phase band-pass, five-point derivative, MWI, adaptive thresholds, search-back; peaks refined on the band-passed ECG."
+learn_more = """Pan J, Tompkins WJ. A real-time QRS detection algorithm. IEEE Trans Biomed Eng 1985;32:230–236.
+Validated in this build on MIT-BIH records 100, 101, 105, 201 and 203 (see docs/VALIDATION.md)."""
+keywords = ["r peak", "qrs", "heartbeat", "pan tompkins", "beat detection", "ecg"]
+
+[[entry]]
+id = "ecg.quality"
+name = "ECG signal quality"
+what = "A score for how usable each part of the recording is."
+purpose = "Deciding which parts to keep."
+right_now = "Windows of {window_s} s. Good at or above {good_threshold}, fair at or above {fair_threshold}."
+watch_out = "Quality scores judge the waveform, not the physiology."
+expert = "Two questions per window: do the beats look like the median beat of the recording (template matching, Orphanidou et al. 2015), and is the signal calm between the beats? The worse answer counts. Flat, missing and clipped stretches score low. Many wide beats lower the score too."
+keywords = ["quality", "sqi", "artifact", "noise", "kept"]
+
+[[entry]]
+id = "ecg.template_beat"
+name = "Average beat"
+what = "Lines up every beat on its R peak and averages them."
+purpose = "Seeing the typical P-QRS-T shape and measuring amplitudes."
+right_now = "Averages from {before_s} s before to {after_s} s after each R peak."
+watch_out = "Needs a wide-band ECG; a 5–15 Hz detection filter destroys the shape (rule ECG-001)."
+keywords = ["template", "average beat", "morphology", "pqrst", "st segment"]
+
+[[entry]]
+id = "ecg.respiration"
+name = "Breathing from the ECG"
+what = "Estimates the breathing rhythm from how the R-peak height rises and falls."
+purpose = "Checking that breathing lies inside the HF band used for HRV."
+right_now = "Dominant breathing frequency so far: {breathing_hz} Hz ({breaths_per_min} breaths per minute)."
+watch_out = "A rough estimate; a real respiration belt is better."
+keywords = ["respiration", "breathing", "edr", "hf band"]
+
+[[entry]]
+id = "hrv.clean"
+name = "RR artifact correction"
+what = "Finds beat intervals that are impossible or very unlike their neighbours, and fixes them."
+purpose = "Removing missed and false beats before computing HRV."
+right_now = "Detection: {detection} with threshold {threshold}; correction: {correction}. Corrected so far: {corrected_pct}%."
+watch_out = "Correcting more than about 5% of beats makes HRV unreliable; the percentage is always shown."
+expert = "Local-median (Kubios-style) or Malik 20% rule; monotone cubic interpolation or removal."
+keywords = ["artifact", "ectopic", "correction", "rr", "clean", "kubios", "malik"]
+
+[[entry]]
+id = "hrv.time_domain"
+name = "Time-domain HRV"
+what = "Simple statistics of the time between heartbeats."
+purpose = "The standard first HRV numbers: SDNN, RMSSD, pNN50."
+right_now = "Computed on {n_intervals} intervals covering {duration_s} s."
+watch_out = "SDNN depends on recording length; compare only equal lengths."
+keywords = ["hrv", "sdnn", "rmssd", "pnn50", "time domain"]
+
+[[entry]]
+id = "hrv.frequency_domain"
+name = "Frequency-domain HRV"
+what = "Splits the changes in your heartbeat timing into slow and fast rhythms."
+purpose = "Studying how breathing and slower body rhythms affect the heart."
+right_now = "Interpolates the beats at {interpolation_hz} Hz ({interpolation}) and uses Welch windows of {welch_window_s} s. Your recording lasts {duration_s} s."
+watch_out = "Needs at least about 2 minutes of clean recording; 5 minutes is the standard."
+expert = "PCHIP/linear interpolation, mean removal, Welch (Hann, 50% overlap), trapezoid band powers in ms²."
+learn_more = """Task Force of the ESC and NASPE. Heart rate variability: standards of measurement, physiological
+interpretation, and clinical use. Circulation 1996;93:1043–1065. Bands: VLF 0.0033–0.04 Hz, LF 0.04–0.15 Hz,
+HF 0.15–0.4 Hz. LF/HF should not be read as a simple sympathetic/parasympathetic balance (Billman 2013)."""
+keywords = ["hrv", "lf", "hf", "vlf", "frequency domain", "spectral", "power"]
+
+[[entry]]
+id = "hrv.nonlinear"
+name = "Nonlinear HRV"
+what = "Poincaré shape (SD1, SD2) and sample entropy of the beat intervals."
+purpose = "Describing short-term and long-term variability and regularity."
+right_now = "Sample entropy with m = {sampen_m} and r = {sampen_r} × SD."
+watch_out = "Entropy values are comparable only with the same length and settings."
+keywords = ["poincare", "sd1", "sd2", "entropy", "sampen", "nonlinear"]
+
+[[entry]]
+id = "ppg.pulses"
+name = "Pulse detection (PPG)"
+what = "Finds the pulse peaks in a photoplethysmogram."
+purpose = "Getting pulse rate and pulse-rate variability from a wearable or finger sensor."
+right_now = "Band {low_hz}–{high_hz} Hz, peak window {peak_window_ms} ms, beat window {beat_window_ms} ms."
+watch_out = "Pulse timing is not beat timing: results are pulse-rate variability (PRV), not HRV."
+expert = "Elgendi et al. 2013 two-moving-average method on the squared, clipped band-passed signal."
+keywords = ["ppg", "pulse", "photoplethysmogram", "prv", "wearable"]
+
+[[entry]]
+id = "emg.envelope"
+name = "EMG envelope"
+what = "A smooth outline of the signal's strength."
+purpose = "Seeing when a muscle is active in EMG."
+right_now = "Rectifies the EMG and low-passes it at {cutoff_hz} Hz (order {order})."
+watch_out = "The envelope must be made from the rectified signal (rule EMG-002)."
+keywords = ["emg", "envelope", "rectify", "linear envelope", "muscle"]
+
+[[entry]]
+id = "emg.rms"
+name = "EMG RMS"
+what = "The root-mean-square amplitude over a sliding window."
+purpose = "Measuring muscle activation level over time."
+right_now = "Window of {window_s} s."
+watch_out = "Comparing amplitude between people or sessions needs normalisation."
+keywords = ["emg", "rms", "amplitude", "activation"]
+
+[[entry]]
+id = "emg.onsets"
+name = "EMG onset detection"
+what = "Finds when muscle activity starts and stops."
+purpose = "Timing of contractions for reaction time or gait studies."
+right_now = "Threshold = rest mean + {k_sd} × rest SD over the first {baseline_s} s; bursts shorter than {min_duration_s} s are ignored."
+watch_out = "The first seconds must be true rest, or the threshold is wrong."
+keywords = ["emg", "onset", "offset", "burst", "activation timing"]
+
+[[entry]]
+id = "emg.median_frequency"
+name = "EMG median frequency"
+what = "The frequency that splits the EMG power spectrum in half, per window."
+purpose = "Tracking muscle fatigue during a sustained contraction."
+right_now = "Windows of {window_s} s; the slope over time is reported in Hz per second."
+watch_out = "Unreliable in fast dynamic movement without special methods."
+keywords = ["emg", "median frequency", "fatigue", "spectral"]

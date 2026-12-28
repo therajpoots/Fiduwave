@@ -1,0 +1,38 @@
+title: Stop today, go on tomorrow
+group: Start here
+order: 160
+level: Beginner
+summary: The program keeps your open work, also what you never saved. One click brings it all back.
+learn: close the program without fear | go on with one click | keep your look and text size
+setup: open sample-data/synthetic/eda.csv
+setup: template eda_scr
+setup: tab analyse
+setup: run
+---
+## Work
+say You are in the middle of something: a recording is open, and you have changed a setting.
+click node:lp
+wait 0.4
+double param:cutoff_hz
+key Ctrl+A
+type "2"
+key Enter
+wait 0.6
+say The star beside the name says that this change is in no file yet.
+hover "EDA: tonic/phasic and SCRs *" 1.6
+## Close and open
+say Now the program is closed, without saving anything. This is its next start.
+do restart
+wait 1.4
+say One click opens the recording, the pipeline with your change, the script and the workspace, and runs it.
+mark "Go on where you stopped"
+wait 1.4
+mark off
+click "Go on where you stopped"
+wait run
+click node:lp
+wait 0.4
+mark param:cutoff_hz
+wait 1.6
+mark off
+note The theme, the text size, the help level and the size of the window are remembered, too. All of it stays in a small folder on your computer.

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skin conductance | Fiduwave</title>
+<meta name="description" content="Separate the slow level from the quick responses, count the responses, and see which of them follow a stimulus.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#sleep-skin-and-metabolism">Sleep, skin and metabolism</a></nav><h1>Skin conductance</h1><p class="lead">Separate the slow level from the quick responses, count the responses, and see which of them follow a stimulus.</p><p class="meta">Beginner · 0:25</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/body-skin.webp" aria-label="Skin conductance"><source src="../media/body-skin.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.30"><time>0:02</time>Two parts</button></li><li><button type="button" data-at="8.25"><time>0:08</time>Responses</button></li><li><button type="button" data-at="15.82"><time>0:16</time>Stimuli</button></li><li><button type="button" data-at="19.83"><time>0:20</time>The method</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/body-skin.mp4" download>Film (MP4, 3.0 MB)</a> <a class="button small" href="../media/body-skin.gif" download>Animated picture (GIF, 2.8 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>split the slow and the quick part</li><li>detect responses</li><li>relate responses to stimuli</li><li>choose between methods</li></ul></section><section><h2>Try it yourself</h2><p>Open <code>sample-data/synthetic/eda.csv</code>, which comes with the program, or let the program show the tutorial: <em>Tutorials</em>, then <em>Skin conductance</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>Two parts</h3><p data-from="2.30">The skin conducts better when we sweat a little. This is one recording of five minutes.</p><p data-from="5.35">This step takes it apart: a slow level, and below it the quick responses alone.</p><h3>Responses</h3><p data-from="8.25">One response from near. It rises within two seconds and falls back slowly. The yellow mark is the stimulus before it.</p><p data-from="12.13">The next step finds every response, and measures its height, how fast it rises, and how many come in a minute.</p><h3>Stimuli</h3><p data-from="15.82">Which responses belong to a stimulus? The last step looks from one to four seconds after every yellow mark.</p><p class="note">Here all 14 stimuli got an answer, of 0.2 microsiemens on average. That is right: this synthetic recording was made with 14 responses.</p><h3>The method</h3><p data-from="19.83">There is more than one way to separate the parts. Double-click the step to choose another one.</p><p class="note">You do not have to guess. The robustness test runs every listed alternative, and shows how much your result depends on the choice.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/eda-decompose.html">Tonic / phasic decomposition</a><a class="chip" href="../blocks/eda-scr.html">Skin conductance responses</a><a class="chip" href="../blocks/eda-event-related.html">Event-related SCR</a><a class="chip" href="../blocks/eda-artifacts.html">EDA artifact check</a></p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/body-sleep.html"><small>Before</small>What a night is made of</a><a class="next" href="../tutorials/body-glucose.html"><small>Next</small>Glucose and the stomach</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

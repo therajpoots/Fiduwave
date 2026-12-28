@@ -1,0 +1,60 @@
+# Mathematics toolbox on any signal: interpolation to a new rate, polynomial fit, Hilbert envelope, autocorrelation, histogram and a Taylor series curve.
+[pipeline]
+name = "Maths lab"
+version = 1
+description = "Cubic-spline interpolation to 500 Hz, a polynomial curve fit, the Hilbert envelope, the autocorrelation, descriptive statistics and a histogram of the signal, plus a Taylor polynomial of exp(x)·sin(x) for the Curve window."
+
+[[step]]
+id = "interp"
+block = "math.interpolate"
+input = "input"
+[step.params]
+method = "cubic_spline"
+target_fs = 500.0
+
+[[step]]
+id = "fit"
+block = "math.curve_fit"
+input = "interp"
+[step.params]
+model = "polynomial"
+degree = 3
+
+[[step]]
+id = "hilbert"
+block = "transform.hilbert"
+input = "interp"
+[step.params]
+output = "envelope"
+
+[[step]]
+id = "acf"
+block = "transform.autocorrelation"
+input = "interp"
+[step.params]
+max_lag_s = 2.0
+
+[[step]]
+id = "describe"
+block = "math.describe"
+input = "interp"
+
+[[step]]
+id = "hist"
+block = "math.histogram"
+input = "interp"
+[step.params]
+bins = 40
+
+[[step]]
+id = "taylor"
+block = "math.taylor"
+input = "input"
+[step.params]
+expression = "exp(x)*sin(x)"
+variable = "x"
+center = 0.0
+order = 7
+range_start = -3.0
+range_end = 3.0
+points = 300

@@ -1,0 +1,41 @@
+title: Every option of a step
+group: Workspace
+order: 220
+level: Beginner
+summary: The options window shows all settings with their meaning, limits, defaults and the rules that watch over them.
+learn: open the options | change numbers and choices | see what a rule says | reset to defaults
+blocks: filter.bandpass
+setup: synth eeg
+setup: template eeg_bands
+setup: tab analyse
+setup: run
+---
+## Open
+say Double-click a step. The window starts with what the block is, and what it is for.
+double node:filt
+wait 0.4
+zoom dialog
+## Settings
+say Click a number to type a new one, or drag it to change it slowly.
+double param:low_hz
+key Ctrl+A
+type "0.7"
+key Enter
+say Choices open as a list. Here you pick the family of the filter.
+scroll dialog -140
+click param:design
+wait 0.5
+click "elliptic"
+wait 0.4
+say Under each setting you see its default, its range and the alternatives of the robustness test.
+hover param:order 1.6
+## Rules and results
+say Further down are the validity rules for this block, and its numbers from the last run.
+scroll dialog -420
+wait 1.2
+say Reset brings the defaults back.
+scroll dialog -500
+wait 0.3
+click "Reset to defaults"
+wait 0.6
+zoom out

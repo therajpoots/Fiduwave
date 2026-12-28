@@ -1,0 +1,56 @@
+title: Glucose and the stomach
+group: Sleep, skin and metabolism
+order: 582
+level: Beginner
+summary: Open the file of a glucose sensor just as the device exports it, and get the report that specialists use. Then the slow waves of a real stomach.
+learn: open an export of a Dexcom sensor | read time in range | see the day as a band | find the rhythm of the stomach
+blocks: glucose.metrics, stomach.rhythm
+setup: open sample-data/real/glucose-dexcom.csv
+setup: tab analyse
+setup: run
+setup: fit
+---
+## Nine days
+say A sensor under the skin measures every five minutes. The file is exactly what the device writes, with all its extra lines.
+click "All"
+zoom pane:timeline
+wait 1.8
+say The report: 99 percent of the time between 70 and 180, the range that specialists aim for.
+zoom out
+click node:report
+click tab:values
+wait 0.4
+zoom pane:values
+wait 2.0
+say All days on top of each other show when the glucose rises. The bands hold half and most of all values.
+zoom out
+click node:report
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 2.2
+note Nine days are too short for a statement about three months. A rule says so.
+## An empty stomach
+say The stomach has a rhythm of its own. Electrodes on the skin of the belly see it.
+zoom out
+do open sample-data/real/stomach-fasting.csv
+do pane timeline
+do run
+wait run
+do fit
+say Three slow waves in every minute.
+zoom out
+click node:rhythm
+click tab:timeline
+do view 200 400
+wait 0.4
+zoom pane:timeline
+wait 1.8
+say The rhythm stays between 2 and 4 waves a minute the whole time, which is normal.
+zoom out
+click node:rhythm
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 2.0
+zoom out

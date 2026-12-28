@@ -1,0 +1,51 @@
+title: Poles, zeros and transfer functions
+group: Mathematics
+order: 740
+level: Expert
+summary: Type a transfer function, see its poles and zeros in the z-plane, its response, and how it answers an impulse.
+learn: enter a transfer function | read the z-plane | read the response | see the impulse response | check stability
+blocks: zdomain.transfer_function, zdomain.impulse_step, zdomain.response_table, zdomain.signal_zeros, filter.analyze, filter.allpass, sysid.convert, filter.design_more, filter.apply_more
+setup: synth eeg
+setup: tab analyse
+setup: clear
+setup: add zdomain.transfer_function as system after input numerator_b=1,~-1.618,~1 denominator_a=1,~-1.5371,~0.9025
+setup: add zdomain.impulse_step as answer after system samples=120
+setup: add filter.analyze as details after system
+setup: run
+setup: fit
+---
+## The numbers
+say These two lists are the numerator and the denominator of a transfer function H of z.
+click node:system
+wait 0.3
+zoom pane:inspector
+wait 1.6
+## In the z-plane
+say Circles are zeros: their frequency is erased. Crosses are poles: near them the system rings.
+zoom out
+double tab:polezero
+wait 1.8
+note The angle is the frequency: right is zero, left is half the sampling rate. A pole outside the circle makes the filter unstable, and a rule stops the run.
+## In frequency
+say The same system as a response. The zeros lie on the circle, so one frequency vanishes completely: 25 hertz.
+click "Back to the workspace"
+double tab:freqresp
+wait 1.8
+say The poles close beside them pull the rest back up. That makes the notch narrow.
+wait 1.4
+## In time
+say Hit the system with a single impulse, or with a step, and it answers with a short ringing.
+click "Back to the workspace"
+click node:answer
+wait 0.4
+double tab:figures
+wait 1.8
+## All the rest
+say One more step tells the order, and whether the filter is stable, linear in phase or of minimum phase.
+click "Back to the workspace"
+click node:details
+wait 0.4
+click tab:values
+zoom pane:values
+wait 1.8
+zoom out

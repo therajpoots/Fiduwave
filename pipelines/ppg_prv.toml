@@ -1,0 +1,21 @@
+# Pulse-rate variability from a PPG (labelled PRV, never HRV).
+[pipeline]
+name = "PPG pulse-rate variability"
+version = 1
+description = "Pulse detection (Elgendi), artifact correction and time-domain PRV."
+target = "td.rmssd"
+
+[[step]]
+id = "pulses"
+block = "ppg.pulses"
+input = "input"
+
+[[step]]
+id = "clean"
+block = "hrv.clean"
+input = "pulses"
+
+[[step]]
+id = "td"
+block = "hrv.time_domain"
+input = "clean"

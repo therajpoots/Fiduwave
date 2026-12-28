@@ -1,0 +1,29 @@
+# Hypnogram, sleep report and the spectrogram of the night.
+[pipeline]
+name = "Sleep: summary of a night"
+version = 1
+description = "The scored stages give the numbers of a sleep report; the spectrogram and the power of deep sleep and spindles show them in the EEG."
+target = "night.sleep_efficiency_pct"
+
+[[step]]
+id = "night"
+block = "sleep.night"
+input = "input"
+
+[[step]]
+id = "map"
+block = "timefreq.spectrogram"
+input = "input"
+[step.params]
+window_s = 30.0
+overlap = 0.0
+max_hz = 25.0
+
+[[step]]
+id = "power"
+block = "timefreq.band_power_over_time"
+input = "input"
+[step.params]
+window_s = 30.0
+step_s = 30.0
+bands = "delta:0.5-4, sigma:12-15"

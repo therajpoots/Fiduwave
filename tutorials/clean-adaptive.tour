@@ -1,0 +1,45 @@
+title: Remove movement with an accelerometer
+group: Clean the signal
+order: 440
+level: Researcher
+summary: Walking shakes a wrist sensor in the same band as the pulse. An adaptive filter uses the movement sensor to take the shaking out.
+learn: use a second channel as reference | judge an adaptive filter | know its limits
+blocks: filter.adaptive, ppg.pulses
+setup: open sample-data/synthetic/wearable.csv
+setup: channel PPG
+setup: tab clean
+setup: clear
+setup: add filter.bandpass as band low_hz=0.5 high_hz=8
+setup: add filter.adaptive as adaptive other_channel=Acc step_size=0.005
+setup: add ppg.pulses as pulses
+setup: run
+setup: fit
+---
+## The problem
+say The pulse wave is clean while the person sits. Then the walk begins, and movement covers it.
+click node:band
+do view 94 108
+wait 0.3
+zoom pane:timeline
+wait 1
+## The idea
+say The watch also measured the movement. The adaptive filter learns how movement leaks into the pulse.
+zoom out
+click node:adaptive
+wait 0.3
+zoom pane:inspector
+mark param:other_channel
+wait 1.2
+mark off
+## The result
+say It subtracts what it can explain by movement: that is the orange lane. The pulses come out again.
+zoom out
+zoom pane:timeline
+wait 1.6
+say Every beat is found during the walk. In the raw signal above you could not count them.
+zoom out
+click node:pulses
+wait 0.3
+zoom pane:timeline
+wait 1.6
+note An adaptive filter can only remove what is related to the reference. If the step rate is close to the pulse rate, no method can tell the two apart reliably.

@@ -1,0 +1,121 @@
+# Five sensors of one person, each with its own branch.
+[pipeline]
+name = "Several sensors: heart, breath, skin and movement"
+version = 1
+description = "Every sensor has its branch: heart rate from the ECG, pulse from the wrist, breathing, answers of the skin and the strength of the movement."
+target = "breath.rate_bpm"
+
+[[step]]
+id = "ecg"
+block = "source.channel"
+input = "input"
+[step.params]
+other_channel = "ECG"
+
+[[step]]
+id = "beats"
+block = "ecg.rpeaks"
+input = "ecg"
+
+[[step]]
+id = "heart"
+block = "ecg.heart_rate"
+input = "beats"
+
+[[step]]
+id = "ppg"
+block = "source.channel"
+input = "input"
+[step.params]
+other_channel = "PPG"
+
+[[step]]
+id = "pulse"
+block = "ppg.pulses"
+input = "ppg"
+
+[[step]]
+id = "belt"
+block = "source.channel"
+input = "input"
+[step.params]
+other_channel = "Respiration"
+
+[[step]]
+id = "breath"
+block = "resp.breaths"
+input = "belt"
+
+[[step]]
+id = "eda"
+block = "source.channel"
+input = "input"
+[step.params]
+other_channel = "EDA"
+
+[[step]]
+id = "skin"
+block = "eda.scr"
+input = "eda"
+
+[[step]]
+id = "acc"
+block = "source.channel"
+input = "input"
+[step.params]
+other_channel = "Acc"
+
+[[step]]
+id = "move"
+block = "motion.strength"
+input = "acc"
+
+[[step]]
+id = "p_heart"
+block = "plot.signal"
+input = "heart"
+[step.params]
+figure = "Five sensors"
+rows = 4
+cols = 1
+index = 1
+title = "Heart rate"
+legend = false
+y_label = "bpm"
+
+[[step]]
+id = "p_breath"
+block = "plot.signal"
+input = "belt"
+[step.params]
+figure = "Five sensors"
+rows = 4
+cols = 1
+index = 2
+title = "Breathing"
+legend = false
+
+[[step]]
+id = "p_skin"
+block = "plot.signal"
+input = "eda"
+[step.params]
+figure = "Five sensors"
+rows = 4
+cols = 1
+index = 3
+title = "Skin conductance"
+legend = false
+y_label = "µS"
+
+[[step]]
+id = "p_move"
+block = "plot.signal"
+input = "move"
+[step.params]
+figure = "Five sensors"
+rows = 4
+cols = 1
+index = 4
+title = "Movement"
+legend = false

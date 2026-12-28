@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command line | Fiduwave</title>
+<meta name="description" content="Every command of the program fiduwave with its options.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="tutorials/index.html">Tutorials</a><a href="blocks/index.html">Blocks</a><a href="functions/index.html">Functions</a><a href="rules.html">Rules</a><a href="guide.html">Guide</a><a href="get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<h1>Command line</h1><p class="lead">Everything that runs in the window also runs without it: for many recordings, on a server, or from your own scripts.</p><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="media/cli-first.webp" aria-label="The command line in use"><source src="media/cli-first.mp4" type="video/mp4"></video><p>Three tutorials belong to this page: <a href="tutorials/cli-first.html">first steps</a>, <a href="tutorials/cli-batch.html">batch runs</a> and <a href="tutorials/cli-scripts.html">scripts</a>.</p><div class="wide"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tr><td><a href="#import"><code>import</code></a></td><td>Open a file and show its channels, what they seem to be, and whether the sampling rate is right</td></tr><tr><td><a href="#templates"><code>templates</code></a></td><td>List the pipeline templates that come with the program</td></tr><tr><td><a href="#blocks"><code>blocks</code></a></td><td>List all processing blocks and their settings</td></tr><tr><td><a href="#rules"><code>rules</code></a></td><td>List the rules that check every analysis</td></tr><tr><td><a href="#check"><code>check</code></a></td><td>Check a pipeline against a recording without computing anything</td></tr><tr><td><a href="#run"><code>run</code></a></td><td>Run a pipeline, print its results and the trust card, and write the report if asked</td></tr><tr><td><a href="#plot"><code>plot</code></a></td><td>Run a pipeline and write only its figures, as SVG files</td></tr><tr><td><a href="#batch"><code>batch</code></a></td><td>Run one pipeline on every recording of a folder and write one table with all results</td></tr><tr><td><a href="#export-python"><code>export-python</code></a></td><td>Write a Python script (NumPy, SciPy) that repeats a pipeline</td></tr><tr><td><a href="#synth"><code>synth</code></a></td><td>Make a test recording whose true answer is known</td></tr><tr><td><a href="#bench"><code>bench</code></a></td><td>Score the heartbeat detectors on records with beats marked by experts (MIT-BIH format)</td></tr><tr><td><a href="#help-search"><code>help-search</code></a></td><td>Search the help of the program: fiduwave help-search remove mains hum</td></tr><tr><td><a href="#script"><code>script</code></a></td><td>Run a script in the MATLAB language (.m), on a recording if one is given</td></tr><tr><td><a href="#sync"><code>sync</code></a></td><td>Bring two recordings of one heart onto one clock and tell how exact that is</td></tr></table></div><h2 id="import"><code>import</code></h2><p>Open a file and show its channels, what they seem to be, and whether the sampling rate is right.</p><pre><code>Usage: fiduwave import [OPTIONS] &lt;FILE&gt;
+
+Arguments:
+  &lt;FILE&gt;  The recording
+
+Options:
+      --fs &lt;FS&gt;      Sampling rate in Hz for files that do not state one (CSV without time column, NPY), or `intervals` for a list of the times between heartbeats
+      --json &lt;JSON&gt;  Also save the recording as this Fiduwave JSON file
+  -h, --help         Print help</code></pre>
+<h2 id="templates"><code>templates</code></h2><p>List the pipeline templates that come with the program.</p><pre><code>Usage: fiduwave templates
+
+Options:
+  -h, --help  Print help</code></pre>
+<h2 id="blocks"><code>blocks</code></h2><p>List all processing blocks and their settings.</p><pre><code>Usage: fiduwave blocks
+
+Options:
+  -h, --help  Print help</code></pre>
+<h2 id="rules"><code>rules</code></h2><p>List the rules that check every analysis.</p><pre><code>Usage: fiduwave rules
+
+Options:
+  -h, --help  Print help</code></pre>
+<h2 id="check"><code>check</code></h2><p>Check a pipeline against a recording without computing anything.</p><pre><code>Usage: fiduwave check [OPTIONS] &lt;PIPELINE&gt; &lt;FILE&gt;
+
+Arguments:
+  &lt;PIPELINE&gt;  Pipeline file (.toml) or the name of a template
+  &lt;FILE&gt;      The recording
+
+Options:
+      --fs &lt;FS&gt;            Sampling rate in Hz for files that do not state one, or `intervals` for a list of the times between heartbeats
+      --channel &lt;CHANNEL&gt;  Channel to analyse; the first one when left out
+  -h, --help               Print help</code></pre>
+<h2 id="run"><code>run</code></h2><p>Run a pipeline, print its results and the trust card, and write the report if asked.</p><pre><code>Usage: fiduwave run [OPTIONS] &lt;PIPELINE&gt; &lt;FILE&gt;
+
+Arguments:
+  &lt;PIPELINE&gt;  Pipeline file (.toml) or the name of a template
+  &lt;FILE&gt;      The recording
+
+Options:
+      --fs &lt;FS&gt;                      Sampling rate in Hz for files that do not state one, or `intervals` for a list of the times between heartbeats
+      --channel &lt;CHANNEL&gt;            Channel to analyse; the first one when left out
+      --out &lt;OUT&gt;                    Folder for the report: report.md, run-record.json, trust-card.json, methods.txt, pipeline.toml, repeat_analysis.py and the figures
+      --robust                       Also repeat the analysis with other reasonable settings
+      --strategy &lt;STRATEGY&gt;          Which other settings: one at a time (oat), or all combinations (factorial) [default: oat] [possible values: oat, factorial]
+      --max-variants &lt;MAX_VARIANTS&gt;  Most combinations that &quot;factorial&quot; may try [default: 64]
+      --verbose                      Print every finding, notes as well
+  -h, --help                         Print help</code></pre>
+<h2 id="plot"><code>plot</code></h2><p>Run a pipeline and write only its figures, as SVG files.</p><pre><code>Usage: fiduwave plot [OPTIONS] --out &lt;OUT&gt; &lt;PIPELINE&gt; &lt;FILE&gt;
+
+Arguments:
+  &lt;PIPELINE&gt;  Pipeline file (.toml) or the name of a template
+  &lt;FILE&gt;      The recording
+
+Options:
+      --fs &lt;FS&gt;            Sampling rate in Hz for files that do not state one, or `intervals` for a list of the times between heartbeats
+      --channel &lt;CHANNEL&gt;  Channel to analyse; the first one when left out
+      --out &lt;OUT&gt;          Folder for the files figure-&lt;name&gt;.svg
+      --dark               Dark background instead of white
+  -h, --help               Print help</code></pre>
+<h2 id="batch"><code>batch</code></h2><p>Run one pipeline on every recording of a folder and write one table with all results.</p><pre><code>Usage: fiduwave batch [OPTIONS] --out &lt;OUT&gt; &lt;PIPELINE&gt; &lt;DIR&gt;
+
+Arguments:
+  &lt;PIPELINE&gt;  Pipeline file (.toml) or the name of a template
+  &lt;DIR&gt;       Folder with the recordings
+
+Options:
+      --out &lt;OUT&gt;  Folder for one report per recording and the table batch-summary.csv
+      --fs &lt;FS&gt;    Sampling rate in Hz for files that do not state one, or `intervals` for a list of the times between heartbeats
+  -h, --help       Print help</code></pre>
+<h2 id="export-python"><code>export-python</code></h2><p>Write a Python script (NumPy, SciPy) that repeats a pipeline.</p><pre><code>Usage: fiduwave export-python [OPTIONS] &lt;PIPELINE&gt;
+
+Arguments:
+  &lt;PIPELINE&gt;  Pipeline file (.toml) or the name of a template
+
+Options:
+      --out &lt;OUT&gt;  File for the script; it is printed when left out
+  -h, --help       Print help</code></pre>
+<h2 id="synth"><code>synth</code></h2><p>Make a test recording whose true answer is known.</p><pre><code>Usage: fiduwave synth [OPTIONS] --out &lt;OUT&gt; &lt;KIND&gt;
+
+Arguments:
+  &lt;KIND&gt;  The kind of signal; &quot;all&quot; writes the complete folder of samples [possible values: eeg, oddball, motor_imagery, flicker, anaesthesia, fnirs, fmri, spikes, ripples, eyes, pupil, emg, array, nerve, gait, movement, tremor, balance, jump, ecg, intervals, ppg, pressure, impedance, cuff, heart, respiration, capnogram, spirometry, night_oxygen, lungs, speech, sleep, actigraphy, eda, glucose, stomach, wearable, all]
+
+Options:
+      --duration &lt;DURATION&gt;  Seconds; a length that suits the signal when left out
+      --fs &lt;FS&gt;              Samples per second; a rate that suits the signal when left out
+      --hr &lt;HR&gt;              Heart rate in beats per minute [default: 70]
+      --noise &lt;NOISE&gt;        Size of the noise, in the unit of the signal [default: 0.02]
+      --ectopic &lt;ECTOPIC&gt;    Share of beats that come too early, 0 to 1 (ECG only) [default: 0]
+      --mains &lt;MAINS&gt;        Add mains hum at this frequency in Hz (ECG only)
+      --seed &lt;SEED&gt;          The same number gives the same recording again [default: 1]
+      --out &lt;OUT&gt;            File (.csv, .json or .wav), or the folder for &quot;all&quot;
+  -h, --help                 Print help</code></pre>
+<h2 id="bench"><code>bench</code></h2><p>Score the heartbeat detectors on records with beats marked by experts (MIT-BIH format).</p><pre><code>Usage: fiduwave bench [OPTIONS]
+
+Options:
+      --dir &lt;DIR&gt;                    Folder with the records [default: sample-data/mitdb]
+      --tolerance-ms &lt;TOLERANCE_MS&gt;  A beat counts as found within this many milliseconds [default: 150]
+      --out &lt;OUT&gt;                    File for the table (.md or .json)
+      --method &lt;METHOD&gt;              pan-tompkins, hamilton, elgendi, or all [default: pan-tompkins]
+  -h, --help                         Print help</code></pre>
+<h2 id="help-search"><code>help-search</code></h2><p>Search the help of the program: fiduwave help-search remove mains hum.</p><pre><code>Usage: fiduwave help-search [QUERY]...
+
+Arguments:
+  [QUERY]...  Words to look for
+
+Options:
+  -h, --help  Print help</code></pre>
+<h2 id="script"><code>script</code></h2><p>Run a script in the MATLAB language (.m), on a recording if one is given.</p><pre><code>Usage: fiduwave script [OPTIONS] &lt;SCRIPT&gt; [FILE]
+
+Arguments:
+  &lt;SCRIPT&gt;  The script file; `-` reads the script from standard input
+  [FILE]    A recording loaded before the script runs: its channels become variables (`x`, `fs`, `t` for the first channel; `rec.&lt;channel&gt;` for all of them)
+
+Options:
+      --fs &lt;FS&gt;            Sampling rate in Hz for files that do not state one, or `intervals` for a list of the times between heartbeats
+      --channel &lt;CHANNEL&gt;  Channel used as `x`; the first one when left out
+      --out &lt;OUT&gt;          Folder for the figures of the script (figure-&lt;n&gt;.svg) and for files that it saves
+      --dark               Dark figure background
+      --whos               Print the variables of the workspace after the script
+  -h, --help               Print help</code></pre>
+<h2 id="sync"><code>sync</code></h2><p>Bring two recordings of one heart onto one clock and tell how exact that is.</p><pre><code>Usage: fiduwave sync [OPTIONS] &lt;FILE_A&gt; &lt;FILE_B&gt;
+
+Arguments:
+  &lt;FILE_A&gt;  The recording whose clock counts
+  &lt;FILE_B&gt;  The recording to line up with it
+
+Options:
+      --fs &lt;FS&gt;                      Sampling rate in Hz for files that do not state one, or `intervals` for a list of the times between heartbeats
+      --max-offset-s &lt;MAX_OFFSET_S&gt;  Largest difference in start time to look for, in seconds [default: 60]
+  -h, --help                         Print help</code></pre>
+
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="get-started.html">Get started</a><a href="tutorials/index.html">Tutorials</a><a href="guide.html">User guide</a><a href="command-line.html">Command line</a></div>
+<div><a href="blocks/index.html">Blocks</a><a href="functions/index.html">Functions</a><a href="templates.html">Templates</a><a href="formats.html">File formats</a></div>
+<div><a href="validation.html">Validation</a><a href="limits.html">Limits</a><a href="rules.html">Rules</a><a href="licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

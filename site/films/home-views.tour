@@ -1,0 +1,34 @@
+title: See a result from every side
+group: Home
+order: 5
+level: Film
+summary: Heat map, Poincaré plot, surface and figure of one recording.
+setup: open sample-data/synthetic/eeg.csv
+setup: channel O1
+setup: tab analyse
+setup: clear
+setup: add wavelet.cwt as scalogram after input f_min_hz=2 f_max_hz=30
+setup: add spectrum.welch_full as spectrum after input
+setup: add source.all_channels as all after input signal_type=eeg
+setup: add coupling.connectivity as network after all
+setup: run
+setup: fit
+---
+say Two minutes of brain waves. In the middle the eyes open, and the band at 10 hertz vanishes.
+click node:scalogram
+wait 0.4
+zoom pane:heatmap
+wait 1.6
+say The same data as a spectrum.
+zoom out
+click node:spectrum
+wait 0.4
+zoom pane:spectrum
+wait 1.4
+say And as a network: how strongly the electrodes move together.
+zoom out
+click node:network
+wait 0.4
+zoom pane:heatmap
+wait 1.6
+zoom out

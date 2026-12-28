@@ -1,0 +1,37 @@
+# Conduction velocity between two electrodes of an array.
+[pipeline]
+name = "EMG: speed along the fibres"
+version = 1
+description = "The delay between two electrodes 20 mm apart, after a band-pass filter on both."
+target = "speed.speed"
+
+[[step]]
+id = "a"
+block = "filter.bandpass"
+input = "input"
+[step.params]
+low_hz = 20.0
+high_hz = 450.0
+
+[[step]]
+id = "second"
+block = "source.channel"
+input = "input"
+[step.params]
+other_channel = "Biceps 3"
+
+[[step]]
+id = "b"
+block = "filter.bandpass"
+input = "second"
+[step.params]
+low_hz = 20.0
+high_hz = 450.0
+
+[[step]]
+id = "speed"
+block = "emg.conduction"
+input = "a"
+[step.params]
+second_input = "b"
+distance_mm = 20.0

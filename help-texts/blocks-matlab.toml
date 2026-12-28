@@ -1,0 +1,630 @@
+# Hover help for the MATLAB-coverage blocks (measurements, system identification, wavelets, statistics,
+# math, audio, control and image). One [[entry]] per block id.
+
+[[entry]]
+id = "measure.levels"
+name = "Signal levels"
+what = "Measures the size of the signal: peak-to-peak, RMS, peak-to-RMS (crest factor), root-sum-of-squares and the two state levels of a bilevel waveform."
+purpose = "Checking amplitude, clipping margins and the high and low states of pulses before measuring edges."
+watch_out = "State levels assume a signal that switches between two values; on a sine they are just the two histogram modes."
+keywords = ["peak2peak", "peak2rms", "rssq", "rms", "statelevels", "crest factor", "amplitude"]
+
+[[entry]]
+id = "measure.transitions"
+name = "Transitions and pulses"
+what = "Finds every rising and falling edge of a bilevel signal and measures rise and fall time, slew rate, overshoot, undershoot, settling time, pulse width, period and duty cycle."
+purpose = "Characterising trigger pulses, stimulation waveforms and switching signals the way an oscilloscope does."
+watch_out = "Needs a signal with two clear states; noisy or sloped signals give spurious edges. Reference levels are 10/50/90% of the state separation unless you change them."
+keywords = ["risetime", "falltime", "slewrate", "overshoot", "undershoot", "settlingtime", "midcross", "pulsewidth", "pulseperiod", "dutycycle", "edges"]
+
+[[entry]]
+id = "measure.spectral"
+name = "Spectral measurements"
+what = "Computes mean and median frequency, occupied and power bandwidth, total harmonic distortion, SNR, SINAD, spurious-free dynamic range and third-order intercept from a Kaiser-window periodogram."
+purpose = "Quantifying tone purity, bandwidth and distortion of a signal in one step."
+watch_out = "THD, SNR and SFDR assume one dominant tone; on broadband biosignals they are not meaningful."
+keywords = ["meanfreq", "medfreq", "obw", "powerbw", "thd", "snr", "sinad", "sfdr", "toi", "enbw", "harmonics", "distortion"]
+
+[[entry]]
+id = "measure.change_points"
+name = "Change points and CUSUM"
+what = "Finds the times where the mean, RMS, standard deviation or slope of the signal changes abruptly, or runs a CUSUM control chart that raises alarms when the level drifts."
+purpose = "Segmenting a recording into stable parts, or detecting the moment a signal shifts (posture change, electrode movement, dose effect)."
+watch_out = "The number of change points is a choice: more allowed changes always fit better. Use the minimum distance to stop it from splitting noise."
+keywords = ["findchangepts", "cusum", "change point", "segmentation", "control chart"]
+
+[[entry]]
+id = "measure.alignment"
+name = "Align two signals"
+what = "Estimates the delay between this signal and a second one and shifts the second to align them, warps it with dynamic time warping, or searches for occurrences of a template."
+purpose = "Lining up two devices before comparing them, or finding where a known waveform repeats."
+watch_out = "Delay estimation by cross-correlation needs overlapping content; DTW distance depends on amplitude scaling, so normalise first when the devices differ."
+keywords = ["finddelay", "alignsignals", "dtw", "edr", "findsignal", "dynamic time warping", "template"]
+
+[[entry]]
+id = "measure.envelope"
+name = "Envelopes and time-varying descriptors"
+what = "Draws the upper and lower envelope of the signal (analytic, RMS or peak method) or tracks its instantaneous bandwidth, spectral entropy or spectral kurtosis over time."
+purpose = "Seeing the amplitude outline of bursts (EMG, audio, PCG) or how spread the spectrum is from moment to moment."
+watch_out = "The analytic envelope wraps around the mean; remove offsets first. Spectral entropy near 1 means noise-like content."
+keywords = ["envelope", "instbw", "pentropy", "pkurtosis", "spectral entropy", "spectral kurtosis", "instantaneous bandwidth"]
+
+[[entry]]
+id = "measure.window_metrics"
+name = "Window as a signal with its metrics"
+what = "Builds a window function (Hann, Hamming, Kaiser, Taylor, Bartlett–Hann, triangular and the others) and reports its equivalent noise bandwidth, coherent gain, processing gain, main-lobe width, highest sidelobe and scalloping loss."
+purpose = "Choosing a window for spectral analysis with the same numbers MATLAB's window visualiser shows."
+watch_out = "A narrower main lobe always comes with higher sidelobes; there is no window that is best at both."
+keywords = ["wvtool", "window", "enbw", "barthannwin", "taylorwin", "triang", "sidelobe", "main lobe"]
+
+[[entry]]
+id = "measure.ridge"
+name = "Time–frequency ridge"
+what = "Follows the strongest ridge through a spectrogram or scalogram, with a penalty that stops it from jumping between frequencies."
+purpose = "Extracting the instantaneous frequency of a chirp, a heart rate from a PPG scalogram or a breathing rate from a spectrogram."
+watch_out = "A higher penalty gives a smoother track but can miss real jumps."
+keywords = ["tfridge", "ridge", "instantaneous frequency"]
+
+[[entry]]
+id = "measure.event_table"
+name = "Table of events with signal values"
+what = "Lists every event (or those whose label matches) with its time and the signal value at that time, as a table."
+purpose = "Turning detected beats or markers into a table you can export or feed to the statistics blocks."
+keywords = ["table", "timetable", "events"]
+
+[[entry]]
+id = "sysid.ar_model"
+name = "AR model and lattice forms"
+what = "Fits an autoregressive (all-pole) model to the signal by Yule–Walker, Burg, covariance or modified covariance, and reports its spectrum, coefficients, reflection coefficients, log-area ratios, inverse sines and autocorrelation."
+purpose = "Parametric spectra with few samples, linear prediction of speech and EEG, and converting between the equivalent model representations."
+watch_out = "The order is a choice: too low smooths real peaks away, too high invents spurious ones. Burg guarantees a stable model; Yule–Walker can bias peaks at short lengths."
+keywords = ["aryule", "arburg", "arcov", "armcov", "ar model", "poly2rc", "rc2poly", "rc2lar", "lar2rc", "rc2is", "is2rc", "poly2ac", "ac2poly", "ac2rc", "rc2ac", "schurrc", "levinson", "lpc"]
+
+[[entry]]
+id = "sysid.identify"
+name = "Fit a transfer function to a response"
+what = "Treats the input as an impulse response and fits a rational transfer function to it by Prony's method, the Steiglitz–McBride iteration or a frequency-domain least-squares fit."
+purpose = "Modelling a measured system (an electrode, an amplifier, a mechanical response) with a few coefficients so it can be analysed or inverted."
+watch_out = "The model orders are a choice; compare the fitted impulse response with the original before trusting the coefficients."
+keywords = ["prony", "stmcb", "invfreqz", "invfreqs", "system identification", "transfer function fit"]
+
+[[entry]]
+id = "filter.design_more"
+name = "More filter designs"
+what = "Designs filters for special needs: a Yule–Walker IIR or fir2 FIR that follows a drawn magnitude, Gaussian and raised-cosine pulse shapers, interpolation and half-band filters, a resonant peak filter, maximally flat FIR and generalized Butterworth IIR lowpass filters, constrained least-squares FIR filters with hard ripple bounds, and complex equiripple FIR filters with negative-frequency bands."
+purpose = "Matching an arbitrary magnitude response, building communication-style pulse shapes, or getting a filter with guaranteed ripple limits or a one-sided (analytic) response."
+watch_out = "The magnitude list is interpreted at the frequencies you give, from 0 Hz to half the sampling rate; check the result in the filter analysis block. The complex design returns real and imaginary coefficient sets; apply both as real filters."
+keywords = ["yulewalk", "fir2", "gaussdesign", "rcosdesign", "intfilt", "firhalfband", "iirpeak", "iircomb", "arbitrary magnitude", "maxflat", "fircls", "fircls1", "cfirpm", "constrained least squares", "complex equiripple"]
+
+[[entry]]
+id = "filter.order_estimate"
+name = "Minimum filter order for a specification"
+what = "Estimates the lowest order that meets a passband ripple and stopband attenuation for Butterworth, Chebyshev I and II, elliptic, equiripple FIR and Kaiser FIR designs."
+purpose = "Deciding how steep a filter must be before designing it, and comparing how expensive each family is."
+watch_out = "The FIR estimates are formulas, not designs: verify the final filter's response."
+keywords = ["buttord", "cheb1ord", "cheb2ord", "ellipord", "firpmord", "kaiserord", "filter order"]
+
+[[entry]]
+id = "filter.analyze"
+name = "Filter analysis and conversions"
+what = "Shows a filter in every common form (zeros/poles/gain, second-order sections, state space, lattice, partial fractions), checks minimum/linear phase and allpass properties, computes norms and gives the magnitude, phase, phase delay and group delay curves."
+purpose = "Understanding or exporting a design, and checking stability and phase behaviour before applying it."
+watch_out = "State-space and lattice forms are numerically sensitive for high orders; the second-order sections are the safe form."
+keywords = ["tf2zpk", "zpk2tf", "tf2sos", "sos2tf", "zp2sos", "sos2zp", "tf2ss", "ss2tf", "tf2latc", "latc2tf", "residuez", "filtord", "filternorm", "isminphase", "ismaxphase", "islinphase", "isallpass", "phasedelay", "grpdelay", "polystab", "fvtool", "filter analysis"]
+
+[[entry]]
+id = "filter.apply_more"
+name = "Apply a filter another way"
+what = "Applies a filter by FFT overlap-add, as a lattice, with initial conditions matched to the first sample, as a circular convolution, deconvolves it from the signal, or delays the signal by a fraction of a sample (Farrow)."
+purpose = "Fast filtering of long signals, avoiding the start-up transient, undoing a known convolution, or fine time alignment between channels."
+watch_out = "Deconvolution amplifies noise wherever the filter has small gain."
+keywords = ["fftfilt", "latcfilt", "filtic", "cconv", "deconv", "overlap add", "lattice", "farrow", "fractional delay"]
+
+[[entry]]
+id = "transform.more"
+name = "More transforms"
+what = "Chirp-z zoom spectrum, Goertzel single-frequency DFT, complex cepstrum and its inverse, DFT matrix, bit-reversed ordering, 2-D FFT, 2-D convolution and correlation, data and convolution matrices, and the cross-covariance of two signals."
+purpose = "Fine frequency resolution in a narrow band, a few exact DFT bins, echo and pitch analysis by cepstrum, and image-style transforms of matrices."
+watch_out = "The chirp-z zoom gives more points, not more information: resolution is still limited by the signal length."
+keywords = ["czt", "goertzel", "cceps", "icceps", "dftmtx", "bitrevorder", "fft2", "ifft2", "conv2", "xcorr2", "corrmtx", "convmtx", "xcov", "cepstrum", "zoom fft"]
+
+[[entry]]
+id = "timefreq.advanced"
+name = "Advanced time–frequency views"
+what = "Fourier synchrosqueezing and its inverse, Wigner–Ville and cross Wigner–Ville distributions, Hilbert–Huang spectrum, cross spectrogram, transfer-function estimate, MUSIC and eigenvector pseudospectra, root-MUSIC frequencies, covariance-method AR spectra and spectral entropy."
+purpose = "Sharper ridges than a spectrogram, exact frequencies of a few sinusoids, and the relation between an input and an output signal."
+watch_out = "Wigner–Ville shows cross-terms between components; MUSIC needs the number of sinusoids and its peak heights are not power."
+keywords = ["fsst", "ifsst", "wvd", "xwvd", "hht", "xspectrogram", "tfestimate", "pmusic", "peig", "rootmusic", "rooteig", "pcov", "pmcov", "spectralentropy", "synchrosqueezing", "wigner ville", "hilbert huang"]
+
+[[entry]]
+id = "generator.waveforms"
+name = "Pulse, oscillator and noise generators"
+what = "Makes Dirichlet, Gaussian-modulated, Gaussian monopulse, rectangular and triangular pulses, pulse trains, a voltage-controlled oscillator sweep, a numerically controlled oscillator with a quantised phase accumulator, and white, pink, brown, blue or violet noise."
+purpose = "Test inputs for filters and detectors, and realistic coloured noise for stress tests."
+keywords = ["diric", "gauspuls", "gmonopuls", "rectpuls", "tripuls", "pulstran", "vco", "nco", "pink noise", "brown noise", "blue noise", "violet noise", "coloured noise"]
+
+[[entry]]
+id = "transform.modulate"
+name = "Modulate / demodulate"
+what = "Moves the signal onto a carrier (AM, suppressed-carrier AM, single sideband, FM or PM) or recovers it from a modulated carrier."
+purpose = "Simulating telemetry and radio-style transmission, or demodulating a recorded carrier."
+watch_out = "The carrier must stay below half the sampling rate; FM with a large deviation needs a high rate."
+keywords = ["modulate", "demod", "am", "fm", "pm", "ssb", "carrier"]
+
+[[entry]]
+id = "preprocess.rate"
+name = "Rate conversion"
+what = "Lowers the rate with an anti-alias filter (decimate), raises it with a band-limited interpolator (interp), inserts or drops samples without filtering (upsample, downsample), does a rational change with upfirdn, decimates without multipliers (CIC), or splits a large factor into prime stages (multistage)."
+purpose = "Matching rates between devices or reducing file size while keeping the content below the new Nyquist frequency."
+watch_out = "Plain downsample skips the anti-alias filter and folds high frequencies into the result; use it only on already band-limited signals. A CIC has passband droop near the new Nyquist frequency."
+keywords = ["decimate", "interp", "upsample", "downsample", "upfirdn", "resample", "rate conversion", "cic", "multistage decimator"]
+
+[[entry]]
+id = "wavelet.decompose"
+name = "Wavelet decomposition"
+what = "Splits the signal into detail bands and an approximation with any supported wavelet (Haar, Daubechies 1–20, symlets 2–20, coiflets 1–5, biorthogonal and reverse biorthogonal 1.1–6.8, discrete Meyer, Fejér-Korovkin 4–22) and extension mode, and reconstructs each band at the original rate."
+purpose = "Multiresolution views of a signal: fast transients in fine levels, slow trends in the approximation, with the energy of each level."
+watch_out = "The frequency bands halve at every level and overlap at their edges; a level is not a sharp band-pass filter."
+keywords = ["wavedec", "waverec", "appcoef", "detcoef", "wrcoef", "wenergy", "wmaxlev", "dwtmode", "wfilters", "dwt", "idwt", "db", "sym", "coif", "bior", "rbio", "dmey", "meyer", "fk", "fejer-korovkin"]
+
+[[entry]]
+id = "wavelet.denoise"
+name = "Wavelet denoising"
+what = "Removes noise by thresholding the detail coefficients with the universal, SURE, heuristic SURE or minimax rule, hard or soft, with the noise level estimated once or per level."
+purpose = "Cleaning signals with sharp features (spikes, QRS, steps) that smoothing filters would blur."
+watch_out = "Hard thresholding keeps edges but can leave isolated spikes; soft shrinks everything slightly. The noise estimate assumes the finest level is mostly noise."
+keywords = ["wden", "wdenoise", "thselect", "wthresh", "wnoisest", "sqtwolog", "rigrsure", "heursure", "minimaxi", "denoise"]
+
+[[entry]]
+id = "wavelet.modwt"
+name = "MODWT / SWT and multiresolution analysis"
+what = "Undecimated wavelet transforms that keep every sample at every level, the multiresolution analysis whose components add back to the signal, and the wavelet variance per level."
+purpose = "Time-aligned, shift-invariant decompositions for feature extraction and variance analysis across scales."
+watch_out = "Orthogonal wavelets only (haar, db, sym, coif, dmey, fk). Every level has as many samples as the signal, so memory grows with the number of levels."
+keywords = ["modwt", "imodwt", "modwtmra", "modwtvar", "swt", "iswt", "stationary wavelet", "undecimated"]
+
+[[entry]]
+id = "wavelet.packets"
+name = "Wavelet packets and best basis"
+what = "Builds the full wavelet packet tree, selects the best basis by an entropy criterion, and reconstructs the leaves or the best-basis nodes as time signals in frequency order."
+purpose = "Finer and adaptive frequency splitting than the plain wavelet transform, for example for EEG band features or compression."
+watch_out = "Node positions are in natural order; the band limits shown use the frequency (Gray-code) ordering."
+keywords = ["wpdec", "wprec", "wpcoef", "wprcoef", "besttree", "wentropy", "otnodes", "wavelet packet", "best basis"]
+
+[[entry]]
+id = "wavelet.cwt"
+name = "Continuous wavelet transform"
+what = "Complex CWT with the generalised Morse, Morlet, bump or Mexican-hat wavelet on a log-spaced frequency grid, giving the scalogram or phase, and the inverse transform limited to a frequency band."
+purpose = "Time–frequency analysis that adapts its resolution with frequency, and wavelet band-pass reconstruction."
+watch_out = "Values near the start and end are affected by the edges (cone of influence), most at low frequencies. The inverse recovers only the analysed band and drops the mean unless asked to add it back."
+keywords = ["cwt", "icwt", "cwtfilterbank", "scal2frq", "coi", "morse", "morlet", "bump", "scalogram", "cone of influence"]
+
+[[entry]]
+id = "wavelet.coherence"
+name = "Wavelet coherence"
+what = "Measures how strongly two signals co-vary at each frequency and time, with the phase difference between them, after smoothing in time and scale."
+purpose = "Finding when and at what rhythm two signals lock together (heart rate and breathing, two EEG channels)."
+watch_out = "Both signals must share the length and rate. Coherence is always high where both signals have little power, so read it together with the scalograms."
+keywords = ["wcoherence", "wavelet coherence", "phase difference", "cross wavelet"]
+
+[[entry]]
+id = "wavelet.synchrosqueeze"
+name = "Wavelet synchrosqueezed transform"
+what = "Reassigns the CWT energy to the instantaneous frequency of each component, giving sharp ridges, and reports the median ridge frequency."
+purpose = "Tracking frequencies that change over time (breathing, heart rate, tremor) more precisely than a scalogram."
+watch_out = "Components closer than about a quarter of an octave merge; noise produces scattered specks."
+keywords = ["wsst", "wsstridge", "synchrosqueezing", "ridge"]
+
+[[entry]]
+id = "wavelet.function"
+name = "Wavelet and scaling functions"
+what = "Draws the scaling and wavelet functions of a discrete wavelet (cascade algorithm) or a continuous wavelet, lists the four filters and reports the centre frequency and the pseudo-frequency of a scale."
+purpose = "Understanding what a wavelet looks like and converting a scale to a frequency in Hz."
+keywords = ["wavefun", "wfilters", "centfrq", "scal2frq", "morlet", "mexihat", "morsewavf", "scaling function"]
+
+[[entry]]
+id = "wavelet.image"
+name = "2-D wavelet transform of an image"
+what = "Decomposes a matrix (an MRI slice, a spectrogram image) into approximation and detail sub-bands, or denoises it with per-sub-band BayesShrink thresholds."
+purpose = "Compression-style views and noise removal for images."
+watch_out = "The sub-band display normalises every level separately so small details stay visible; use the energy fraction for quantitative comparisons."
+keywords = ["dwt2", "idwt2", "wavedec2", "waverec2", "wdenoise2", "image wavelet"]
+
+[[entry]]
+id = "generator.wnoise"
+name = "Wavelet test signals"
+what = "Generates the Donoho–Johnstone test signals (blocks, bumps, heavy sine, Doppler, quadratic chirp, mish-mash) with Gaussian noise at a chosen SNR."
+purpose = "Trying denoising and transform blocks on signals whose clean version is known."
+keywords = ["wnoise", "blocks", "bumps", "heavisine", "doppler", "test signal"]
+
+[[entry]]
+id = "stats.describe_more"
+name = "More descriptive statistics"
+what = "Central moments of any order, range, geometric and harmonic means, trimmed mean, mode, a frequency table of distinct values, and histogram counts with automatic bin rules."
+purpose = "Describing a distribution beyond mean and standard deviation."
+watch_out = "Geometric and harmonic means need strictly positive values."
+keywords = ["moment", "range", "geomean", "harmmean", "trimmean", "mode", "tabulate", "histcounts", "bins"]
+
+[[entry]]
+id = "stats.normality_more"
+name = "Normality and goodness-of-fit tests"
+what = "Kolmogorov–Smirnov, Lilliefors, Jarque–Bera and Anderson–Darling tests of normality, plus a chi-square goodness-of-fit test against a fitted distribution family."
+purpose = "Deciding whether parametric tests are appropriate, or whether a chosen distribution describes the data."
+watch_out = "With many samples every test rejects tiny deviations; with few samples none has power. Look at the Q–Q points too."
+keywords = ["kstest", "lillietest", "jbtest", "adtest", "chi2gof", "normality", "goodness of fit"]
+
+[[entry]]
+id = "stats.compare_more"
+name = "More group tests"
+what = "Sign test, two-sample Kolmogorov–Smirnov, variance tests (chi-square, F, Bartlett, Levene, Brown–Forsythe), runs test, z-test, Friedman test and two-way ANOVA, with Cohen's d, Hedges' g, Glass' Δ, Cliff's delta, η² and ω², the achieved power and the sample size for 80% power."
+purpose = "Comparing groups when the usual t-test or ANOVA is not the right tool, and reporting effect sizes."
+watch_out = "Effect sizes are computed from the first two groups. Two-way ANOVA reads the factor levels from channel names like 'A1-B2'."
+keywords = ["signtest", "kstest2", "vartest", "vartest2", "vartestn", "bartlett", "levene", "brown forsythe", "runstest", "ztest", "friedman", "anova2", "sampsizepwr", "effect size", "cohen d", "hedges g", "cliff delta", "power"]
+
+[[entry]]
+id = "stats.posthoc"
+name = "Post-hoc pairwise comparisons"
+what = "Tukey–Kramer honest significant difference between every pair of groups after an ANOVA, with confidence intervals that keep the family error rate."
+purpose = "Finding which groups differ once an ANOVA says that some do."
+watch_out = "Run it only after a significant ANOVA; the intervals are wider than plain t-tests on purpose."
+keywords = ["multcompare", "tukey", "hsd", "pairwise", "post hoc"]
+
+[[entry]]
+id = "stats.distribution"
+name = "Fit a probability distribution"
+what = "Fits a distribution (normal, log-normal, exponential, gamma, Weibull, beta, Poisson, uniform, Rayleigh, logistic, or the best by AIC) by maximum likelihood and returns its pdf or cdf curve, quantiles, a kernel density estimate or Q–Q points."
+purpose = "Describing a measurement's distribution, finding reference ranges and checking the fit."
+watch_out = "AIC ranking only compares the families offered; a bad best fit is still bad. Beta needs values strictly between 0 and 1."
+keywords = ["fitdist", "mle", "pdf", "cdf", "icdf", "ksdensity", "qqplot", "probplot", "random", "normal", "lognormal", "gamma", "weibull", "distribution fit", "quantile"]
+
+[[entry]]
+id = "stats.resample"
+name = "Bootstrap and jackknife"
+what = "Recomputes a statistic on many resampled copies of the data to give its bootstrap distribution, standard error and percentile confidence interval, plus the jackknife bias and standard error."
+purpose = "Confidence intervals for medians, trimmed means and other statistics without a normality assumption."
+watch_out = "Percentile intervals are too narrow for skewed statistics with few samples; 1000 resamples is a sensible minimum. Above 2000 samples the jackknife leaves out one of 500 contiguous groups at a time (grouped jackknife) instead of one sample at a time, so it stays fast on long recordings."
+keywords = ["bootstrp", "bootci", "jackknife", "bootstrap", "confidence interval", "resampling", "grouped jackknife"]
+
+[[entry]]
+id = "stats.correlation_more"
+name = "Kendall, partial and canonical correlation"
+what = "Kendall's tau-b with a p-value, partial correlation of two signals after removing the effect of control channels, or canonical correlations between two sets of channels."
+purpose = "Rank correlation robust to outliers, correlation adjusted for confounders, and shared structure between two multichannel sets."
+watch_out = "Partial correlation removes only linear effects of the controls."
+keywords = ["corr", "kendall", "partialcorr", "canoncorr", "tau", "partial correlation", "canonical correlation"]
+
+[[entry]]
+id = "stats.regression"
+name = "Regression"
+what = "Fits the signal against predictors (time, the second input or other channels) with ordinary least squares, polynomial terms, robust bisquare weights, stepwise selection, ridge, lasso, or a logistic or Poisson generalised linear model, and reports coefficients, standard errors, p-values, confidence intervals and fit statistics."
+purpose = "Trends, calibration, confounder adjustment and models of binary or count outcomes."
+watch_out = "Predictor channels must have at least as many samples as the response. Ridge and lasso need a λ you have justified; logistic needs 0/1 responses."
+keywords = ["fitlm", "regress", "polyfit", "robustfit", "stepwiselm", "ridge", "lasso", "glmfit", "logistic", "poisson", "regression", "linear model"]
+
+[[entry]]
+id = "stats.mixed_model"
+name = "Linear mixed model"
+what = "Fits fixed effects plus a random intercept per subject (group) by maximum likelihood, giving the fixed-effect estimates with p-values, the between-subject and residual standard deviations and the intraclass correlation."
+purpose = "Repeated measurements from several subjects, where samples from the same person are not independent."
+watch_out = "Only a random intercept is supported (no random slopes). The group channel must hold one integer id per sample."
+keywords = ["fitlme", "mixed model", "random intercept", "icc", "repeated measures"]
+
+[[entry]]
+id = "stats.cluster"
+name = "Clustering"
+what = "k-means, k-medoids, hierarchical linkage with a cut, DBSCAN, Gaussian mixtures, classical multidimensional scaling, and an evaluation of k by silhouette, Calinski–Harabasz and Davies–Bouldin indices, on a feature matrix or a set of channels."
+purpose = "Grouping beats, epochs, segments or feature vectors without labels."
+watch_out = "Features with large ranges dominate Euclidean distances: normalise them first. The number of clusters is a choice; use the evaluation method to justify it."
+keywords = ["kmeans", "kmedoids", "linkage", "cluster", "dendrogram", "cophenet", "dbscan", "fitgmdist", "gmm", "cmdscale", "mdscale", "silhouette", "evalclusters", "clustering"]
+
+[[entry]]
+id = "stats.classify"
+name = "Classifier with cross-validation"
+what = "Trains a k-nearest-neighbour, decision tree, naive Bayes, linear or quadratic discriminant or linear SVM classifier on a feature matrix with a label column and reports cross-validated accuracy, a confusion matrix and per-class sensitivity, precision and F1."
+purpose = "Classifying beats, epochs or subjects from extracted features with an honest accuracy estimate."
+watch_out = "Give a group channel to keep every subject in one fold; otherwise accuracy on new people is overestimated. Compare with the majority-class baseline."
+keywords = ["fitcknn", "fitctree", "fitcnb", "fitcdiscr", "fitcsvm", "classify", "crossval", "confusionmat", "classification", "svm", "lda", "qda", "knn", "decision tree"]
+
+[[entry]]
+id = "math.smoothing_spline"
+name = "Smoothing spline"
+what = "Fits a cubic smoothing spline that balances closeness to the samples against roughness with a parameter p between 0 (straight line) and 1 (interpolation)."
+purpose = "Smooth trend lines and derivatives without choosing a filter cutoff."
+watch_out = "The automatic p is the one that predicts left-out samples best. It takes noise that is alike in neighbouring samples for signal; set p by hand then."
+keywords = ["csaps", "smoothing spline", "spline"]
+
+[[entry]]
+id = "math.optimize"
+name = "Optimisation"
+what = "Minimises a formula in x1…xn by Nelder–Mead simplex, Brent's bounded search, BFGS quasi-Newton, a penalty method with bounds and one inequality constraint, particle swarm or a real-coded genetic algorithm; or finds a root with Brent's method."
+purpose = "Fitting custom models, solving equations and exploring cost functions without code."
+watch_out = "Local methods find the nearest minimum from the start point; use particle swarm, the genetic algorithm or several starts for multimodal functions."
+keywords = ["fminsearch", "fminbnd", "fzero", "fminunc", "fmincon", "particleswarm", "ga", "genetic algorithm", "optimisation", "minimise", "root"]
+
+[[entry]]
+id = "math.linprog"
+name = "Linear programming"
+what = "Solves min cᵀx subject to A x ≤ b and x ≥ 0 with the simplex method."
+purpose = "Resource allocation, scheduling and other linear optimisation problems."
+watch_out = "Write ≥ constraints by negating both sides; equality constraints as two inequalities."
+keywords = ["linprog", "simplex", "linear programming"]
+
+[[entry]]
+id = "math.ode"
+name = "Solve an ODE system"
+what = "Integrates y' = f(t, y) written as one expression per state with the adaptive Dormand–Prince (ode45) method and samples the solution at a fixed rate."
+purpose = "Simulating models (pharmacokinetics, oscillators, compartment models) and comparing them with recordings."
+watch_out = "Stiff systems make the step size collapse; the block stops after 200 000 steps."
+keywords = ["ode45", "ode", "differential equation", "dormand prince", "simulation"]
+
+[[entry]]
+id = "math.polynomial"
+name = "Polynomial algebra"
+what = "Roots of a polynomial, the polynomial with given roots, derivative, integral, product, division, sum, root scaling (polyscale, by the constant), reflection of unstable roots into the unit circle (polystab), or evaluation of a polynomial at every sample of the signal."
+purpose = "Working with characteristic polynomials, transfer functions and calibration curves."
+watch_out = "Coefficients are in descending powers, as in MATLAB."
+keywords = ["roots", "poly", "polyval", "polyder", "polyint", "conv", "deconv", "polyscale", "polystab", "polynomial"]
+
+[[entry]]
+id = "math.calculus"
+name = "Calculus on samples"
+what = "Numerical gradient, discrete Laplacian, differences, cumulative sum, product, maximum and minimum, cumulative trapezoidal integral, and the total trapezoidal integral."
+purpose = "Velocities from positions, running totals, areas under curves."
+watch_out = "Differentiation amplifies noise; smooth first or use the Savitzky–Golay derivative."
+keywords = ["gradient", "del2", "diff", "cumsum", "cumprod", "cummax", "cummin", "trapz", "cumtrapz", "integral", "derivative"]
+
+[[entry]]
+id = "math.moving"
+name = "Moving statistics"
+what = "Moving mean, median, standard deviation, variance, maximum, minimum, sum, median absolute deviation, range or RMS over a centred window that shrinks at the ends."
+purpose = "Local level, spread and extremes over time."
+keywords = ["movmean", "movmedian", "movstd", "movvar", "movmax", "movmin", "movsum", "movmad", "movrange", "smoothdata", "moving average"]
+
+[[entry]]
+id = "math.outliers"
+name = "Detect and fill outliers"
+what = "Flags outliers by the scaled MAD, mean and standard deviation, quartiles, Grubbs, generalised ESD or moving-window rules, marks them as events and optionally replaces them by interpolation."
+purpose = "Removing artefact samples before statistics while keeping a record of what was changed."
+watch_out = "Replacing many samples changes the signal; the outlier fraction tells you how much was altered."
+keywords = ["isoutlier", "filloutliers", "fillmissing", "grubbs", "gesd", "mad", "outlier"]
+
+[[entry]]
+id = "math.normalize_more"
+name = "Normalise (more methods)"
+what = "Rescales the signal by z-score, to a range, by centring, by its standard deviation, to unit norm, by median and interquartile range, or by its largest absolute value."
+purpose = "Putting signals of different scales on a common footing before comparison or machine learning."
+watch_out = "Normalisation must be fitted on training data only when it feeds a classifier."
+keywords = ["normalize", "rescale", "zscore", "standardise", "min max"]
+
+[[entry]]
+id = "math.matrix"
+name = "Matrix decompositions and properties"
+what = "Singular values, eigenvalues, inverse, pseudo-inverse, Cholesky, QR, LU, matrix exponential, null space, range, transpose or Kronecker product of a matrix, with determinant, trace, rank, norms and condition number."
+purpose = "Linear algebra on covariance matrices, design matrices and connectivity matrices."
+watch_out = "A large condition number means the matrix is nearly singular and the inverse is unreliable."
+keywords = ["svd", "eig", "inv", "pinv", "chol", "qr", "lu", "expm", "null", "orth", "det", "rank", "trace", "norm", "cond", "kron", "matrix"]
+
+[[entry]]
+id = "math.interp2"
+name = "Resample a matrix"
+what = "Interpolates a matrix onto a finer or coarser grid, bilinear or nearest neighbour."
+purpose = "Smoothing spectrogram images or reducing their size."
+keywords = ["interp2", "resize", "grid"]
+
+[[entry]]
+id = "math.symbolic"
+name = "Symbolic helpers"
+what = "Antiderivative and definite integral by rules (numeric when no rule applies), derivative, expansion and real factorisation of polynomials, solving equations, limits, Taylor series, Laplace and z-transform tables and partial fractions."
+purpose = "Checking textbook calculations, deriving transfer functions and preparing filter equations."
+watch_out = "The transform tables cover the common functions only; expressions outside them return a message rather than a wrong answer."
+keywords = ["int", "diff", "expand", "factor", "solve", "limit", "taylor", "laplace", "ztrans", "residue", "symbolic", "partial fractions", "z transform", "laplace transform"]
+
+[[entry]]
+id = "audio.gtcc"
+name = "Gammatone cepstral coefficients"
+what = "Cepstral coefficients from a gammatone (ERB) filter bank per frame, with delta and delta-delta features."
+purpose = "Speech and sound features that follow the ear's frequency resolution; a companion to MFCC."
+keywords = ["gtcc", "audiodelta", "gammatone", "cepstral", "delta features"]
+
+[[entry]]
+id = "audio.descriptors"
+name = "Spectral descriptors per frame"
+what = "Centroid, spread, skewness, kurtosis, entropy, crest, slope, decrease, flatness and roll-off of the spectrum of every frame."
+purpose = "Describing timbre and noisiness over time for speech, lung and heart sounds."
+keywords = ["spectralcentroid", "spectralspread", "spectralskewness", "spectralkurtosis", "spectralentropy", "spectralcrest", "spectralslope", "spectraldecrease", "spectralflatness", "spectralrolloffpoint", "timbre"]
+
+[[entry]]
+id = "audio.pitch_methods"
+name = "Pitch by PEF, cepstrum, LHS or SRH"
+what = "Fundamental frequency per frame with the pitch estimation filter, cepstral peak, log-harmonic summation or summation of residual harmonics, plus the harmonic ratio used to decide voicing."
+purpose = "Comparing pitch trackers, and voicing decisions for speech."
+watch_out = "Each method has its own octave errors; the harmonic ratio threshold decides which frames count as voiced."
+keywords = ["pitch", "pef", "cep", "lhs", "srh", "harmonicratio", "fundamental frequency", "voicing"]
+
+[[entry]]
+id = "audio.loudness_bs1770"
+name = "Integrated loudness"
+what = "ITU-R BS.1770-4 loudness: K-weighting, gated integration, momentary and short-term loudness, loudness range and true peak."
+purpose = "Broadcast-style level measurement and matching recordings to a target loudness."
+watch_out = "Channels beyond the first five are weighted as front channels; the measurement assumes full-scale ±1 samples."
+keywords = ["integratedloudness", "loudnessmeter", "lufs", "bs.1770", "ebu r128", "true peak", "loudness range"]
+
+[[entry]]
+id = "audio.weighting"
+name = "Frequency weighting"
+what = "Applies A, C or K weighting: A and C exactly in the frequency domain (zero phase) or as IIR filters, K as the BS.1770 pre-filter."
+purpose = "Sound-level measurements that follow hearing sensitivity."
+watch_out = "The IIR versions deviate near half the sampling rate; the exact versions do not."
+keywords = ["weightingfilter", "a weighting", "c weighting", "k weighting"]
+
+[[entry]]
+id = "audio.bands"
+name = "Octave and third-octave band levels"
+what = "Power in IEC 61260 octave or third-octave bands around the standard centre frequencies, in dB."
+purpose = "Spectrum summaries used in acoustics and noise assessment."
+keywords = ["octavefilterbank", "splmeter", "octave band", "third octave"]
+
+[[entry]]
+id = "audio.filterbank"
+name = "Auditory filter banks"
+what = "Gammatone band-pass outputs, or mel, bark and ERB band energies per frame."
+purpose = "Front ends that mimic the ear for feature extraction and visualisation."
+keywords = ["gammatonefilterbank", "designauditoryfilterbank", "mel", "bark", "erb", "filter bank"]
+
+[[entry]]
+id = "audio.time_pitch"
+name = "Time stretch / pitch shift"
+what = "Phase-vocoder time stretching (longer or shorter without changing pitch) and pitch shifting in semitones (same length)."
+purpose = "Slowing down recordings for listening, or transposing."
+watch_out = "Large factors smear transients; percussive sounds suffer most."
+keywords = ["stretchaudio", "shiftpitch", "phase vocoder", "time stretch", "pitch shift"]
+
+[[entry]]
+id = "control.analyze"
+name = "Transfer-function analysis"
+what = "Defines a continuous or discrete transfer function (or takes a filter design) and produces Bode, Nyquist and Nichols data, step, impulse and simulated responses, root locus, gain and phase margins, damping, DC gain, stability, discretisation (ZOH, Tustin) and the continuous equivalent, minimal realisation, and series, parallel or feedback connections."
+purpose = "Classic control-system analysis of physiological models, sensors and controllers."
+watch_out = "Coefficients are in descending powers. Margins are read from the open-loop response; closed-loop stability needs the feedback method."
+keywords = ["tf", "bode", "nyquist", "nichols", "margin", "step", "impulse", "lsim", "stepinfo", "rlocus", "damp", "dcgain", "pole", "zero", "isstable", "c2d", "d2c", "minreal", "series", "parallel", "feedback", "control", "transfer function"]
+
+[[entry]]
+id = "image.filter"
+name = "Image filter"
+what = "Gaussian, mean, median, local standard deviation, range, entropy, minimum, maximum, Sobel gradient, Laplacian or a custom kernel applied to a matrix with replicated borders."
+purpose = "Smoothing and texture measures on MRI slices and other images."
+keywords = ["imfilter", "imgaussfilt", "medfilt2", "stdfilt", "rangefilt", "entropyfilt", "fspecial", "image filter"]
+
+[[entry]]
+id = "image.contrast"
+name = "Contrast"
+what = "Contrast stretch with gamma, histogram equalisation, or contrast-limited adaptive histogram equalisation (CLAHE), with the output scaled to 0–1."
+purpose = "Making low-contrast tissue visible."
+watch_out = "Equalisation changes intensities non-linearly, so do not measure intensities after it."
+keywords = ["imadjust", "histeq", "adapthisteq", "clahe", "contrast"]
+
+[[entry]]
+id = "image.threshold"
+name = "Threshold and morphology"
+what = "Binarises with Otsu's global threshold or an adaptive local threshold, then optionally erodes, dilates, opens, closes or top-hats the mask with a disk or square structuring element."
+purpose = "Segmenting bright structures and cleaning the mask."
+keywords = ["imbinarize", "graythresh", "otsu", "imerode", "imdilate", "imopen", "imclose", "imtophat", "strel", "morphology", "threshold"]
+
+[[entry]]
+id = "image.regions"
+name = "Connected regions"
+what = "Labels the connected regions of a mask (8-connectivity) and lists area, centroid, bounding box, mean intensity, perimeter, eccentricity, orientation and equivalent diameter for each."
+purpose = "Counting and measuring lesions, cells or blobs."
+keywords = ["bwlabel", "bwconncomp", "regionprops", "connected components", "blobs"]
+
+[[entry]]
+id = "image.geometry"
+name = "Resize, rotate, translate, transpose"
+what = "Bilinear resizing by a scale factor, rotation about the centre, integer translation with zero fill, or transposition."
+purpose = "Aligning and reformatting images."
+keywords = ["imresize", "imrotate", "imtranslate", "resize", "rotate"]
+
+[[entry]]
+id = "image.edges"
+name = "Edges and gradients"
+what = "Canny edges with hysteresis, Sobel edges by threshold, or the gradient magnitude and direction."
+purpose = "Outlining structures and measuring sharpness."
+keywords = ["edge", "canny", "sobel", "imgradient", "edges"]
+
+[[entry]]
+id = "image.distance"
+name = "Distance transform"
+what = "Euclidean distance from every pixel to the nearest foreground pixel of the mask."
+purpose = "Thickness and separation measurements on masks."
+watch_out = "Brute force: large images take time."
+keywords = ["bwdist", "distance transform"]
+
+[[entry]]
+id = "image.register"
+name = "Register two images"
+what = "Estimates the translation between the image and a second one by phase correlation and shifts the second one back into alignment."
+purpose = "Correcting motion between slices or frames before subtraction."
+watch_out = "Translation only; rotation and scaling are not corrected."
+keywords = ["imregcorr", "imregtform", "registration", "phase correlation"]
+
+[[entry]]
+id = "image.roi"
+name = "Region-of-interest statistics"
+what = "Mean, standard deviation, minimum, maximum, area and sum inside an elliptical or rectangular region, with the contrast and SNR relative to the rest of the image."
+purpose = "Quantifying signal in a tissue region of an MRI slice."
+keywords = ["roipoly", "regionprops", "mean2", "std2", "roi", "region of interest"]
+
+[[entry]]
+id = "image.histogram"
+name = "Image histogram"
+what = "Histogram of pixel intensities with the Otsu threshold."
+purpose = "Checking intensity distribution and choosing thresholds."
+keywords = ["imhist", "histogram"]
+
+[[entry]]
+id = "filter.allpass"
+name = "Allpass tools"
+what = "Builds an allpass filter from pole positions (unit magnitude, only the phase changes), splits an odd-order lowpass into two allpass branches whose average is the filter (coupled allpass), or designs allpass sections that flatten the group delay of a connected filter over a band."
+purpose = "Phase correction, low-sensitivity lattice implementations and delay equalisation (MATLAB tf2ca, iirgrpdelay, dsp.AllpassFilter)."
+right_now = "Method {method}."
+watch_out = "The coupled split is exact only for odd-order Butterworth, Chebyshev or elliptic lowpass filters; the deviation output says how far off it is otherwise."
+keywords = ["allpass", "tf2ca", "iirgrpdelay", "group delay equaliser", "coupled allpass", "phase"]
+
+[[entry]]
+id = "sysid.convert"
+name = "Linear prediction conversions"
+what = "Converts between the equivalent descriptions of a linear predictor: prediction polynomial, reflection coefficients, autocorrelation sequence, inverse sines and log area ratios, plus the Schur recursion and polynomial stabilisation."
+purpose = "Moving between lattice, direct-form and autocorrelation views of an LPC model (MATLAB poly2rc, rc2poly, ac2poly, poly2ac, ac2rc, rc2ac, rc2is, is2rc, rc2lar, lar2rc, schurrc, rlevinson, polystab)."
+right_now = "Conversion {method}."
+keywords = ["poly2rc", "rc2poly", "ac2poly", "poly2ac", "ac2rc", "rc2ac", "rc2is", "is2rc", "rc2lar", "lar2rc", "schurrc", "rlevinson", "polystab", "lpc", "lattice"]
+
+[[entry]]
+id = "stats.factor_analysis"
+name = "Factor analysis"
+what = "Explains the correlations between several variables (channels or feature columns) by a few hidden common factors: maximum-likelihood fit on the correlation matrix, varimax rotation, communalities and factor scores."
+purpose = "Finding the few underlying dimensions behind many measured variables, for example questionnaire scales or feature sets (MATLAB factoran)."
+right_now = "Number of hidden factors: {n_factors}."
+watch_out = "Needs clearly more observations than variables, and the number of factors must satisfy (p - k)² ≥ p + k."
+keywords = ["factor analysis", "factoran", "varimax", "loadings", "communality", "latent"]
+
+[[entry]]
+id = "stats.anovan"
+name = "N-way ANOVA"
+what = "Analysis of variance of the input signal against several grouping factors at once, each given as a channel of level codes, with optional two-way interactions and type III sums of squares."
+purpose = "Testing several experimental factors (condition, session, electrode site) in one model (MATLAB anovan)."
+right_now = "Factors {factor_channels}; interactions {interactions}."
+watch_out = "Samples of a signal are not independent observations; use it on per-trial or per-window values, not on raw samples."
+keywords = ["anovan", "n-way anova", "factors", "interaction", "type III"]
+
+[[entry]]
+id = "generator.mvnrnd"
+name = "Multivariate normal random channels"
+what = "Draws correlated random channels from a multivariate normal distribution with the given mean vector and covariance matrix."
+purpose = "Simulated multichannel noise with a known correlation structure for testing connectivity and decomposition blocks (MATLAB mvnrnd)."
+right_now = "{n} samples with mean {mean}."
+keywords = ["mvnrnd", "multivariate normal", "correlated noise", "random channels"]
+
+[[entry]]
+id = "plot.plot3"
+name = "3-D line plot"
+what = "Draws a curve in three dimensions: time, the input and a second signal (time mode), or three signals as x, y and z (trajectory mode), inside a projected box that you can rotate with the azimuth and elevation controls."
+purpose = "Trajectories and phase-space views, for example the three-axis path of an accelerometer or a signal against two others (MATLAB plot3, view)."
+right_now = "Mode {mode}, view azimuth {azimuth}°, elevation {elevation}°."
+watch_out = "A projected 3-D line is easy to misread; rotate it and compare with the 2-D plots before drawing conclusions."
+keywords = ["plot3", "3d", "three dimensions", "trajectory", "view", "azimuth", "elevation"]
+
+[[entry]]
+id = "plot.surface"
+name = "Surface, mesh and contour plots"
+what = "Draws a matrix as a shaded surface or a wire mesh in a rotatable 3-D box, or as contour lines (optionally over a filled colour map) at evenly spaced levels."
+purpose = "Spectrograms, scalograms, connectivity matrices and images shown as landscapes or as iso-lines (MATLAB surf, mesh, contour, contourf, view)."
+right_now = "{kind} with the {colormap} colour map, {levels} contour levels, view azimuth {azimuth}°, elevation {elevation}°."
+watch_out = "Large matrices are thinned to at most max_cells cells per axis for the surface; contours use the full matrix."
+keywords = ["surf", "mesh", "contour", "contourf", "surface", "3d", "iso-lines", "levels", "view"]
+
+[[entry]]
+id = "script.matlab"
+name = "MATLAB script"
+what = "Runs a script written in the MATLAB language on the step input. The input arrives as x (samples), fs (sampling rate), t (time axis), name and unit, and the whole recording as rec. Whatever the script leaves in y becomes the output: a vector is a signal, a matrix is a set of channels, a number or a struct named out gives result numbers."
+purpose = "Doing something no block does, in the language most signal-processing labs already know, without leaving the pipeline or the trust report."
+watch_out = "Script results are not checked by the validity rules the blocks carry, so the trust report marks them as custom. Figures made with plot, subplot and the other graphics commands appear in the Figures window; printed text appears in the inspector."
+keywords = ["matlab", "script", "code", "command", "custom", "m-file", "octave", "language"]

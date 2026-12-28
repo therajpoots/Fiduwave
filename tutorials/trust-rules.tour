@@ -1,0 +1,63 @@
+title: When the program says no
+group: Trust
+order: 1100
+level: Beginner
+summary: More than a hundred rules watch over every analysis. See a block, a warning and a note, what they say, and how to answer them.
+learn: read a finding | understand block, warning and note | fix the cause | override a rule with a reason
+blocks: hrv.time_domain, hrv.frequency_domain
+expect: trouble
+setup: synth ecg
+setup: template hrv_short_term
+setup: tab analyse
+setup: run
+setup: fit
+---
+## Three kinds
+say After every run the Findings pane lists what the rules noticed. A block stops a step, a warning asks for care, a note explains.
+click "Expert"
+click tab:findings
+wait 0.4
+zoom pane:findings
+wait 1.8
+## A block
+say This recording is said to come from a rat. Human frequency bands have no meaning for a rat heart.
+zoom out
+click tab:signals
+wait 0.3
+click "Human"
+wait 0.5
+click "Rat"
+wait 0.3
+click "Run"
+wait run
+click tab:findings
+wait 0.3
+zoom pane:findings
+wait 1.8
+say The program does not compute a number that looks right but means nothing. It says why, and what to do instead.
+mark finding:ECG-011
+wait 1.8
+mark off
+## Your decision
+say You know better? Give a reason, and the rule steps back.
+zoom out
+click "Override with a reason"
+wait 0.3
+click override-reason
+type "bands adapted by hand, see protocol"
+wait 0.6
+click "Use this reason"
+wait 0.4
+click "Run"
+wait run
+wait 0.4
+zoom pane:findings
+wait 1.8
+say Now the analysis runs. The reason stays with the pipeline and is printed in the report, so every reader can judge it.
+zoom out
+click workspace:report
+wait 0.4
+zoom pane:report
+wait 1.8
+note Every rule has a number, a severity and a source. The list of all rules is in the reference.
+zoom out

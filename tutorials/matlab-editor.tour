@@ -1,0 +1,46 @@
+title: Scripts in the editor
+group: MATLAB language
+order: 1040
+level: Beginner
+summary: Write a script with loops and functions, run all of it or only a part, and jump to the line of an error.
+learn: write and run a script | see text and figures | find an error | save the script
+expect: trouble
+setup: open sample-data/real/intensive-care-pulse-breath.hea
+setup: channel Respiration
+setup: tab script
+setup: code % breaths minute by minute\n[~, locs] = findpeaks(x, fs, 'MinPeakProminence', 0.3, 'MinPeakDistance', 1.5);\nrate = zeros(1, 8);\nfor m = 1:8\n    rate(m) = sum(locs >= (m-1)*60 & locs < m*60);\nend\nbar(rate)\nxlabel('minute'); ylabel('breaths per minute')\nfprintf('mean %.1f, highest %d\\n', mean(rate), max(rate))
+---
+## Run
+say This script finds the breaths of a real patient, and counts them in every one of the 8 minutes.
+zoom pane:editor
+wait 2
+say F9 or the blue button runs it. The figure appears on the right.
+zoom out
+click "Run (F9)"
+wait run
+wait 0.6
+zoom pane:figures
+wait 1.8
+say Text output stands in the command window.
+zoom out
+zoom pane:console
+wait 1.6
+## An error
+say Here is a script with a mistake. The message names the line, and the editor marks it in red.
+zoom out
+do code % a mistake on purpose\nn = 5;\ntotal = 0;\nfor k = 1:n\n    total = total + kk;\nend\ndisp(total)
+click "Run (F9)"
+wait run
+wait 0.3
+zoom pane:console
+wait 1.6
+zoom out
+zoom pane:editor
+wait 1.6
+## Keep it
+say Save the script as an m-file. The same file runs on the command line, and as a step of a pipeline.
+zoom out
+answer saved/breaths.m
+click "Save"
+wait 1.2
+note Select some lines and press F9 to run only those.

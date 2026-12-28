@@ -1,0 +1,58 @@
+# Full single-lead ECG analysis: detection, heart-rate signal, resting heart rate, intervals, beat classes, arrhythmia screen.
+[pipeline]
+name = "ECG: beats, intervals, RHR, arrhythmia screen"
+version = 1
+description = "Band-pass 0.5–40 Hz, quality screen, Hamilton beat detection, heart-rate signal, resting heart rate, QRS/QT/PR/ST intervals, beat classification and a research arrhythmia screen."
+target = "rhr.rhr_lowest_window_bpm"
+
+[[step]]
+id = "filt"
+block = "filter.bandpass"
+input = "input"
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+
+[[step]]
+id = "quality"
+block = "ecg.quality"
+input = "filt"
+[step.params]
+window_s = 5.0
+
+[[step]]
+id = "beats"
+block = "ecg.detect"
+input = "quality"
+[step.params]
+method = "hamilton"
+
+[[step]]
+id = "hr"
+block = "ecg.heart_rate"
+input = "beats"
+[step.params]
+smooth_s = 10.0
+
+[[step]]
+id = "rhr"
+block = "ecg.resting_hr"
+input = "beats"
+[step.params]
+window_s = 300.0
+
+[[step]]
+id = "intervals"
+block = "ecg.intervals"
+input = "beats"
+
+[[step]]
+id = "classes"
+block = "ecg.classify_beats"
+input = "beats"
+
+[[step]]
+id = "screen"
+block = "ecg.arrhythmia_screen"
+input = "beats"

@@ -1,0 +1,17 @@
+[package]
+name = "fiduwave-biosignal"
+description = "ECG, HRV, PPG, EMG, EEG, EDA, respiration, audio, lung/heart sound, fNIRS and fMRI algorithms, signal quality and synthetic generators"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fiduwave-signal-model = { workspace = true }
+fiduwave-dsp = { workspace = true }
+serde = { workspace = true }
+rustfft = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+fiduwave-io = { workspace = true }

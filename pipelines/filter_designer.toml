@@ -1,0 +1,41 @@
+# Design a filter, apply it, and look at its poles/zeros, frequency response and impulse/step response.
+[pipeline]
+name = "Filter designer (z-domain)"
+version = 1
+description = "Elliptic band-pass designed in the z-domain and applied; the pole–zero plot, magnitude/phase/group delay and impulse/step responses come from the same design."
+
+[[step]]
+id = "design"
+block = "zdomain.filter_design"
+input = "input"
+[step.params]
+method = "elliptic"
+kind = "bandpass"
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+ripple_db = 0.5
+stop_db = 50.0
+zero_phase = true
+
+[[step]]
+id = "impulse"
+block = "zdomain.impulse_step"
+input = "design"
+[step.params]
+samples = 256
+
+[[step]]
+id = "table"
+block = "zdomain.response_table"
+input = "design"
+[step.params]
+points = 512
+
+[[step]]
+id = "spectrum"
+block = "fft.spectrum"
+input = "design"
+[step.params]
+window = "hann"
+db = true

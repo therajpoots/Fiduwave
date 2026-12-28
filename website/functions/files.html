@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: files | Fiduwave</title>
+<meta name="description" content="Read and write data, text and sound.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html" aria-current="page">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../functions/index.html">Functions</a></nav><h1>Files</h1><p class="lead">Read and write data, text and sound.</p><nav class="names" aria-label="Functions"><a href="#audioread">audioread</a><a href="#audiowrite">audiowrite</a><a href="#cd">cd</a><a href="#csvread">csvread</a><a href="#csvwrite">csvwrite</a><a href="#delete">delete</a><a href="#dir">dir</a><a href="#dlmread">dlmread</a><a href="#dlmwrite">dlmwrite</a><a href="#edfread">edfread</a><a href="#exist_file">exist_file</a><a href="#fclose">fclose</a><a href="#feof">feof</a><a href="#fgetl">fgetl</a><a href="#fgets">fgets</a><a href="#fileparts">fileparts</a><a href="#fileread">fileread</a><a href="#filesep">filesep</a><a href="#fopen">fopen</a><a href="#frewind">frewind</a><a href="#fullfile">fullfile</a><a href="#fwrite">fwrite</a><a href="#importdata">importdata</a><a href="#isfile">isfile</a><a href="#isfolder">isfolder</a><a href="#jsondecode">jsondecode</a><a href="#jsonencode">jsonencode</a><a href="#load">load</a><a href="#ls">ls</a><a href="#mkdir">mkdir</a><a href="#pwd">pwd</a><a href="#readmatrix">readmatrix</a><a href="#readrecording">readrecording</a><a href="#readtable">readtable</a><a href="#save">save</a><a href="#tempdir">tempdir</a><a href="#tempname">tempname</a><a href="#writematrix">writematrix</a></nav><article class="function" id="audioread"><h2><code>audioread</code></h2><p>Samples (one column per channel) and sampling rate of a WAV file.</p><p class="calls"><code>[y, fs] = audioread('file.wav')</code></p><pre data-language="matlab"><code>fs = 8000;
+audiowrite('tone.wav', 0.5 * sin(2*pi*440*(0:1/fs:1)'), fs);
+[y, fs] = audioread('tone.wav');
+size(y), fs</code></pre>
+<pre class="answer"><samp>ans =
+
+        8001           1
+
+fs =
+
+        8000</samp></pre></article><article class="function" id="audiowrite"><h2><code>audiowrite</code></h2><p>Write samples as a WAV file.</p><p class="calls"><code>audiowrite('file.wav', y, fs)</code></p><pre data-language="matlab"><code>fs = 8000;
+audiowrite('tone.wav', 0.5 * sin(2*pi*440*(0:1/fs:1)'), fs);
+isfile('tone.wav')</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="cd"><h2><code>cd</code></h2><p>Change the folder used for relative file names.</p><p class="calls"><code>cd('folder')</code></p><pre data-language="matlab"><code>here = pwd;
+mkdir('data');
+cd('data');
+isfile('nothing.txt'), cd(here);</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   0</samp></pre></article><article class="function" id="csvread"><h2><code>csvread</code></h2><p>Numeric matrix from a CSV file.</p><p class="calls"><code>csvread('file.csv')</code></p><pre data-language="matlab"><code>csvwrite('c.csv', [1 2; 3 4]);
+csvread('c.csv')</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     2
+     3     4</samp></pre></article><article class="function" id="csvwrite"><h2><code>csvwrite</code></h2><p>Write a matrix as CSV.</p><p class="calls"><code>csvwrite('file.csv', A)</code></p><pre data-language="matlab"><code>csvwrite('c.csv', [1 2; 3 4]);
+disp(fileread('c.csv'))</code></pre>
+<pre class="answer"><samp>1,2
+3,4</samp></pre></article><article class="function" id="delete"><h2><code>delete</code></h2><p>Delete a file.</p><p class="calls"><code>delete('file')</code></p><pre data-language="matlab"><code>writematrix(1, 'old.csv');
+delete('old.csv');
+isfile('old.csv')</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   0</samp></pre></article><article class="function" id="dir"><h2><code>dir</code></h2><p>List the files of a folder (a struct array becomes a cell of names here).</p><p class="calls"><code>dir, dir('folder')</code></p><pre data-language="matlab"><code>writematrix(1, 'one.csv');
+names = dir</code></pre>
+</article><article class="function" id="dlmread"><h2><code>dlmread</code></h2><p>Numeric matrix from a delimited text file.</p><p class="calls"><code>dlmread('file.txt')</code></p><pre data-language="matlab"><code>dlmwrite('d.txt', [1 2; 3 4], ';');
+dlmread('d.txt')</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     2
+     3     4</samp></pre></article><article class="function" id="dlmwrite"><h2><code>dlmwrite</code></h2><p>Write a matrix with a delimiter.</p><p class="calls"><code>dlmwrite('file.txt', A, delimiter)</code></p><pre data-language="matlab"><code>dlmwrite('d.txt', [1 2; 3 4], ';');
+disp(fileread('d.txt'))</code></pre>
+<pre class="answer"><samp>1;2
+3;4</samp></pre></article><article class="function" id="edfread"><h2><code>edfread</code></h2><p>An EDF recording as a struct (data, fs, t, channels, units).</p><p class="calls"><code>S = edfread('file.edf')</code></p><pre data-language="matlab"><code>if isfile('night.edf'), S = edfread('night.edf');
+plot(S.t, S.data(:, 1));
+else, disp('put the name of your EDF file here');
+end</code></pre>
+<pre class="answer"><samp>put the name of your EDF file here</samp></pre></article><article class="function" id="exist_file"><h2><code>exist_file</code></h2><p>True when the file exists.</p><p class="calls"><code>exist_file('name')</code></p><pre data-language="matlab"><code>exist_file('nothing.txt')</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   0</samp></pre></article><article class="function" id="fclose"><h2><code>fclose</code></h2><p>Close a file (writes buffered output).</p><p class="calls"><code>fclose(fid), fclose('all')</code></p><pre data-language="matlab"><code>fid = fopen('note.txt', 'w');
+fprintf(fid, 'saved');
+fclose(fid)</code></pre>
+<pre class="answer"><samp>ans =
+
+     0</samp></pre></article><article class="function" id="feof"><h2><code>feof</code></h2><p>True at the end of an open file.</p><p class="calls"><code>feof(fid)</code></p><pre data-language="matlab"><code>fid = fopen('note.txt', 'w');
+fprintf(fid, 'a\nb\nc\n');
+fclose(fid);
+fid = fopen('note.txt');
+n = 0;
+while ~feof(fid), fgetl(fid);
+n = n + 1;
+end;
+fclose(fid);
+n</code></pre>
+<pre class="answer"><samp>n =
+
+     3</samp></pre></article><article class="function" id="fgetl"><h2><code>fgetl</code></h2><p>Next line of an open file without its newline (-1 at the end).</p><p class="calls"><code>fgetl(fid)</code></p><pre data-language="matlab"><code>fid = fopen('note.txt', 'w');
+fprintf(fid, 'first\nsecond\n');
+fclose(fid);
+fid = fopen('note.txt');
+a = fgetl(fid), b = fgetl(fid), fclose(fid);</code></pre>
+<pre class="answer"><samp>a =
+
+    'first'
+
+b =
+
+    'second'</samp></pre></article><article class="function" id="fgets"><h2><code>fgets</code></h2><p>Next line of an open file including its newline (-1 at the end).</p><p class="calls"><code>fgets(fid)</code></p><pre data-language="matlab"><code>fid = fopen('note.txt', 'w');
+fprintf(fid, 'first\nsecond\n');
+fclose(fid);
+fid = fopen('note.txt');
+double(fgets(fid)), fclose(fid);</code></pre>
+<pre class="answer"><samp>ans =
+
+   102   105   114   115   116    10</samp></pre></article><article class="function" id="fileparts"><h2><code>fileparts</code></h2><p>Split a path into folder, name and extension.</p><p class="calls"><code>[folder, name, ext] = fileparts('path')</code></p><pre data-language="matlab"><code>[folder, name, ext] = fileparts('study/sub-01/ecg.csv')</code></pre>
+<pre class="answer"><samp>folder =
+
+    'study/sub-01'
+
+name =
+
+    'ecg'
+
+ext =
+
+    '.csv'</samp></pre></article><article class="function" id="fileread"><h2><code>fileread</code></h2><p>The whole text of a file.</p><p class="calls"><code>fileread('file.txt')</code></p><pre data-language="matlab"><code>fid = fopen('note.txt', 'w');
+fprintf(fid, 'seated, eyes closed');
+fclose(fid);
+fileread('note.txt')</code></pre>
+<pre class="answer"><samp>ans =
+
+    'seated, eyes closed'</samp></pre></article><article class="function" id="filesep"><h2><code>filesep</code></h2><p>The path separator.</p><p class="calls"><code>filesep</code></p><pre data-language="matlab"><code>filesep</code></pre>
+<pre class="answer"><samp>ans =
+
+    '\'</samp></pre></article><article class="function" id="fopen"><h2><code>fopen</code></h2><p>Open a file for reading or writing; returns a file identifier (-1 on failure).</p><p class="calls"><code>fid = fopen('file.txt', 'w'|'r'|'a')</code></p><pre data-language="matlab"><code>fid = fopen('note.txt', 'w');
+fprintf(fid, 'first\nsecond\n');
+fclose(fid);
+fid = fopen('note.txt', 'r');
+fgetl(fid), fclose(fid);</code></pre>
+<pre class="answer"><samp>ans =
+
+    'first'</samp></pre></article><article class="function" id="frewind"><h2><code>frewind</code></h2><p>Go back to the start of an open file.</p><p class="calls"><code>frewind(fid)</code></p><pre data-language="matlab"><code>fid = fopen('note.txt', 'w');
+fprintf(fid, 'first\nsecond\n');
+fclose(fid);
+fid = fopen('note.txt');
+fgetl(fid);
+frewind(fid);
+fgetl(fid), fclose(fid);</code></pre>
+<pre class="answer"><samp>ans =
+
+    'first'</samp></pre></article><article class="function" id="fullfile"><h2><code>fullfile</code></h2><p>Join path parts.</p><p class="calls"><code>fullfile('a', 'b', 'c.txt')</code></p><pre data-language="matlab"><code>fullfile('study', 'sub-01', 'ecg.csv')</code></pre>
+<pre class="answer"><samp>ans =
+
+    'study\sub-01\ecg.csv'</samp></pre></article><article class="function" id="fwrite"><h2><code>fwrite</code></h2><p>Write text to an open file.</p><p class="calls"><code>fwrite(fid, text)</code></p><pre data-language="matlab"><code>fid = fopen('note.txt', 'w');
+fwrite(fid, 'plain text');
+fclose(fid);
+fileread('note.txt')</code></pre>
+<pre class="answer"><samp>ans =
+
+    'plain text'</samp></pre></article><article class="function" id="importdata"><h2><code>importdata</code></h2><p>Numeric matrix (text files) or a recording struct (other formats).</p><p class="calls"><code>importdata('file')</code></p><pre data-language="matlab"><code>writematrix([1 2; 3 4], 'i.csv');
+importdata('i.csv')</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     2
+     3     4</samp></pre></article><article class="function" id="isfile"><h2><code>isfile</code></h2><p>True when the file exists.</p><p class="calls"><code>isfile('name')</code></p><pre data-language="matlab"><code>isfile('nothing.txt')</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   0</samp></pre></article><article class="function" id="isfolder"><h2><code>isfolder</code></h2><p>True when the folder exists.</p><p class="calls"><code>isfolder('name')</code></p><pre data-language="matlab"><code>mkdir('data');
+isfolder('data')</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="jsondecode"><h2><code>jsondecode</code></h2><p>Value from JSON text (objects become structs, arrays become matrices or cells).</p><p class="calls"><code>jsondecode(text)</code></p><pre data-language="matlab"><code>s = jsondecode('{&quot;name&quot;: &quot;ecg&quot;, &quot;fs&quot;: 250}');
+s.fs</code></pre>
+<pre class="answer"><samp>ans =
+
+   250</samp></pre></article><article class="function" id="jsonencode"><h2><code>jsonencode</code></h2><p>JSON text of a value.</p><p class="calls"><code>jsonencode(value)</code></p><pre data-language="matlab"><code>jsonencode(struct('name', 'ecg', 'fs', 250))</code></pre>
+<pre class="answer"><samp>ans =
+
+    '{&quot;fs&quot;:250.0,&quot;name&quot;:&quot;ecg&quot;}'</samp></pre></article><article class="function" id="load"><h2><code>load</code></h2><p>Load variables from a MAT file, a numeric text file, or any recording format Fiduwave imports (as a struct).</p><p class="calls"><code>load('file.mat'), S = load('file.mat'), load('data.csv'), S = load('record.edf')</code></p><pre data-language="matlab"><code>x = 1:3;
+save('x.mat', 'x');
+S = load('x.mat');
+S.x</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     2     3</samp></pre></article><article class="function" id="ls"><h2><code>ls</code></h2><p>List the files of the current folder.</p><p class="calls"><code>ls</code></p><pre data-language="matlab"><code>writematrix(1, 'one.csv');
+ls</code></pre>
+</article><article class="function" id="mkdir"><h2><code>mkdir</code></h2><p>Create a folder.</p><p class="calls"><code>mkdir('folder')</code></p><pre data-language="matlab"><code>mkdir('results');
+isfolder('results')</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="pwd"><h2><code>pwd</code></h2><p>The current folder.</p><p class="calls"><code>pwd</code></p><pre data-language="matlab"><code>ischar(pwd)</code></pre>
+</article><article class="function" id="readmatrix"><h2><code>readmatrix</code></h2><p>Numeric matrix from a CSV, TSV, TXT or XLSX file.</p><p class="calls"><code>readmatrix('file.csv')</code></p><pre data-language="matlab"><code>writematrix([1 2; 3 4], 'm.csv');
+readmatrix('m.csv')</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     2
+     3     4</samp></pre></article><article class="function" id="readrecording"><h2><code>readrecording</code></h2><p>Any recording Fiduwave imports (WFDB, EDF, BrainVision, MAT, CSV, WAV, NPY, NIfTI, XLSX, JSON) as a struct: data (one column per channel), fs, t, channels, units, types, events.</p><p class="calls"><code>S = readrecording('record.hea')</code></p><pre data-language="matlab"><code>fs = 8000;
+audiowrite('tone.wav', 0.5 * sin(2*pi*440*(0:1/fs:1)'), fs);
+S = readrecording('tone.wav');
+S.fs</code></pre>
+<pre class="answer"><samp>ans =
+
+        8000</samp></pre></article><article class="function" id="readtable"><h2><code>readtable</code></h2><p>Columns of a delimited file as a struct with one field per column.</p><p class="calls"><code>readtable('file.csv')</code></p><pre data-language="matlab"><code>fid = fopen('t.csv', 'w');
+fprintf(fid, 'age,rate\n30,62\n45,71\n');
+fclose(fid);
+T = readtable('t.csv');
+mean(T.rate)</code></pre>
+<pre class="answer"><samp>ans =
+
+   66.5000</samp></pre></article><article class="function" id="save"><h2><code>save</code></h2><p>Save workspace variables to a MAT file (version 5) or as text.</p><p class="calls"><code>save('file.mat'), save('file.mat', 'x', 'y'), save('file.txt', 'x', '-ascii')</code></p><pre data-language="matlab"><code>x = 1:3;
+label = 'rest';
+save('trial.mat', 'x', 'label');
+isfile('trial.mat')</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="tempdir"><h2><code>tempdir</code></h2><p>The temporary folder.</p><p class="calls"><code>tempdir</code></p><pre data-language="matlab"><code>isfolder(tempdir)</code></pre>
+</article><article class="function" id="tempname"><h2><code>tempname</code></h2><p>A new temporary file name.</p><p class="calls"><code>tempname</code></p><pre data-language="matlab"><code>ischar(tempname)</code></pre>
+</article><article class="function" id="writematrix"><h2><code>writematrix</code></h2><p>Write a matrix as delimited text.</p><p class="calls"><code>writematrix(A, 'file.csv')</code></p><pre data-language="matlab"><code>writematrix(magic(3), 'magic.csv');
+disp(fileread('magic.csv'))</code></pre>
+<pre class="answer"><samp>8,1,6
+3,5,7
+4,9,2</samp></pre></article>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+title: A needle in three muscles
+group: Muscles and movement
+order: 531
+level: Researcher
+summary: Real needle EMG of a healthy person, of one with a nerve disease and of one with a muscle disease. Turns and amplitudes tell them apart.
+learn: open a WFDB record | count turns | compare three people | know the limits
+blocks: emg.turns, emg.features, filter.bandpass
+setup: open sample-data/real/emg-healthy.hea
+setup: template emg_needle
+setup: tab analyse
+setup: run
+setup: fit
+---
+## A healthy muscle
+say A needle in the shin muscle of a healthy person who presses the foot up gently.
+zoom out
+click node:clean
+click tab:timeline
+do view 2 2.4
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say Count how often the signal turns, and how large the steps between the turns are: 138 turns a second of 258 microvolts.
+zoom out
+click node:turns
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.8
+## A nerve disease
+say When nerve fibres die, the remaining ones take over more muscle fibres. The signals get fewer and larger.
+zoom out
+do open sample-data/real/emg-neuropathy.hea
+do pane timeline
+do run
+wait run
+say 1100 microvolts for every turn: four times more than in the healthy muscle.
+zoom out
+click node:turns
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.8
+say In the signal they stand like towers.
+zoom out
+click node:clean
+click tab:timeline
+do view 10 10.4
+wait 0.4
+zoom pane:timeline
+wait 1.6
+## A muscle disease
+say When muscle fibres die, many small and ragged signals are left.
+zoom out
+do open sample-data/real/emg-myopathy.hea
+do pane timeline
+do run
+wait run
+say 389 turns a second, but small ones. Turns over amplitude is 1.4 here, 0.5 in the healthy muscle and 0.2 in the nerve disease.
+zoom out
+click node:turns
+click tab:values
+wait 0.4
+zoom pane:values
+wait 2.0
+note One recording each, from the Examples of Electromyograms on PhysioNet. The numbers depend on force, place and needle; they support a specialist and replace none.
+zoom out

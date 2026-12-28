@@ -1,0 +1,655 @@
+# Hover help for block parameters: id = "<block>.<parameter>".
+
+# ---- shared filter parameters -------------------------------------------------
+[[entry]]
+id = "filter.lowpass.cutoff_hz"
+name = "Cutoff frequency"
+what = "The frequency where the filter starts to remove the signal."
+purpose = "Everything faster than this is reduced."
+right_now = "{cutoff_hz} Hz. Must be below {nyquist} Hz (half of your {fs} Hz sampling rate)."
+watch_out = "At the cutoff the signal is already reduced by about 3 dB (6 dB with zero-phase)."
+keywords = ["cutoff", "corner frequency"]
+
+[[entry]]
+id = "filter.lowpass.order"
+name = "Filter order"
+what = "How sharply the filter cuts."
+purpose = "A higher order separates wanted and unwanted frequencies more strictly."
+right_now = "Order {order}; with zero-phase filtering the true order is {true_order}."
+watch_out = "Too high can cause ringing near sharp peaks."
+keywords = ["order", "steepness", "roll-off"]
+
+[[entry]]
+id = "filter.lowpass.design"
+name = "Filter design"
+what = "The mathematical family of the filter."
+purpose = "Butterworth is flat in the passband; Chebyshev and elliptic cut more sharply but ripple; Bessel keeps the waveform shape (nearly constant delay) but cuts gently."
+right_now = "Design: {design}."
+watch_out = "Chebyshev I and elliptic ripple in the passband; Chebyshev II and elliptic ripple in the stopband. Bessel needs a higher order for the same attenuation."
+keywords = ["butterworth", "chebyshev", "elliptic", "bessel", "design", "type"]
+
+[[entry]]
+id = "filter.lowpass.zero_phase"
+name = "Zero-phase"
+what = "Filters forwards, then backwards, so peaks do not shift in time."
+purpose = "Any work where timing matters, such as beat detection."
+right_now = "Zero-phase is {zero_phase}."
+watch_out = "It doubles the real order and cannot run live."
+keywords = ["zero phase", "filtfilt", "forward backward", "delay"]
+
+[[entry]]
+id = "filter.highpass.cutoff_hz"
+name = "Cutoff frequency"
+what = "The frequency below which the filter removes the signal."
+purpose = "Everything slower than this is reduced."
+right_now = "{cutoff_hz} Hz. For diagnostic ECG morphology use 0.05 Hz (causal) or up to 0.67 Hz (zero-phase)."
+watch_out = "Too high distorts the ST segment of an ECG."
+keywords = ["cutoff", "drift"]
+
+[[entry]]
+id = "filter.highpass.order"
+name = "Filter order"
+what = "How sharply the filter cuts."
+purpose = "A higher order separates wanted and unwanted frequencies more strictly."
+right_now = "Order {order}; true order {true_order}."
+watch_out = "High orders at very low cutoffs can be numerically delicate; sections keep it stable."
+keywords = ["order"]
+
+[[entry]]
+id = "filter.highpass.design"
+name = "Filter design"
+what = "The mathematical family of the filter."
+purpose = "Butterworth is flat in the passband; Chebyshev and elliptic cut more sharply but ripple; Bessel keeps the waveform shape (nearly constant delay) but cuts gently."
+right_now = "Design: {design}."
+watch_out = "Chebyshev I and elliptic ripple in the passband; Chebyshev II and elliptic ripple in the stopband. Bessel needs a higher order for the same attenuation."
+keywords = ["butterworth", "chebyshev", "elliptic", "bessel", "design", "type"]
+
+[[entry]]
+id = "filter.highpass.zero_phase"
+name = "Zero-phase"
+what = "Filters forwards, then backwards, so peaks do not shift in time."
+purpose = "Keeps ECG timing and shape intact."
+right_now = "Zero-phase is {zero_phase}."
+watch_out = "It doubles the real order and cannot run live."
+keywords = ["zero phase", "filtfilt"]
+
+[[entry]]
+id = "filter.bandpass.low_hz"
+name = "Lower edge"
+what = "The lowest frequency that is kept."
+purpose = "Removes drift below this value."
+right_now = "{low_hz} Hz."
+watch_out = "Must be below the upper edge."
+keywords = ["low", "edge", "band"]
+
+[[entry]]
+id = "filter.bandpass.high_hz"
+name = "Upper edge"
+what = "The highest frequency that is kept."
+purpose = "Removes noise above this value."
+right_now = "{high_hz} Hz; must be below {nyquist} Hz."
+keywords = ["high", "edge", "band"]
+
+[[entry]]
+id = "filter.bandpass.order"
+name = "Filter order"
+what = "How sharply the filter cuts on each side."
+purpose = "A higher order is stricter but rings more."
+right_now = "Order {order}: the band-pass is really order {true_order_single} and {true_order} with zero-phase."
+watch_out = "In most libraries a band-pass of order N has 2N poles."
+keywords = ["order"]
+
+[[entry]]
+id = "filter.bandpass.design"
+name = "Filter design"
+what = "The mathematical family of the filter."
+purpose = "Butterworth is flat in the passband; Chebyshev and elliptic cut more sharply but ripple; Bessel keeps the waveform shape (nearly constant delay) but cuts gently."
+right_now = "Design: {design}."
+watch_out = "Chebyshev I and elliptic ripple in the passband; Chebyshev II and elliptic ripple in the stopband. Bessel needs a higher order for the same attenuation."
+keywords = ["butterworth", "chebyshev", "elliptic", "bessel", "design", "type"]
+
+[[entry]]
+id = "filter.bandpass.zero_phase"
+name = "Zero-phase"
+what = "Filters forwards, then backwards, so peaks do not shift in time."
+purpose = "Beat detection and anything that compares timing between channels."
+right_now = "Zero-phase is {zero_phase}."
+watch_out = "Cannot run live."
+keywords = ["zero phase"]
+
+[[entry]]
+id = "filter.bandstop.low_hz"
+name = "Lower edge of the stop band"
+what = "Start of the removed range."
+purpose = "Together with the upper edge, defines what is removed."
+right_now = "{low_hz} Hz."
+keywords = ["low", "stop"]
+
+[[entry]]
+id = "filter.bandstop.high_hz"
+name = "Upper edge of the stop band"
+what = "End of the removed range."
+purpose = "Together with the lower edge, defines what is removed."
+right_now = "{high_hz} Hz."
+keywords = ["high", "stop"]
+
+[[entry]]
+id = "filter.bandstop.order"
+name = "Filter order"
+what = "How sharply the edges of the stop band are."
+purpose = "Higher is sharper."
+right_now = "Order {order}; true order {true_order}."
+keywords = ["order"]
+
+[[entry]]
+id = "filter.bandstop.design"
+name = "Filter design"
+what = "The mathematical family of the filter."
+purpose = "Butterworth is flat in the passband; Chebyshev and elliptic cut more sharply but ripple; Bessel keeps the waveform shape (nearly constant delay) but cuts gently."
+right_now = "Design: {design}."
+watch_out = "Chebyshev I and elliptic ripple in the passband; Chebyshev II and elliptic ripple in the stopband. Bessel needs a higher order for the same attenuation."
+keywords = ["butterworth", "chebyshev", "elliptic", "bessel", "design", "type"]
+
+[[entry]]
+id = "filter.bandstop.zero_phase"
+name = "Zero-phase"
+what = "Filters forwards, then backwards, so nothing shifts in time."
+purpose = "Keeps timing intact."
+right_now = "Zero-phase is {zero_phase}."
+keywords = ["zero phase"]
+
+[[entry]]
+id = "filter.notch.mains_hz"
+name = "Mains frequency"
+what = "The frequency of the electricity supply where you recorded."
+purpose = "50 Hz in Pakistan, Europe, Asia and Africa; 60 Hz in the Americas."
+right_now = "{mains_hz} Hz. Estimated from the data: {mains_estimate}."
+watch_out = "The wrong value removes nothing and keeps the hum."
+keywords = ["mains", "50", "60", "country"]
+
+[[entry]]
+id = "filter.notch.q"
+name = "Quality factor (Q)"
+what = "How narrow the notch is: frequency divided by its width."
+purpose = "Higher Q removes a narrower slice around the mains frequency."
+right_now = "Q = {q}, so the notch is about {bandwidth_hz} Hz wide."
+watch_out = "A very high Q rings for a long time after sharp peaks."
+keywords = ["q", "quality factor", "width"]
+
+[[entry]]
+id = "filter.fir.kind"
+name = "Filter kind"
+what = "Low-pass, high-pass, band-pass or band-stop."
+purpose = "Which frequencies to keep."
+right_now = "Kind: {kind}."
+keywords = ["kind", "type"]
+
+[[entry]]
+id = "filter.fir.low_hz"
+name = "Lower edge"
+what = "Lower edge frequency (high-pass cutoff or band start)."
+purpose = "Ignored for a low-pass filter."
+right_now = "{low_hz} Hz."
+keywords = ["low"]
+
+[[entry]]
+id = "filter.fir.high_hz"
+name = "Upper edge"
+what = "Upper edge frequency (low-pass cutoff or band end)."
+purpose = "Ignored for a high-pass filter."
+right_now = "{high_hz} Hz."
+keywords = ["high"]
+
+[[entry]]
+id = "filter.fir.numtaps"
+name = "Number of taps"
+what = "How many weights the filter has."
+purpose = "More taps give a sharper filter and a longer delay to compensate."
+right_now = "{numtaps} taps, delay compensated. High-pass and band-stop need an odd number."
+keywords = ["taps", "length"]
+
+[[entry]]
+id = "filter.fir.window"
+name = "Window"
+what = "The shape used to taper the ideal filter."
+purpose = "Hamming is the usual choice; Kaiser lets you trade sharpness for attenuation."
+right_now = "Window: {window}."
+keywords = ["window", "hamming", "hann", "blackman", "kaiser"]
+
+# ---- baseline, smoothing, resampling --------------------------------------------
+[[entry]]
+id = "baseline.remove.method"
+name = "Baseline method"
+what = "How the slow baseline is estimated."
+purpose = "High-pass for most signals; moving median for ECG; polynomial for short, smooth drift."
+right_now = "Method: {method}."
+keywords = ["method", "highpass", "polynomial", "median"]
+
+[[entry]]
+id = "baseline.remove.cutoff_hz"
+name = "High-pass cutoff"
+what = "Used when the method is high-pass."
+purpose = "Drift slower than this is removed."
+right_now = "{cutoff_hz} Hz."
+keywords = ["cutoff"]
+
+[[entry]]
+id = "baseline.remove.order"
+name = "High-pass order"
+what = "Steepness of the high-pass used for the baseline."
+purpose = "Higher is steeper."
+right_now = "Order {order}."
+keywords = ["order"]
+
+[[entry]]
+id = "baseline.remove.degree"
+name = "Polynomial degree"
+what = "How curvy the fitted baseline may be."
+purpose = "Used when the method is polynomial."
+right_now = "Degree {degree}."
+watch_out = "High degrees start following real signal."
+keywords = ["degree", "polynomial"]
+
+[[entry]]
+id = "baseline.remove.window_s"
+name = "Median window"
+what = "Length of the first moving-median window; the second is three times longer."
+purpose = "Used when the method is moving median. 0.2 s is the classic ECG choice."
+right_now = "{window_s} s."
+keywords = ["window", "median"]
+
+[[entry]]
+id = "smooth.method"
+name = "Smoothing method"
+what = "Moving average, moving median, Savitzky–Golay or Gaussian."
+purpose = "Median keeps edges; Savitzky–Golay keeps peak heights better than averaging."
+right_now = "Method: {method}."
+keywords = ["method"]
+
+[[entry]]
+id = "smooth.window_s"
+name = "Window length"
+what = "How much time each output point averages over."
+purpose = "Longer windows smooth more."
+right_now = "{window_s} s = {window_samples} samples."
+keywords = ["window"]
+
+[[entry]]
+id = "smooth.polyorder"
+name = "Polynomial order"
+what = "Order of the local polynomial for Savitzky–Golay."
+purpose = "Higher keeps sharper features."
+right_now = "Order {polyorder}."
+keywords = ["savgol", "polyorder"]
+
+[[entry]]
+id = "smooth.sigma_s"
+name = "Gaussian width"
+what = "Standard deviation of the Gaussian kernel in seconds."
+purpose = "Used when the method is Gaussian."
+right_now = "{sigma_s} s."
+keywords = ["gaussian", "sigma"]
+
+[[entry]]
+id = "resample.target_fs"
+name = "Target sampling rate"
+what = "The new number of points per second."
+purpose = "Choose the rate the later analysis needs."
+right_now = "{target_fs} Hz (from {fs} Hz)."
+watch_out = "Below 250 Hz, ECG beat timing gets coarser (rule ECG-009)."
+keywords = ["rate", "target", "hz"]
+
+[[entry]]
+id = "resample.anti_alias"
+name = "Anti-aliasing filter"
+what = "A low-pass applied before reducing the rate."
+purpose = "Stops high frequencies folding into the signal."
+right_now = "Anti-aliasing: {anti_alias}."
+watch_out = "Turning it off when downsampling is blocked (rule GEN-002) unless you override with a reason."
+keywords = ["anti alias", "aliasing"]
+
+[[entry]]
+id = "spectrum.welch.window_s"
+name = "Window length"
+what = "Length of each piece that is averaged."
+purpose = "Sets the frequency resolution: 1 / window length."
+right_now = "{window_s} s gives a step of {resolution_hz} Hz."
+keywords = ["window", "nperseg", "resolution"]
+
+[[entry]]
+id = "spectrum.welch.overlap"
+name = "Overlap"
+what = "How much consecutive windows overlap (fraction)."
+purpose = "0.5 is standard with a Hann window."
+right_now = "{overlap_pct}% overlap."
+keywords = ["overlap"]
+
+[[entry]]
+id = "spectrum.welch.detrend"
+name = "Detrend"
+what = "What is removed from each window before the transform."
+purpose = "Constant removes the mean; linear removes a slope."
+right_now = "Detrend: {detrend}."
+keywords = ["detrend", "mean", "linear"]
+
+[[entry]]
+id = "peaks.general.min_height"
+name = "Minimum height"
+what = "Peaks lower than this are ignored."
+purpose = "Rejects small bumps."
+right_now = "{min_height}."
+keywords = ["height"]
+
+[[entry]]
+id = "peaks.general.min_distance_s"
+name = "Minimum distance"
+what = "Two peaks cannot be closer than this."
+purpose = "Keeps one peak per event."
+right_now = "{min_distance_s} s."
+keywords = ["distance", "refractory"]
+
+[[entry]]
+id = "peaks.general.prominence_share"
+name = "Prominence, share of the swing"
+what = "How much a peak must rise above the dips next to it, as a share of the usual swing of the signal (from its 5th to its 95th percentile)."
+purpose = "Rejects noise peaks in any signal, whatever its unit. Higher finds only the largest peaks."
+right_now = "{prominence_share} times the usual swing."
+keywords = ["prominence", "share", "relative"]
+
+[[entry]]
+id = "peaks.general.min_prominence"
+name = "Prominence, own number"
+what = "How much a peak must rise above the dips next to it, in the unit of the signal; 0 = use the share of the swing."
+purpose = "For a limit from a paper or a protocol, such as 10 mmHg."
+right_now = "{min_prominence}."
+keywords = ["prominence"]
+
+# ---- ECG --------------------------------------------------------------------------
+[[entry]]
+id = "ecg.rpeaks.low_hz"
+name = "Detection band, lower edge"
+what = "Lower edge of the QRS detection band-pass."
+purpose = "5 Hz removes P and T waves and drift before detection."
+right_now = "{low_hz} Hz."
+watch_out = "This band is only for detection; never measure ST or QT on it."
+keywords = ["qrs band"]
+
+[[entry]]
+id = "ecg.rpeaks.high_hz"
+name = "Detection band, upper edge"
+what = "Upper edge of the QRS detection band-pass."
+purpose = "15 Hz keeps the QRS energy and removes muscle noise."
+right_now = "{high_hz} Hz."
+keywords = ["qrs band"]
+
+[[entry]]
+id = "ecg.rpeaks.filter_order"
+name = "Detection filter order"
+what = "Order of the detection band-pass."
+purpose = "Pan–Tompkins used a simple filter; 1–3 all work."
+right_now = "Order {filter_order}."
+keywords = ["order"]
+
+[[entry]]
+id = "ecg.rpeaks.integration_ms"
+name = "Integration window"
+what = "Length of the moving window that sums the squared slope."
+purpose = "Should match the widest QRS, about 150 ms."
+right_now = "{integration_ms} ms."
+watch_out = "Too long merges QRS and T; too short gives several peaks per beat."
+keywords = ["integration", "window"]
+
+[[entry]]
+id = "ecg.rpeaks.refractory_ms"
+name = "Refractory period"
+what = "Minimum time between two beats."
+purpose = "The heart cannot beat again within 200 ms."
+right_now = "{refractory_ms} ms."
+watch_out = "Below 200 ms you detect T waves; above 400 ms you miss fast beats (rule ECG-017)."
+keywords = ["refractory", "minimum distance"]
+
+[[entry]]
+id = "ecg.rpeaks.t_wave_ms"
+name = "T-wave check window"
+what = "Candidates closer than this to the previous beat are checked for a T-wave-like slow slope."
+purpose = "Avoids counting T waves as beats."
+right_now = "{t_wave_ms} ms."
+keywords = ["t wave"]
+
+[[entry]]
+id = "ecg.quality.window_s"
+name = "Quality window"
+what = "Length of each scored piece."
+purpose = "5 s is a common choice."
+right_now = "{window_s} s."
+keywords = ["window"]
+
+[[entry]]
+id = "ecg.quality.good_threshold"
+name = "Good threshold"
+what = "Score at or above which a window counts as good."
+purpose = "Sets the strictness of the colour strip."
+right_now = "{good_threshold}."
+keywords = ["threshold", "good"]
+
+[[entry]]
+id = "ecg.quality.fair_threshold"
+name = "Fair threshold"
+what = "Score at or above which a window still counts as usable."
+purpose = "Windows below this are excluded from the kept percentage."
+right_now = "{fair_threshold}."
+keywords = ["threshold", "fair"]
+
+[[entry]]
+id = "ecg.template_beat.before_s"
+name = "Time before R"
+what = "How much of the beat before the R peak is included."
+purpose = "0.25 s covers the P wave."
+right_now = "{before_s} s."
+keywords = ["before", "window"]
+
+[[entry]]
+id = "ecg.template_beat.after_s"
+name = "Time after R"
+what = "How much after the R peak is included."
+purpose = "0.45 s covers the T wave at normal heart rates."
+right_now = "{after_s} s."
+keywords = ["after", "window"]
+
+# ---- HRV ---------------------------------------------------------------------------
+[[entry]]
+id = "hrv.clean.detection"
+name = "Artifact detection rule"
+what = "How a suspicious interval is found."
+purpose = "Local median (Kubios-style) is robust; Malik flags 20% jumps; limits only checks 300–2000 ms."
+right_now = "Detection: {detection}."
+keywords = ["detection", "kubios", "malik"]
+
+[[entry]]
+id = "hrv.clean.threshold"
+name = "Threshold"
+what = "Seconds from the local median (local median rule) or fraction of the previous interval (Malik)."
+purpose = "Lower is stricter."
+right_now = "{threshold}."
+watch_out = "Kubios levels: very low 0.45, low 0.35, medium 0.25, strong 0.15, very strong 0.05 s."
+keywords = ["threshold"]
+
+[[entry]]
+id = "hrv.clean.correction"
+name = "Correction"
+what = "Interpolate flagged intervals, remove them, or leave them."
+purpose = "Interpolation keeps timing continuous for spectra; removal is honest for time-domain measures."
+right_now = "Correction: {correction}."
+keywords = ["interpolate", "remove"]
+
+[[entry]]
+id = "hrv.clean.min_rr_ms"
+name = "Shortest plausible interval"
+what = "Intervals below this are always artifacts."
+purpose = "300 ms = 200 beats per minute."
+right_now = "{min_rr_ms} ms."
+keywords = ["limit", "minimum"]
+
+[[entry]]
+id = "hrv.clean.max_rr_ms"
+name = "Longest plausible interval"
+what = "Intervals above this are always artifacts (missed beats)."
+purpose = "2000 ms = 30 beats per minute."
+right_now = "{max_rr_ms} ms."
+keywords = ["limit", "maximum"]
+
+[[entry]]
+id = "hrv.frequency_domain.interpolation_hz"
+name = "Interpolation rate"
+what = "How many evenly spaced points per second are made from your heartbeats."
+purpose = "4 Hz is the Kubios convention; it must exceed twice the top of the HF band."
+right_now = "{interpolation_hz} Hz."
+watch_out = "Below 1 Hz the HF band cannot be represented (rule ECG-016)."
+keywords = ["interpolation", "rate", "resample rr"]
+
+[[entry]]
+id = "hrv.frequency_domain.interpolation"
+name = "Interpolation method"
+what = "Linear or monotone cubic (PCHIP)."
+purpose = "Monotone cubic avoids overshoot between beats."
+right_now = "Method: {interpolation}."
+keywords = ["interpolation", "pchip", "cubic", "linear"]
+
+[[entry]]
+id = "hrv.frequency_domain.welch_window_s"
+name = "Welch window"
+what = "Length of each spectral window in seconds."
+purpose = "Sets the frequency resolution; 120 s resolves VLF and LF."
+right_now = "{welch_window_s} s gives a frequency step of {resolution_hz} Hz."
+watch_out = "Must be longer than 1 / (narrowest band width) (rule GEN-008)."
+keywords = ["welch", "window", "resolution"]
+
+[[entry]]
+id = "hrv.frequency_domain.detrend"
+name = "Detrend"
+what = "Removes the mean (constant) or a slope (linear) from each window."
+purpose = "Linear detrending reduces VLF leakage into LF."
+right_now = "Detrend: {detrend}."
+keywords = ["detrend"]
+
+[[entry]]
+id = "hrv.frequency_domain.include_ulf"
+name = "Include ULF"
+what = "Also report ultra-low-frequency power (below 0.0033 Hz)."
+purpose = "Only meaningful for 24-hour recordings."
+right_now = "Include ULF: {include_ulf}."
+watch_out = "Blocked on recordings shorter than about 20 hours (rule ECG-005)."
+keywords = ["ulf", "24 hour"]
+
+[[entry]]
+id = "hrv.nonlinear.sampen_m"
+name = "Embedding length (m)"
+what = "Length of the patterns compared in sample entropy."
+purpose = "2 is the standard choice."
+right_now = "m = {sampen_m}."
+keywords = ["entropy", "embedding"]
+
+[[entry]]
+id = "hrv.nonlinear.sampen_r"
+name = "Tolerance (r)"
+what = "How similar two patterns must be, as a fraction of the standard deviation."
+purpose = "0.2 is the standard choice."
+right_now = "r = {sampen_r} × SD."
+keywords = ["entropy", "tolerance"]
+
+# ---- PPG / EMG ----------------------------------------------------------------------
+[[entry]]
+id = "ppg.pulses.low_hz"
+name = "Lower edge"
+what = "Lower edge of the pulse band-pass."
+purpose = "Removes drift."
+right_now = "{low_hz} Hz."
+keywords = ["low"]
+
+[[entry]]
+id = "ppg.pulses.high_hz"
+name = "Upper edge"
+what = "Upper edge of the pulse band-pass."
+purpose = "Removes noise above the pulse harmonics."
+right_now = "{high_hz} Hz."
+keywords = ["high"]
+
+[[entry]]
+id = "ppg.pulses.order"
+name = "Filter order"
+what = "Order of the pulse band-pass."
+purpose = "2 is the published choice."
+right_now = "Order {order}."
+keywords = ["order"]
+
+[[entry]]
+id = "ppg.pulses.peak_window_ms"
+name = "Peak window"
+what = "Moving-average length that follows the systolic peak."
+purpose = "About the width of a systolic peak."
+right_now = "{peak_window_ms} ms."
+keywords = ["window"]
+
+[[entry]]
+id = "ppg.pulses.beat_window_ms"
+name = "Beat window"
+what = "Moving-average length that follows a whole beat."
+purpose = "About one heartbeat."
+right_now = "{beat_window_ms} ms."
+keywords = ["window"]
+
+[[entry]]
+id = "emg.envelope.cutoff_hz"
+name = "Envelope cutoff"
+what = "Low-pass cutoff applied to the rectified EMG."
+purpose = "3–10 Hz are typical; lower is smoother."
+right_now = "{cutoff_hz} Hz."
+keywords = ["cutoff", "envelope"]
+
+[[entry]]
+id = "emg.envelope.order"
+name = "Envelope filter order"
+what = "Order of the envelope low-pass."
+purpose = "2 rings less; 4 is sharper."
+right_now = "Order {order}."
+keywords = ["order"]
+
+[[entry]]
+id = "emg.rms.window_s"
+name = "RMS window"
+what = "Length of the sliding window."
+purpose = "0.1 s is common."
+right_now = "{window_s} s."
+keywords = ["window"]
+
+[[entry]]
+id = "emg.onsets.k_sd"
+name = "Threshold multiplier"
+what = "How many rest standard deviations above the rest mean count as activity."
+purpose = "3 is the common choice."
+right_now = "{k_sd} × SD."
+keywords = ["threshold", "sd"]
+
+[[entry]]
+id = "emg.onsets.baseline_s"
+name = "Rest period"
+what = "Seconds at the start used as rest baseline."
+purpose = "Defines the threshold."
+right_now = "{baseline_s} s."
+keywords = ["baseline", "rest"]
+
+[[entry]]
+id = "emg.onsets.min_duration_s"
+name = "Minimum burst duration"
+what = "Shorter activity is ignored."
+purpose = "Rejects spikes."
+right_now = "{min_duration_s} s."
+keywords = ["duration"]
+
+[[entry]]
+id = "emg.median_frequency.window_s"
+name = "Window length"
+what = "Length of each window for the median frequency."
+purpose = "1 s is typical for fatigue tracking."
+right_now = "{window_s} s."
+keywords = ["window"]

@@ -1,0 +1,12 @@
+[package]
+name = "fiduwave-sync"
+description = "Multi-device alignment: shared clock, events, heartbeats, drift, uncertainty and sufficiency checks (D1-D7)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fiduwave-signal-model = { workspace = true }
+fiduwave-dsp = { workspace = true }
+serde = { workspace = true }

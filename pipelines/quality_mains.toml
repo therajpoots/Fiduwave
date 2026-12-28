@@ -1,0 +1,49 @@
+# Signal quality and mains removal: quality index strip, artifact map, missing-data map, adaptive mains cancellation and spectral interpolation.
+[pipeline]
+name = "Quality & mains removal"
+version = 1
+description = "Quality index per window, automatic artifact detection, missing-data map, Widrow adaptive 50 Hz cancellation and spectral interpolation of the mains line, compared on the spectrum."
+target = "quality.kept_pct"
+
+[[step]]
+id = "quality"
+block = "quality.index"
+input = "input"
+[step.params]
+window_s = 5.0
+
+[[step]]
+id = "artifacts"
+block = "quality.artifacts"
+input = "quality"
+
+[[step]]
+id = "missing"
+block = "quality.missing_map"
+input = "quality"
+[step.params]
+window_s = 5.0
+
+[[step]]
+id = "adaptive"
+block = "filter.adaptive_mains"
+input = "artifacts"
+[step.params]
+mains_hz = 50.0
+harmonics = 2
+
+[[step]]
+id = "spectral"
+block = "filter.spectral_interpolation"
+input = "artifacts"
+[step.params]
+mains_hz = 50.0
+width_hz = 1.0
+harmonics = 2
+
+[[step]]
+id = "welch"
+block = "spectrum.welch_full"
+input = "spectral"
+[step.params]
+segment_s = 4.0

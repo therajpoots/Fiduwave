@@ -1,0 +1,35 @@
+# Signal decomposition: empirical mode decomposition, variational mode decomposition, discrete wavelet levels and wavelet denoising.
+[pipeline]
+name = "Decomposition: EMD, VMD, DWT"
+version = 1
+description = "Wavelet denoising, EMD intrinsic mode functions, VMD modes and DWT detail/approximation levels, all shown as stacked tracks on the timeline."
+
+[[step]]
+id = "denoise"
+block = "timefreq.wavelet_denoise"
+input = "input"
+[step.params]
+wavelet = "db4"
+levels = 5
+
+[[step]]
+id = "emd"
+block = "decomp.emd"
+input = "denoise"
+[step.params]
+max_imfs = 6
+
+[[step]]
+id = "vmd"
+block = "decomp.vmd"
+input = "denoise"
+[step.params]
+n_modes = 4
+
+[[step]]
+id = "dwt"
+block = "timefreq.dwt"
+input = "denoise"
+[step.params]
+wavelet = "db4"
+levels = 5

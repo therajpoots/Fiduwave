@@ -1,0 +1,43 @@
+# A brain-computer interface: tells imagined movements of the left and the right hand apart.
+[pipeline]
+name = "EEG: imagined movement of the hands"
+version = 1
+description = "Common spatial patterns learn which electrodes differ between both hands and are tested on trials they have not seen. The rhythms over one hand area show how the 11 Hz wave fades."
+target = "patterns.accuracy_pct"
+
+[[step]]
+id = "all"
+block = "source.all_channels"
+input = "input"
+[step.params]
+signal_type = "eeg"
+
+[[step]]
+id = "patterns"
+block = "bci.motor_imagery"
+input = "all"
+[step.params]
+class_a = "left"
+class_b = "right"
+low_hz = 8.0
+high_hz = 30.0
+pairs = 2
+
+[[step]]
+id = "hand"
+block = "source.channel"
+input = "input"
+[step.params]
+other_channel = "C3"
+
+[[step]]
+id = "fading"
+block = "eeg.rhythms"
+input = "hand"
+[step.params]
+event_label = "right"
+before_s = 1.5
+after_s = 4.0
+rest_until_s = 0.3
+low_hz = 6.0
+high_hz = 35.0

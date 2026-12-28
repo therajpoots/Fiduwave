@@ -1,0 +1,51 @@
+title: Make a test signal
+group: Start here
+order: 120
+level: Beginner
+summary: Practise without a device. A computer model makes thirty-eight kinds of body signals, and you know the truth behind them.
+learn: make a signal of the brain, a muscle or the lungs | set length, heart rate, noise and hum | compare a result with the truth
+blocks: spikes.detect, spikes.sort, ecg.rpeaks
+setup: start
+---
+## Choose a signal
+say No recording at hand? Make one. Because it is a model, the right answer is known.
+click "Make a test signal"
+wait 0.4
+zoom synth
+say Thirty-eight kinds are built in, from single nerve cells to a week on the wrist.
+click "EEG, rare tones (P300)" in synth
+wait 0.8
+click "Nerve cells" in synth
+wait 0.8
+scroll "Nerve cells" in synth -520
+wait 0.4
+click "ECG" in synth
+say Set what you want to practise with: the length, the heart rate, noise, early beats or mains hum.
+hover "Early beats (fraction)" 1.5
+click "add"
+wait 0.4
+## Look at it
+say Take the nerve cells. A pipeline that suits them is loaded at the same time.
+scroll "ECG" in synth 700
+wait 0.4
+click "Nerve cells" in synth
+wait 0.6
+click "Make the signal"
+wait run
+zoom out
+say The marks at the top are the flashes of light in this model. One of the two cells answers to them.
+click "1 s"
+zoom pane:timeline
+wait 1
+## Compare with the truth
+say Run the pipeline. It must find two cells, because two were put in.
+zoom out
+click "Run"
+wait run
+do tab analyse
+do fit
+click node:units
+wait 0.4
+zoom pane:figures
+wait 1.8
+zoom out

@@ -1,0 +1,3509 @@
+[
+[
+"Signal Processing",
+"Waveform generation",
+"chirp",
+"gen.waveform (chirp)",
+"yes"
+],
+[
+"Signal Processing",
+"Waveform generation",
+"diric",
+"generator.waveforms (diric)",
+"yes"
+],
+[
+"Signal Processing",
+"Waveform generation",
+"gauspuls",
+"generator.waveforms (gauspuls)",
+"yes"
+],
+[
+"Signal Processing",
+"Waveform generation",
+"gmonopuls",
+"generator.waveforms (gmonopuls)",
+"yes"
+],
+[
+"Signal Processing",
+"Waveform generation",
+"pulstran",
+"generator.waveforms (pulstran)",
+"yes"
+],
+[
+"Signal Processing",
+"Waveform generation",
+"rectpuls",
+"generator.waveforms (rectpuls)",
+"yes"
+],
+[
+"Signal Processing",
+"Waveform generation",
+"sawtooth",
+"gen.waveform",
+"yes"
+],
+[
+"Signal Processing",
+"Waveform generation",
+"sinc",
+"dsp sinc; filter.design (windowed sinc)",
+"yes"
+],
+[
+"Signal Processing",
+"Waveform generation",
+"square",
+"gen.waveform",
+"yes"
+],
+[
+"Signal Processing",
+"Waveform generation",
+"tripuls",
+"generator.waveforms (tripuls)",
+"yes"
+],
+[
+"Signal Processing",
+"Waveform generation",
+"vco",
+"generator.waveforms (vco, nco)",
+"yes"
+],
+[
+"Signal Processing",
+"Waveform generation",
+"randn / white noise",
+"gen.waveform (white)",
+"yes"
+],
+[
+"Signal Processing",
+"Waveform generation",
+"pink noise",
+"gen.waveform (pink)",
+"yes"
+],
+[
+"Signal Processing",
+"Waveform generation",
+"brown/blue/violet noise",
+"generator.waveforms (white/pink/brown/blue/violet)",
+"yes"
+],
+[
+"Signal Processing",
+"Waveform generation",
+"modulate",
+"transform.modulate (am, amdsb-sc, amssb, fm, pm)",
+"yes"
+],
+[
+"Signal Processing",
+"Waveform generation",
+"demod",
+"transform.modulate (demodulate)",
+"yes"
+],
+[
+"Signal Processing",
+"Preprocessing",
+"detrend",
+"preprocess.detrend",
+"yes"
+],
+[
+"Signal Processing",
+"Preprocessing",
+"resample",
+"resample",
+"yes"
+],
+[
+"Signal Processing",
+"Preprocessing",
+"decimate",
+"preprocess.rate (decimate; cic; multistage)",
+"yes"
+],
+[
+"Signal Processing",
+"Preprocessing",
+"interp (FIR)",
+"preprocess.rate (interp)",
+"yes"
+],
+[
+"Signal Processing",
+"Preprocessing",
+"upfirdn",
+"preprocess.rate (upfirdn)",
+"yes"
+],
+[
+"Signal Processing",
+"Preprocessing",
+"upsample",
+"preprocess.rate (upsample)",
+"yes"
+],
+[
+"Signal Processing",
+"Preprocessing",
+"downsample",
+"preprocess.rate (downsample)",
+"yes"
+],
+[
+"Signal Processing",
+"Preprocessing",
+"fillgaps",
+"math.fill_gaps",
+"yes"
+],
+[
+"Signal Processing",
+"Preprocessing",
+"highpass/lowpass/bandpass/bandstop",
+"filter.*",
+"yes"
+],
+[
+"Signal Processing",
+"Preprocessing",
+"sgolayfilt",
+"filter.savgol",
+"yes"
+],
+[
+"Signal Processing",
+"Preprocessing",
+"medfilt1",
+"smooth (median)",
+"yes"
+],
+[
+"Signal Processing",
+"Preprocessing",
+"hampel",
+"preprocess.outliers (hampel)",
+"yes"
+],
+[
+"Signal Processing",
+"Preprocessing",
+"envelope",
+"measure.envelope (analytic, rms, peak)",
+"yes"
+],
+[
+"Signal Processing",
+"Preprocessing",
+"emd",
+"decomp.emd",
+"yes"
+],
+[
+"Signal Processing",
+"Preprocessing",
+"vmd",
+"decomp.vmd",
+"yes"
+],
+[
+"Signal Processing",
+"Preprocessing",
+"hht",
+"timefreq.advanced (hht)",
+"yes"
+],
+[
+"Signal Processing",
+"Preprocessing",
+"filloutliers",
+"preprocess.outliers",
+"yes"
+],
+[
+"Signal Processing",
+"Preprocessing",
+"smoothdata",
+"smooth",
+"yes"
+],
+[
+"Signal Processing",
+"Preprocessing",
+"buffer / frames",
+"math.segment",
+"yes"
+],
+[
+"Signal Processing",
+"Preprocessing",
+"zscore / normalize",
+"math.normalize",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"findpeaks",
+"peaks.general",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"peak2peak",
+"measure.levels",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"peak2rms",
+"measure.levels",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"rms",
+"measure.levels / emg.rms / math.describe",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"rssq",
+"measure.levels",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"bandpower",
+"spectrum.band_powers",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"obw",
+"measure.spectral",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"powerbw",
+"measure.spectral",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"meanfreq",
+"measure.spectral",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"medfreq",
+"measure.spectral",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"snr",
+"measure.spectral",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"sinad",
+"measure.spectral",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"thd",
+"measure.spectral",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"sfdr",
+"measure.spectral",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"toi",
+"measure.spectral (toi)",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"enbw",
+"measure.window_metrics",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"cusum",
+"measure.change_points (cusum)",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"findchangepts",
+"measure.change_points (findchangepts)",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"findsignal",
+"measure.alignment (findsignal)",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"finddelay",
+"measure.alignment (finddelay)",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"alignsignals",
+"measure.alignment (finddelay → aligned output)",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"dtw",
+"measure.alignment (dtw)",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"edr",
+"measure.alignment (edr output)",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"risetime",
+"measure.transitions",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"falltime",
+"measure.transitions",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"slewrate",
+"measure.transitions",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"settlingtime",
+"measure.transitions",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"overshoot",
+"measure.transitions",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"undershoot",
+"measure.transitions",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"pulsewidth",
+"measure.transitions",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"pulseperiod",
+"measure.transitions",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"dutycycle",
+"measure.transitions",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"midcross",
+"measure.transitions (events)",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"statelevels",
+"measure.levels",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"zerocrossrate",
+"measure.levels / audio.features (zcr)",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"instfreq",
+"transform.hilbert (frequency)",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"instbw",
+"measure.envelope (instbw)",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"pentropy",
+"measure.envelope (pentropy)",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"pkurtosis",
+"measure.envelope (pkurtosis)",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"tfridge",
+"measure.ridge",
+"yes"
+],
+[
+"Signal Processing",
+"Measurements",
+"spectralentropy",
+"timefreq.advanced (spectralentropy)",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"butter",
+"filter.* / zdomain.filter_design",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"cheby1",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"cheby2",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"ellip",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"besself",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"buttord",
+"filter.order_estimate",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"cheb1ord",
+"filter.order_estimate",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"cheb2ord",
+"filter.order_estimate",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"ellipord",
+"filter.order_estimate",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"fir1",
+"filter.fir / firwin",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"fir2",
+"filter.design_more (fir2)",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"firls",
+"zdomain.filter_design",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"firpm",
+"zdomain.filter_design (equiripple)",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"firpmord",
+"filter.order_estimate",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"kaiserord",
+"filter.order_estimate",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"gaussdesign",
+"filter.design_more (gaussdesign)",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"rcosdesign",
+"filter.design_more (rcosdesign, sqrt_rcosdesign)",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"maxflat",
+"filter.design_more (maxflat_fir, maxflat_iir)",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"yulewalk",
+"filter.design_more (yulewalk)",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"invfreqz",
+"sysid.identify (invfreqz)",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"invfreqs",
+"sysid.identify (invfreqs)",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"prony",
+"sysid.identify (prony)",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"stmcb",
+"sysid.identify (stmcb)",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"sgolay",
+"filter.savgol",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"intfilt",
+"filter.design_more (intfilt)",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"firhalfband",
+"filter.design_more (firhalfband)",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"fircls",
+"filter.design_more (fircls, fircls1)",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"designfilt",
+"zdomain.filter_design",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"iirnotch",
+"filter.notch",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"iirpeak",
+"filter.design_more (iirpeak)",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"iircomb",
+"filter.comb",
+"yes"
+],
+[
+"Signal Processing",
+"Filter design",
+"cfirpm",
+"filter.design_more (cfirpm: Lawson reweighting)",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"freqz",
+"zdomain.response_table / window",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"freqs",
+"control.analyze (bode of a continuous system); sysid.identify (invfreqs)",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"grpdelay",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"phasez",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"phasedelay",
+"filter.analyze",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"impz",
+"zdomain.impulse_step",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"stepz",
+"zdomain.impulse_step",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"zplane",
+"Pole–zero window",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"isstable",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"isminphase",
+"filter.analyze",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"islinphase",
+"filter.analyze",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"ismaxphase",
+"filter.analyze",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"isallpass",
+"filter.analyze",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"filtord",
+"filter.analyze",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"filternorm",
+"filter.analyze",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"tf2zpk",
+"filter.analyze",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"zpk2tf",
+"filter.analyze",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"tf2sos",
+"filter.analyze",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"sos2tf",
+"filter.analyze",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"zp2sos",
+"filter.analyze",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"sos2zp",
+"filter.analyze",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"ss2tf",
+"filter.analyze",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"tf2ss",
+"filter.analyze",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"tf2latc",
+"filter.analyze",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"latc2tf",
+"filter.analyze",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"polystab",
+"math.polynomial / sysid.convert (polystab)",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"polyscale",
+"math.polynomial (polyscale)",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"residuez",
+"filter.analyze",
+"yes"
+],
+[
+"Signal Processing",
+"Filter analysis",
+"fvtool (views)",
+"filter.analyze (magnitude, phase, group delay, phase delay, impulse, step, pole-zero)",
+"yes"
+],
+[
+"Signal Processing",
+"Filtering",
+"filter",
+"zdomain.transfer_function",
+"yes"
+],
+[
+"Signal Processing",
+"Filtering",
+"filtfilt",
+"filter.* (zero_phase)",
+"yes"
+],
+[
+"Signal Processing",
+"Filtering",
+"filtic",
+"filter.apply_more (filtic)",
+"yes"
+],
+[
+"Signal Processing",
+"Filtering",
+"fftfilt",
+"filter.apply_more (fftfilt)",
+"yes"
+],
+[
+"Signal Processing",
+"Filtering",
+"latcfilt",
+"filter.apply_more (latcfilt)",
+"yes"
+],
+[
+"Signal Processing",
+"Filtering",
+"conv",
+"transform.convolve",
+"yes"
+],
+[
+"Signal Processing",
+"Filtering",
+"deconv",
+"filter.apply_more (deconv) / math.polynomial",
+"yes"
+],
+[
+"Signal Processing",
+"Filtering",
+"cconv",
+"filter.apply_more (cconv)",
+"yes"
+],
+[
+"Signal Processing",
+"Filtering",
+"conv2",
+"transform.more (conv2)",
+"yes"
+],
+[
+"Signal Processing",
+"Filtering",
+"medfilt1",
+"smooth",
+"yes"
+],
+[
+"Signal Processing",
+"Transforms",
+"fft / ifft",
+"fft.spectrum",
+"yes"
+],
+[
+"Signal Processing",
+"Transforms",
+"fft2 / ifft2",
+"transform.more (fft2)",
+"yes"
+],
+[
+"Signal Processing",
+"Transforms",
+"fftshift",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Transforms",
+"dct / idct",
+"transform.dct",
+"yes"
+],
+[
+"Signal Processing",
+"Transforms",
+"hilbert",
+"transform.hilbert",
+"yes"
+],
+[
+"Signal Processing",
+"Transforms",
+"czt",
+"transform.more (czt)",
+"yes"
+],
+[
+"Signal Processing",
+"Transforms",
+"goertzel",
+"transform.more (goertzel)",
+"yes"
+],
+[
+"Signal Processing",
+"Transforms",
+"rceps",
+"transform.cepstrum",
+"yes"
+],
+[
+"Signal Processing",
+"Transforms",
+"cceps",
+"transform.more (cceps)",
+"yes"
+],
+[
+"Signal Processing",
+"Transforms",
+"icceps",
+"transform.more (icceps)",
+"yes"
+],
+[
+"Signal Processing",
+"Transforms",
+"dftmtx",
+"transform.more (dftmtx)",
+"yes"
+],
+[
+"Signal Processing",
+"Transforms",
+"bitrevorder",
+"transform.more (bitrevorder)",
+"yes"
+],
+[
+"Signal Processing",
+"Transforms",
+"instfreq",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"periodogram",
+"spectrum.periodogram",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"pwelch",
+"spectrum.welch_full",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"pmtm",
+"spectrum.multitaper",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"pburg",
+"spectrum.ar (burg)",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"pcov",
+"timefreq.advanced (pcov)",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"pmcov",
+"timefreq.advanced (pmcov)",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"pyulear",
+"spectrum.ar (yule_walker)",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"pmusic",
+"timefreq.advanced (pmusic)",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"peig",
+"timefreq.advanced (peig)",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"rootmusic",
+"timefreq.advanced (rootmusic)",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"rooteig",
+"timefreq.advanced (rooteig)",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"plomb",
+"spectrum.lomb_scargle",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"cpsd",
+"coupling.coherence (cross)",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"mscohere",
+"coupling.coherence",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"tfestimate",
+"timefreq.advanced (tfestimate)",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"spectrogram",
+"timefreq.spectrogram",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"pspectrum",
+"spectrum.welch_full / timefreq.spectrogram / timefreq.advanced",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"xspectrogram",
+"timefreq.advanced (xspectrogram)",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"stft / istft",
+"timefreq.spectrogram (stft); audio.denoise, audio.time_pitch (istft)",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"cwt",
+"timefreq.cwt",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"wvd",
+"timefreq.advanced (wvd)",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"xwvd",
+"timefreq.advanced (xwvd)",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"fsst",
+"timefreq.advanced (fsst)",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"ifsst",
+"timefreq.advanced (ifsst)",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"hht",
+"timefreq.advanced (hht)",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"spectralentropy",
+"timefreq.advanced (spectralentropy)",
+"yes"
+],
+[
+"Signal Processing",
+"Spectral analysis",
+"db / mag2db / pow2db",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Correlation",
+"xcorr",
+"transform.cross_correlation",
+"yes"
+],
+[
+"Signal Processing",
+"Correlation",
+"xcov",
+"transform.more (xcov)",
+"yes"
+],
+[
+"Signal Processing",
+"Correlation",
+"xcorr2",
+"transform.more (xcorr2)",
+"yes"
+],
+[
+"Signal Processing",
+"Correlation",
+"corrcoef",
+"stats.correlation",
+"yes"
+],
+[
+"Signal Processing",
+"Correlation",
+"cconv",
+"filter.apply_more (cconv)",
+"yes"
+],
+[
+"Signal Processing",
+"Correlation",
+"corrmtx",
+"transform.more (corrmtx)",
+"yes"
+],
+[
+"Signal Processing",
+"Correlation",
+"convmtx",
+"transform.more (convmtx)",
+"yes"
+],
+[
+"Signal Processing",
+"Windows",
+"bartlett",
+"window option",
+"yes"
+],
+[
+"Signal Processing",
+"Windows",
+"barthannwin",
+"measure.window_metrics (barthann); spectrum blocks",
+"yes"
+],
+[
+"Signal Processing",
+"Windows",
+"blackman",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Windows",
+"blackmanharris",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Windows",
+"bohmanwin",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Windows",
+"chebwin",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Windows",
+"flattopwin",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Windows",
+"gausswin",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Windows",
+"hamming",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Windows",
+"hann",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Windows",
+"kaiser",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Windows",
+"nuttallwin",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Windows",
+"parzenwin",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Windows",
+"rectwin",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Windows",
+"taylorwin",
+"measure.window_metrics (taylor)",
+"yes"
+],
+[
+"Signal Processing",
+"Windows",
+"triang",
+"measure.window_metrics (triang)",
+"yes"
+],
+[
+"Signal Processing",
+"Windows",
+"tukeywin",
+"",
+"yes"
+],
+[
+"Signal Processing",
+"Windows",
+"dpss",
+"dsp dpss",
+"yes"
+],
+[
+"Signal Processing",
+"Windows",
+"enbw",
+"measure.window_metrics",
+"yes"
+],
+[
+"Signal Processing",
+"Windows",
+"wvtool (window as a signal with its metrics)",
+"measure.window_metrics",
+"yes"
+],
+[
+"Signal Processing",
+"Parametric modelling",
+"lpc",
+"sysid.ar_model / audio.formants (LPC)",
+"yes"
+],
+[
+"Signal Processing",
+"Parametric modelling",
+"levinson",
+"sysid.ar_model (yule_walker)",
+"yes"
+],
+[
+"Signal Processing",
+"Parametric modelling",
+"aryule",
+"sysid.ar_model (yule_walker)",
+"yes"
+],
+[
+"Signal Processing",
+"Parametric modelling",
+"arburg",
+"sysid.ar_model (burg)",
+"yes"
+],
+[
+"Signal Processing",
+"Parametric modelling",
+"arcov",
+"sysid.ar_model (covariance)",
+"yes"
+],
+[
+"Signal Processing",
+"Parametric modelling",
+"armcov",
+"sysid.ar_model (modified_covariance)",
+"yes"
+],
+[
+"Signal Processing",
+"Parametric modelling",
+"ac2poly",
+"sysid.ar_model (text output; dsp sysid::ac2poly)",
+"yes"
+],
+[
+"Signal Processing",
+"Parametric modelling",
+"ac2rc",
+"sysid.ar_model (dsp sysid::ac2rc)",
+"yes"
+],
+[
+"Signal Processing",
+"Parametric modelling",
+"poly2ac",
+"sysid.ar_model (autocorrelation output)",
+"yes"
+],
+[
+"Signal Processing",
+"Parametric modelling",
+"poly2rc",
+"sysid.ar_model (reflection coefficients)",
+"yes"
+],
+[
+"Signal Processing",
+"Parametric modelling",
+"rc2poly",
+"sysid.ar_model (dsp sysid::rc2poly)",
+"yes"
+],
+[
+"Signal Processing",
+"Parametric modelling",
+"rc2ac",
+"sysid.ar_model (dsp sysid::rc2ac)",
+"yes"
+],
+[
+"Signal Processing",
+"Parametric modelling",
+"rc2is",
+"sysid.ar_model (inverse sines)",
+"yes"
+],
+[
+"Signal Processing",
+"Parametric modelling",
+"is2rc",
+"sysid.convert (is2rc)",
+"yes"
+],
+[
+"Signal Processing",
+"Parametric modelling",
+"rc2lar",
+"sysid.ar_model (log-area ratios)",
+"yes"
+],
+[
+"Signal Processing",
+"Parametric modelling",
+"lar2rc",
+"sysid.convert (lar2rc)",
+"yes"
+],
+[
+"Signal Processing",
+"Parametric modelling",
+"schurrc",
+"sysid.convert (schurrc)",
+"yes"
+],
+[
+"Signal Processing",
+"Parametric modelling",
+"rlevinson",
+"sysid.convert (rlevinson)",
+"yes"
+],
+[
+"Signal Processing",
+"Parametric modelling",
+"prony",
+"sysid.identify (prony)",
+"yes"
+],
+[
+"Signal Processing",
+"Parametric modelling",
+"stmcb",
+"sysid.identify (stmcb)",
+"yes"
+],
+[
+"Signal Processing",
+"Parametric modelling",
+"invfreqz",
+"sysid.identify (invfreqz)",
+"yes"
+],
+[
+"Signal Processing",
+"Multirate",
+"resample",
+"resample",
+"yes"
+],
+[
+"Signal Processing",
+"Multirate",
+"decimate",
+"preprocess.rate (decimate; cic; multistage)",
+"yes"
+],
+[
+"Signal Processing",
+"Multirate",
+"interp",
+"preprocess.rate (interp)",
+"yes"
+],
+[
+"Signal Processing",
+"Multirate",
+"upfirdn",
+"preprocess.rate (upfirdn)",
+"yes"
+],
+[
+"Signal Processing",
+"Multirate",
+"upsample",
+"preprocess.rate (upsample)",
+"yes"
+],
+[
+"Signal Processing",
+"Multirate",
+"downsample",
+"preprocess.rate (downsample)",
+"yes"
+],
+[
+"Wavelet",
+"Discrete wavelets",
+"dwt / idwt",
+"timefreq.dwt",
+"yes"
+],
+[
+"Wavelet",
+"Discrete wavelets",
+"wavedec / waverec",
+"timefreq.dwt (levels)",
+"yes"
+],
+[
+"Wavelet",
+"Discrete wavelets",
+"appcoef / detcoef / wrcoef",
+"wavelet.decompose",
+"yes"
+],
+[
+"Wavelet",
+"Discrete wavelets",
+"modwt / imodwt",
+"wavelet.modwt",
+"yes"
+],
+[
+"Wavelet",
+"Discrete wavelets",
+"modwtmra",
+"wavelet.modwt (modwtmra)",
+"yes"
+],
+[
+"Wavelet",
+"Discrete wavelets",
+"swt / iswt",
+"wavelet.modwt (swt)",
+"yes"
+],
+[
+"Wavelet",
+"Discrete wavelets",
+"wpdec / wprec (packets)",
+"wavelet.packets",
+"yes"
+],
+[
+"Wavelet",
+"Discrete wavelets",
+"bestbasis / wentropy",
+"wavelet.packets (best_basis, entropy)",
+"yes"
+],
+[
+"Wavelet",
+"Discrete wavelets",
+"wenergy",
+"wavelet.decompose (energy_level)",
+"yes"
+],
+[
+"Wavelet",
+"Discrete wavelets",
+"wavelet families: haar, db2–db4",
+"",
+"yes"
+],
+[
+"Wavelet",
+"Discrete wavelets",
+"db5–db20",
+"wavelet.* (db2–db20)",
+"yes"
+],
+[
+"Wavelet",
+"Discrete wavelets",
+"sym2–sym20",
+"wavelet.* (sym2–sym20)",
+"yes"
+],
+[
+"Wavelet",
+"Discrete wavelets",
+"coif1–coif5",
+"wavelet.* (coif1–coif5)",
+"yes"
+],
+[
+"Wavelet",
+"Discrete wavelets",
+"bior / rbio",
+"wavelet.* (bior/rbio 1.1–6.8, all 15 MATLAB orders)",
+"yes"
+],
+[
+"Wavelet",
+"Discrete wavelets",
+"dmey",
+"wavelet.* (dmey)",
+"yes"
+],
+[
+"Wavelet",
+"Discrete wavelets",
+"fk (Fejér–Korovkin)",
+"wavelet.* (fk4, fk6, fk8, fk14, fk18, fk22)",
+"yes"
+],
+[
+"Wavelet",
+"Discrete wavelets",
+"dwtmode (symmetric / zero / periodic)",
+"wavelet.* mode (per, sym, symw, zpd, sp0, sp1, asym, ppd)",
+"yes"
+],
+[
+"Wavelet",
+"Denoising",
+"wdenoise (universal)",
+"timefreq.wavelet_denoise",
+"yes"
+],
+[
+"Wavelet",
+"Denoising",
+"wdenoise: SURE / minimax / Bayes",
+"wavelet.denoise (sqtwolog, rigrsure, heursure, minimaxi, bayes); wavelet.image (wdenoise2)",
+"yes"
+],
+[
+"Wavelet",
+"Denoising",
+"wthresh (hard/soft)",
+"wavelet.denoise (thresholding)",
+"yes"
+],
+[
+"Wavelet",
+"Denoising",
+"wavelet baseline",
+"timefreq.wavelet_baseline",
+"yes"
+],
+[
+"Wavelet",
+"Continuous wavelets",
+"cwt (Morlet, Ricker)",
+"timefreq.cwt",
+"yes"
+],
+[
+"Wavelet",
+"Continuous wavelets",
+"cwt (Morse, bump)",
+"wavelet.cwt (morse, morlet, bump, ricker)",
+"yes"
+],
+[
+"Wavelet",
+"Continuous wavelets",
+"icwt",
+"wavelet.cwt (icwt)",
+"yes"
+],
+[
+"Wavelet",
+"Continuous wavelets",
+"wcoherence",
+"wavelet.coherence",
+"yes"
+],
+[
+"Wavelet",
+"Continuous wavelets",
+"wsst / iwsst",
+"wavelet.synchrosqueeze",
+"yes"
+],
+[
+"Wavelet",
+"Continuous wavelets",
+"scal2frq / centfrq",
+"wavelet.function",
+"yes"
+],
+[
+"Wavelet",
+"Continuous wavelets",
+"wavefun",
+"wavelet.function",
+"yes"
+],
+[
+"Wavelet",
+"Continuous wavelets",
+"wt energy ridges",
+"measure.ridge on a scalogram",
+"yes"
+],
+[
+"Statistics",
+"Descriptive",
+"mean/median/std/var/skewness/kurtosis",
+"math.describe",
+"yes"
+],
+[
+"Statistics",
+"Descriptive",
+"prctile / quantile / iqr",
+"",
+"yes"
+],
+[
+"Statistics",
+"Descriptive",
+"mad",
+"",
+"yes"
+],
+[
+"Statistics",
+"Descriptive",
+"zscore",
+"math.normalize",
+"yes"
+],
+[
+"Statistics",
+"Descriptive",
+"moment",
+"stats.describe_more",
+"yes"
+],
+[
+"Statistics",
+"Descriptive",
+"range / bounds",
+"stats.describe_more",
+"yes"
+],
+[
+"Statistics",
+"Descriptive",
+"geomean / harmmean",
+"stats.describe_more",
+"yes"
+],
+[
+"Statistics",
+"Descriptive",
+"trimmean",
+"stats.describe_more",
+"yes"
+],
+[
+"Statistics",
+"Descriptive",
+"mode",
+"stats.describe_more",
+"yes"
+],
+[
+"Statistics",
+"Descriptive",
+"tabulate",
+"stats.describe_more",
+"yes"
+],
+[
+"Statistics",
+"Descriptive",
+"histcounts (have histogram)",
+"stats.describe_more (bin methods, normalisation)",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"ttest",
+"stats.compare",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"ttest2",
+"",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"ranksum",
+"",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"signrank",
+"",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"signtest",
+"stats.compare_more (signtest)",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"kstest",
+"stats.normality_more (kstest)",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"kstest2",
+"stats.compare_more (kstest2)",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"lillietest",
+"stats.normality_more (lillietest)",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"jbtest",
+"stats.normality_more (jbtest)",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"adtest",
+"stats.normality_more (adtest)",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"normality (D'Agostino)",
+"stats.normality",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"chi2gof",
+"stats.normality_more (chi2gof)",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"crosstab / chi-square",
+"stats.compare_more (crosstab)",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"fishertest",
+"stats.compare_more (fishertest)",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"vartest / vartest2",
+"stats.compare_more",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"bartlett / levene",
+"stats.compare_more (bartlett, levene, brown_forsythe)",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"runstest",
+"stats.compare_more (runstest)",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"ztest",
+"stats.compare_more (ztest)",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"anova1",
+"stats.anova",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"anova2",
+"stats.compare_more (anova2)",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"anovan",
+"stats.anovan (main effects, two-way interactions, type III)",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"kruskalwallis",
+"stats.anova",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"friedman",
+"stats.compare_more (friedman)",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"multcompare (Tukey HSD)",
+"stats.posthoc",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"multiple-comparison correction",
+"stats.correct_pvalues",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"effect sizes (Cohen d, eta²)",
+"stats.compare_more (effect sizes); stats.anova",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"Hedges g",
+"stats.compare",
+"yes"
+],
+[
+"Statistics",
+"Hypothesis tests",
+"power / sampsizepwr",
+"stats.compare_more (power, sample size)",
+"yes"
+],
+[
+"Statistics",
+"Correlation & regression",
+"corr Pearson/Spearman",
+"stats.correlation",
+"yes"
+],
+[
+"Statistics",
+"Correlation & regression",
+"corr Kendall",
+"stats.correlation_more (kendall)",
+"yes"
+],
+[
+"Statistics",
+"Correlation & regression",
+"partialcorr",
+"stats.correlation_more (partialcorr)",
+"yes"
+],
+[
+"Statistics",
+"Correlation & regression",
+"regress / fitlm",
+"stats.regression (linear)",
+"yes"
+],
+[
+"Statistics",
+"Correlation & regression",
+"polyfit (any degree)",
+"stats.regression (polynomial) / math.curve_fit (polyN)",
+"yes"
+],
+[
+"Statistics",
+"Correlation & regression",
+"robustfit",
+"stats.regression (robust)",
+"yes"
+],
+[
+"Statistics",
+"Correlation & regression",
+"stepwise",
+"stats.regression (stepwise)",
+"yes"
+],
+[
+"Statistics",
+"Correlation & regression",
+"ridge",
+"stats.regression (ridge)",
+"yes"
+],
+[
+"Statistics",
+"Correlation & regression",
+"lasso",
+"stats.regression (lasso)",
+"yes"
+],
+[
+"Statistics",
+"Correlation & regression",
+"glmfit (logistic, Poisson)",
+"stats.regression (logistic, poisson)",
+"yes"
+],
+[
+"Statistics",
+"Correlation & regression",
+"fitlme (mixed model)",
+"stats.mixed_model (random intercept)",
+"yes"
+],
+[
+"Statistics",
+"Correlation & regression",
+"nlinfit (have LM)",
+"math.curve_fit (custom model, bounds, robust)",
+"yes"
+],
+[
+"Statistics",
+"Correlation & regression",
+"Bland–Altman / ICC / CCC / kappa",
+"stats.bland_altman",
+"yes"
+],
+[
+"Statistics",
+"Distributions",
+"fitdist (normal, lognormal, exp, gamma, Weibull, beta, Poisson)",
+"stats.distribution (11 families, best by AIC)",
+"yes"
+],
+[
+"Statistics",
+"Distributions",
+"pdf / cdf / icdf",
+"stats.distribution (curve pdf/cdf; icdf output)",
+"yes"
+],
+[
+"Statistics",
+"Distributions",
+"ksdensity",
+"stats.distribution (ksdensity)",
+"yes"
+],
+[
+"Statistics",
+"Distributions",
+"random",
+"stats.distribution (curve = random)",
+"yes"
+],
+[
+"Statistics",
+"Distributions",
+"mle",
+"stats.distribution (maximum likelihood)",
+"yes"
+],
+[
+"Statistics",
+"Distributions",
+"bootstrp / bootci",
+"stats.resample (bootstrap)",
+"yes"
+],
+[
+"Statistics",
+"Distributions",
+"jackknife",
+"stats.resample (jackknife)",
+"yes"
+],
+[
+"Statistics",
+"Distributions",
+"mvnrnd",
+"generator.mvnrnd",
+"yes"
+],
+[
+"Statistics",
+"Distributions",
+"qqplot data",
+"stats.distribution (qq)",
+"yes"
+],
+[
+"Statistics",
+"Distributions",
+"probplot",
+"stats.distribution (qq against the fitted family)",
+"yes"
+],
+[
+"Statistics",
+"Clustering & multivariate",
+"kmeans",
+"stats.cluster (kmeans)",
+"yes"
+],
+[
+"Statistics",
+"Clustering & multivariate",
+"kmedoids",
+"stats.cluster (kmedoids)",
+"yes"
+],
+[
+"Statistics",
+"Clustering & multivariate",
+"linkage / cluster / dendrogram",
+"stats.cluster (linkage: single, complete, average, ward, centroid)",
+"yes"
+],
+[
+"Statistics",
+"Clustering & multivariate",
+"dbscan",
+"stats.cluster (dbscan)",
+"yes"
+],
+[
+"Statistics",
+"Clustering & multivariate",
+"fitgmdist (GMM)",
+"stats.cluster (gmm)",
+"yes"
+],
+[
+"Statistics",
+"Clustering & multivariate",
+"pca",
+"decomp.pca",
+"yes"
+],
+[
+"Statistics",
+"Clustering & multivariate",
+"mdscale (classical MDS)",
+"stats.cluster (mds)",
+"yes"
+],
+[
+"Statistics",
+"Clustering & multivariate",
+"silhouette",
+"stats.cluster (silhouette output)",
+"yes"
+],
+[
+"Statistics",
+"Clustering & multivariate",
+"evalclusters",
+"stats.cluster (evalclusters)",
+"yes"
+],
+[
+"Statistics",
+"Clustering & multivariate",
+"canoncorr",
+"stats.correlation_more (canoncorr)",
+"yes"
+],
+[
+"Statistics",
+"Clustering & multivariate",
+"factoran",
+"stats.factor_analysis (ML, varimax, scores)",
+"yes"
+],
+[
+"Statistics",
+"Classification",
+"fitglm logistic",
+"ml logistic baseline",
+"yes"
+],
+[
+"Statistics",
+"Classification",
+"fitcknn",
+"stats.classify (knn)",
+"yes"
+],
+[
+"Statistics",
+"Classification",
+"fitctree",
+"stats.classify (tree)",
+"yes"
+],
+[
+"Statistics",
+"Classification",
+"fitcnb",
+"stats.classify (naive_bayes)",
+"yes"
+],
+[
+"Statistics",
+"Classification",
+"fitcdiscr (LDA/QDA)",
+"stats.classify (lda, qda)",
+"yes"
+],
+[
+"Statistics",
+"Classification",
+"fitcsvm",
+"stats.classify (svm, linear)",
+"yes"
+],
+[
+"Statistics",
+"Classification",
+"crossval / cvpartition",
+"ml",
+"yes"
+],
+[
+"Statistics",
+"Classification",
+"confusionmat / perfcurve",
+"ml metrics",
+"yes"
+],
+[
+"Statistics",
+"Classification",
+"classify",
+"stats.classify (predict output)",
+"yes"
+],
+[
+"Curve Fitting",
+"Library models",
+"polyN",
+"math.curve_fit",
+"yes"
+],
+[
+"Curve Fitting",
+"Library models",
+"exp1",
+"",
+"yes"
+],
+[
+"Curve Fitting",
+"Library models",
+"exp2",
+"math.curve_fit (exp2)",
+"yes"
+],
+[
+"Curve Fitting",
+"Library models",
+"gauss1",
+"",
+"yes"
+],
+[
+"Curve Fitting",
+"Library models",
+"gauss2–gauss8",
+"math.curve_fit (gauss1–gauss8)",
+"yes"
+],
+[
+"Curve Fitting",
+"Library models",
+"sin1",
+"",
+"yes"
+],
+[
+"Curve Fitting",
+"Library models",
+"sin2–sin8",
+"math.curve_fit (sin1–sin8)",
+"yes"
+],
+[
+"Curve Fitting",
+"Library models",
+"power1",
+"",
+"yes"
+],
+[
+"Curve Fitting",
+"Library models",
+"power2",
+"math.curve_fit (power2)",
+"yes"
+],
+[
+"Curve Fitting",
+"Library models",
+"rat (rational)",
+"math.curve_fit (ratMN)",
+"yes"
+],
+[
+"Curve Fitting",
+"Library models",
+"weibull",
+"math.curve_fit (weibull)",
+"yes"
+],
+[
+"Curve Fitting",
+"Library models",
+"fourier1–fourier8",
+"math.curve_fit (fourier1–fourier8)",
+"yes"
+],
+[
+"Curve Fitting",
+"Library models",
+"logistic",
+"",
+"yes"
+],
+[
+"Curve Fitting",
+"Library models",
+"custom equation",
+"",
+"yes"
+],
+[
+"Curve Fitting",
+"Interpolants & smoothing",
+"linear/cubic/pchip/spline",
+"math.interpolate",
+"yes"
+],
+[
+"Curve Fitting",
+"Interpolants & smoothing",
+"smoothing spline (csaps)",
+"math.smoothing_spline",
+"yes"
+],
+[
+"Curve Fitting",
+"Interpolants & smoothing",
+"lowess / loess",
+"preprocess.lowess",
+"yes"
+],
+[
+"Curve Fitting",
+"Interpolants & smoothing",
+"robust options (LAR, bisquare)",
+"math.curve_fit (robust)",
+"yes"
+],
+[
+"Curve Fitting",
+"Interpolants & smoothing",
+"goodness of fit (SSE, R², adj R², RMSE)",
+"math.curve_fit (outputs)",
+"yes"
+],
+[
+"Curve Fitting",
+"Interpolants & smoothing",
+"confidence bounds",
+"math.curve_fit (confidence, bounds output)",
+"yes"
+],
+[
+"Curve Fitting",
+"Interpolants & smoothing",
+"fit statistics",
+"math.curve_fit (parameter_se, dfe)",
+"yes"
+],
+[
+"DSP / Audio",
+"Audio features",
+"mfcc",
+"audio.mfcc",
+"yes"
+],
+[
+"DSP / Audio",
+"Audio features",
+"gtcc",
+"audio.gtcc",
+"yes"
+],
+[
+"DSP / Audio",
+"Audio features",
+"deltas / delta-deltas",
+"audio.gtcc (deltas) / audio.mfcc",
+"yes"
+],
+[
+"DSP / Audio",
+"Audio features",
+"spectralCentroid/Spread/Flatness/Flux/Rolloff",
+"audio.features",
+"yes"
+],
+[
+"DSP / Audio",
+"Audio features",
+"spectralSkewness/Kurtosis/Entropy/Crest/Slope/Decrease",
+"audio.descriptors",
+"yes"
+],
+[
+"DSP / Audio",
+"Audio features",
+"pitch (YIN, NCF)",
+"audio.pitch",
+"yes"
+],
+[
+"DSP / Audio",
+"Audio features",
+"pitch PEF / CEP / LHS / SRH",
+"audio.pitch_methods",
+"yes"
+],
+[
+"DSP / Audio",
+"Audio features",
+"harmonicRatio",
+"audio.pitch_methods (harmonic ratio)",
+"yes"
+],
+[
+"DSP / Audio",
+"Audio features",
+"detectSpeech",
+"audio.activity",
+"yes"
+],
+[
+"DSP / Audio",
+"Audio features",
+"loudness (RMS dBFS)",
+"audio.loudness",
+"yes"
+],
+[
+"DSP / Audio",
+"Audio features",
+"integratedLoudness (BS.1770, K-weighting)",
+"audio.loudness_bs1770",
+"yes"
+],
+[
+"DSP / Audio",
+"Audio features",
+"A / C weighting",
+"audio.weighting (A, C, K)",
+"yes"
+],
+[
+"DSP / Audio",
+"Audio features",
+"octave / 1/3-octave bands",
+"audio.bands",
+"yes"
+],
+[
+"DSP / Audio",
+"Audio features",
+"gammatone filter bank",
+"audio.filterbank (gammatone)",
+"yes"
+],
+[
+"DSP / Audio",
+"Audio features",
+"mel / bark / erb filter banks",
+"audio.filterbank (mel, bark, erb)",
+"yes"
+],
+[
+"DSP / Audio",
+"Audio features",
+"shiftPitch / stretchAudio (phase vocoder)",
+"audio.time_pitch",
+"yes"
+],
+[
+"DSP / Audio",
+"Audio features",
+"spectral subtraction",
+"audio.denoise",
+"yes"
+],
+[
+"DSP / Audio",
+"DSP System",
+"CIC decimation",
+"preprocess.rate (cic)",
+"yes"
+],
+[
+"DSP / Audio",
+"DSP System",
+"Farrow fractional delay",
+"filter.apply_more (farrow)",
+"yes"
+],
+[
+"DSP / Audio",
+"DSP System",
+"NCO",
+"generator.waveforms (nco)",
+"yes"
+],
+[
+"DSP / Audio",
+"DSP System",
+"multistage decimator",
+"preprocess.rate (multistage)",
+"yes"
+],
+[
+"DSP / Audio",
+"DSP System",
+"biquad cascade (have SOS)",
+"filter.lowpass / highpass / bandpass / bandstop (second-order sections)",
+"yes"
+],
+[
+"DSP / Audio",
+"DSP System",
+"allpass design",
+"filter.allpass (sections, tf2ca, iirgrpdelay)",
+"yes"
+],
+[
+"DSP / Audio",
+"DSP System",
+"LMS/RLS (have)",
+"filter.adaptive (lms, nlms, rls)",
+"yes"
+],
+[
+"DSP / Audio",
+"DSP System",
+"Kalman (have)",
+"filter.kalman",
+"yes"
+],
+[
+"DSP / Audio",
+"DSP System",
+"delay-line / comb (have)",
+"filter.comb / filter.apply_more (farrow)",
+"yes"
+],
+[
+"Control",
+"LTI tools",
+"tf / zpk / ss",
+"control.analyze (typed transfer function; filter.analyze conversions)",
+"yes"
+],
+[
+"Control",
+"LTI tools",
+"bode",
+"control.analyze (bode)",
+"yes"
+],
+[
+"Control",
+"LTI tools",
+"nyquist",
+"control.analyze (nyquist)",
+"yes"
+],
+[
+"Control",
+"LTI tools",
+"nichols",
+"control.analyze (nichols)",
+"yes"
+],
+[
+"Control",
+"LTI tools",
+"step / impulse",
+"zdomain.impulse_step",
+"yes"
+],
+[
+"Control",
+"LTI tools",
+"lsim",
+"control.analyze (lsim)",
+"yes"
+],
+[
+"Control",
+"LTI tools",
+"pzmap",
+"Pole–zero window",
+"yes"
+],
+[
+"Control",
+"LTI tools",
+"rlocus",
+"control.analyze (rlocus)",
+"yes"
+],
+[
+"Control",
+"LTI tools",
+"margin (gain/phase)",
+"control.analyze (bode: margins)",
+"yes"
+],
+[
+"Control",
+"LTI tools",
+"c2d / d2c",
+"control.analyze (c2d zoh/tustin, d2c)",
+"yes"
+],
+[
+"Control",
+"LTI tools",
+"damp",
+"control.analyze (poles, damping, natural frequencies)",
+"yes"
+],
+[
+"Control",
+"LTI tools",
+"dcgain",
+"control.analyze (dc_gain)",
+"yes"
+],
+[
+"Control",
+"LTI tools",
+"minreal",
+"control.analyze (minreal)",
+"yes"
+],
+[
+"Control",
+"LTI tools",
+"series / parallel / feedback",
+"control.analyze (series, parallel, feedback)",
+"yes"
+],
+[
+"Control",
+"LTI tools",
+"freqs (analog)",
+"control.analyze (bode of a continuous system)",
+"yes"
+],
+[
+"Control",
+"LTI tools",
+"ss2tf / tf2ss",
+"filter.analyze (state space)",
+"yes"
+],
+[
+"Image (MRI)",
+"Basics",
+"slice viewer",
+"mri.slice",
+"yes"
+],
+[
+"Image (MRI)",
+"Basics",
+"fft2 / k-space",
+"mri.kspace",
+"yes"
+],
+[
+"Image (MRI)",
+"Basics",
+"imfilter (Gaussian, median, Sobel)",
+"image.filter",
+"yes"
+],
+[
+"Image (MRI)",
+"Basics",
+"imadjust / histeq / CLAHE",
+"image.contrast",
+"yes"
+],
+[
+"Image (MRI)",
+"Basics",
+"imbinarize Otsu",
+"image.threshold (otsu)",
+"yes"
+],
+[
+"Image (MRI)",
+"Basics",
+"adaptive threshold",
+"image.threshold (adaptive)",
+"yes"
+],
+[
+"Image (MRI)",
+"Basics",
+"morphology (erode/dilate/open/close)",
+"image.threshold (morphology)",
+"yes"
+],
+[
+"Image (MRI)",
+"Basics",
+"bwlabel / regionprops",
+"image.regions",
+"yes"
+],
+[
+"Image (MRI)",
+"Basics",
+"imresize / imrotate",
+"image.geometry",
+"yes"
+],
+[
+"Image (MRI)",
+"Basics",
+"edge (Canny)",
+"image.edges (canny, sobel)",
+"yes"
+],
+[
+"Image (MRI)",
+"Basics",
+"imgradient",
+"image.edges (gradient, direction)",
+"yes"
+],
+[
+"Image (MRI)",
+"Basics",
+"bwdist",
+"image.distance",
+"yes"
+],
+[
+"Image (MRI)",
+"Basics",
+"imhist",
+"image.histogram",
+"yes"
+],
+[
+"Image (MRI)",
+"Basics",
+"entropyfilt / stdfilt",
+"image.filter (entropy, std, range)",
+"yes"
+],
+[
+"Image (MRI)",
+"Basics",
+"phase-correlation registration",
+"image.register",
+"yes"
+],
+[
+"Image (MRI)",
+"Basics",
+"ROI statistics",
+"image.roi",
+"yes"
+],
+[
+"Symbolic",
+"Calculus",
+"diff",
+"expression engine",
+"yes"
+],
+[
+"Symbolic",
+"Calculus",
+"taylor",
+"math.taylor",
+"yes"
+],
+[
+"Symbolic",
+"Calculus",
+"int (symbolic)",
+"math.symbolic (integrate)",
+"yes"
+],
+[
+"Symbolic",
+"Calculus",
+"expand",
+"math.symbolic (expand)",
+"yes"
+],
+[
+"Symbolic",
+"Calculus",
+"factor (polynomial)",
+"math.symbolic (factor)",
+"yes"
+],
+[
+"Symbolic",
+"Calculus",
+"solve (polynomial)",
+"math.symbolic (solve)",
+"yes"
+],
+[
+"Symbolic",
+"Calculus",
+"limit (numeric)",
+"math.symbolic (limit)",
+"yes"
+],
+[
+"Symbolic",
+"Calculus",
+"ztrans / laplace (tables)",
+"math.symbolic (laplace, ztrans)",
+"yes"
+],
+[
+"Symbolic",
+"Calculus",
+"partial fractions (residue)",
+"math.symbolic (residue)",
+"yes"
+],
+[
+"Symbolic",
+"Calculus",
+"simplify",
+"",
+"yes"
+],
+[
+"Symbolic",
+"Calculus",
+"numeric integrate / derivative",
+"transform.integrate/derivative",
+"yes"
+],
+[
+"Optimization",
+"Solvers",
+"fminsearch (Nelder–Mead)",
+"math.optimize (fminsearch)",
+"yes"
+],
+[
+"Optimization",
+"Solvers",
+"fminbnd",
+"math.optimize (fminbnd)",
+"yes"
+],
+[
+"Optimization",
+"Solvers",
+"fzero",
+"math.optimize (fzero)",
+"yes"
+],
+[
+"Optimization",
+"Solvers",
+"fminunc (BFGS)",
+"math.optimize (fminunc)",
+"yes"
+],
+[
+"Optimization",
+"Solvers",
+"lsqcurvefit",
+"math.curve_fit (LM)",
+"yes"
+],
+[
+"Optimization",
+"Solvers",
+"lsqnonneg",
+"math.linprog (nnls) / math.optimize",
+"yes"
+],
+[
+"Optimization",
+"Solvers",
+"linprog",
+"math.linprog",
+"yes"
+],
+[
+"Optimization",
+"Solvers",
+"fmincon",
+"math.optimize (fmincon, penalty method)",
+"yes"
+],
+[
+"Optimization",
+"Solvers",
+"ga / particle swarm",
+"math.optimize (ga, particleswarm)",
+"yes"
+],
+[
+"Optimization",
+"Solvers",
+"ode45",
+"math.ode",
+"yes"
+],
+[
+"Numerics",
+"Polynomials & matrices",
+"polyfit / polyval / roots / poly",
+"math.polynomial / math.curve_fit",
+"yes"
+],
+[
+"Numerics",
+"Polynomials & matrices",
+"polyder / polyint",
+"math.polynomial",
+"yes"
+],
+[
+"Numerics",
+"Polynomials & matrices",
+"conv / deconv (poly)",
+"math.polynomial (conv, deconv)",
+"yes"
+],
+[
+"Numerics",
+"Polynomials & matrices",
+"trapz / cumtrapz",
+"transform.integrate",
+"yes"
+],
+[
+"Numerics",
+"Polynomials & matrices",
+"gradient / del2",
+"math.calculus",
+"yes"
+],
+[
+"Numerics",
+"Polynomials & matrices",
+"cumsum / cummax / cummin",
+"math.calculus",
+"yes"
+],
+[
+"Numerics",
+"Polynomials & matrices",
+"movmean / movmedian / movstd / movmax / movmin / movvar",
+"math.moving",
+"yes"
+],
+[
+"Numerics",
+"Polynomials & matrices",
+"isoutlier (grubbs, gesd)",
+"math.outliers",
+"yes"
+],
+[
+"Numerics",
+"Polynomials & matrices",
+"eig / svd / inv / det / rank / pinv / chol / qr / lu (matrix block)",
+"math.matrix",
+"yes"
+],
+[
+"Numerics",
+"Polynomials & matrices",
+"norm / cond",
+"math.matrix",
+"yes"
+],
+[
+"Numerics",
+"Polynomials & matrices",
+"interp2",
+"math.interp2",
+"yes"
+],
+[
+"Numerics",
+"Polynomials & matrices",
+"ode45 (RK45)",
+"math.ode (Dormand–Prince)",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"figure",
+"plot.figure / Figures window",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"subplot / tiledlayout",
+"rows, cols, index on every plot block",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"plot",
+"plot.signal (line)",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"scatter",
+"plot.signal (scatter), plot.xy",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"stem",
+"plot.signal (stem)",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"stairs",
+"plot.signal (stairs)",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"bar / barh",
+"plot.signal (bar)",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"area",
+"plot.signal (area)",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"histogram",
+"plot.histogram",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"errorbar",
+"plot.errorbar",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"semilogx / semilogy / loglog",
+"scale option",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"imagesc / image / heatmap / pcolor",
+"plot.image",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"colormap (parula, jet, turbo, hot, gray, bone, cool)",
+"colormap option",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"colorbar / clim / caxis",
+"plot.image options",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"polarplot / polarhistogram / rose",
+"plot.polar",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"title / xlabel / ylabel",
+"options on every plot block",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"legend / DisplayName",
+"legend_label, legend",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"grid",
+"grid option",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"axis / xlim / ylim",
+"xlim, ylim options",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"axis equal",
+"equal_aspect",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"hold on",
+"same figure + subplot index",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"LineSpec: Color / LineStyle / Marker / LineWidth / MarkerSize",
+"style options",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"colororder (default, colour-blind safe)",
+"palette",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"xline / yline",
+"plot.reference",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"text / annotation",
+"plot.reference (texts)",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"sgtitle",
+"suptitle",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"linkaxes",
+"link_x",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"datacursor (hover values)",
+"egui_plot hover",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"exportgraphics / saveas / print (SVG, PNG)",
+"Save SVG / Save PNG, fiduwave plot",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"FontSize / paper size in mm",
+"plot.figure",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"plot3 / surf / mesh / contour (3-D)",
+"plot.plot3, plot.surface (surf, mesh, contour, contourf; rotatable view)",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"boxplot",
+"plot.boxplot",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"pie",
+"plot.pie",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"quiver / compass",
+"plot.quiver (time, compass, trajectory)",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"yyaxis (two y axes)",
+"plot.* right_axis + y2_label",
+"yes"
+],
+[
+"Graphics",
+"Figures",
+"spectrogram plot with time axis",
+"plot.image of timefreq.spectrogram",
+"yes"
+]
+]

@@ -1,0 +1,67 @@
+title: From a recording to a checked result
+group: Home
+order: 1
+level: Film
+summary: Brain, muscles, heart and a night of sleep: real recordings, a pipeline for each, and the question whether the number can be believed.
+setup: open sample-data/real/eeg-eyes-closed.edf
+setup: channel Oz
+setup: template eeg_alpha_map
+setup: tab analyse
+setup: run
+setup: fit
+---
+say A real EEG with 64 electrodes. The map shows where the alpha rhythm of closed eyes lives.
+click node:closed
+wait 0.2
+double tab:figures
+wait 1.8
+say Muscles: every contraction is found, and fatigue is measured.
+click "Back to the workspace"
+do synth emg
+do pane timeline
+do run
+wait run
+do fit
+click node:env
+wait 0.2
+zoom pane:timeline
+wait 1.4
+say Blood pressure: every beat, its wave, and the reflex that steadies it.
+zoom out
+do synth pressure
+do pane timeline
+do run
+wait run
+do fit
+click node:reflex
+wait 0.2
+zoom pane:figures
+wait 1.6
+say A whole night: the oxygen falls 73 times an hour in this patient.
+zoom out
+do open sample-data/real/oxygen-night.csv
+do pane timeline
+do run
+wait run
+do fit
+do view 6000 6600
+click node:oxygen
+wait 0.2
+zoom pane:timeline
+wait 1.4
+say And can a number be believed? The program repeats the analysis with other reasonable settings.
+zoom out
+do open sample-data/real/wrist-stress.hea
+do channel EDA
+do template eda_scr
+do run
+wait run
+click "Trust"
+wait 0.3
+click "Test the robustness"
+wait run
+zoom variants
+wait 1.4
+say Now you know how firm the result is, and which choice you have to explain.
+zoom out
+wait 1.4

@@ -1,0 +1,27 @@
+# Frequency and size of a tremor, at rest and while holding something.
+[pipeline]
+name = "Tremor at rest and in action"
+version = 1
+description = "The strongest rhythm between 3 and 12 Hz in all axes, for both parts of the recording, with a spectrogram."
+target = "rest.tremor_hz"
+
+[[step]]
+id = "rest"
+block = "motion.tremor"
+input = "input"
+[step.params]
+event_label = "hand at rest"
+
+[[step]]
+id = "action"
+block = "motion.tremor"
+input = "input"
+[step.params]
+event_label = "holds a cup"
+
+[[step]]
+id = "map"
+block = "timefreq.spectrogram"
+input = "input"
+[step.params]
+window_s = 4.0

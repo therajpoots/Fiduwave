@@ -1,0 +1,47 @@
+title: Straighten and smooth
+group: Clean the signal
+order: 420
+level: Beginner
+summary: Remove a wandering baseline, and smooth without flattening the peaks.
+learn: remove drift in different ways | smooth with Savitzky-Golay | see what too much smoothing does
+blocks: baseline.remove, filter.savgol, smooth, preprocess.detrend, preprocess.lowess
+setup: open sample-data/synthetic/ecg-noisy.csv
+setup: tab clean
+setup: clear
+setup: add baseline.remove as baseline
+setup: add filter.savgol as smooth
+setup: run
+setup: fit
+---
+## Drift
+say Breathing and movement make the baseline wander. This step estimates that line and subtracts it.
+click node:baseline
+wait 0.3
+zoom pane:timeline
+say The orange lane is the drift that was removed.
+mark lane:removed
+wait 1
+mark off
+## Smooth
+say The Savitzky-Golay filter smooths with small curves, so sharp peaks keep their height.
+zoom out
+click node:smooth
+wait 0.3
+do view 10 12
+zoom pane:timeline
+wait 1
+## Too much
+say A longer window smooths more, but look what happens to the heartbeats.
+zoom out
+double param:window_s
+key Ctrl+A
+type "0.2"
+key Enter
+click "Run"
+wait run
+zoom pane:timeline
+say The peaks are flattened, and the orange lane now contains parts of real heartbeats. That is too much.
+mark lane:removed
+wait 1.2
+mark off
+zoom out

@@ -1,0 +1,130 @@
+# Figure gallery: the plot kinds added for MATLAB parity: box plot, pie chart, two y axes and arrows,
+# on any signal (ECG by default), in one 2 × 2 figure.
+[pipeline]
+name = "Figure: gallery (box, pie, yyaxis, quiver)"
+version = 1
+description = "A 2 × 2 figure: a box plot of the wavelet detail bands (one box per band), a pie chart of the energy share of those bands, the filtered signal with its envelope on a second y axis (yyaxis right), and a compass plot of the analytic signal (signal against its Hilbert transform)."
+target = "levels.rms"
+
+[[step]]
+id = "props"
+block = "plot.figure"
+input = "input"
+[step.params]
+figure = "Gallery"
+size = "double_column"
+font_pt = 9.0
+palette = "okabe_ito"
+suptitle = "Box plot, pie chart, two y axes and arrows"
+
+[[step]]
+id = "filt"
+block = "filter.bandpass"
+input = "props"
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+
+[[step]]
+id = "bands"
+block = "wavelet.decompose"
+input = "filt"
+[step.params]
+wavelet = "sym4"
+levels = 4
+
+[[step]]
+id = "p_box"
+block = "plot.boxplot"
+input = "bands"
+[step.params]
+figure = "Gallery"
+rows = 2
+cols = 2
+index = 1
+title = "Wavelet bands (box plot)"
+legend = false
+
+[[step]]
+id = "p_pie"
+block = "plot.pie"
+input = "bands"
+[step.params]
+figure = "Gallery"
+rows = 2
+cols = 2
+index = 2
+title = "Energy share per band"
+max_slices = 6
+
+[[step]]
+id = "p_sig"
+block = "plot.signal"
+input = "filt"
+[step.params]
+figure = "Gallery"
+rows = 2
+cols = 2
+index = 3
+kind = "line"
+legend_label = "filtered"
+title = "Signal and envelope (yyaxis)"
+xlim = "10, 16"
+
+[[step]]
+id = "env"
+block = "measure.envelope"
+input = "filt"
+[step.params]
+method = "rms"
+window_s = 0.2
+
+[[step]]
+id = "upper"
+block = "multi.select"
+input = "env"
+[step.params]
+index = 2
+
+[[step]]
+id = "p_env"
+block = "plot.signal"
+input = "upper"
+[step.params]
+figure = "Gallery"
+rows = 2
+cols = 2
+index = 3
+kind = "line"
+color = "auto"
+legend_label = "RMS envelope"
+right_axis = true
+y2_label = "envelope"
+
+[[step]]
+id = "hilb"
+block = "transform.hilbert"
+input = "filt"
+[step.params]
+output = "analytic_imag"
+
+[[step]]
+id = "p_quiver"
+block = "plot.quiver"
+input = "filt"
+[step.params]
+figure = "Gallery"
+rows = 2
+cols = 2
+index = 4
+second_input = "hilb"
+mode = "compass"
+max_arrows = 60
+title = "Analytic signal phasors (compass)"
+legend = false
+
+[[step]]
+id = "levels"
+block = "measure.levels"
+input = "filt"

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: environment | Fiduwave</title>
+<meta name="description" content="Variables, errors, timing and help.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html" aria-current="page">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../functions/index.html">Functions</a></nav><h1>Environment</h1><p class="lead">Variables, errors, timing and help.</p><nav class="names" aria-label="Functions"><a href="#mexception-2">MException</a><a href="#assert">assert</a><a href="#beep">beep</a><a href="#builtin_count">builtin_count</a><a href="#clc">clc</a><a href="#clear">clear</a><a href="#clearvars">clearvars</a><a href="#clock">clock</a><a href="#computer">computer</a><a href="#cputime">cputime</a><a href="#date">date</a><a href="#doc">doc</a><a href="#drawnow">drawnow</a><a href="#error">error</a><a href="#eval">eval</a><a href="#evalc">evalc</a><a href="#exist">exist</a><a href="#exit">exit</a><a href="#feval">feval</a><a href="#format">format</a><a href="#func2str">func2str</a><a href="#getreport-1">getReport</a><a href="#help">help</a><a href="#input">input</a><a href="#inputname">inputname</a><a href="#is_function_handle">is_function_handle</a><a href="#isdeployed">isdeployed</a><a href="#ismac">ismac</a><a href="#ispc">ispc</a><a href="#isunix">isunix</a><a href="#isvarname">isvarname</a><a href="#keyboard">keyboard</a><a href="#lasterr">lasterr</a><a href="#lookfor">lookfor</a><a href="#nargchk">nargchk</a><a href="#nargin_of">nargin_of</a><a href="#narginchk">narginchk</a><a href="#nargoutchk">nargoutchk</a><a href="#now">now</a><a href="#pause">pause</a><a href="#quit">quit</a><a href="#rethrow">rethrow</a><a href="#run">run</a><a href="#str2func">str2func</a><a href="#throw">throw</a><a href="#tic">tic</a><a href="#toc">toc</a><a href="#usejava">usejava</a><a href="#validatestring">validatestring</a><a href="#ver">ver</a><a href="#version">version</a><a href="#warning">warning</a><a href="#which">which</a><a href="#who">who</a><a href="#whos">whos</a></nav><article class="function" id="mexception-2"><h2><code>MException</code></h2><p>Build an exception value (a struct with message and identifier).</p><p class="calls"><code>MException('id:name', 'format', args)</code></p><pre data-language="matlab"><code>e = MException('demo:id', 'value %d is too large', 7);
+e.message</code></pre>
+<pre class="answer"><samp>ans =
+
+    'value 7 is too large'</samp></pre></article><article class="function" id="assert"><h2><code>assert</code></h2><p>Raise an error when the condition is false.</p><p class="calls"><code>assert(condition, 'message', ...)</code></p><pre data-language="matlab"><code>assert(2 &gt; 1, 'never shown');
+disp('passed')</code></pre>
+<pre class="answer"><samp>passed</samp></pre></article><article class="function" id="beep"><h2><code>beep</code></h2><p>Accepted; no sound.</p><p class="calls"><code>beep</code></p><pre data-language="matlab"><code>beep;
+disp('no sound is made')</code></pre>
+<pre class="answer"><samp>no sound is made</samp></pre></article><article class="function" id="builtin_count"><h2><code>builtin_count</code></h2><p>Number of built-in functions.</p><p class="calls"><code>builtin_count</code></p><pre data-language="matlab"><code>builtin_count</code></pre>
+</article><article class="function" id="clc"><h2><code>clc</code></h2><p>Clear the command window.</p><p class="calls"><code>clc</code></p><pre data-language="matlab"><code>disp('old text');
+clc;
+disp('a clean window')</code></pre>
+<pre class="answer"><samp>old text
+a clean window</samp></pre></article><article class="function" id="clear"><h2><code>clear</code></h2><p>Remove variables from the workspace.</p><p class="calls"><code>clear, clear x y, clear all</code></p><pre data-language="matlab"><code>x = 1;
+clear x;
+exist('x')</code></pre>
+<pre class="answer"><samp>ans =
+
+     0</samp></pre></article><article class="function" id="clearvars"><h2><code>clearvars</code></h2><p>Remove variables from the workspace.</p><p class="calls"><code>clearvars, clearvars x y</code></p><pre data-language="matlab"><code>a = 1;
+b = 2;
+clearvars a;
+who</code></pre>
+<pre class="answer"><samp>Your variables are:
+
+b</samp></pre></article><article class="function" id="clock"><h2><code>clock</code></h2><p>[year month day hour minute seconds].</p><p class="calls"><code>clock</code></p><pre data-language="matlab"><code>c = clock;
+c(1) &gt; 2020</code></pre>
+</article><article class="function" id="computer"><h2><code>computer</code></h2><p>Platform name.</p><p class="calls"><code>computer</code></p><pre data-language="matlab"><code>computer</code></pre>
+</article><article class="function" id="cputime"><h2><code>cputime</code></h2><p>Seconds (wall clock).</p><p class="calls"><code>cputime</code></p><pre data-language="matlab"><code>cputime &gt;= 0</code></pre>
+</article><article class="function" id="date"><h2><code>date</code></h2><p>Today's date as text.</p><p class="calls"><code>date</code></p><pre data-language="matlab"><code>date</code></pre>
+</article><article class="function" id="doc"><h2><code>doc</code></h2><p>Show the help text of a function.</p><p class="calls"><code>doc name</code></p><pre data-language="matlab"><code>doc butter</code></pre>
+<pre class="answer"><samp>butter
+    [b, a] = butter(n, Wn), butter(n, Wn, 'high'), [z, p, k] = butter(...)
+    Butterworth filter design (Wn as a fraction of the Nyquist frequency).
+
+    Example:
+        [b, a] = butter(2, 0.2)</samp></pre></article><article class="function" id="drawnow"><h2><code>drawnow</code></h2><p>Accepted; figures update when the script ends.</p><p class="calls"><code>drawnow</code></p><pre data-language="matlab"><code>plot(1:5);
+drawnow</code></pre>
+<img class="figure" src="../assets/figures/drawnow.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="error"><h2><code>error</code></h2><p>Raise an error.</p><p class="calls"><code>error('message'), error('id:name', 'format', args)</code></p><pre data-language="matlab"><code>try, error('demo:tooLow', 'Rate %d Hz is too low', 50);
+catch e, disp(e.message);
+end</code></pre>
+<pre class="answer"><samp>Rate 50 Hz is too low</samp></pre></article><article class="function" id="eval"><h2><code>eval</code></h2><p>Run text as statements in the current workspace.</p><p class="calls"><code>eval('statements')</code></p><pre data-language="matlab"><code>eval('x = 2 + 3')</code></pre>
+<pre class="answer"><samp>x =
+
+     5</samp></pre></article><article class="function" id="evalc"><h2><code>evalc</code></h2><p>Run text and return what it printed.</p><p class="calls"><code>evalc('statements')</code></p><pre data-language="matlab"><code>s = evalc('disp(7)')</code></pre>
+<pre class="answer"><samp>s =
+
+    '     7'</samp></pre></article><article class="function" id="exist"><h2><code>exist</code></h2><p>1 for a variable, 2 for a file, 5 for a built-in function, 0 otherwise.</p><p class="calls"><code>exist('name'), exist('name', 'var'|'builtin'|'file')</code></p><pre data-language="matlab"><code>x = 1;
+exist('x'), exist('sin'), exist('nothing')</code></pre>
+<pre class="answer"><samp>ans =
+
+     1
+
+ans =
+
+     5
+
+ans =
+
+     0</samp></pre></article><article class="function" id="exit"><h2><code>exit</code></h2><p>Accepted; the session stays open.</p><p class="calls"><code>exit</code></p><pre data-language="matlab"><code>exit;
+disp('the window stays open')</code></pre>
+<pre class="answer"><samp>the window stays open</samp></pre></article><article class="function" id="feval"><h2><code>feval</code></h2><p>Call a function by handle or name.</p><p class="calls"><code>feval(f, args...)</code></p><pre data-language="matlab"><code>feval(@plus, 2, 3), feval('max', [4 9 2])</code></pre>
+<pre class="answer"><samp>ans =
+
+     5
+
+ans =
+
+     9</samp></pre></article><article class="function" id="format"><h2><code>format</code></h2><p>Numeric display format.</p><p class="calls"><code>format short, format long, format compact</code></p><pre data-language="matlab"><code>format long;
+pi, format short;
+pi</code></pre>
+<pre class="answer"><samp>ans =
+
+     3.141592653589793
+
+ans =
+
+    3.1416</samp></pre></article><article class="function" id="func2str"><h2><code>func2str</code></h2><p>Text of a function handle.</p><p class="calls"><code>func2str(f)</code></p><pre data-language="matlab"><code>func2str(@(x) x.^2 + 1)</code></pre>
+<pre class="answer"><samp>ans =
+
+    '@(x)x.^2+1'</samp></pre></article><article class="function" id="getreport-1"><h2><code>getReport</code></h2><p>The message of an exception.</p><p class="calls"><code>getReport(ME)</code></p><pre data-language="matlab"><code>try, error('no beats');
+catch e, disp(getReport(e));
+end</code></pre>
+<pre class="answer"><samp>no beats</samp></pre></article><article class="function" id="help"><h2><code>help</code></h2><p>Show what a function does, how to call it and an example. Alone it lists the groups of functions; with the name of a group it lists the functions in it.</p><p class="calls"><code>help, help name, help group</code></p><pre data-language="matlab"><code>help fft</code></pre>
+<pre class="answer"><samp>fft
+    fft(x), fft(x, n)
+    Discrete Fourier transform (per column for matrices).
+
+    Example:
+        abs(fft([1 0 -1 0]))</samp></pre></article><article class="function" id="input"><h2><code>input</code></h2><p>Not available: scripts run without a console prompt.</p><p class="calls"><code>input('prompt')</code></p><pre data-language="matlab"><code>try, input('Your name? ');
+catch e, disp(e.message);
+end</code></pre>
+<pre class="answer"><samp>input is not available; set the value in the script or the workspace instead.</samp></pre></article><article class="function" id="inputname"><h2><code>inputname</code></h2><p>Not available (returns empty text).</p><p class="calls"><code>inputname(k)</code></p><pre data-language="matlab"><code>isempty(inputname(1))</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="is_function_handle"><h2><code>is_function_handle</code></h2><p>True for function handles.</p><p class="calls"><code>is_function_handle(f)</code></p><pre data-language="matlab"><code>is_function_handle(@sin)</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="isdeployed"><h2><code>isdeployed</code></h2><p>True (the language runs inside the Fiduwave application).</p><p class="calls"><code>isdeployed</code></p><pre data-language="matlab"><code>isdeployed</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="ismac"><h2><code>ismac</code></h2><p>True on macOS.</p><p class="calls"><code>ismac</code></p><pre data-language="matlab"><code>ismac</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   0</samp></pre></article><article class="function" id="ispc"><h2><code>ispc</code></h2><p>True on Windows.</p><p class="calls"><code>ispc</code></p><pre data-language="matlab"><code>ispc</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="isunix"><h2><code>isunix</code></h2><p>True on Unix-like systems.</p><p class="calls"><code>isunix</code></p><pre data-language="matlab"><code>isunix</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   0</samp></pre></article><article class="function" id="isvarname"><h2><code>isvarname</code></h2><p>True when the text is a valid variable name.</p><p class="calls"><code>isvarname(s)</code></p><pre data-language="matlab"><code>isvarname('x1'), isvarname('1x')</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1
+
+ans =
+
+  logical
+
+   0</samp></pre></article><article class="function" id="keyboard"><h2><code>keyboard</code></h2><p>Accepted; nothing happens.</p><p class="calls"><code>keyboard</code></p><pre data-language="matlab"><code>keyboard;
+disp('nothing happens')</code></pre>
+<pre class="answer"><samp>nothing happens</samp></pre></article><article class="function" id="lasterr"><h2><code>lasterr</code></h2><p>Message of the last error.</p><p class="calls"><code>lasterr</code></p><pre data-language="matlab"><code>try, error('something went wrong');
+catch, end;
+lasterr</code></pre>
+<pre class="answer"><samp>ans =
+
+    'something went wrong'</samp></pre></article><article class="function" id="lookfor"><h2><code>lookfor</code></h2><p>Search the function library by keyword.</p><p class="calls"><code>lookfor word</code></p><pre data-language="matlab"><code>lookfor spectrum</code></pre>
+<pre class="answer"><samp>meanfreq           Mean frequency of the power spectrum.
+medfreq            Median frequency of the power spectrum.</samp></pre></article><article class="function" id="nargchk"><h2><code>nargchk</code></h2><p>Accepted for compatibility.</p><p class="calls"><code>nargchk(low, high, n)</code></p><pre data-language="matlab"><code>nargchk(1, 3, 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+     []</samp></pre></article><article class="function" id="nargin_of"><h2><code>nargin_of</code></h2><p>Number of declared inputs of a function that you wrote, by its handle or its name (-1 for built-in functions).</p><p class="calls"><code>nargin_of(f)</code></p><pre data-language="matlab"><code>nargin_of(@(a, b) a + b)</code></pre>
+<pre class="answer"><samp>ans =
+
+     2</samp></pre></article><article class="function" id="narginchk"><h2><code>narginchk</code></h2><p>Accepted for compatibility (argument counts are checked by the call).</p><p class="calls"><code>narginchk(low, high)</code></p><pre data-language="matlab"><code>narginchk(1, 2);
+disp('accepted')</code></pre>
+<pre class="answer"><samp>accepted</samp></pre></article><article class="function" id="nargoutchk"><h2><code>nargoutchk</code></h2><p>Accepted for compatibility.</p><p class="calls"><code>nargoutchk(low, high)</code></p><pre data-language="matlab"><code>nargoutchk(0, 1);
+disp('accepted')</code></pre>
+<pre class="answer"><samp>accepted</samp></pre></article><article class="function" id="now"><h2><code>now</code></h2><p>Days since year 0 (serial date number).</p><p class="calls"><code>now</code></p><pre data-language="matlab"><code>now &gt; 738000</code></pre>
+</article><article class="function" id="pause"><h2><code>pause</code></h2><p>Accepted; scripts do not wait.</p><p class="calls"><code>pause(s)</code></p><pre data-language="matlab"><code>pause(0.1);
+disp('scripts do not wait')</code></pre>
+<pre class="answer"><samp>scripts do not wait</samp></pre></article><article class="function" id="quit"><h2><code>quit</code></h2><p>Accepted; the session stays open.</p><p class="calls"><code>quit</code></p><pre data-language="matlab"><code>quit;
+disp('the window stays open')</code></pre>
+<pre class="answer"><samp>the window stays open</samp></pre></article><article class="function" id="rethrow"><h2><code>rethrow</code></h2><p>Raise a caught error again.</p><p class="calls"><code>rethrow(ME)</code></p><pre data-language="matlab"><code>try, try, error('first');
+catch e, rethrow(e);
+end;
+catch again, disp(again.message);
+end</code></pre>
+<pre class="answer"><samp>first</samp></pre></article><article class="function" id="run"><h2><code>run</code></h2><p>Run a script file in the current workspace.</p><p class="calls"><code>run('script.m')</code></p><pre data-language="matlab"><code>fid = fopen('part.m', 'w');
+fprintf(fid, 'y = 6 * 7');
+fclose(fid);
+run('part.m')</code></pre>
+<pre class="answer"><samp>y =
+
+    42</samp></pre></article><article class="function" id="str2func"><h2><code>str2func</code></h2><p>Function handle from text.</p><p class="calls"><code>str2func('name'), str2func('@(x) x + 1')</code></p><pre data-language="matlab"><code>f = str2func('@(x) x + 1');
+f(4)</code></pre>
+<pre class="answer"><samp>ans =
+
+     5</samp></pre></article><article class="function" id="throw"><h2><code>throw</code></h2><p>Raise an exception.</p><p class="calls"><code>throw(ME)</code></p><pre data-language="matlab"><code>try, throw(MException('demo:id', 'thrown on purpose'));
+catch e, disp(e.identifier);
+end</code></pre>
+<pre class="answer"><samp>demo:id</samp></pre></article><article class="function" id="tic"><h2><code>tic</code></h2><p>Start a stopwatch.</p><p class="calls"><code>tic, t = tic</code></p><pre data-language="matlab"><code>tic;
+s = sum(rand(1, 1000));
+toc &lt; 10</code></pre>
+</article><article class="function" id="toc"><h2><code>toc</code></h2><p>Seconds since tic.</p><p class="calls"><code>toc, t = toc</code></p><pre data-language="matlab"><code>t = tic;
+s = toc;
+s &gt;= 0</code></pre>
+</article><article class="function" id="usejava"><h2><code>usejava</code></h2><p>Always false (no Java).</p><p class="calls"><code>usejava('jvm')</code></p><pre data-language="matlab"><code>usejava('jvm')</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   0</samp></pre></article><article class="function" id="validatestring"><h2><code>validatestring</code></h2><p>The option of the list that the text abbreviates.</p><p class="calls"><code>validatestring(s, {'a', 'b'})</code></p><pre data-language="matlab"><code>validatestring('lin', {'linear', 'cubic'})</code></pre>
+<pre class="answer"><samp>ans =
+
+    'linear'</samp></pre></article><article class="function" id="ver"><h2><code>ver</code></h2><p>Print the version.</p><p class="calls"><code>ver</code></p><pre data-language="matlab"><code>ver</code></pre>
+</article><article class="function" id="version"><h2><code>version</code></h2><p>Fiduwave language version.</p><p class="calls"><code>version</code></p><pre data-language="matlab"><code>version</code></pre>
+</article><article class="function" id="warning"><h2><code>warning</code></h2><p>Print a warning.</p><p class="calls"><code>warning('message'), warning('off', 'id')</code></p><pre data-language="matlab"><code>warning('only %d beats were found', 3)</code></pre>
+<pre class="answer"><samp>Warning: only 3 beats were found</samp></pre></article><article class="function" id="which"><h2><code>which</code></h2><p>Where a function comes from.</p><p class="calls"><code>which name</code></p><pre data-language="matlab"><code>which fft</code></pre>
+<pre class="answer"><samp>fft: built-in Fiduwave function (signal)</samp></pre></article><article class="function" id="who"><h2><code>who</code></h2><p>List the variables of the workspace.</p><p class="calls"><code>who</code></p><pre data-language="matlab"><code>a = 1;
+b = 'text';
+who</code></pre>
+<pre class="answer"><samp>Your variables are:
+
+a  b</samp></pre></article><article class="function" id="whos"><h2><code>whos</code></h2><p>List the variables with size and class.</p><p class="calls"><code>whos</code></p><pre data-language="matlab"><code>a = magic(4);
+b = 'text';
+whos</code></pre>
+<pre class="answer"><samp>  Name            Size            Bytes  Class
+
+  a               4x4                 128  double
+  b               1x4                   8  char</samp></pre></article>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+title: Type commands when that is faster
+group: Home
+order: 4
+level: Film
+summary: The command window with the recording as a variable, and a figure from two commands.
+setup: open sample-data/real/eeg-eyes-closed.edf
+setup: channel Oz
+setup: tab script
+setup: focus
+---
+say The recording is already there: x holds the samples of an EEG, fs the sampling rate.
+zoom pane:console
+type "[p, f] = pwelch(x - mean(x), 4*fs, [], [], fs);"
+key Enter
+wait 0.4
+type "[~, k] = max(p .* (f > 6 & f < 14));"
+key Enter
+wait 0.4
+type "alpha = f(k)"
+key Enter
+wait 0.8
+say The language is that of MATLAB, and so are the plots.
+type "subplot(2,1,1); plot(t(1:800), x(1:800)); title('EEG, closed eyes'); subplot(2,1,2); plot(f, 10*log10(p)); xlim([0 40]); xlabel('Hz')"
+key Enter
+wait 1
+zoom out
+zoom pane:figures
+wait 2
+zoom out

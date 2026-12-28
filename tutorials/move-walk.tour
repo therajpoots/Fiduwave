@@ -1,0 +1,55 @@
+title: Walking with EMG of the leg
+group: Muscles and movement
+order: 532
+level: Researcher
+summary: Steps and symmetry from a sensor at the back, and the average work of two muscles over one walking cycle.
+learn: count steps | measure regularity and symmetry | cut EMG into walking cycles | read when a muscle works
+blocks: motion.steps, motion.gait, emg.cycles, emg.envelope
+setup: synth gait
+setup: tab analyse
+setup: run
+setup: fit
+---
+## Steps
+say A sensor at the back feels every heel strike. 53 steps are found, 109 a minute.
+zoom out
+click node:steps
+click tab:timeline
+do view 6 14
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say Two strides look almost the same, but left and right differ: the symmetry is 0.85. In this model the right leg is weak.
+zoom out
+click node:walk
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.8
+say The autocorrelation shows it: the first hill is one step, the second and higher one a whole stride.
+zoom out
+click node:walk
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 1.8
+## Muscles
+say Two branches follow the calf and the shin. Their envelopes are cut at every heel strike.
+zoom out
+zoom canvas 1.6
+wait 1.2
+say The calf pushes the body forwards: it works at 45 percent of the cycle, just before the foot leaves the ground.
+zoom out
+click node:calf_cycle
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 2.0
+say The shin muscle works at the heel strike, when it lets the foot down gently.
+zoom out
+click node:shin_cycle
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 2.0
+zoom out

@@ -1,0 +1,50 @@
+title: A tour of the window
+group: Start here
+order: 110
+level: Beginner
+summary: What the parts of the window are for, from the menu at the top to the trust bar at the bottom.
+learn: find every command | switch between the workspaces | know what each pane shows
+setup: open sample-data/synthetic/eeg.csv
+setup: channel O1
+setup: template eeg_bands
+setup: tab project
+setup: run
+---
+## The frame
+say The menus hold every command, the toolbar the most used ones. Each button explains itself.
+hover "Robustness" 1.8
+say The eight workspaces follow your work, from the import of a file to the finished report.
+mark "Import"
+click "Import"
+wait 0.7
+click "Clean"
+wait 0.7
+click "Trust"
+wait 0.7
+click "Analyse"
+## The panes
+say On the left are the library with every block, and the channels of your recording.
+zoom pane:library
+click tab:signals
+wait 1.2
+click tab:library
+say The upper middle shows results: the timeline, figures, heat maps, spectra and more.
+zoom pane:timeline
+wait 0.4
+click tab:spectrum
+wait 0.9
+click tab:heatmap
+wait 0.9
+click tab:timeline
+say Below it is the pipeline. Click a step to see its settings on the right.
+zoom out
+click node:filt
+zoom pane:inspector
+say The Help pane explains whatever is under the pointer, in plain language.
+zoom out
+zoom pane:help
+## Always in sight
+say The bar at the bottom shows the main result, how much data was kept, and its verdict.
+zoom out
+mark "TRUST"
+wait 1

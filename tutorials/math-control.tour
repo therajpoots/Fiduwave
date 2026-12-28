@@ -1,0 +1,61 @@
+title: Control systems
+group: Mathematics
+order: 820
+level: Expert
+summary: Analyse a transfer function: Bode diagram, step response, root locus, and its digital version.
+learn: enter a system | read a Bode diagram | read a step response | follow the root locus | convert to a digital filter
+blocks: control.analyze, sysid.identify, sysid.ar_model
+setup: synth eeg
+setup: tab analyse
+setup: clear
+setup: add control.analyze as bode after input method=bode numerator=4 denominator=1,~1.2,~4
+setup: add control.analyze as step after input method=step numerator=4 denominator=1,~1.2,~4 t_end=12
+setup: add control.analyze as locus after input method=rlocus numerator=4 denominator=1,~1.2,~4
+setup: add control.analyze as digital after input method=c2d numerator=4 denominator=1,~1.2,~4 ts=0.05
+setup: run
+setup: fit
+---
+## The system
+say A transfer function tells how a system answers. Type the numerator and the denominator, the highest power first.
+click node:bode
+wait 0.4
+zoom pane:inspector
+wait 1.6
+## Bode diagram
+say The Bode diagram: the gain above, the phase below. This system swings most at 2 radians per second.
+zoom out
+zoom pane:figures
+wait 1.8
+say The same in numbers: stable, a natural frequency of 2 and a damping of 0.3.
+zoom out
+click tab:values
+wait 0.3
+zoom pane:values
+wait 1.8
+note A gain margin of infinite means that no gain can make this loop unstable. The phase margin is 50 degrees.
+## In time
+say The step response shows the same in time. It overshoots by 37 percent, and has settled after 5.6 seconds.
+zoom out
+click node:step
+wait 0.5
+zoom pane:figures
+wait 1.8
+## Root locus
+say The root locus: the crosses are the poles. As the gain grows they move along the blue line, but never into the unstable right half.
+zoom out
+click node:locus
+wait 0.5
+zoom pane:figures
+wait 1.8
+## Make it digital
+say The last step converts the system for a sampling interval of 0.05 seconds. Now it is a digital filter for any pipeline.
+zoom out
+click node:digital
+wait 0.4
+click tab:polezero
+wait 0.3
+zoom pane:polezero
+wait 1.6
+say Both poles lie inside the unit circle, so it is stable as well.
+wait 1.2
+zoom out

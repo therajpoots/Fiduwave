@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: filters | Fiduwave</title>
+<meta name="description" content="Design, apply and analyse filters.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html" aria-current="page">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../functions/index.html">Functions</a></nav><h1>Filters</h1><p class="lead">Design, apply and analyse filters.</p><nav class="names" aria-label="Functions"><a href="#ac2poly">ac2poly</a><a href="#arburg">arburg</a><a href="#arcov">arcov</a><a href="#armcov">armcov</a><a href="#aryule">aryule</a><a href="#besself">besself</a><a href="#butter">butter</a><a href="#buttord">buttord</a><a href="#cconv">cconv</a><a href="#cheb1ord">cheb1ord</a><a href="#cheb2ord">cheb2ord</a><a href="#cheby1">cheby1</a><a href="#cheby2">cheby2</a><a href="#conv">conv</a><a href="#deconv">deconv</a><a href="#detrend">detrend</a><a href="#ellip">ellip</a><a href="#ellipord">ellipord</a><a href="#fftfilt">fftfilt</a><a href="#filter">filter</a><a href="#filtfilt">filtfilt</a><a href="#filtord">filtord</a><a href="#fir1">fir1</a><a href="#fir2">fir2</a><a href="#firls">firls</a><a href="#firpm">firpm</a><a href="#freqz">freqz</a><a href="#grpdelay">grpdelay</a><a href="#hampel">hampel</a><a href="#iirnotch">iirnotch</a><a href="#impz">impz</a><a href="#invfreqz">invfreqz</a><a href="#is2rc">is2rc</a><a href="#isallpass">isallpass</a><a href="#islinphase">islinphase</a><a href="#isminphase">isminphase</a><a href="#isstable">isstable</a><a href="#kaiserord">kaiserord</a><a href="#lar2rc">lar2rc</a><a href="#latc2tf">latc2tf</a><a href="#levinson">levinson</a><a href="#lpc">lpc</a><a href="#medfilt1">medfilt1</a><a href="#movmax">movmax</a><a href="#movmean">movmean</a><a href="#movmedian">movmedian</a><a href="#movmin">movmin</a><a href="#movrms">movrms</a><a href="#movstd">movstd</a><a href="#movsum">movsum</a><a href="#movvar">movvar</a><a href="#phasez">phasez</a><a href="#poly2ac">poly2ac</a><a href="#poly2rc">poly2rc</a><a href="#prony">prony</a><a href="#rc2is">rc2is</a><a href="#rc2lar">rc2lar</a><a href="#rc2poly">rc2poly</a><a href="#remez">remez</a><a href="#sgolay">sgolay</a><a href="#sgolayfilt">sgolayfilt</a><a href="#smooth">smooth</a><a href="#smoothdata">smoothdata</a><a href="#sos2tf">sos2tf</a><a href="#sosfilt">sosfilt</a><a href="#ss2tf">ss2tf</a><a href="#stepz">stepz</a><a href="#stmcb">stmcb</a><a href="#tf2latc">tf2latc</a><a href="#tf2sos">tf2sos</a><a href="#tf2ss">tf2ss</a><a href="#tf2zp">tf2zp</a><a href="#tf2zpk">tf2zpk</a><a href="#yulewalk">yulewalk</a><a href="#zp2sos">zp2sos</a><a href="#zp2tf">zp2tf</a><a href="#zplane">zplane</a></nav><article class="function" id="ac2poly"><h2><code>ac2poly</code></h2><p>Prediction polynomial from an autocorrelation sequence.</p><p class="calls"><code>[a, e] = ac2poly(r)</code></p><pre data-language="matlab"><code>a = ac2poly([1 0.5 0.1])</code></pre>
+<pre class="answer"><samp>a =
+
+    1.0000   -0.6000    0.2000</samp></pre></article><article class="function" id="arburg"><h2><code>arburg</code></h2><p>Autoregressive model by Burg's method.</p><p class="calls"><code>[a, e] = arburg(x, p)</code></p><pre data-language="matlab"><code>rng(1);
+x = filter(1, [1 -0.9], randn(1, 2000));
+a = arburg(x, 1)</code></pre>
+<pre class="answer"><samp>a =
+
+    1.0000   -0.8874</samp></pre></article><article class="function" id="arcov"><h2><code>arcov</code></h2><p>Autoregressive model by the covariance method.</p><p class="calls"><code>[a, e] = arcov(x, p)</code></p><pre data-language="matlab"><code>rng(1);
+x = filter(1, [1 -0.9], randn(1, 2000));
+a = arcov(x, 1)</code></pre>
+<pre class="answer"><samp>a =
+
+    1.0000   -0.8876</samp></pre></article><article class="function" id="armcov"><h2><code>armcov</code></h2><p>Autoregressive model by the modified covariance method.</p><p class="calls"><code>[a, e] = armcov(x, p)</code></p><pre data-language="matlab"><code>rng(1);
+x = filter(1, [1 -0.9], randn(1, 2000));
+a = armcov(x, 1)</code></pre>
+<pre class="answer"><samp>a =
+
+    1.0000   -0.8874</samp></pre></article><article class="function" id="aryule"><h2><code>aryule</code></h2><p>Autoregressive model by the Yule-Walker method.</p><p class="calls"><code>[a, e] = aryule(x, p)</code></p><pre data-language="matlab"><code>rng(1);
+x = filter(1, [1 -0.9], randn(1, 2000));
+a = aryule(x, 1)</code></pre>
+<pre class="answer"><samp>a =
+
+    1.0000   -0.8872</samp></pre></article><article class="function" id="besself"><h2><code>besself</code></h2><p>Bessel filter design (digital, phase-normalised).</p><p class="calls"><code>[b, a] = besself(n, Wn, type)</code></p><pre data-language="matlab"><code>[b, a] = besself(3, 0.3)</code></pre>
+<pre class="answer"><samp>b =
+
+    0.0439    0.1317    0.1317    0.0439    0.0000
+
+a =
+
+    1.0000   -1.0632    0.5036   -0.0891    0.0000</samp></pre></article><article class="function" id="butter"><h2><code>butter</code></h2><p>Butterworth filter design (Wn as a fraction of the Nyquist frequency).</p><p class="calls"><code>[b, a] = butter(n, Wn), butter(n, Wn, 'high'), [z, p, k] = butter(...)</code></p><pre data-language="matlab"><code>[b, a] = butter(2, 0.2)</code></pre>
+<pre class="answer"><samp>b =
+
+    0.0675    0.1349    0.0675
+
+a =
+
+    1.0000   -1.1430    0.4128</samp></pre></article><article class="function" id="buttord"><h2><code>buttord</code></h2><p>Minimum Butterworth order for a specification.</p><p class="calls"><code>[n, Wn] = buttord(Wp, Ws, Rp, Rs)</code></p><pre data-language="matlab"><code>[n, Wn] = buttord(0.2, 0.3, 1, 40)</code></pre>
+<pre class="answer"><samp>n =
+
+    12
+
+Wn =
+
+    0.2000</samp></pre></article><article class="function" id="cconv"><h2><code>cconv</code></h2><p>Circular convolution.</p><p class="calls"><code>cconv(a, b, n)</code></p><pre data-language="matlab"><code>cconv([1 2 3], [1 1], 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+     4     3     5</samp></pre></article><article class="function" id="cheb1ord"><h2><code>cheb1ord</code></h2><p>Minimum Chebyshev I order.</p><p class="calls"><code>[n, Wn] = cheb1ord(Wp, Ws, Rp, Rs)</code></p><pre data-language="matlab"><code>[n, Wn] = cheb1ord(0.2, 0.3, 1, 40)</code></pre>
+<pre class="answer"><samp>n =
+
+     6
+
+Wn =
+
+    0.2000</samp></pre></article><article class="function" id="cheb2ord"><h2><code>cheb2ord</code></h2><p>Minimum Chebyshev II order.</p><p class="calls"><code>[n, Wn] = cheb2ord(Wp, Ws, Rp, Rs)</code></p><pre data-language="matlab"><code>[n, Wn] = cheb2ord(0.2, 0.3, 1, 40)</code></pre>
+<pre class="answer"><samp>n =
+
+     6
+
+Wn =
+
+    0.3000</samp></pre></article><article class="function" id="cheby1"><h2><code>cheby1</code></h2><p>Chebyshev type I filter design.</p><p class="calls"><code>[b, a] = cheby1(n, Rp, Wn, type)</code></p><pre data-language="matlab"><code>[b, a] = cheby1(3, 1, 0.3)</code></pre>
+<pre class="answer"><samp>b =
+
+    0.0344    0.1032    0.1032    0.0344    0.0000
+
+a =
+
+    1.0000   -1.5804    1.2538   -0.3984    0.0000</samp></pre></article><article class="function" id="cheby2"><h2><code>cheby2</code></h2><p>Chebyshev type II filter design.</p><p class="calls"><code>[b, a] = cheby2(n, Rs, Wn, type)</code></p><pre data-language="matlab"><code>[b, a] = cheby2(3, 40, 0.3)</code></pre>
+<pre class="answer"><samp>b =
+
+    0.0146    0.0004    0.0004    0.0146    0.0000
+
+a =
+
+    1.0000   -2.3217    1.8560   -0.5042    0.0000</samp></pre></article><article class="function" id="conv"><h2><code>conv</code></h2><p>Convolution.</p><p class="calls"><code>conv(a, b), conv(a, b, 'same')</code></p><pre data-language="matlab"><code>conv([1 2], [1 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     5     6</samp></pre></article><article class="function" id="deconv"><h2><code>deconv</code></h2><p>Deconvolution (polynomial division).</p><p class="calls"><code>[q, r] = deconv(y, h)</code></p><pre data-language="matlab"><code>[q, r] = deconv([1 5 6], [1 2])</code></pre>
+<pre class="answer"><samp>q =
+
+     1     3
+
+r =
+
+     0     0     0</samp></pre></article><article class="function" id="detrend"><h2><code>detrend</code></h2><p>Remove a polynomial trend (linear by default).</p><p class="calls"><code>detrend(x), detrend(x, 'constant'), detrend(x, n)</code></p><pre data-language="matlab"><code>detrend([1 3 5 7 10])</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.2000    0.0000   -0.2000   -0.4000    0.4000</samp></pre></article><article class="function" id="ellip"><h2><code>ellip</code></h2><p>Elliptic filter design.</p><p class="calls"><code>[b, a] = ellip(n, Rp, Rs, Wn, type)</code></p><pre data-language="matlab"><code>[b, a] = ellip(3, 1, 40, 0.3)</code></pre>
+<pre class="answer"><samp>b =
+
+    0.0555    0.0919    0.0919    0.0555    0.0000
+
+a =
+
+    1.0000   -1.5689    1.2627   -0.3991    0.0000</samp></pre></article><article class="function" id="ellipord"><h2><code>ellipord</code></h2><p>Minimum elliptic order.</p><p class="calls"><code>[n, Wn] = ellipord(Wp, Ws, Rp, Rs)</code></p><pre data-language="matlab"><code>[n, Wn] = ellipord(0.2, 0.3, 1, 40)</code></pre>
+<pre class="answer"><samp>n =
+
+     4
+
+Wn =
+
+    0.2000</samp></pre></article><article class="function" id="fftfilt"><h2><code>fftfilt</code></h2><p>FIR filtering by overlap-add FFT.</p><p class="calls"><code>y = fftfilt(b, x)</code></p><pre data-language="matlab"><code>fftfilt([1 1 1] / 3, 1:6)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.3333    1.0000    2.0000    3.0000    4.0000    5.0000</samp></pre></article><article class="function" id="filter"><h2><code>filter</code></h2><p>Apply a digital filter (direct form, causal).</p><p class="calls"><code>y = filter(b, a, x)</code></p><pre data-language="matlab"><code>filter(1, [1 -0.5], [1 0 0 0 0])</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.0000    0.5000    0.2500    0.1250    0.0625</samp></pre></article><article class="function" id="filtfilt"><h2><code>filtfilt</code></h2><p>Zero-phase filtering (forward and backward).</p><p class="calls"><code>y = filtfilt(b, a, x), filtfilt(sos, g, x)</code></p><pre data-language="matlab"><code>t = 0:0.01:1;
+x = sin(2*pi*2*t) + 0.3*sin(2*pi*30*t);
+[b, a] = butter(2, 0.2);
+plot(t, x, t, filtfilt(b, a, x));
+legend('noisy', 'filtered')</code></pre>
+<img class="figure" src="../assets/figures/filtfilt.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="filtord"><h2><code>filtord</code></h2><p>Filter order.</p><p class="calls"><code>filtord(b, a)</code></p><pre data-language="matlab"><code>[b, a] = butter(5, 0.3);
+filtord(b, a)</code></pre>
+<pre class="answer"><samp>ans =
+
+     5</samp></pre></article><article class="function" id="fir1"><h2><code>fir1</code></h2><p>Window-method FIR design (order n, Hamming window by default).</p><p class="calls"><code>b = fir1(n, Wn), fir1(n, Wn, 'high'), fir1(n, Wn, window)</code></p><pre data-language="matlab"><code>b = fir1(8, 0.3)</code></pre>
+<pre class="answer"><samp>b =
+
+   -0.0041    0.0077    0.0893    0.2433    0.3276    0.2433    0.0893    0.0077   -0.0041</samp></pre></article><article class="function" id="fir2"><h2><code>fir2</code></h2><p>Frequency-sampling FIR design.</p><p class="calls"><code>b = fir2(n, f, m)</code></p><pre data-language="matlab"><code>b = fir2(10, [0 0.3 0.4 1], [1 1 0 0])</code></pre>
+<pre class="answer"><samp>b =
+
+   -0.0032   -0.0119   -0.0064    0.0864    0.2576    0.3500    0.2576    0.0864   -0.0064   -0.0119   -0.0032</samp></pre></article><article class="function" id="firls"><h2><code>firls</code></h2><p>Least-squares FIR design (bands f in 0..1, amplitudes a).</p><p class="calls"><code>b = firls(n, f, a)</code></p><pre data-language="matlab"><code>b = firls(10, [0 0.3 0.4 1], [1 1 0 0])</code></pre>
+<pre class="answer"><samp>b =
+
+   -0.0386   -0.0651   -0.0120    0.1267    0.2797    0.3464    0.2797    0.1267   -0.0120   -0.0651   -0.0386</samp></pre></article><article class="function" id="firpm"><h2><code>firpm</code></h2><p>Equiripple (Parks-McClellan) FIR design: f holds pairs of band edges (1 = half the sampling rate), a the gain at every edge, w one weight for every band.</p><p class="calls"><code>b = firpm(n, f, a), firpm(n, f, a, w)</code></p><pre data-language="matlab"><code>b = firpm(20, [0 0.3 0.4 1], [1 1 0 0]);
+freqz(b, 1, 256)</code></pre>
+<img class="figure" src="../assets/figures/firpm.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="freqz"><h2><code>freqz</code></h2><p>Frequency response of a digital filter (plots magnitude and phase when no output is requested).</p><p class="calls"><code>[h, w] = freqz(b, a, n), freqz(b, a, n, fs), freqz(b, a) plots</code></p><pre data-language="matlab"><code>[b, a] = butter(4, 0.3);
+freqz(b, a, 512, 1000)</code></pre>
+<img class="figure" src="../assets/figures/freqz.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="grpdelay"><h2><code>grpdelay</code></h2><p>Group delay in samples (plots when no output is requested).</p><p class="calls"><code>[gd, w] = grpdelay(b, a, n), grpdelay(b, a, n, fs)</code></p><pre data-language="matlab"><code>gd = grpdelay([1 2 3 2 1], 1, 4)</code></pre>
+<pre class="answer"><samp>gd =
+
+    2.0000
+    2.0000
+    2.0000
+    2.0000</samp></pre></article><article class="function" id="hampel"><h2><code>hampel</code></h2><p>Hampel outlier filter.</p><p class="calls"><code>hampel(x, k, nsigma)</code></p><pre data-language="matlab"><code>hampel([1 1 1 50 1 1 1 1], 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     1     1     1     1     1     1     1</samp></pre></article><article class="function" id="iirnotch"><h2><code>iirnotch</code></h2><p>Second-order notch filter (w0 and bandwidth as fractions of Nyquist).</p><p class="calls"><code>[b, a] = iirnotch(w0, bw)</code></p><pre data-language="matlab"><code>[b, a] = iirnotch(0.4, 0.02)</code></pre>
+<pre class="answer"><samp>b =
+
+    0.9695   -0.5992    0.9695
+
+a =
+
+    1.0000   -0.5992    0.9391</samp></pre></article><article class="function" id="impz"><h2><code>impz</code></h2><p>Impulse response of a digital filter.</p><p class="calls"><code>[h, t] = impz(b, a, n)</code></p><pre data-language="matlab"><code>h = impz(1, [1 -0.5], 6)</code></pre>
+<pre class="answer"><samp>h =
+
+    1.0000
+    0.5000
+    0.2500
+    0.1250
+    0.0625
+    0.0312</samp></pre></article><article class="function" id="invfreqz"><h2><code>invfreqz</code></h2><p>Discrete filter from a frequency response.</p><p class="calls"><code>[b, a] = invfreqz(h, w, nb, na)</code></p><pre data-language="matlab"><code>[h, w] = freqz([1 0.5], [1 -0.5], 64);
+[b, a] = invfreqz(h, w, 1, 1)</code></pre>
+<pre class="answer"><samp>b =
+
+    1.0000    0.5000
+
+a =
+
+    1.0000   -0.5000</samp></pre></article><article class="function" id="is2rc"><h2><code>is2rc</code></h2><p>Reflection coefficients from inverse sine parameters.</p><p class="calls"><code>k = is2rc(is)</code></p><pre data-language="matlab"><code>is2rc(rc2is([0.4 0.2]))</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.4000
+    0.2000</samp></pre></article><article class="function" id="isallpass"><h2><code>isallpass</code></h2><p>True for an allpass filter.</p><p class="calls"><code>isallpass(b, a)</code></p><pre data-language="matlab"><code>isallpass([0.5 1], [1 0.5])</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="islinphase"><h2><code>islinphase</code></h2><p>True for a linear-phase filter.</p><p class="calls"><code>islinphase(b, a)</code></p><pre data-language="matlab"><code>islinphase([1 2 1], 1)</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="isminphase"><h2><code>isminphase</code></h2><p>True for a minimum-phase filter.</p><p class="calls"><code>isminphase(b, a)</code></p><pre data-language="matlab"><code>isminphase([1 -0.5], 1)</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="isstable"><h2><code>isstable</code></h2><p>True when all poles are inside the unit circle.</p><p class="calls"><code>isstable(b, a)</code></p><pre data-language="matlab"><code>isstable(1, [1 -0.5])</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="kaiserord"><h2><code>kaiserord</code></h2><p>Kaiser window FIR order estimate.</p><p class="calls"><code>[n, Wn, beta] = kaiserord(f, a, dev)</code></p><pre data-language="matlab"><code>[n, Wn, beta] = kaiserord([0.2 0.3], [1 0], [0.01 0.01])</code></pre>
+<pre class="answer"><samp>n =
+
+    46
+
+Wn =
+
+    0.2500
+
+beta =
+
+    3.3953</samp></pre></article><article class="function" id="lar2rc"><h2><code>lar2rc</code></h2><p>Reflection coefficients from log area ratios.</p><p class="calls"><code>k = lar2rc(g)</code></p><pre data-language="matlab"><code>lar2rc(rc2lar([0.4 0.2]))</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.4000
+    0.2000</samp></pre></article><article class="function" id="latc2tf"><h2><code>latc2tf</code></h2><p>Transfer function of lattice coefficients.</p><p class="calls"><code>[b, a] = latc2tf(k, v)</code></p><pre data-language="matlab"><code>b = latc2tf([0.4 0.2])</code></pre>
+<pre class="answer"><samp>b =
+
+     1     0     0</samp></pre></article><article class="function" id="levinson"><h2><code>levinson</code></h2><p>Levinson-Durbin recursion.</p><p class="calls"><code>[a, e, k] = levinson(r, p)</code></p><pre data-language="matlab"><code>a = levinson([1 0.5 0.1], 2)</code></pre>
+<pre class="answer"><samp>a =
+
+    1.0000   -0.6000    0.2000</samp></pre></article><article class="function" id="lpc"><h2><code>lpc</code></h2><p>Linear prediction coefficients.</p><p class="calls"><code>[a, g] = lpc(x, p)</code></p><pre data-language="matlab"><code>rng(1);
+x = filter(1, [1 -0.9], randn(1, 2000));
+a = lpc(x, 1)</code></pre>
+<pre class="answer"><samp>a =
+
+    1.0000   -0.8872</samp></pre></article><article class="function" id="medfilt1"><h2><code>medfilt1</code></h2><p>Median filter of order n.</p><p class="calls"><code>medfilt1(x, n)</code></p><pre data-language="matlab"><code>medfilt1([1 2 90 4 5], 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.5000    2.0000    4.0000    5.0000    4.5000</samp></pre></article><article class="function" id="movmax"><h2><code>movmax</code></h2><p>Moving maximum.</p><p class="calls"><code>movmax(x, k)</code></p><pre data-language="matlab"><code>movmax([1 5 2 4 3], 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+     5     5     5     4     4</samp></pre></article><article class="function" id="movmean"><h2><code>movmean</code></h2><p>Moving mean over a window of k samples.</p><p class="calls"><code>movmean(x, k)</code></p><pre data-language="matlab"><code>movmean([1 2 3 4 5], 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.5000    2.0000    3.0000    4.0000    4.5000</samp></pre></article><article class="function" id="movmedian"><h2><code>movmedian</code></h2><p>Moving median.</p><p class="calls"><code>movmedian(x, k)</code></p><pre data-language="matlab"><code>movmedian([1 2 90 4 5], 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.5000    2.0000    4.0000    5.0000    4.5000</samp></pre></article><article class="function" id="movmin"><h2><code>movmin</code></h2><p>Moving minimum.</p><p class="calls"><code>movmin(x, k)</code></p><pre data-language="matlab"><code>movmin([1 5 2 4 3], 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     1     2     2     3</samp></pre></article><article class="function" id="movrms"><h2><code>movrms</code></h2><p>Moving RMS.</p><p class="calls"><code>movrms(x, k)</code></p><pre data-language="matlab"><code>movrms([3 4 0 0 0], 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+    3.0000    3.5355    2.8284    0.0000    0.0000</samp></pre></article><article class="function" id="movstd"><h2><code>movstd</code></h2><p>Moving standard deviation.</p><p class="calls"><code>movstd(x, k)</code></p><pre data-language="matlab"><code>movstd([1 2 3 4 5], 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.7071    1.0000    1.0000    1.0000    0.7071</samp></pre></article><article class="function" id="movsum"><h2><code>movsum</code></h2><p>Moving sum.</p><p class="calls"><code>movsum(x, k)</code></p><pre data-language="matlab"><code>movsum([1 2 3 4 5], 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+     3     6     9    12     9</samp></pre></article><article class="function" id="movvar"><h2><code>movvar</code></h2><p>Moving variance.</p><p class="calls"><code>movvar(x, k)</code></p><pre data-language="matlab"><code>movvar([1 2 3 4 5], 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.5000    1.0000    1.0000    1.0000    0.5000</samp></pre></article><article class="function" id="phasez"><h2><code>phasez</code></h2><p>Unwrapped phase response in radians.</p><p class="calls"><code>[phi, w] = phasez(b, a, n)</code></p><pre data-language="matlab"><code>phi = phasez([1 1], 1, 4)</code></pre>
+<pre class="answer"><samp>phi =
+
+    0.0000
+   -0.3927
+   -0.7854
+   -1.1781</samp></pre></article><article class="function" id="poly2ac"><h2><code>poly2ac</code></h2><p>Autocorrelation sequence of a prediction polynomial.</p><p class="calls"><code>r = poly2ac(a, e)</code></p><pre data-language="matlab"><code>r = poly2ac([1 -0.5], 1)</code></pre>
+<pre class="answer"><samp>r =
+
+    1.3333
+    0.6667</samp></pre></article><article class="function" id="poly2rc"><h2><code>poly2rc</code></h2><p>Reflection coefficients of a prediction polynomial.</p><p class="calls"><code>k = poly2rc(a)</code></p><pre data-language="matlab"><code>k = poly2rc([1 0.5 0.2])</code></pre>
+<pre class="answer"><samp>k =
+
+    0.4167
+    0.2000</samp></pre></article><article class="function" id="prony"><h2><code>prony</code></h2><p>Prony's method for an IIR model of an impulse response.</p><p class="calls"><code>[b, a] = prony(h, nb, na)</code></p><pre data-language="matlab"><code>h = 0.8 .^ (0:20);
+[b, a] = prony(h, 0, 1)</code></pre>
+<pre class="answer"><samp>b =
+
+     1
+
+a =
+
+    1.0000   -0.8000</samp></pre></article><article class="function" id="rc2is"><h2><code>rc2is</code></h2><p>Inverse sine parameters from reflection coefficients.</p><p class="calls"><code>is = rc2is(k)</code></p><pre data-language="matlab"><code>rc2is([0.4 0.2])</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.2620
+    0.1282</samp></pre></article><article class="function" id="rc2lar"><h2><code>rc2lar</code></h2><p>Log area ratios from reflection coefficients.</p><p class="calls"><code>g = rc2lar(k)</code></p><pre data-language="matlab"><code>rc2lar([0.4 0.2])</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.8473
+    0.4055</samp></pre></article><article class="function" id="rc2poly"><h2><code>rc2poly</code></h2><p>Prediction polynomial from reflection coefficients.</p><p class="calls"><code>a = rc2poly(k)</code></p><pre data-language="matlab"><code>a = rc2poly([0.4 0.2])</code></pre>
+<pre class="answer"><samp>a =
+
+    1.0000    0.4800    0.2000</samp></pre></article><article class="function" id="remez"><h2><code>remez</code></h2><p>Equiripple FIR design (the older name of firpm).</p><p class="calls"><code>b = remez(n, f, a)</code></p><pre data-language="matlab"><code>b = remez(10, [0 0.3 0.5 1], [1 1 0 0])</code></pre>
+<pre class="answer"><samp>b =
+
+    0.0078   -0.0752   -0.0555    0.0869    0.2977    0.4004    0.2977    0.0869   -0.0555   -0.0752    0.0078</samp></pre></article><article class="function" id="sgolay"><h2><code>sgolay</code></h2><p>Savitzky-Golay smoothing coefficients (centre row).</p><p class="calls"><code>b = sgolay(order, framelen)</code></p><pre data-language="matlab"><code>sgolay(2, 5)</code></pre>
+<pre class="answer"><samp>ans =
+
+   -0.0857    0.3429    0.4857    0.3429   -0.0857</samp></pre></article><article class="function" id="sgolayfilt"><h2><code>sgolayfilt</code></h2><p>Savitzky-Golay smoothing.</p><p class="calls"><code>sgolayfilt(x, order, framelen)</code></p><pre data-language="matlab"><code>sgolayfilt([1 4 9 16 25 36 49], 2, 5)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.0000    4.0000    9.0000   16.0000   25.0000   36.0000   49.0000</samp></pre></article><article class="function" id="smooth"><h2><code>smooth</code></h2><p>Moving-average smoothing (span 5 by default).</p><p class="calls"><code>smooth(y, span)</code></p><pre data-language="matlab"><code>smooth([1 5 2 6 3 7])</code></pre>
+<pre class="answer"><samp>ans =
+
+    2.6667    3.5000    3.4000    4.6000    4.5000    5.3333</samp></pre></article><article class="function" id="smoothdata"><h2><code>smoothdata</code></h2><p>Smooth data with a moving method.</p><p class="calls"><code>smoothdata(x, 'movmean'|'movmedian'|'gaussian'|'sgolay', k)</code></p><pre data-language="matlab"><code>smoothdata([1 5 2 6 3 7], 'movmean', 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+    3.0000    2.6667    4.3333    3.6667    5.3333    5.0000</samp></pre></article><article class="function" id="sos2tf"><h2><code>sos2tf</code></h2><p>Transfer function of second-order sections (the gain g is optional).</p><p class="calls"><code>[b, a] = sos2tf(sos, g)</code></p><pre data-language="matlab"><code>[b, a] = butter(4, 0.3);
+[sos, g] = tf2sos(b, a);
+[b2, a2] = sos2tf(sos, g);
+max(abs(b - b2)) &lt; 1e-12</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="sosfilt"><h2><code>sosfilt</code></h2><p>Apply second-order sections.</p><p class="calls"><code>y = sosfilt(sos, x)</code></p><pre data-language="matlab"><code>[b, a] = butter(4, 0.3);
+sosfilt(tf2sos(b, a), [1 0 0 0])</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0186    0.1034    0.2501    0.3441</samp></pre></article><article class="function" id="ss2tf"><h2><code>ss2tf</code></h2><p>Transfer function of a state-space model.</p><p class="calls"><code>[b, a] = ss2tf(A, B, C, D)</code></p><pre data-language="matlab"><code>[b, a] = ss2tf([-0.5 -0.1; 1 0], [1; 0], [1 0], 0)</code></pre>
+<pre class="answer"><samp>b =
+
+     0     1     0
+
+a =
+
+    1.0000    0.5000    0.1000</samp></pre></article><article class="function" id="stepz"><h2><code>stepz</code></h2><p>Step response of a digital filter.</p><p class="calls"><code>[s, t] = stepz(b, a, n)</code></p><pre data-language="matlab"><code>s = stepz(1, [1 -0.5], 6)</code></pre>
+<pre class="answer"><samp>s =
+
+    1.0000
+    1.5000
+    1.7500
+    1.8750
+    1.9375
+    1.9688</samp></pre></article><article class="function" id="stmcb"><h2><code>stmcb</code></h2><p>Steiglitz-McBride iteration.</p><p class="calls"><code>[b, a] = stmcb(h, nb, na)</code></p><pre data-language="matlab"><code>h = 0.8 .^ (0:20);
+[b, a] = stmcb(h, 0, 1)</code></pre>
+<pre class="answer"><samp>b =
+
+    1.0000
+
+a =
+
+    1.0000   -0.8000</samp></pre></article><article class="function" id="tf2latc"><h2><code>tf2latc</code></h2><p>Lattice coefficients of a transfer function.</p><p class="calls"><code>[k, v] = tf2latc(b, a)</code></p><pre data-language="matlab"><code>k = tf2latc([1 0.5 0.2], 1)</code></pre>
+<pre class="answer"><samp>k =
+
+     0×1 empty double array</samp></pre></article><article class="function" id="tf2sos"><h2><code>tf2sos</code></h2><p>Second-order sections of a transfer function; with two outputs the gain is separate.</p><p class="calls"><code>[sos, g] = tf2sos(b, a)</code></p><pre data-language="matlab"><code>[b, a] = butter(4, 0.3);
+[sos, g] = tf2sos(b, a)</code></pre>
+<pre class="answer"><samp>sos =
+
+    1.0000    2.0001    1.0001    1.0000   -0.6727    0.1445
+    1.0000    1.9999    0.9999    1.0000   -0.8977    0.5272
+
+g =
+
+    0.0186</samp></pre></article><article class="function" id="tf2ss"><h2><code>tf2ss</code></h2><p>State-space form of a transfer function.</p><p class="calls"><code>[A, B, C, D] = tf2ss(b, a)</code></p><pre data-language="matlab"><code>[A, B, C, D] = tf2ss([1 0], [1 0.5 0.1])</code></pre>
+<pre class="answer"><samp>A =
+
+   -0.5000   -0.1000
+    1.0000    0.0000
+
+B =
+
+     1
+     0
+
+C =
+
+     1     0
+
+D =
+
+     0</samp></pre></article><article class="function" id="tf2zp"><h2><code>tf2zp</code></h2><p>Zeros, poles and gain of a transfer function.</p><p class="calls"><code>[z, p, k] = tf2zp(b, a)</code></p><pre data-language="matlab"><code>[z, p, k] = tf2zp([1 -1], [1 -0.5])</code></pre>
+<pre class="answer"><samp>z =
+
+     1
+
+p =
+
+    0.5000
+
+k =
+
+     1</samp></pre></article><article class="function" id="tf2zpk"><h2><code>tf2zpk</code></h2><p>Zeros, poles and gain of a transfer function.</p><p class="calls"><code>[z, p, k] = tf2zpk(b, a)</code></p><pre data-language="matlab"><code>[z, p, k] = tf2zpk([1 0 -1], [1 0 0.5])</code></pre>
+<pre class="answer"><samp>z =
+
+     1
+    -1
+
+p =
+
+   -0.0000 + 0.7071i
+   -0.0000 - 0.7071i
+
+k =
+
+     1</samp></pre></article><article class="function" id="yulewalk"><h2><code>yulewalk</code></h2><p>IIR design from a magnitude response.</p><p class="calls"><code>[b, a] = yulewalk(n, f, m)</code></p><pre data-language="matlab"><code>[b, a] = yulewalk(4, [0 0.4 0.5 1], [1 1 0 0])</code></pre>
+<pre class="answer"><samp>b =
+
+    0.0286    0.0572    0.0664    0.0284   -0.0201
+
+a =
+
+    1.0000   -2.3826    2.9615   -2.1107    0.7453</samp></pre></article><article class="function" id="zp2sos"><h2><code>zp2sos</code></h2><p>Second-order sections from zeros, poles and gain; with two outputs the gain is separate.</p><p class="calls"><code>[sos, g] = zp2sos(z, p, k)</code></p><pre data-language="matlab"><code>[sos, g] = zp2sos([1; -1], [0.5; -0.5], 2)</code></pre>
+<pre class="answer"><samp>sos =
+
+    1.0000   -0.0000   -1.0000    1.0000   -0.0000   -0.2500
+
+g =
+
+     2</samp></pre></article><article class="function" id="zp2tf"><h2><code>zp2tf</code></h2><p>Transfer function from zeros, poles and gain.</p><p class="calls"><code>[b, a] = zp2tf(z, p, k)</code></p><pre data-language="matlab"><code>[b, a] = zp2tf([1; -1], [0.5; -0.5], 1)</code></pre>
+<pre class="answer"><samp>b =
+
+     1     0    -1
+
+a =
+
+    1.0000    0.0000   -0.2500</samp></pre></article><article class="function" id="zplane"><h2><code>zplane</code></h2><p>Pole-zero plot in the z-plane (returns zeros and poles when outputs are requested).</p><p class="calls"><code>zplane(b, a), [z, p] = zplane(b, a)</code></p><pre data-language="matlab"><code>[b, a] = butter(4, 0.3);
+zplane(b, a)</code></pre>
+<img class="figure" src="../assets/figures/zplane.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

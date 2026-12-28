@@ -1,0 +1,49 @@
+title: Rhythms of the brain
+group: Brain
+order: 500
+level: Beginner
+summary: See alpha waves appear when the eyes close. Band powers, a spectrogram, and the map of connections between electrodes.
+learn: compute band powers | see rhythms over time | re-reference | map connectivity
+blocks: eeg.band_powers, timefreq.spectrogram, preprocess.rereference, coupling.connectivity, eeg.asymmetry, eeg.microstates, eeg.sleep_events
+setup: open sample-data/synthetic/eeg.csv
+setup: channel O1
+setup: tab analyse
+setup: clear
+setup: add filter.bandpass as band after input low_hz=1 high_hz=45
+setup: add timefreq.spectrogram as spectrogram after band window_s=2 max_hz=30
+setup: add eeg.band_powers as bands after band
+setup: add source.all_channels as all after input signal_type=eeg
+setup: add preprocess.rereference as average_ref after all
+setup: add coupling.connectivity as network after average_ref
+setup: run
+setup: fit
+---
+## Over time
+say Electrode O1 sits at the back of the head. For the first minute the eyes are closed.
+click node:spectrogram
+wait 0.5
+zoom pane:heatmap
+say The bright line at 10 Hz is the alpha rhythm. When the eyes open at 60 seconds, it almost disappears.
+wait 1.6
+## Band powers
+say The classic bands in numbers, absolute and relative.
+zoom out
+click node:bands
+wait 0.4
+zoom pane:values
+wait 1.2
+## All electrodes
+say The second branch takes all eight channels, and refers them to their average.
+zoom out
+click node:average_ref
+wait 0.5
+zoom pane:timeline
+wait 1
+say The connectivity map shows which electrodes go together.
+zoom out
+click node:network
+wait 0.5
+zoom pane:heatmap
+wait 1.2
+note Neighbouring electrodes always look alike, because the head conducts electricity. A rule reminds you that sensor connectivity is not brain connectivity.
+zoom out

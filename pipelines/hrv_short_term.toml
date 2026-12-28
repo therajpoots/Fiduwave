@@ -1,0 +1,66 @@
+# Short-term HRV from a single-lead ECG (5-minute standard).
+[pipeline]
+name = "Short-term HRV from ECG"
+version = 1
+description = "Band-pass 0.5-40 Hz, quality screen, Pan-Tompkins R peaks, artifact correction, time/frequency/nonlinear HRV with breathing check."
+target = "td.rmssd"
+
+[[step]]
+id = "filt"
+block = "filter.bandpass"
+input = "input"
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+design = "butterworth"
+zero_phase = true
+
+[[step]]
+id = "quality"
+block = "ecg.quality"
+input = "filt"
+[step.params]
+window_s = 5.0
+
+[[step]]
+id = "peaks"
+block = "ecg.rpeaks"
+input = "quality"
+
+[[step]]
+id = "resp"
+block = "ecg.respiration"
+input = "peaks"
+
+[[step]]
+id = "clean"
+block = "hrv.clean"
+input = "peaks"
+[step.params]
+detection = "local_median"
+threshold = 0.25
+correction = "interpolate"
+
+[[step]]
+id = "td"
+block = "hrv.time_domain"
+input = "clean"
+
+[[step]]
+id = "fd"
+block = "hrv.frequency_domain"
+input = "clean"
+[step.params]
+interpolation_hz = 4.0
+welch_window_s = 120.0
+
+[[step]]
+id = "nl"
+block = "hrv.nonlinear"
+input = "clean"
+
+[conclusion]
+output = "td.rmssd"
+op = ">"
+value = 20.0

@@ -1,0 +1,65 @@
+# Speech / audio: voice activity, mel spectrogram, MFCC, pitch track, formants, spectral features and loudness.
+[pipeline]
+name = "Audio & speech features"
+version = 1
+description = "High-pass, voice-activity gating, mel spectrogram and MFCC heat maps, YIN pitch track, LPC formants, frame-wise spectral features and loudness."
+target = "pitch.f0_mean_hz"
+
+[[step]]
+id = "hp"
+block = "filter.highpass"
+input = "input"
+[step.params]
+cutoff_hz = 60.0
+order = 2
+
+[[step]]
+id = "vad"
+block = "audio.activity"
+input = "hp"
+[step.params]
+margin_db = 10.0
+min_duration_s = 0.1
+
+[[step]]
+id = "mel"
+block = "timefreq.mel_spectrogram"
+input = "hp"
+[step.params]
+frame_s = 0.025
+hop_s = 0.01
+n_mels = 64
+
+[[step]]
+id = "mfcc"
+block = "audio.mfcc"
+input = "hp"
+[step.params]
+frame_s = 0.025
+hop_s = 0.01
+n_mels = 40
+n_mfcc = 13
+
+[[step]]
+id = "pitch"
+block = "audio.pitch"
+input = "hp"
+[step.params]
+method = "yin"
+f_min_hz = 60.0
+f_max_hz = 500.0
+
+[[step]]
+id = "formants"
+block = "audio.formants"
+input = "hp"
+
+[[step]]
+id = "features"
+block = "audio.features"
+input = "hp"
+
+[[step]]
+id = "loudness"
+block = "audio.loudness"
+input = "hp"

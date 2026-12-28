@@ -1,0 +1,45 @@
+title: Arrange the panes
+group: Workspace
+order: 230
+level: Beginner
+summary: Drag, split, maximise and close panes, or switch to free windows. The layout is yours.
+learn: resize and move panes | maximise one | bring panes back | use floating windows and the light theme
+setup: open sample-data/synthetic/emg.csv
+setup: template emg_full
+setup: tab analyse
+setup: run
+---
+## Move and resize
+say Drag the gap between two panes to give one of them more room.
+drag above:nodes -> above:nodes@0.5,16
+wait 0.8
+say Drag a tab to another place, and the layout adjusts itself.
+drag tab:poincare -> pane:help@0.5,0.5
+wait 0.8
+## One pane, full size
+say A double click on a tab shows this pane alone.
+double tab:timeline
+wait 1.2
+click "Back to the workspace"
+## Bring things back
+say Closed panes are never lost: the View menu lists them all.
+click "View"
+click "Windows"
+wait 1.2
+key Esc
+key Esc
+say And one click puts the first layout back.
+click "View"
+click "Reset layout"
+wait 0.6
+## Your style
+say Prefer free windows? Or a light theme for a bright room? Both are in the View menu.
+click "View"
+click "Floating windows"
+wait 1.6
+key Esc
+do docked
+click "Light theme"
+wait 1.6
+click "Dark theme"
+wait 0.4

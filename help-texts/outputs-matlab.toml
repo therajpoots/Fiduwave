@@ -1,0 +1,1746 @@
+# Hover help for results of the MATLAB-coverage blocks (shared "out.<name>" entries).
+
+[[entry]]
+id = "out.adjusted_r_squared"
+name = "Adjusted R²"
+what = "R² corrected for the number of parameters, so that adding useless terms does not raise it."
+keywords = ["adjusted r²"]
+
+[[entry]]
+id = "out.sse"
+name = "Sum of squared errors"
+what = "Sum of the squared residuals of the fit."
+keywords = ["sum of squared errors"]
+
+[[entry]]
+id = "out.dfe"
+name = "Degrees of freedom"
+what = "Number of samples minus the number of fitted parameters."
+keywords = ["degrees of freedom"]
+
+[[entry]]
+id = "out.parameter_se"
+name = "Parameter standard error"
+what = "Standard error of a fitted parameter, from the Jacobian at the solution."
+keywords = ["parameter standard error"]
+
+[[entry]]
+id = "out.peak2peak"
+name = "Peak-to-peak"
+what = "Difference between the largest and smallest sample."
+keywords = ["peak-to-peak"]
+
+[[entry]]
+id = "out.peak2rms"
+name = "Peak-to-RMS"
+what = "Largest absolute value divided by the RMS (the crest factor as a ratio)."
+keywords = ["peak-to-rms"]
+
+[[entry]]
+id = "out.rssq"
+name = "Root sum of squares"
+what = "Square root of the sum of squared samples (RMS × √n)."
+keywords = ["root sum of squares"]
+
+[[entry]]
+id = "out.state_low"
+name = "Low state level"
+what = "Level of the lower state of a bilevel signal (histogram mode)."
+keywords = ["low state level"]
+
+[[entry]]
+id = "out.state_high"
+name = "High state level"
+what = "Level of the upper state of a bilevel signal (histogram mode)."
+keywords = ["high state level"]
+
+[[entry]]
+id = "out.n_rising"
+name = "Rising edges"
+what = "Number of low-to-high transitions found."
+keywords = ["rising edges"]
+
+[[entry]]
+id = "out.n_falling"
+name = "Falling edges"
+what = "Number of high-to-low transitions found."
+keywords = ["falling edges"]
+
+[[entry]]
+id = "out.risetime_s"
+name = "Rise time (s)"
+what = "Mean time from the lower to the upper reference level on rising edges."
+keywords = ["rise time (s)"]
+
+[[entry]]
+id = "out.falltime_s"
+name = "Fall time (s)"
+what = "Mean time from the upper to the lower reference level on falling edges."
+keywords = ["fall time (s)"]
+
+[[entry]]
+id = "out.slewrate_rise"
+name = "Rising slew rate"
+what = "Mean slope of the rising edges, units per second."
+keywords = ["rising slew rate"]
+
+[[entry]]
+id = "out.slewrate_fall"
+name = "Falling slew rate"
+what = "Mean slope of the falling edges, units per second (negative)."
+keywords = ["falling slew rate"]
+
+[[entry]]
+id = "out.overshoot_pct"
+name = "Overshoot (%)"
+what = "How far the signal goes beyond its final level after a transition, as a percentage of the state separation."
+keywords = ["overshoot (%)"]
+
+[[entry]]
+id = "out.undershoot_pct"
+name = "Undershoot (%)"
+what = "How far the signal dips back towards the previous level after a transition, as a percentage of the state separation."
+keywords = ["undershoot (%)"]
+
+[[entry]]
+id = "out.settlingtime_s"
+name = "Settling time (s)"
+what = "Mean time from the mid-crossing until the signal stays within the tolerance band."
+keywords = ["settling time (s)"]
+
+[[entry]]
+id = "out.pulsewidth_s"
+name = "Pulse width (s)"
+what = "Mean time between a rising edge and the next falling edge."
+keywords = ["pulse width (s)"]
+
+[[entry]]
+id = "out.pulseperiod_s"
+name = "Pulse period (s)"
+what = "Mean time between consecutive rising edges."
+keywords = ["pulse period (s)"]
+
+[[entry]]
+id = "out.dutycycle"
+name = "Duty cycle"
+what = "Mean pulse width divided by the pulse period."
+keywords = ["duty cycle"]
+
+[[entry]]
+id = "out.first_midcross_s"
+name = "First mid-crossing (s)"
+what = "Time of the first crossing of the middle reference level."
+keywords = ["first mid-crossing (s)"]
+
+[[entry]]
+id = "out.meanfreq_hz"
+name = "Mean frequency (Hz)"
+what = "Power-weighted average frequency of the spectrum."
+keywords = ["mean frequency (hz)"]
+
+[[entry]]
+id = "out.medfreq_hz"
+name = "Median frequency (Hz)"
+what = "Frequency below which half of the power lies."
+keywords = ["median frequency (hz)"]
+
+[[entry]]
+id = "out.obw_hz"
+name = "Occupied bandwidth (Hz)"
+what = "Width of the band holding the chosen fraction (99%) of the power."
+keywords = ["occupied bandwidth (hz)"]
+
+[[entry]]
+id = "out.obw_low_hz"
+name = "Occupied band low (Hz)"
+what = "Lower edge of the occupied bandwidth."
+keywords = ["occupied band low (hz)"]
+
+[[entry]]
+id = "out.obw_high_hz"
+name = "Occupied band high (Hz)"
+what = "Upper edge of the occupied bandwidth."
+keywords = ["occupied band high (hz)"]
+
+[[entry]]
+id = "out.obw_power"
+name = "Occupied band power"
+what = "Power inside the occupied bandwidth."
+keywords = ["occupied band power"]
+
+[[entry]]
+id = "out.powerbw_hz"
+name = "Power bandwidth (Hz)"
+what = "Width of the band where the spectrum stays within the chosen drop (3 dB) of its peak."
+keywords = ["power bandwidth (hz)"]
+
+[[entry]]
+id = "out.powerbw_low_hz"
+name = "Power band low (Hz)"
+what = "Lower edge of the power bandwidth."
+keywords = ["power band low (hz)"]
+
+[[entry]]
+id = "out.powerbw_high_hz"
+name = "Power band high (Hz)"
+what = "Upper edge of the power bandwidth."
+keywords = ["power band high (hz)"]
+
+[[entry]]
+id = "out.thd_db"
+name = "THD (dB)"
+what = "Total harmonic distortion: harmonic power relative to the fundamental."
+watch_out = "Meaningful only for a signal dominated by one tone."
+keywords = ["thd (db)"]
+
+[[entry]]
+id = "out.sinad_db"
+name = "SINAD (dB)"
+what = "Signal to noise-and-distortion ratio."
+keywords = ["sinad (db)"]
+
+[[entry]]
+id = "out.sfdr_db"
+name = "SFDR (dB)"
+what = "Spurious-free dynamic range: fundamental relative to the largest other spectral component."
+keywords = ["sfdr (db)"]
+
+[[entry]]
+id = "out.spur_hz"
+name = "Largest spur (Hz)"
+what = "Frequency of the strongest spurious component."
+keywords = ["largest spur (hz)"]
+
+[[entry]]
+id = "out.toi_db"
+name = "Third-order intercept (dB)"
+what = "Extrapolated input level at which third-order intermodulation products would equal the two tones."
+keywords = ["third-order intercept (db)"]
+
+[[entry]]
+id = "out.toi_tone1_hz"
+name = "TOI tone 1 (Hz)"
+what = "First of the two tones used for the third-order intercept."
+keywords = ["toi tone 1 (hz)"]
+
+[[entry]]
+id = "out.toi_tone2_hz"
+name = "TOI tone 2 (Hz)"
+what = "Second of the two tones used for the third-order intercept."
+keywords = ["toi tone 2 (hz)"]
+
+[[entry]]
+id = "out.enbw_bins"
+name = "Equivalent noise bandwidth (bins)"
+what = "Bandwidth of an ideal rectangular filter passing the same noise power as the window, in frequency bins."
+keywords = ["equivalent noise bandwidth (bins)"]
+
+[[entry]]
+id = "out.n_changes"
+name = "Change points"
+what = "Number of change points (or CUSUM alarms) found."
+keywords = ["change points"]
+
+[[entry]]
+id = "out.change_time"
+name = "Change time (s)"
+what = "Time of one change point."
+keywords = ["change time (s)"]
+
+[[entry]]
+id = "out.delay_samples"
+name = "Delay (samples)"
+what = "Lag of the second signal relative to the first, in samples (positive = second lags)."
+keywords = ["delay (samples)"]
+
+[[entry]]
+id = "out.delay_s"
+name = "Delay (s)"
+what = "Lag of the second signal relative to the first, in seconds."
+keywords = ["delay (s)"]
+
+[[entry]]
+id = "out.dtw_distance"
+name = "DTW distance"
+what = "Accumulated distance along the best warping path; 0 means identical after warping."
+keywords = ["dtw distance"]
+
+[[entry]]
+id = "out.path_length"
+name = "Warping path length"
+what = "Number of steps of the warping path."
+keywords = ["warping path length"]
+
+[[entry]]
+id = "out.edr_distance"
+name = "Edit distance"
+what = "Edit distance on real sequences: number of insertions, deletions and substitutions beyond the tolerance."
+keywords = ["edit distance"]
+
+[[entry]]
+id = "out.n_matches"
+name = "Matches"
+what = "Number of places where the template occurs below the distance threshold."
+keywords = ["matches"]
+
+[[entry]]
+id = "out.best_match_s"
+name = "Best match (s)"
+what = "Start time of the closest match."
+keywords = ["best match (s)"]
+
+[[entry]]
+id = "out.best_distance"
+name = "Best match distance"
+what = "Normalised distance of the closest match (0 = identical)."
+keywords = ["best match distance"]
+
+[[entry]]
+id = "out.envelope_mean"
+name = "Mean envelope"
+what = "Average of the upper envelope."
+keywords = ["mean envelope"]
+
+[[entry]]
+id = "out.mean_instbw"
+name = "Mean instantaneous bandwidth (Hz)"
+what = "Average spread of the spectrum around its instantaneous centre over time."
+keywords = ["mean instantaneous bandwidth (hz)"]
+
+[[entry]]
+id = "out.mean_pentropy"
+name = "Mean spectral entropy"
+what = "Average normalised spectral entropy over time (1 = white noise)."
+keywords = ["mean spectral entropy"]
+
+[[entry]]
+id = "out.mean_pkurtosis"
+name = "Mean spectral kurtosis"
+what = "Average spectral kurtosis over time; high values mark transients."
+keywords = ["mean spectral kurtosis"]
+
+[[entry]]
+id = "out.coherent_gain"
+name = "Coherent gain"
+what = "Mean value of the window: the amplitude scaling it applies to a sinusoid."
+keywords = ["coherent gain"]
+
+[[entry]]
+id = "out.processing_gain_db"
+name = "Processing gain (dB)"
+what = "Gain of a sinusoid over white noise after windowing, relative to a rectangular window."
+keywords = ["processing gain (db)"]
+
+[[entry]]
+id = "out.mainlobe_width_bins"
+name = "Main-lobe width (bins)"
+what = "Width of the main lobe at −3 dB, in frequency bins."
+keywords = ["main-lobe width (bins)"]
+
+[[entry]]
+id = "out.max_sidelobe_db"
+name = "Highest sidelobe (dB)"
+what = "Level of the largest sidelobe relative to the main lobe."
+keywords = ["highest sidelobe (db)"]
+
+[[entry]]
+id = "out.scalloping_loss_db"
+name = "Scalloping loss (dB)"
+what = "Largest loss for a tone that falls half-way between two bins."
+keywords = ["scalloping loss (db)"]
+
+[[entry]]
+id = "out.mean_ridge_hz"
+name = "Mean ridge frequency (Hz)"
+what = "Average frequency of the extracted ridge."
+keywords = ["mean ridge frequency (hz)"]
+
+[[entry]]
+id = "out.noise_variance"
+name = "Noise variance"
+what = "Variance of the prediction error (innovation) of the AR model."
+keywords = ["noise variance"]
+
+[[entry]]
+id = "out.reflection"
+name = "Reflection coefficient"
+what = "One reflection (PARCOR) coefficient of the lattice form; magnitudes below 1 mean a stable model."
+keywords = ["reflection coefficient"]
+
+[[entry]]
+id = "out.order_butterworth"
+name = "Butterworth order"
+what = "Minimum Butterworth order meeting the specification."
+keywords = ["butterworth order"]
+
+[[entry]]
+id = "out.order_chebyshev1"
+name = "Chebyshev I order"
+what = "Minimum Chebyshev type I order meeting the specification."
+keywords = ["chebyshev i order"]
+
+[[entry]]
+id = "out.order_chebyshev2"
+name = "Chebyshev II order"
+what = "Minimum Chebyshev type II order meeting the specification."
+keywords = ["chebyshev ii order"]
+
+[[entry]]
+id = "out.order_elliptic"
+name = "Elliptic order"
+what = "Minimum elliptic order meeting the specification."
+keywords = ["elliptic order"]
+
+[[entry]]
+id = "out.order_firpm"
+name = "Equiripple FIR taps"
+what = "Estimated number of taps of an equiripple (Parks–McClellan) FIR."
+keywords = ["equiripple fir taps"]
+
+[[entry]]
+id = "out.order_kaiser"
+name = "Kaiser FIR taps"
+what = "Estimated number of taps of a Kaiser-window FIR."
+keywords = ["kaiser fir taps"]
+
+[[entry]]
+id = "out.kaiser_beta"
+name = "Kaiser β"
+what = "Kaiser window shape that gives the required attenuation."
+keywords = ["kaiser β"]
+
+[[entry]]
+id = "out.norm_l2"
+name = "L2 norm"
+what = "Root-mean-square gain of the filter over frequency."
+keywords = ["l2 norm"]
+
+[[entry]]
+id = "out.norm_linf"
+name = "L∞ norm"
+what = "Peak gain of the filter."
+keywords = ["l∞ norm"]
+
+[[entry]]
+id = "out.minimum_phase"
+name = "Minimum phase"
+what = "Yes when every zero lies inside or on the unit circle (smallest possible delay)."
+keywords = ["minimum phase"]
+
+[[entry]]
+id = "out.maximum_phase"
+name = "Maximum phase"
+what = "Yes when every zero lies outside or on the unit circle."
+keywords = ["maximum phase"]
+
+[[entry]]
+id = "out.linear_phase"
+name = "Linear phase"
+what = "Yes when the filter delays every frequency equally (symmetric FIR)."
+keywords = ["linear phase"]
+
+[[entry]]
+id = "out.allpass"
+name = "Allpass"
+what = "Yes when the magnitude response is flat and only the phase changes."
+keywords = ["allpass"]
+
+[[entry]]
+id = "out.linear_phase_samples"
+name = "Linear phase removed (samples)"
+what = "Number of samples of linear phase removed before the cepstrum; needed to invert it."
+keywords = ["linear phase removed (samples)"]
+
+[[entry]]
+id = "out.peak_lag_s"
+name = "Peak lag (s)"
+what = "Lag at which the cross-covariance is largest."
+keywords = ["peak lag (s)"]
+
+[[entry]]
+id = "out.mean_coherence"
+name = "Mean coherence"
+what = "Average coherence over frequency (or over time and frequency)."
+keywords = ["mean coherence"]
+
+[[entry]]
+id = "out.spectral_entropy"
+name = "Spectral entropy"
+what = "Normalised entropy of the power spectrum (1 = flat)."
+keywords = ["spectral entropy"]
+
+[[entry]]
+id = "out.n_coefficients"
+name = "Coefficients"
+what = "Total number of wavelet coefficients."
+keywords = ["coefficients"]
+
+[[entry]]
+id = "out.max_level"
+name = "Maximum level"
+what = "Deepest decomposition level the signal length supports."
+keywords = ["maximum level"]
+
+[[entry]]
+id = "out.noise_sigma"
+name = "Noise σ"
+what = "Estimated standard deviation of the noise (median absolute deviation of the finest details / 0.6745, or the chosen SNR)."
+keywords = ["noise σ"]
+
+[[entry]]
+id = "out.threshold_level"
+name = "Threshold at a level"
+what = "Threshold applied to the detail coefficients of one level."
+keywords = ["threshold at a level"]
+
+[[entry]]
+id = "out.variance_level"
+name = "Wavelet variance at a level"
+what = "Variance of the wavelet coefficients at one level: how much variability lives at that scale."
+keywords = ["wavelet variance at a level"]
+
+[[entry]]
+id = "out.energy_node"
+name = "Node energy fraction"
+what = "Share of the total energy in one packet node."
+keywords = ["node energy fraction"]
+
+[[entry]]
+id = "out.n_nodes"
+name = "Nodes"
+what = "Number of nodes reconstructed."
+keywords = ["nodes"]
+
+[[entry]]
+id = "out.entropy_signal"
+name = "Signal entropy"
+what = "Entropy cost of the signal itself."
+keywords = ["signal entropy"]
+
+[[entry]]
+id = "out.entropy_best_basis"
+name = "Best-basis entropy"
+what = "Entropy cost of the selected best basis (lower than the signal's)."
+keywords = ["best-basis entropy"]
+
+[[entry]]
+id = "out.peak_time_s"
+name = "Peak time (s)"
+what = "Time of the strongest coefficient."
+keywords = ["peak time (s)"]
+
+[[entry]]
+id = "out.n_frequencies"
+name = "Frequencies"
+what = "Number of rows of the time–frequency matrix."
+keywords = ["frequencies"]
+
+[[entry]]
+id = "out.coi_lowest_s"
+name = "Cone of influence (s)"
+what = "Distance from each end within which the lowest frequency row is affected by edge effects."
+keywords = ["cone of influence (s)"]
+
+[[entry]]
+id = "out.energy_fraction"
+name = "Energy fraction"
+what = "Energy of the reconstruction relative to the input."
+keywords = ["energy fraction"]
+
+[[entry]]
+id = "out.centre_frequency"
+name = "Centre frequency"
+what = "Dominant frequency of the wavelet in cycles per unit scale."
+keywords = ["centre frequency"]
+
+[[entry]]
+id = "out.pseudo_frequency_hz"
+name = "Pseudo-frequency (Hz)"
+what = "Frequency that corresponds to the given scale at the signal's sampling rate."
+keywords = ["pseudo-frequency (hz)"]
+
+[[entry]]
+id = "out.filter_length"
+name = "Filter length"
+what = "Number of taps of the wavelet filters."
+keywords = ["filter length"]
+
+[[entry]]
+id = "out.vanishing_moments"
+name = "Vanishing moments"
+what = "Number of polynomial degrees the wavelet ignores; more means smoother wavelets and longer filters."
+keywords = ["vanishing moments"]
+
+[[entry]]
+id = "out.approximation_energy_fraction"
+name = "Approximation energy fraction"
+what = "Share of the energy in the coarsest approximation sub-band."
+keywords = ["approximation energy fraction"]
+
+[[entry]]
+id = "out.moment_3"
+name = "Third central moment"
+what = "Average cubed deviation from the mean (unnormalised skewness)."
+keywords = ["third central moment"]
+
+[[entry]]
+id = "out.moment_4"
+name = "Fourth central moment"
+what = "Average fourth power of the deviation from the mean (unnormalised kurtosis)."
+keywords = ["fourth central moment"]
+
+[[entry]]
+id = "out.moment_k"
+name = "k-th central moment"
+what = "Average k-th power of the deviation from the mean for the chosen order."
+keywords = ["k-th central moment"]
+
+[[entry]]
+id = "out.range"
+name = "Range"
+what = "Largest minus smallest value."
+keywords = ["range"]
+
+[[entry]]
+id = "out.geomean"
+name = "Geometric mean"
+what = "n-th root of the product of the values."
+keywords = ["geometric mean"]
+
+[[entry]]
+id = "out.harmmean"
+name = "Harmonic mean"
+what = "Reciprocal of the mean of reciprocals."
+keywords = ["harmonic mean"]
+
+[[entry]]
+id = "out.trimmean"
+name = "Trimmed mean"
+what = "Mean after discarding the chosen percentage of extreme values."
+keywords = ["trimmed mean"]
+
+[[entry]]
+id = "out.mode"
+name = "Mode"
+what = "Most frequent value."
+keywords = ["mode"]
+
+[[entry]]
+id = "out.bins"
+name = "Bins"
+what = "Number of histogram bins used."
+keywords = ["bins"]
+
+[[entry]]
+id = "out.cohen_d"
+name = "Cohen's d"
+what = "Difference of the group means in pooled standard deviations."
+keywords = ["cohen's d"]
+
+[[entry]]
+id = "out.glass_delta"
+name = "Glass' Δ"
+what = "Difference of the means in standard deviations of the second group."
+keywords = ["glass' δ"]
+
+[[entry]]
+id = "out.cliffs_delta"
+name = "Cliff's delta"
+what = "Probability that a value from group A exceeds one from group B minus the reverse; −1 to 1, no distribution assumed."
+keywords = ["cliff's delta"]
+
+[[entry]]
+id = "out.common_language"
+name = "Common-language effect size"
+what = "Probability that a random value from group A exceeds a random value from group B."
+keywords = ["common-language effect size"]
+
+[[entry]]
+id = "out.power_at_n"
+name = "Achieved power"
+what = "Probability that a two-sample t-test at this sample size detects the observed effect."
+keywords = ["achieved power"]
+
+[[entry]]
+id = "out.n_for_80_power"
+name = "n for 80% power"
+what = "Samples per group needed to detect the observed effect with 80% power at α = 0.05."
+keywords = ["n for 80% power"]
+
+[[entry]]
+id = "out.omega_squared"
+name = "ω²"
+what = "Less biased estimate of the variance explained by the groups."
+keywords = ["ω²"]
+
+[[entry]]
+id = "out.factor_a_statistic"
+name = "Factor A F"
+what = "F statistic of the first factor."
+keywords = ["factor a f"]
+
+[[entry]]
+id = "out.factor_a_p_value"
+name = "Factor A p"
+what = "p-value of the first factor."
+keywords = ["factor a p"]
+
+[[entry]]
+id = "out.factor_a_df"
+name = "Factor A df"
+what = "Degrees of freedom of the first factor."
+keywords = ["factor a df"]
+
+[[entry]]
+id = "out.factor_a_effect_size"
+name = "Factor A η²"
+what = "Share of the variance explained by the first factor."
+keywords = ["factor a η²"]
+
+[[entry]]
+id = "out.factor_b_statistic"
+name = "Factor B F"
+what = "F statistic of the second factor."
+keywords = ["factor b f"]
+
+[[entry]]
+id = "out.factor_b_p_value"
+name = "Factor B p"
+what = "p-value of the second factor."
+keywords = ["factor b p"]
+
+[[entry]]
+id = "out.factor_b_df"
+name = "Factor B df"
+what = "Degrees of freedom of the second factor."
+keywords = ["factor b df"]
+
+[[entry]]
+id = "out.factor_b_effect_size"
+name = "Factor B η²"
+what = "Share of the variance explained by the second factor."
+keywords = ["factor b η²"]
+
+[[entry]]
+id = "out.interaction_statistic"
+name = "Interaction F"
+what = "F statistic of the A × B interaction."
+keywords = ["interaction f"]
+
+[[entry]]
+id = "out.interaction_p_value"
+name = "Interaction p"
+what = "p-value of the interaction."
+keywords = ["interaction p"]
+
+[[entry]]
+id = "out.interaction_df"
+name = "Interaction df"
+what = "Degrees of freedom of the interaction."
+keywords = ["interaction df"]
+
+[[entry]]
+id = "out.interaction_effect_size"
+name = "Interaction η²"
+what = "Share of the variance explained by the interaction."
+keywords = ["interaction η²"]
+
+[[entry]]
+id = "out.n_significant"
+name = "Significant pairs"
+what = "Number of pairwise differences below the family error rate."
+keywords = ["significant pairs"]
+
+[[entry]]
+id = "out.p_pair"
+name = "Pairwise p"
+what = "Tukey-adjusted p-value of one pair of groups."
+keywords = ["pairwise p"]
+
+[[entry]]
+id = "out.diff_pair"
+name = "Pairwise difference"
+what = "Difference of the two group means."
+keywords = ["pairwise difference"]
+
+[[entry]]
+id = "out.mu"
+name = "μ"
+what = "Location parameter of the fitted distribution."
+keywords = ["μ"]
+
+[[entry]]
+id = "out.sigma"
+name = "σ"
+what = "Scale parameter of the fitted distribution."
+keywords = ["σ"]
+
+[[entry]]
+id = "out.a"
+name = "a"
+what = "First shape or scale parameter of the fitted distribution (family-specific)."
+keywords = ["a"]
+
+[[entry]]
+id = "out.b"
+name = "b"
+what = "Second parameter of the fitted distribution (family-specific)."
+keywords = ["b"]
+
+[[entry]]
+id = "out.lambda"
+name = "λ"
+what = "Rate of the fitted Poisson distribution."
+keywords = ["λ"]
+
+[[entry]]
+id = "out.s"
+name = "s"
+what = "Scale of the fitted logistic distribution."
+keywords = ["s"]
+
+[[entry]]
+id = "out.log_likelihood"
+name = "Log-likelihood"
+what = "Log-likelihood of the data under the fitted model."
+keywords = ["log-likelihood"]
+
+[[entry]]
+id = "out.aic"
+name = "AIC"
+what = "Akaike information criterion: lower is better when comparing models on the same data."
+keywords = ["aic"]
+
+[[entry]]
+id = "out.bic"
+name = "BIC"
+what = "Bayesian information criterion: like AIC with a stronger penalty for parameters."
+keywords = ["bic"]
+
+[[entry]]
+id = "out.icdf"
+name = "Quantile"
+what = "Value below which the given probability of the fitted distribution lies."
+keywords = ["quantile"]
+
+[[entry]]
+id = "out.kernel_bandwidth"
+name = "Kernel bandwidth"
+what = "Bandwidth of the kernel density estimate (Silverman's rule unless set)."
+keywords = ["kernel bandwidth"]
+
+[[entry]]
+id = "out.estimate"
+name = "Estimate"
+what = "The statistic computed on the original data."
+keywords = ["estimate"]
+
+[[entry]]
+id = "out.bootstrap_mean"
+name = "Bootstrap mean"
+what = "Mean of the statistic over the bootstrap resamples."
+keywords = ["bootstrap mean"]
+
+[[entry]]
+id = "out.bootstrap_se"
+name = "Bootstrap standard error"
+what = "Standard deviation of the statistic over the bootstrap resamples."
+keywords = ["bootstrap standard error"]
+
+[[entry]]
+id = "out.ci_low"
+name = "Interval low"
+what = "Lower end of the percentile confidence interval."
+keywords = ["interval low"]
+
+[[entry]]
+id = "out.ci_high"
+name = "Interval high"
+what = "Upper end of the percentile confidence interval."
+keywords = ["interval high"]
+
+[[entry]]
+id = "out.jackknife_bias"
+name = "Jackknife bias"
+what = "Bias estimate from leave-one-out resampling."
+keywords = ["jackknife bias"]
+
+[[entry]]
+id = "out.jackknife_se"
+name = "Jackknife standard error"
+what = "Standard error estimate from leave-one-out resampling."
+keywords = ["jackknife standard error"]
+
+[[entry]]
+id = "out.canonical_correlation_1"
+name = "Canonical correlation 1"
+what = "Largest correlation between a linear combination of the first set and one of the second."
+keywords = ["canonical correlation 1"]
+
+[[entry]]
+id = "out.canonical_correlation_2"
+name = "Canonical correlation 2"
+what = "Second canonical correlation."
+keywords = ["canonical correlation 2"]
+
+[[entry]]
+id = "out.canonical_correlation_3"
+name = "Canonical correlation 3"
+what = "Third canonical correlation."
+keywords = ["canonical correlation 3"]
+
+[[entry]]
+id = "out.coef"
+name = "Coefficient"
+what = "One fitted coefficient (index 0 = intercept)."
+keywords = ["coefficient"]
+
+[[entry]]
+id = "out.p"
+name = "p-value"
+what = "p-value of one coefficient (or the success probability of a fitted binomial)."
+keywords = ["p-value"]
+
+[[entry]]
+id = "out.se"
+name = "Standard error"
+what = "Standard error of one coefficient."
+keywords = ["standard error"]
+
+[[entry]]
+id = "out.f_p_value"
+name = "Model p-value"
+what = "p-value of the F test that all predictors together explain nothing."
+keywords = ["model p-value"]
+
+[[entry]]
+id = "out.deviance"
+name = "Deviance"
+what = "Deviance of the fitted generalised linear model (lower is better)."
+keywords = ["deviance"]
+
+[[entry]]
+id = "out.null_deviance"
+name = "Null deviance"
+what = "Deviance of the intercept-only model."
+keywords = ["null deviance"]
+
+[[entry]]
+id = "out.nonzero"
+name = "Non-zero predictors"
+what = "Number of predictors the lasso kept."
+keywords = ["non-zero predictors"]
+
+[[entry]]
+id = "out.sigma_group"
+name = "Between-subject SD"
+what = "Standard deviation of the random intercepts."
+keywords = ["between-subject sd"]
+
+[[entry]]
+id = "out.sigma_residual"
+name = "Residual SD"
+what = "Standard deviation of the within-subject residuals."
+keywords = ["residual sd"]
+
+[[entry]]
+id = "out.icc"
+name = "Intraclass correlation"
+what = "Share of the variance due to differences between subjects."
+keywords = ["intraclass correlation"]
+
+[[entry]]
+id = "out.n_clusters"
+name = "Clusters"
+what = "Number of clusters found."
+keywords = ["clusters"]
+
+[[entry]]
+id = "out.size_cluster"
+name = "Cluster size"
+what = "Number of observations in one cluster."
+keywords = ["cluster size"]
+
+[[entry]]
+id = "out.mean_silhouette"
+name = "Mean silhouette"
+what = "Average silhouette (−1 to 1): how well each point sits in its cluster compared with the nearest other cluster."
+keywords = ["mean silhouette"]
+
+[[entry]]
+id = "out.calinski_harabasz"
+name = "Calinski–Harabasz index"
+what = "Ratio of between-cluster to within-cluster dispersion; higher is better."
+keywords = ["calinski–harabasz index"]
+
+[[entry]]
+id = "out.davies_bouldin"
+name = "Davies–Bouldin index"
+what = "Average similarity of each cluster with its most similar one; lower is better."
+keywords = ["davies–bouldin index"]
+
+[[entry]]
+id = "out.inertia"
+name = "Inertia"
+what = "Sum of squared distances of the points to their cluster centres."
+keywords = ["inertia"]
+
+[[entry]]
+id = "out.cost"
+name = "Medoid cost"
+what = "Sum of distances of the points to their medoids."
+keywords = ["medoid cost"]
+
+[[entry]]
+id = "out.cophenetic_correlation"
+name = "Cophenetic correlation"
+what = "Correlation between the original distances and the dendrogram distances; close to 1 means the tree represents the data well."
+keywords = ["cophenetic correlation"]
+
+[[entry]]
+id = "out.noise_points"
+name = "Noise points"
+what = "Observations DBSCAN left unassigned."
+keywords = ["noise points"]
+
+[[entry]]
+id = "out.eigenvalue"
+name = "Eigenvalue"
+what = "One eigenvalue (for MDS: the variance carried by one dimension)."
+keywords = ["eigenvalue"]
+
+[[entry]]
+id = "out.best_k"
+name = "Best k"
+what = "Number of clusters with the highest mean silhouette."
+keywords = ["best k"]
+
+[[entry]]
+id = "out.accuracy"
+name = "Accuracy"
+what = "Share of correctly classified observations under cross-validation."
+watch_out = "Compare it with the majority baseline; accuracy alone misleads for rare classes."
+keywords = ["accuracy"]
+
+[[entry]]
+id = "out.n_classes"
+name = "Classes"
+what = "Number of distinct labels."
+keywords = ["classes"]
+
+[[entry]]
+id = "out.majority_baseline"
+name = "Majority baseline"
+what = "Accuracy of always predicting the most frequent class."
+keywords = ["majority baseline"]
+
+[[entry]]
+id = "out.sensitivity_class"
+name = "Sensitivity of a class"
+what = "Share of the observations of one class that were recognised."
+keywords = ["sensitivity of a class"]
+
+[[entry]]
+id = "out.precision_class"
+name = "Precision of a class"
+what = "Share of the predictions of one class that were correct."
+keywords = ["precision of a class"]
+
+[[entry]]
+id = "out.f1_class"
+name = "F1 of a class"
+what = "Harmonic mean of sensitivity and precision for one class."
+keywords = ["f1 of a class"]
+
+[[entry]]
+id = "out.smoothing_parameter"
+name = "Smoothing p"
+what = "The smoothing parameter used (chosen automatically when −1 was given)."
+keywords = ["smoothing p"]
+
+[[entry]]
+id = "out.x1"
+name = "x1"
+what = "First coordinate of the solution."
+keywords = ["x1"]
+
+[[entry]]
+id = "out.x2"
+name = "x2"
+what = "Second coordinate of the solution."
+keywords = ["x2"]
+
+[[entry]]
+id = "out.x3"
+name = "x3"
+what = "Third coordinate of the solution."
+keywords = ["x3"]
+
+[[entry]]
+id = "out.value"
+name = "Objective value"
+what = "Value of the objective at the solution."
+keywords = ["objective value"]
+
+[[entry]]
+id = "out.evaluations"
+name = "Function evaluations"
+what = "How many times the objective was evaluated."
+keywords = ["function evaluations"]
+
+[[entry]]
+id = "out.final_state"
+name = "Final state"
+what = "Value of one state variable at the end time."
+keywords = ["final state"]
+
+[[entry]]
+id = "out.root_re"
+name = "Root (real part)"
+what = "Real part of a root: a place where the polynomial is zero."
+keywords = ["root", "real part"]
+
+[[entry]]
+id = "out.root_im"
+name = "Root (imaginary part)"
+what = "Imaginary part of a root. It is 0 for a real root; complex roots come in pairs."
+keywords = ["root", "imaginary part"]
+
+[[entry]]
+id = "out.c0"
+name = "c0"
+what = "Constant term of the resulting polynomial."
+keywords = ["c0"]
+
+[[entry]]
+id = "out.c1"
+name = "c1"
+what = "Second coefficient of the resulting polynomial."
+keywords = ["c1"]
+
+[[entry]]
+id = "out.c2"
+name = "c2"
+what = "Third coefficient of the resulting polynomial."
+keywords = ["c2"]
+
+[[entry]]
+id = "out.trapz"
+name = "Trapezoidal integral"
+what = "Area under the input signal by the trapezoidal rule."
+keywords = ["trapezoidal integral"]
+
+[[entry]]
+id = "out.final_value"
+name = "Final value"
+what = "Last sample of the output."
+keywords = ["final value"]
+
+[[entry]]
+id = "out.n_outliers"
+name = "Outliers"
+what = "Number of samples flagged as outliers."
+keywords = ["outliers"]
+
+[[entry]]
+id = "out.outlier_fraction"
+name = "Outlier fraction"
+what = "Share of the samples flagged as outliers."
+keywords = ["outlier fraction"]
+
+[[entry]]
+id = "out.singular_value"
+name = "Singular value"
+what = "One singular value, in descending order."
+keywords = ["singular value"]
+
+[[entry]]
+id = "out.det"
+name = "Determinant"
+what = "Determinant of the square matrix."
+keywords = ["determinant"]
+
+[[entry]]
+id = "out.trace"
+name = "Trace"
+what = "Sum of the diagonal."
+keywords = ["trace"]
+
+[[entry]]
+id = "out.rank"
+name = "Rank"
+what = "Number of linearly independent rows or columns."
+keywords = ["rank"]
+
+[[entry]]
+id = "out.norm_2"
+name = "2-norm"
+what = "Largest singular value."
+keywords = ["2-norm"]
+
+[[entry]]
+id = "out.norm_fro"
+name = "Frobenius norm"
+what = "Square root of the sum of squared entries."
+keywords = ["frobenius norm"]
+
+[[entry]]
+id = "out.norm_1"
+name = "1-norm"
+what = "Largest absolute column sum."
+keywords = ["1-norm"]
+
+[[entry]]
+id = "out.norm_inf"
+name = "∞-norm"
+what = "Largest absolute row sum."
+keywords = ["∞-norm"]
+
+[[entry]]
+id = "out.cond"
+name = "Condition number"
+what = "Ratio of the largest to the smallest singular value; large values mean an ill-conditioned matrix."
+keywords = ["condition number"]
+
+[[entry]]
+id = "out.integral"
+name = "Integral"
+what = "Value of the definite integral."
+keywords = ["integral"]
+
+[[entry]]
+id = "out.derivative_at_a"
+name = "Derivative at a"
+what = "Value of the derivative at the point a."
+keywords = ["derivative at a"]
+
+[[entry]]
+id = "out.n_roots"
+name = "Roots"
+what = "Number of roots found."
+keywords = ["roots"]
+
+[[entry]]
+id = "out.limit"
+name = "Limit"
+what = "Numerical value of the limit."
+keywords = ["limit"]
+
+[[entry]]
+id = "out.residue_1_re"
+name = "Residue 1"
+what = "Real part of the first residue."
+keywords = ["residue 1"]
+
+[[entry]]
+id = "out.pole_1_re"
+name = "Pole 1 (real part)"
+what = "Real part of the first pole."
+keywords = ["pole 1 (real part)"]
+
+[[entry]]
+id = "out.pole_1_im"
+name = "Pole 1 (imaginary part)"
+what = "Imaginary part of the first pole."
+keywords = ["pole 1 (imaginary part)"]
+
+[[entry]]
+id = "out.mean_centroid_hz"
+name = "Mean spectral centroid (Hz)"
+what = "Average centre of mass of the spectrum over the frames."
+keywords = ["mean spectral centroid (hz)"]
+
+[[entry]]
+id = "out.mean_skewness"
+name = "Mean spectral skewness"
+what = "Average asymmetry of the spectrum over the frames."
+keywords = ["mean spectral skewness"]
+
+[[entry]]
+id = "out.mean_kurtosis"
+name = "Mean spectral kurtosis"
+what = "Average peakedness of the spectrum over the frames."
+keywords = ["mean spectral kurtosis"]
+
+[[entry]]
+id = "out.mean_entropy"
+name = "Mean spectral entropy"
+what = "Average normalised spectral entropy over the frames."
+keywords = ["mean spectral entropy"]
+
+[[entry]]
+id = "out.mean_crest"
+name = "Mean spectral crest"
+what = "Average ratio of the spectral peak to the mean over the frames."
+keywords = ["mean spectral crest"]
+
+[[entry]]
+id = "out.mean_flatness"
+name = "Mean spectral flatness"
+what = "Average geometric-to-arithmetic mean ratio of the spectrum (1 = noise-like)."
+keywords = ["mean spectral flatness"]
+
+[[entry]]
+id = "out.mean_rolloff_hz"
+name = "Mean roll-off (Hz)"
+what = "Average frequency below which 85% of the spectral energy lies."
+keywords = ["mean roll-off (hz)"]
+
+[[entry]]
+id = "out.median_f0_hz"
+name = "Median f0 (Hz)"
+what = "Median fundamental frequency of the voiced frames."
+keywords = ["median f0 (hz)"]
+
+[[entry]]
+id = "out.mean_harmonic_ratio"
+name = "Mean harmonic ratio"
+what = "Average harmonic ratio over the frames (1 = perfectly periodic)."
+keywords = ["mean harmonic ratio"]
+
+[[entry]]
+id = "out.integrated_lufs"
+name = "Integrated loudness (LUFS)"
+what = "Gated programme loudness over the whole recording."
+keywords = ["integrated loudness (lufs)"]
+
+[[entry]]
+id = "out.loudness_range_lu"
+name = "Loudness range (LU)"
+what = "Spread of the short-term loudness between its 10th and 95th percentiles."
+keywords = ["loudness range (lu)"]
+
+[[entry]]
+id = "out.true_peak_dbtp"
+name = "True peak (dBTP)"
+what = "Largest sample value after 4× oversampling, in dB relative to full scale."
+keywords = ["true peak (dbtp)"]
+
+[[entry]]
+id = "out.max_momentary_lufs"
+name = "Maximum momentary loudness (LUFS)"
+what = "Largest 400 ms loudness."
+keywords = ["maximum momentary loudness (lufs)"]
+
+[[entry]]
+id = "out.max_short_term_lufs"
+name = "Maximum short-term loudness (LUFS)"
+what = "Largest 3 s loudness."
+keywords = ["maximum short-term loudness (lufs)"]
+
+[[entry]]
+id = "out.gain_to_target_db"
+name = "Gain to target (dB)"
+what = "Gain that would bring the integrated loudness to the target."
+keywords = ["gain to target (db)"]
+
+[[entry]]
+id = "out.level_change_db"
+name = "Level change (dB)"
+what = "Change of the RMS level caused by the weighting."
+keywords = ["level change (db)"]
+
+[[entry]]
+id = "out.weighted_level_db"
+name = "Weighted level (dB)"
+what = "RMS level after weighting, in dB relative to 1."
+keywords = ["weighted level (db)"]
+
+[[entry]]
+id = "out.band_level"
+name = "Band level (dB)"
+what = "Power in one octave or third-octave band, in dB."
+keywords = ["band level (db)"]
+
+[[entry]]
+id = "out.loudest_band_hz"
+name = "Loudest band (Hz)"
+what = "Centre frequency of the band with the most power."
+keywords = ["loudest band (hz)"]
+
+[[entry]]
+id = "out.pole_wn"
+name = "Natural frequency (rad/s)"
+what = "Undamped natural frequency of one pole."
+keywords = ["natural frequency (rad/s)"]
+
+[[entry]]
+id = "out.pole_zeta"
+name = "Damping ratio"
+what = "Damping ratio ζ of one pole (0 = undamped oscillation, 1 = critically damped)."
+keywords = ["damping ratio"]
+
+[[entry]]
+id = "control.analyze.out.stable"
+name = "Stable"
+what = "Yes when the output dies away by itself: every pole lies in the left half of the plane, or inside the unit circle for a digital system."
+keywords = ["stable", "stability"]
+
+[[entry]]
+id = "out.gain_margin_db"
+name = "Gain margin (dB)"
+what = "How much the loop gain can rise before the closed loop becomes unstable. Infinite when no gain can do that."
+keywords = ["gain margin (db)"]
+
+[[entry]]
+id = "out.phase_margin_deg"
+name = "Phase margin (°)"
+what = "How much later the loop may answer, as an angle, before it becomes unstable."
+keywords = ["phase margin (°)"]
+
+[[entry]]
+id = "out.gain_crossover_rad_s"
+name = "Gain crossover (rad/s)"
+what = "Frequency where the open-loop gain is 1 (phase margin measured here)."
+keywords = ["gain crossover (rad/s)"]
+
+[[entry]]
+id = "out.phase_crossover_rad_s"
+name = "Phase crossover (rad/s)"
+what = "Frequency where the open-loop phase is −180° (gain margin measured here)."
+keywords = ["phase crossover (rad/s)"]
+
+[[entry]]
+id = "out.rise_time_s"
+name = "Rise time (s)"
+what = "Time for the step response to go from 10% to 90% of its final value."
+keywords = ["rise time (s)"]
+
+[[entry]]
+id = "out.settling_time_s"
+name = "Settling time (s)"
+what = "Time after which the step response stays within 2% of its final value."
+keywords = ["settling time (s)"]
+
+[[entry]]
+id = "out.peak"
+name = "Peak"
+what = "Largest value of the step response."
+keywords = ["peak"]
+
+[[entry]]
+id = "out.peak_time_s"
+name = "Peak time (s)"
+what = "Time of the largest value of the step response."
+keywords = ["peak time (s)"]
+
+[[entry]]
+id = "out.critical_gain"
+name = "Critical gain"
+what = "Loop gain at which the root locus crosses into instability."
+keywords = ["critical gain"]
+
+[[entry]]
+id = "out.num"
+name = "Numerator coefficient"
+what = "One coefficient of the resulting numerator (descending powers)."
+keywords = ["numerator coefficient"]
+
+[[entry]]
+id = "out.den"
+name = "Denominator coefficient"
+what = "One coefficient of the resulting denominator (descending powers)."
+keywords = ["denominator coefficient"]
+
+[[entry]]
+id = "out.threshold"
+name = "Threshold"
+what = "Intensity threshold used (Otsu)."
+keywords = ["threshold"]
+
+[[entry]]
+id = "out.foreground_fraction"
+name = "Foreground fraction"
+what = "Share of the pixels in the mask."
+keywords = ["foreground fraction"]
+
+[[entry]]
+id = "out.largest_area"
+name = "Largest region (pixels)"
+what = "Area of the biggest connected region."
+keywords = ["largest region (pixels)"]
+
+[[entry]]
+id = "out.total_area"
+name = "Total area (pixels)"
+what = "Sum of the areas of all regions."
+keywords = ["total area (pixels)"]
+
+[[entry]]
+id = "out.edge_fraction"
+name = "Edge fraction"
+what = "Share of the pixels marked as edges."
+keywords = ["edge fraction"]
+
+[[entry]]
+id = "out.max_distance"
+name = "Maximum distance (pixels)"
+what = "Largest distance from any pixel to the foreground."
+keywords = ["maximum distance (pixels)"]
+
+[[entry]]
+id = "out.shift_rows"
+name = "Row shift (pixels)"
+what = "Vertical displacement of the moving image."
+keywords = ["row shift (pixels)"]
+
+[[entry]]
+id = "out.shift_cols"
+name = "Column shift (pixels)"
+what = "Horizontal displacement of the moving image."
+keywords = ["column shift (pixels)"]
+
+[[entry]]
+id = "out.area"
+name = "Area (pixels)"
+what = "Number of pixels inside the region."
+keywords = ["area (pixels)"]
+
+[[entry]]
+id = "out.sum"
+name = "Sum"
+what = "Sum of the intensities inside the region."
+keywords = ["sum"]
+
+[[entry]]
+id = "out.contrast_to_outside"
+name = "Contrast to outside"
+what = "Mean inside the region minus the mean outside."
+keywords = ["contrast to outside"]
+
+[[entry]]
+id = "out.snr"
+name = "SNR"
+what = "Mean inside the region divided by the standard deviation outside."
+keywords = ["snr"]
+
+[[entry]]
+id = "out.otsu_threshold"
+name = "Otsu threshold"
+what = "Threshold that best separates the two intensity classes."
+keywords = ["otsu threshold"]
+
+[[entry]]
+id = "out.ks_statistic"
+name = "Kolmogorov–Smirnov statistic"
+what = "Test statistic of the Kolmogorov–Smirnov test."
+keywords = ["kolmogorov–smirnov statistic"]
+
+[[entry]]
+id = "out.ks_p_value"
+name = "Kolmogorov–Smirnov p-value"
+what = "Probability of a statistic this large if the data came from the reference distribution; below 0.05 the distribution is rejected."
+keywords = ["kolmogorov–smirnov p-value"]
+
+[[entry]]
+id = "out.ks_df"
+name = "Kolmogorov–Smirnov df"
+what = "Sample size or degrees of freedom used by the Kolmogorov–Smirnov test."
+keywords = ["kolmogorov–smirnov df"]
+
+[[entry]]
+id = "out.ks_effect_size"
+name = "Kolmogorov–Smirnov effect size"
+what = "Size of the deviation measured by the Kolmogorov–Smirnov test (the statistic itself for distance tests)."
+keywords = ["kolmogorov–smirnov effect size"]
+
+[[entry]]
+id = "out.lilliefors_statistic"
+name = "Lilliefors statistic"
+what = "Test statistic of the Lilliefors test."
+keywords = ["lilliefors statistic"]
+
+[[entry]]
+id = "out.lilliefors_p_value"
+name = "Lilliefors p-value"
+what = "Probability of a statistic this large if the data came from the reference distribution; below 0.05 the distribution is rejected."
+keywords = ["lilliefors p-value"]
+
+[[entry]]
+id = "out.lilliefors_df"
+name = "Lilliefors df"
+what = "Sample size or degrees of freedom used by the Lilliefors test."
+keywords = ["lilliefors df"]
+
+[[entry]]
+id = "out.lilliefors_effect_size"
+name = "Lilliefors effect size"
+what = "Size of the deviation measured by the Lilliefors test (the statistic itself for distance tests)."
+keywords = ["lilliefors effect size"]
+
+[[entry]]
+id = "out.jarque_bera_statistic"
+name = "Jarque–Bera statistic"
+what = "Test statistic of the Jarque–Bera test."
+keywords = ["jarque–bera statistic"]
+
+[[entry]]
+id = "out.jarque_bera_p_value"
+name = "Jarque–Bera p-value"
+what = "Probability of a statistic this large if the data came from the reference distribution; below 0.05 the distribution is rejected."
+keywords = ["jarque–bera p-value"]
+
+[[entry]]
+id = "out.jarque_bera_df"
+name = "Jarque–Bera df"
+what = "Sample size or degrees of freedom used by the Jarque–Bera test."
+keywords = ["jarque–bera df"]
+
+[[entry]]
+id = "out.jarque_bera_effect_size"
+name = "Jarque–Bera effect size"
+what = "Size of the deviation measured by the Jarque–Bera test (the statistic itself for distance tests)."
+keywords = ["jarque–bera effect size"]
+
+[[entry]]
+id = "out.anderson_darling_statistic"
+name = "Anderson–Darling statistic"
+what = "Test statistic of the Anderson–Darling test."
+keywords = ["anderson–darling statistic"]
+
+[[entry]]
+id = "out.anderson_darling_p_value"
+name = "Anderson–Darling p-value"
+what = "Probability of a statistic this large if the data came from the reference distribution; below 0.05 the distribution is rejected."
+keywords = ["anderson–darling p-value"]
+
+[[entry]]
+id = "out.anderson_darling_df"
+name = "Anderson–Darling df"
+what = "Sample size or degrees of freedom used by the Anderson–Darling test."
+keywords = ["anderson–darling df"]
+
+[[entry]]
+id = "out.anderson_darling_effect_size"
+name = "Anderson–Darling effect size"
+what = "Size of the deviation measured by the Anderson–Darling test (the statistic itself for distance tests)."
+keywords = ["anderson–darling effect size"]
+
+[[entry]]
+id = "out.chi2gof_statistic"
+name = "χ² goodness-of-fit statistic"
+what = "Test statistic of the χ² goodness-of-fit test."
+keywords = ["χ² goodness-of-fit statistic"]
+
+[[entry]]
+id = "out.chi2gof_p_value"
+name = "χ² goodness-of-fit p-value"
+what = "Probability of a statistic this large if the data came from the reference distribution; below 0.05 the distribution is rejected."
+keywords = ["χ² goodness-of-fit p-value"]
+
+[[entry]]
+id = "out.chi2gof_df"
+name = "χ² goodness-of-fit df"
+what = "Sample size or degrees of freedom used by the χ² goodness-of-fit test."
+keywords = ["χ² goodness-of-fit df"]
+
+[[entry]]
+id = "out.chi2gof_effect_size"
+name = "χ² goodness-of-fit effect size"
+what = "Size of the deviation measured by the χ² goodness-of-fit test (the statistic itself for distance tests)."
+keywords = ["χ² goodness-of-fit effect size"]
+
+[[entry]]
+id = "out.fundamental_hz"
+name = "Fundamental (Hz)"
+what = "Frequency of the strongest tone, used as the fundamental for the harmonic measurements."
+keywords = ["fundamental (hz)"]
+
+[[entry]]
+id = "out.zerocrossrate"
+name = "Zero-crossing rate"
+what = "Fraction of consecutive sample pairs that change sign (MATLAB zerocrossrate)."
+purpose = "A quick measure of how noisy or how high-pitched a signal is."
+keywords = ["zero-crossing rate", "zerocrossrate"]
+
+[[entry]]
+id = "out.zero_crossings_per_s"
+name = "Zero crossings per second"
+what = "The zero-crossing rate multiplied by the sampling rate: crossings per second."
+keywords = ["zero crossings per second"]
+
+[[entry]]
+id = "measure.alignment.out.decimation_factor"
+name = "Decimation factor"
+what = "How many samples were averaged into one point before warping (1 = none)."
+keywords = ["decimation factor"]
+
+[[entry]]
+id = "filter.allpass.out.deviation"
+name = "Deviation"
+what = "Largest difference between the filter and the average of its two allpass branches (0 for an exact decomposition)."
+keywords = ["deviation"]
+
+[[entry]]
+id = "filter.allpass.out.ripple_before"
+name = "Group delay ripple before"
+what = "Peak-to-peak group delay (samples) of the filter over the band before equalisation."
+keywords = ["ripple before"]
+
+[[entry]]
+id = "filter.allpass.out.ripple_after"
+name = "Group delay ripple after"
+what = "Peak-to-peak group delay (samples) of filter plus equaliser over the band."
+keywords = ["ripple after"]
+
+[[entry]]
+id = "stats.factor_analysis.out.loading"
+name = "Loading"
+what = "Correlation of a variable with a factor after rotation (loading_variable_factor)."
+keywords = ["loading"]
+
+[[entry]]
+id = "stats.factor_analysis.out.communality"
+name = "Communality"
+what = "Share of a variable's variance explained by the common factors."
+keywords = ["communality"]
+
+[[entry]]
+id = "stats.factor_analysis.out.variance_explained"
+name = "Variance explained"
+what = "Share of the total variance explained by each factor."
+keywords = ["variance explained"]
+
+[[entry]]
+id = "stats.factor_analysis.out.log_likelihood"
+name = "Log-likelihood"
+what = "Log-likelihood of the fitted factor model (up to a constant)."
+keywords = ["log-likelihood"]
+
+[[entry]]
+id = "stats.anovan.out.f"
+name = "F statistic"
+what = "F ratio of a term (f_1, f_2, … in the order of the table)."
+keywords = ["f statistic"]
+
+[[entry]]
+id = "stats.anovan.out.p"
+name = "p-value"
+what = "Probability of an F this large if the term had no effect."
+keywords = ["p-value"]
+
+[[entry]]
+id = "stats.anovan.out.sum_sq"
+name = "Sum of squares"
+what = "Type III sum of squares of a term."
+keywords = ["sum of squares"]
+
+[[entry]]
+id = "stats.anovan.out.r_squared"
+name = "R squared"
+what = "Share of the response variance explained by the whole model."
+keywords = ["r squared"]
+
+[[entry]]
+id = "stats.anovan.out.error_df"
+name = "Error degrees of freedom"
+what = "Residual degrees of freedom of the full model."
+keywords = ["error degrees of freedom"]
+
+[[entry]]
+id = "script.matlab.out.variable"
+name = "Script result"
+what = "A number the script stored in y or in a field of the struct out."
+purpose = "Carrying custom results into the report and the robustness test."
+watch_out = "The validity rules know nothing about this number; its meaning is whatever the script computed."
+keywords = ["script result", "custom result"]

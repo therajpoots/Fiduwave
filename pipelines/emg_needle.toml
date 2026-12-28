@@ -1,0 +1,31 @@
+# Few and high changes, or many and small ones?
+[pipeline]
+name = "Needle EMG: turns and amplitudes"
+version = 1
+description = "Counts the changes of direction of at least 100 microvolts and their size, with the usual EMG numbers beside them."
+target = "turns.amplitude_per_turn"
+
+[[step]]
+id = "clean"
+block = "filter.bandpass"
+input = "input"
+[step.params]
+low_hz = 10.0
+high_hz = 1500.0
+
+[[step]]
+id = "turns"
+block = "emg.turns"
+input = "clean"
+
+[[step]]
+id = "numbers"
+block = "emg.features"
+input = "clean"
+
+[[step]]
+id = "spectrum"
+block = "spectrum.welch_full"
+input = "clean"
+[step.params]
+segment_s = 0.5

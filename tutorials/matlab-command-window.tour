@@ -1,0 +1,66 @@
+title: The command window
+group: MATLAB language
+order: 1000
+level: Beginner
+summary: Work the MATLAB way. Type commands, look at variables, repeat old lines, and get help for every function.
+learn: type commands | use the recording as x, t and fs | complete a name with Tab | repeat commands | ask for help | search for a function
+setup: open sample-data/real/eeg-eyes-closed.edf
+setup: channel Oz
+setup: tab script
+setup: focus
+---
+## Type
+say This workspace has a script editor, a command window, the figures and the variables. A double click gives one of them the whole window.
+double tab:console
+wait 0.6
+say Type a command and press Enter. A semicolon at the end keeps the answer quiet.
+click console-input
+zoom pane:console@0.31,0.66 1.6
+type "a = [3 1 4 1 5 9]"
+key Enter
+wait 0.4
+type "b = 2 * a;"
+key Enter
+wait 0.3
+type "mean(b)"
+key Enter
+wait 1.2
+## Your recording is there
+say The open recording is ready as x, its time as t and its sampling rate as fs. This EEG lasts 61 seconds.
+type "numel(x) / fs"
+key Enter
+wait 0.8
+type "[min(x) max(x) std(x)]"
+key Enter
+wait 1.4
+## Half a name is enough
+say Type the beginning of a name and press Tab. When several names fit, they are listed below the line.
+type "y = filt"
+key Tab
+wait 1.6
+type "filt"
+wait 0.3
+say While you type the inputs, the line below shows how the function is called.
+type "(ones(1, 5) / 5, 1, x"
+wait 2
+type ");"
+key Enter
+wait 0.6
+## Repeat
+say The arrow keys bring back earlier lines, so you can change them and run them again.
+key Up
+wait 0.5
+key Up
+wait 0.8
+key Enter
+wait 1
+## Help
+say Help and the name of a function explain it, with an example. More than 800 functions are built in.
+type "help findpeaks"
+key Enter
+wait 2.2
+say You do not know the name? Lookfor searches all explanations for a word.
+type "lookfor entropy"
+key Enter
+wait 2.2
+note The interpreter was written for this program from the public documentation. MATLAB itself is not needed and was not used.

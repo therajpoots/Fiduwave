@@ -1,0 +1,46 @@
+title: A nerve answers twice
+group: Muscles and movement
+order: 535
+level: Researcher
+summary: Stimulate a nerve and look at the muscle: a direct wave after 5 milliseconds, and the reflex over the spinal cord after 30.
+learn: average the answers to stimuli | measure M and H wave | measure the speed along muscle fibres
+blocks: emg.evoked, emg.conduction
+setup: synth nerve
+setup: tab analyse
+setup: run
+setup: fit
+---
+## Two waves
+say Twenty short pulses on the nerve behind the knee, and an electrode on the calf.
+zoom pane:timeline
+wait 1.4
+say All answers on top of each other: a high wave at once, and a second one much later.
+zoom out
+click node:waves
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 2.0
+say The first, M, took the direct way in 5.4 milliseconds. The second, H, went up to the spinal cord and back in 30.4.
+zoom out
+click node:waves
+click tab:values
+wait 0.4
+zoom pane:values
+wait 2.0
+## How fast is a muscle fibre?
+say Four electrodes along one muscle see the same signal one after the other.
+zoom out
+do synth array
+do pane timeline
+do run
+wait run
+do fit
+say The delay between two of them gives the speed: 4 metres a second.
+zoom out
+click node:speed
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 2.0
+zoom out

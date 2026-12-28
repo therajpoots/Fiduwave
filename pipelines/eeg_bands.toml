@@ -1,0 +1,70 @@
+# Multi-channel EEG: bad-channel check, average reference, band powers of the selected channel, aperiodic fit, alpha connectivity matrix.
+[pipeline]
+name = "EEG: band powers and connectivity"
+version = 1
+description = "All EEG channels are checked for bad channels and re-referenced to the average; the selected channel is band-pass filtered for band powers and the aperiodic (1/f) fit; an alpha-band connectivity matrix is computed across channels."
+target = "bands.alpha_rel"
+
+[[step]]
+id = "all"
+block = "source.all_channels"
+input = "input"
+[step.params]
+signal_type = "eeg"
+
+[[step]]
+id = "bad"
+block = "eeg.bad_channels"
+input = "all"
+[step.params]
+z_threshold = 3.0
+drop_bad = false
+
+[[step]]
+id = "reref"
+block = "preprocess.rereference"
+input = "bad"
+[step.params]
+reference = "average"
+
+[[step]]
+id = "conn"
+block = "coupling.connectivity"
+input = "reref"
+[step.params]
+measure = "plv"
+low_hz = 8.0
+high_hz = 13.0
+
+[[step]]
+id = "filt"
+block = "filter.bandpass"
+input = "input"
+[step.params]
+low_hz = 1.0
+high_hz = 45.0
+order = 4
+
+[[step]]
+id = "bands"
+block = "eeg.band_powers"
+input = "filt"
+[step.params]
+segment_s = 2.0
+low_hz = 1.0
+high_hz = 45.0
+
+[[step]]
+id = "welch"
+block = "spectrum.welch_full"
+input = "filt"
+[step.params]
+segment_s = 2.0
+
+[[step]]
+id = "aperiodic"
+block = "spectrum.aperiodic"
+input = "welch"
+[step.params]
+low_hz = 2.0
+high_hz = 40.0

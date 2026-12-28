@@ -1,0 +1,80 @@
+title: Muscle activity
+group: Muscles and movement
+order: 530
+level: Beginner
+summary: From raw EMG to an envelope, the start and end of every contraction, fatigue, and two muscles that work against each other.
+learn: draw an envelope | find when a muscle works | measure fatigue | compare two muscles | normalise
+blocks: emg.envelope, emg.onsets, emg.rms, emg.fatigue, emg.cocontraction, emg.normalise_mvc, emg.features, emg.synergies, emg.remove_ecg
+setup: open sample-data/synthetic/emg.csv
+setup: tab analyse
+setup: clear
+setup: add filter.bandpass as band low_hz=20 high_hz=450
+setup: add emg.envelope as envelope after band
+setup: add emg.onsets as bursts after envelope
+setup: add emg.normalise_mvc as percent after envelope
+setup: add emg.fatigue as fatigue after band
+setup: add source.all_channels as both_muscles after input signal_type=emg
+setup: add emg.cocontraction as together after band other_channel=Triceps
+setup: run
+setup: fit
+---
+## Envelope
+say A muscle signal looks like noise that swells and fades. First keep what a muscle can make: 20 to 450 hertz.
+click node:band
+do view 0 10
+wait 0.3
+zoom pane:timeline
+wait 1.4
+say Turn all waves upwards and smooth them. The envelope shows how strongly the muscle works.
+zoom out
+click node:envelope
+wait 0.4
+zoom pane:timeline
+wait 1.6
+## When
+say This step finds the start and the end of every contraction. Everything a step finds is marked in red.
+zoom out
+click node:bursts
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say Twelve contractions of one second each, and the muscle works 41 percent of the time.
+zoom out
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.6
+## How tired
+say When a muscle tires, its signal gets slower. The median frequency falls here from 92 to 56 hertz within half a minute.
+zoom out
+click node:fatigue
+click tab:curve
+wait 0.4
+zoom pane:curve
+wait 1.8
+## Two muscles
+say Biceps and triceps take turns in this recording: one works while the other rests.
+zoom out
+click node:both_muscles
+click tab:timeline
+do view 0 10
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say So their co-contraction is close to zero. If both worked equally hard at the same time, it would be one.
+zoom out
+click node:together
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.6
+## Compare people
+say A voltage depends on the skin and the electrode. To compare people or days, show it as a share of the strongest contraction.
+zoom out
+click node:percent
+click tab:timeline
+wait 0.4
+zoom pane:timeline
+wait 1.8
+note Record a maximal contraction of the same muscle and give its value to the step. A rule reminds you when amplitudes are compared without it.
+zoom out

@@ -1,0 +1,20 @@
+# The path of the centre of pressure with open and with closed eyes.
+[pipeline]
+name = "Balance: eyes open and closed"
+version = 1
+description = "Speed, area and range of the sway for both halves of the recording."
+target = "closed.speed_mm_per_s"
+
+[[step]]
+id = "open"
+block = "motion.balance"
+input = "input"
+[step.params]
+event_label = "eyes open"
+
+[[step]]
+id = "closed"
+block = "motion.balance"
+input = "input"
+[step.params]
+event_label = "eyes closed"

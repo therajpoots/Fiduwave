@@ -1,0 +1,34 @@
+# Electrodermal activity: artifact check, tonic/phasic decomposition and skin-conductance responses.
+[pipeline]
+name = "EDA: tonic/phasic and SCRs"
+version = 1
+description = "Low-pass 1 Hz, artifact screening, tonic/phasic decomposition (smoothed median), and SCR detection."
+target = "scr.scr_per_min"
+
+[[step]]
+id = "lp"
+block = "filter.lowpass"
+input = "input"
+[step.params]
+cutoff_hz = 1.0
+order = 2
+
+[[step]]
+id = "artifacts"
+block = "eda.artifacts"
+input = "lp"
+
+[[step]]
+id = "decomp"
+block = "eda.decompose"
+input = "lp"
+[step.params]
+method = "smooth_median"
+
+[[step]]
+id = "scr"
+block = "eda.scr"
+input = "lp"
+[step.params]
+method = "smooth_median"
+min_amplitude = 0.02

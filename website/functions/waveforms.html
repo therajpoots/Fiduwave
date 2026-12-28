@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: waveforms | Fiduwave</title>
+<meta name="description" content="Test signals.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html" aria-current="page">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../functions/index.html">Functions</a></nav><h1>Waveforms</h1><p class="lead">Test signals.</p><nav class="names" aria-label="Functions"><a href="#awgn">awgn</a><a href="#buffer">buffer</a><a href="#chirp">chirp</a><a href="#demod">demod</a><a href="#gauspuls">gauspuls</a><a href="#modulate">modulate</a><a href="#pinknoise">pinknoise</a><a href="#rectpuls">rectpuls</a><a href="#sawtooth">sawtooth</a><a href="#sinc">sinc</a><a href="#square">square</a><a href="#tripuls">tripuls</a><a href="#vco">vco</a></nav><article class="function" id="awgn"><h2><code>awgn</code></h2><p>Add white Gaussian noise at a signal-to-noise ratio in dB.</p><p class="calls"><code>awgn(x, snr_db)</code></p><pre data-language="matlab"><code>rng(1);
+t = 0:0.01:1;
+plot(t, awgn(sin(2*pi*2*t), 10))</code></pre>
+<img class="figure" src="../assets/figures/awgn.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="buffer"><h2><code>buffer</code></h2><p>Frames of length n with overlap p, one per column.</p><p class="calls"><code>buffer(x, n, p)</code></p><pre data-language="matlab"><code>buffer(1:7, 3, 1)</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     3     5     7
+     2     4     6     0
+     3     5     7     0</samp></pre></article><article class="function" id="chirp"><h2><code>chirp</code></h2><p>Swept-frequency cosine.</p><p class="calls"><code>chirp(t, f0, t1, f1, 'linear'|'quadratic'|'logarithmic')</code></p><pre data-language="matlab"><code>t = 0:0.001:2;
+plot(t, chirp(t, 1, 2, 10))</code></pre>
+<img class="figure" src="../assets/figures/chirp.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="demod"><h2><code>demod</code></h2><p>Demodulate a signal.</p><p class="calls"><code>demod(y, fc, fs, 'am'|'fm'|'pm')</code></p><pre data-language="matlab"><code>t = 0:0.0005:0.2;
+y = modulate(sin(2*pi*10*t), 200, 2000, 'am');
+plot(t, demod(y, 200, 2000, 'am'))</code></pre>
+<img class="figure" src="../assets/figures/demod.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="gauspuls"><h2><code>gauspuls</code></h2><p>Gaussian-modulated sinusoidal pulse.</p><p class="calls"><code>gauspuls(t, fc, bw)</code></p><pre data-language="matlab"><code>t = -0.1:0.0005:0.1;
+plot(t, gauspuls(t, 50, 0.6))</code></pre>
+<img class="figure" src="../assets/figures/gauspuls.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="modulate"><h2><code>modulate</code></h2><p>Modulate a signal onto a carrier.</p><p class="calls"><code>modulate(x, fc, fs, 'am'|'fm'|'pm')</code></p><pre data-language="matlab"><code>t = 0:0.0005:0.2;
+plot(t, modulate(sin(2*pi*10*t), 200, 2000, 'am'))</code></pre>
+<img class="figure" src="../assets/figures/modulate.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="pinknoise"><h2><code>pinknoise</code></h2><p>Pink (1/f) noise.</p><p class="calls"><code>pinknoise(n)</code></p><pre data-language="matlab"><code>rng(1);
+plot(pinknoise(1000))</code></pre>
+<img class="figure" src="../assets/figures/pinknoise.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="rectpuls"><h2><code>rectpuls</code></h2><p>Rectangular pulse of width w.</p><p class="calls"><code>rectpuls(t, w)</code></p><pre data-language="matlab"><code>rectpuls([-1 -0.4 0 0.4 1], 1)</code></pre>
+<pre class="answer"><samp>ans =
+
+     0     1     1     1     0</samp></pre></article><article class="function" id="sawtooth"><h2><code>sawtooth</code></h2><p>Sawtooth wave of period 2 pi (width 1 = rising ramp).</p><p class="calls"><code>sawtooth(t, width)</code></p><pre data-language="matlab"><code>t = 0:0.01:2;
+plot(t, sawtooth(2*pi*t, 0.5))</code></pre>
+<img class="figure" src="../assets/figures/sawtooth.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="sinc"><h2><code>sinc</code></h2><p>sin(pi x) / (pi x).</p><p class="calls"><code>sinc(x)</code></p><pre data-language="matlab"><code>x = -5:0.05:5;
+plot(x, sinc(x))</code></pre>
+<img class="figure" src="../assets/figures/sinc.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="square"><h2><code>square</code></h2><p>Square wave of period 2 pi.</p><p class="calls"><code>square(t, duty)</code></p><pre data-language="matlab"><code>t = 0:0.01:2;
+plot(t, square(2*pi*t, 30));
+ylim([-1.5 1.5])</code></pre>
+<img class="figure" src="../assets/figures/square.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="tripuls"><h2><code>tripuls</code></h2><p>Triangular pulse of width w.</p><p class="calls"><code>tripuls(t, w)</code></p><pre data-language="matlab"><code>tripuls([-0.5 -0.25 0 0.25 0.5], 1)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0000    0.5000    1.0000    0.5000    0.0000</samp></pre></article><article class="function" id="vco"><h2><code>vco</code></h2><p>Voltage-controlled oscillator.</p><p class="calls"><code>vco(x, [fmin fmax], fs)</code></p><pre data-language="matlab"><code>t = 0:0.001:2;
+plot(t, vco(sin(2*pi*t), [5 25], 1000))</code></pre>
+<img class="figure" src="../assets/figures/vco.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

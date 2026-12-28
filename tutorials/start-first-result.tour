@@ -1,0 +1,62 @@
+title: Your first trustworthy result
+group: Start here
+order: 100
+level: Beginner
+summary: Open a real EEG, run a ready pipeline and find out whether you can believe the number.
+learn: open a recording | load and run a pipeline | read the trust card | test the robustness
+blocks: source.all_channels, preprocess.rereference, eeg.band_powers, spectrum.welch_full
+setup: start
+---
+## Open a recording
+say Fiduwave starts here. Open a recording, make a test signal, or try a recording of a real person.
+note The recordings of people come from public databases and are in the folder sample-data. There are EEG, EMG, ECG, blood pressure, breathing, sleep, voice, movement, glucose and more.
+mark "Recordings of people"
+wait 1.2
+mark off
+click "EEG, closed eyes"
+wait run
+say One minute of a real EEG with 64 electrodes. The strip below shows the whole recording.
+zoom pane:timeline
+mark overview
+wait 0.8
+mark off
+## Load a pipeline
+say A pipeline is a chain of steps. Templates are ready pipelines for common tasks, in groups for every signal of the body.
+zoom out
+click "Templates"
+wait 1.2
+hover "Band powers and connectivity" 1.4
+click "Band powers and connectivity"
+say Each box is one step. The signal flows from left to right, from cleaning to the final numbers.
+do fit
+zoom canvas 1.6
+wait 0.6
+## Run it
+say Choose electrode Oz at the back of the head, and press Run. Every step checks its input before it computes anything.
+zoom out
+do channel Oz
+click "Run"
+wait run
+say Two thirds of the power is in the alpha band, around 10 hertz. That is what closed eyes do.
+click node:bands
+wait 0.3
+click tab:values
+wait 0.3
+zoom pane:values
+wait 1.2
+## Read the trust card
+say Now the question that many tools skip: can you believe this number?
+zoom out
+click "Trust"
+wait 0.5
+zoom trust-value
+wait 1
+say It has not been tested yet. One click repeats the analysis with other sensible settings.
+zoom out
+click "Test the robustness"
+wait run
+say Every dot is one of these runs, and the line is yours. All of them agree: this result is stable.
+zoom variants
+wait 1.2
+note The robustness test changes one setting at a time to an alternative that is also defensible, such as another filter limit. The settings that move the result most are listed below the picture, so you know what to justify in your methods.
+zoom out

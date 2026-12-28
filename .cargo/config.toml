@@ -1,0 +1,8 @@
+# Build configuration (see build.ps1).
+#
+# On this machine an old Dev-C++ `dlltool.exe`/`as.exe` sit first on PATH and cannot create the
+# import libraries that the `windows-sys` crate needs. `build.ps1` puts the modern MinGW-w64
+# (WinLibs) binutils first on PATH before calling cargo; nothing else is required.
+[build]
+# keep everything inside the project folder
+target-dir = "target"

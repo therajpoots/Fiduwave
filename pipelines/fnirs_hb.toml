@@ -1,0 +1,59 @@
+# fNIRS: optical density, scalp-coupling quality, motion correction, modified Beer–Lambert to HbO/HbR, block average.
+[pipeline]
+name = "fNIRS: HbO and HbR"
+version = 1
+description = "Converts raw intensity to optical density, checks scalp coupling against the paired wavelength, corrects motion, converts the two wavelengths to HbO/HbR with the modified Beer–Lambert law, band-passes and block-averages around events."
+target = "sci.sci"
+
+[[step]]
+id = "od"
+block = "fnirs.optical_density"
+input = "input"
+
+[[step]]
+id = "sci"
+block = "fnirs.sci"
+input = "od"
+[step.params]
+threshold = 0.75
+
+[[step]]
+id = "motion"
+block = "fnirs.motion_correct"
+input = "od"
+[step.params]
+window_s = 2.0
+sd_threshold = 5.0
+
+[[step]]
+id = "hb"
+block = "fnirs.mbll"
+input = "motion"
+[step.params]
+wavelength1_nm = 760.0
+wavelength2_nm = 850.0
+distance_cm = 3.0
+
+[[step]]
+id = "hbo"
+block = "multi.select"
+input = "hb"
+[step.params]
+index = 1
+
+[[step]]
+id = "band"
+block = "filter.bandpass"
+input = "hbo"
+[step.params]
+low_hz = 0.01
+high_hz = 0.5
+order = 2
+
+[[step]]
+id = "block"
+block = "fnirs.block_average"
+input = "band"
+[step.params]
+before_s = 5.0
+after_s = 20.0

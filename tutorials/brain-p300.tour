@@ -1,0 +1,56 @@
+title: The answer to a rare tone (P300)
+group: Brain
+order: 503
+level: Researcher
+summary: Average the EEG after every tone. Rare tones make a wave that usual tones do not, and the pipeline measures its height and time.
+learn: average trials around an event | compare two kinds of tones | measure P300 | see it on the head and over the frequencies
+blocks: eeg.erp, eeg.components, eeg.topography, eeg.rhythms
+setup: synth oddball
+setup: tab analyse
+setup: run
+setup: fit
+---
+## Hidden in the noise
+say Somebody listens to tones. Most sound the same; every now and then a different one comes.
+zoom pane:timeline
+wait 1.4
+say A single answer of the brain is lost in the noise. The average of all rare tones shows it.
+say After a rare tone the voltage rises by 10 microvolts, a third of a second later. This is the P300.
+zoom out
+click node:peaks
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 1.8
+say The usual tones do not make this wave.
+zoom out
+click node:peaks_usual
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 1.6
+## In numbers
+say Height and time of every wave: N1 after 92 milliseconds, P2 after 196, P3 after 336.
+zoom out
+click node:peaks
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.8
+## Where, and which rhythm
+say The map shows it strongest over the back half of the head, as expected.
+zoom out
+click node:head
+wait 0.3
+double tab:figures
+wait 2.2
+click "Back to the workspace"
+say The same answer over time and frequency: slow waves below 8 hertz rise together.
+zoom out
+click node:rhythms
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 1.8
+note This is a model, so the truth is known: the wave was put in 0.36 seconds after every rare tone.
+zoom out

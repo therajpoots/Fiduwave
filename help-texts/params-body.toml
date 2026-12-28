@@ -1,0 +1,823 @@
+# Settings of the blocks in blocks-body.toml.
+
+[[entry]]
+id = "eeg.topography.measure"
+name = "What the colours show"
+what = "The power of a band, its share of all power, the amplitude, or the averaged answer to an event at one moment."
+purpose = "Relative power compares people whose skulls let different amounts through."
+keywords = ["what the colours show"]
+
+[[entry]]
+id = "eeg.topography.time_s"
+name = "Moment of the map (s)"
+what = "Seconds after the event that the map shows. Only used for the measure 'response'."
+purpose = "Choose the time of a peak, such as 0.36 for the P300."
+keywords = ["moment of the map (s)"]
+
+[[entry]]
+id = "eeg.topography.width_s"
+name = "Width around the moment (s)"
+what = "The values in this stretch are averaged. Only used for the measure 'response'."
+purpose = "A mean over 50 ms suffers less from noise than one sample."
+keywords = ["width around the moment (s)"]
+
+[[entry]]
+id = "eeg.topography.event_label"
+name = "Event"
+what = "The label of the event whose answer is shown, or of the stretch that is analysed. Empty means all of the recording."
+purpose = "Comparing 'eyes closed' with 'eyes open', or a rare tone with a usual one."
+keywords = ["event"]
+
+[[entry]]
+id = "eeg.rhythms.rest_until_s"
+name = "Rest ends before the event (s)"
+what = "The time of rest runs from the start of the trial to so many seconds before the event."
+purpose = "Keeps the answer to the event out of the rest, because a wavelet reaches to both sides."
+keywords = ["rest ends before the event (s)"]
+
+[[entry]]
+id = "eeg.rhythms.n_freqs"
+name = "Number of frequencies"
+what = "How many wavelets lie between the lowest and the highest frequency."
+purpose = "More give a smoother picture and take longer."
+keywords = ["number of frequencies"]
+
+[[entry]]
+id = "eeg.rhythms.cycles"
+name = "Waves in a wavelet"
+what = "How many waves of its frequency each wavelet holds."
+purpose = "More waves separate frequencies better, fewer show better when something happens."
+watch_out = "With many waves at low frequencies a wavelet lasts longer than the time before the event."
+keywords = ["waves in a wavelet"]
+
+[[entry]]
+id = "eeg.components.windows"
+name = "Windows of the peaks"
+what = "One entry for each peak: a name, two times in seconds and a sign, separated by commas."
+purpose = "Example: N1 0.08-0.15 -, P3 0.25-0.5 +. The sign says whether the peak goes up or down."
+watch_out = "Take the windows from the literature or from other data, not from this average."
+keywords = ["windows of the peaks"]
+
+[[entry]]
+id = "eeg.suppression.limit_uv"
+name = "Limit of flat EEG (µV)"
+what = "The signal counts as flat while it stays this close to zero."
+purpose = "5 µV is usual for adults, 10 µV for newborns."
+keywords = ["limit of flat eeg (µv)"]
+
+[[entry]]
+id = "eeg.suppression.min_s"
+name = "Shortest flat stretch (s)"
+what = "Shorter quiet moments are ordinary crossings of zero."
+purpose = "Half a second is the usual rule."
+keywords = ["shortest flat stretch (s)"]
+
+[[entry]]
+id = "eeg.suppression.window_s"
+name = "Window of the ratio (s)"
+what = "The share of flat EEG is given for every stretch of this length."
+purpose = "One minute is usual."
+keywords = ["window of the ratio (s)"]
+
+[[entry]]
+id = "bci.motor_imagery.class_a"
+name = "Label of kind A"
+what = "The word that the markers of the first kind of trials contain."
+purpose = "Such as left, or T1 in the PhysioNet recordings."
+keywords = ["label of kind a"]
+
+[[entry]]
+id = "bci.motor_imagery.class_b"
+name = "Label of kind B"
+what = "The word that the markers of the second kind of trials contain."
+purpose = "Such as right, or T2 in the PhysioNet recordings."
+keywords = ["label of kind b"]
+
+[[entry]]
+id = "bci.motor_imagery.from_s"
+name = "Trial starts after the marker (s)"
+what = "Seconds between the marker and the first sample that is used."
+purpose = "Leaves out the time in which the person reads the cue."
+keywords = ["trial starts after the marker (s)"]
+
+[[entry]]
+id = "bci.motor_imagery.to_s"
+name = "Trial ends after the marker (s)"
+what = "Seconds between the marker and the last sample that is used."
+keywords = ["trial ends after the marker (s)"]
+
+[[entry]]
+id = "bci.motor_imagery.pairs"
+name = "Pairs of filters"
+what = "How many filters are kept for each kind of trial."
+purpose = "Two or three are usual. More filters learn the noise of few trials."
+keywords = ["pairs of filters"]
+
+[[entry]]
+id = "bci.motor_imagery.folds"
+name = "Rounds of the test"
+what = "The trials are split into so many parts; each part is tested once by filters made from the others."
+purpose = "Five or ten are usual."
+keywords = ["rounds of the test"]
+
+[[entry]]
+id = "bci.flicker.frequencies"
+name = "Frequencies of the lights (Hz)"
+what = "The candidates, separated by commas."
+purpose = "The frequency with the largest correlation wins."
+keywords = ["frequencies of the lights (hz)"]
+
+[[entry]]
+id = "bci.flicker.from_s"
+name = "Start after the marker (s)"
+what = "The brain needs a moment until it follows the light."
+keywords = ["start after the marker (s)"]
+
+[[entry]]
+id = "bci.flicker.event_label"
+name = "Marker of the trials"
+what = "Only events whose label contains this word are used. A number in the label is taken as the true frequency."
+purpose = "Labels such as '12 Hz' allow the program to count the right answers."
+keywords = ["marker of the trials"]
+
+[[entry]]
+id = "spikes.detect.low_hz"
+name = "Lower frequency (Hz)"
+what = "Everything slower is taken out first: the field of the brain is much slower than a spike."
+purpose = "300 Hz is usual."
+keywords = ["lower frequency (hz)"]
+
+[[entry]]
+id = "spikes.detect.high_hz"
+name = "Upper frequency (Hz)"
+what = "Everything faster is taken out as noise."
+purpose = "3000 Hz is usual; up to 6000 Hz keeps thinner spikes."
+keywords = ["upper frequency (hz)"]
+
+[[entry]]
+id = "spikes.detect.threshold_sd"
+name = "Limit (times the noise)"
+what = "How many times the noise level a spike must be."
+purpose = "Between 4 and 5 is usual."
+watch_out = "Lower limits find more spikes and more noise."
+keywords = ["limit (times the noise)"]
+
+[[entry]]
+id = "spikes.detect.side"
+name = "Direction of the spikes"
+what = "Whether the pulses go down, up, or either way."
+purpose = "Outside a cell the main part of the spike goes down."
+keywords = ["direction of the spikes"]
+
+[[entry]]
+id = "spikes.detect.dead_time_ms"
+name = "Dead time (ms)"
+what = "After a spike nothing is counted for so long."
+purpose = "Keeps the end of a spike from being counted again."
+keywords = ["dead time (ms)"]
+
+[[entry]]
+id = "spikes.sort.units"
+name = "Number of units"
+what = "How many cells to look for; 0 lets the program choose."
+purpose = "Set it by hand when you see more or fewer clouds in the figure."
+keywords = ["number of units"]
+
+[[entry]]
+id = "spikes.sort.features"
+name = "Numbers for each shape"
+what = "How many principal components describe one spike."
+purpose = "Three are enough for most recordings."
+keywords = ["numbers for each shape"]
+
+[[entry]]
+id = "spikes.sort.before_ms"
+name = "Before the peak (ms)"
+what = "So much of the shape in front of the peak is compared."
+keywords = ["before the peak (ms)"]
+
+[[entry]]
+id = "spikes.sort.after_ms"
+name = "After the peak (ms)"
+what = "So much of the shape behind the peak is compared."
+keywords = ["after the peak (ms)"]
+
+[[entry]]
+id = "spikes.train.unit"
+name = "Unit"
+what = "The label of a sorted unit, such as unit 1. Empty means all spikes together."
+purpose = "Connect 'Spike sorting' somewhere before this step first."
+keywords = ["unit"]
+
+[[entry]]
+id = "spikes.train.refractory_ms"
+name = "Recovery time (ms)"
+what = "A nerve cell cannot fire again for so long."
+purpose = "Shorter intervals show that two cells are mixed."
+keywords = ["recovery time (ms)"]
+
+[[entry]]
+id = "spikes.train.burst_ms"
+name = "Longest gap in a burst (ms)"
+what = "Three or more spikes with shorter gaps are a burst."
+keywords = ["longest gap in a burst (ms)"]
+
+[[entry]]
+id = "spikes.train.window_s"
+name = "Counting window (s)"
+what = "The spikes are counted in windows of this length for the Fano factor."
+keywords = ["counting window (s)"]
+
+[[entry]]
+id = "spikes.psth.unit"
+name = "Unit"
+what = "The label of a sorted unit, such as unit 1. Empty means all spikes together."
+keywords = ["unit"]
+
+[[entry]]
+id = "spikes.psth.bin_ms"
+name = "Width of a bar (ms)"
+what = "The spikes are counted in steps of this length."
+purpose = "Narrow bars show the time better, wide ones the rate."
+keywords = ["width of a bar (ms)"]
+
+[[entry]]
+id = "spikes.psth.event_label"
+name = "Event"
+what = "The label of the stimulus. Empty means every marker of the recording."
+purpose = "Such as light or tone."
+keywords = ["event"]
+
+[[entry]]
+id = "ieeg.ripples.threshold_sd"
+name = "Limit (standard deviations)"
+what = "How far the strength must rise above its mean."
+purpose = "Five is the published value."
+watch_out = "In a recording full of events the standard deviation grows, and the limit with it; lower it then."
+keywords = ["limit (standard deviations)"]
+
+[[entry]]
+id = "ieeg.ripples.min_ms"
+name = "Shortest event (ms)"
+what = "Shorter rises are ignored."
+keywords = ["shortest event (ms)"]
+
+[[entry]]
+id = "ieeg.ripples.join_ms"
+name = "Join events closer than (ms)"
+what = "Two rises with a shorter gap are one event."
+keywords = ["join events closer than (ms)"]
+
+[[entry]]
+id = "ieeg.ripples.min_peaks"
+name = "Fewest waves"
+what = "So many half waves must be clearly above the noise."
+purpose = "One or two high waves are a spike, not an oscillation."
+keywords = ["fewest waves"]
+
+[[entry]]
+id = "eye.blinks.threshold_sd"
+name = "Limit (times the noise)"
+what = "How many times the usual level a blink must be."
+keywords = ["limit (times the noise)"]
+
+[[entry]]
+id = "eye.blinks.min_ms"
+name = "Shortest blink (ms)"
+what = "Narrower hills are noise. Measured at half their height."
+keywords = ["shortest blink (ms)"]
+
+[[entry]]
+id = "eye.blinks.max_ms"
+name = "Longest blink (ms)"
+what = "Wider hills are closed eyes or movements. Measured at half their height."
+keywords = ["longest blink (ms)"]
+
+[[entry]]
+id = "eye.saccades.lambda"
+name = "Limit of the speed"
+what = "How many times the usual spread of the speed counts as a saccade."
+purpose = "Six is the published value; five finds smaller saccades and more noise."
+keywords = ["limit of the speed"]
+
+[[entry]]
+id = "eye.saccades.min_ms"
+name = "Shortest saccade (ms)"
+what = "Shorter jumps are noise."
+keywords = ["shortest saccade (ms)"]
+
+[[entry]]
+id = "eye.saccades.join_ms"
+name = "Join jumps closer than (ms)"
+what = "After a saccade the eye swings back a little; this is not a second saccade."
+keywords = ["join jumps closer than (ms)"]
+
+[[entry]]
+id = "eye.saccades.min_degrees"
+name = "Smallest saccade (degrees)"
+what = "Smaller jumps are left out. 0 keeps the tiny ones that happen while one looks at a point."
+keywords = ["smallest saccade (degrees)"]
+
+[[entry]]
+id = "eye.saccades.uv_per_degree"
+name = "Microvolts for one degree"
+what = "Turns the volts of electrodes into degrees. Not used for an eye tracker."
+purpose = "Measure it: let the person look at two points a known angle apart."
+watch_out = "It differs between people and changes with the light."
+keywords = ["microvolts for one degree"]
+
+[[entry]]
+id = "eye.saccades.other_channel"
+name = "Channel of the other direction"
+what = "The vertical channel when the input is the horizontal one, and the other way round."
+purpose = "Left empty, the program takes the other channel of the same sensor."
+keywords = ["channel of the other direction"]
+
+[[entry]]
+id = "eye.pupil.speed_mad"
+name = "Limit of the speed"
+what = "Changes faster than so many times the usual spread are taken out."
+purpose = "16 is the published value."
+keywords = ["limit of the speed"]
+
+[[entry]]
+id = "eye.pupil.max_gap_ms"
+name = "Longest bridged gap (ms)"
+what = "Shorter gaps are bridged by a straight line, longer ones stay empty."
+keywords = ["longest bridged gap (ms)"]
+
+[[entry]]
+id = "eye.pupil.smooth_hz"
+name = "Smoothing (Hz)"
+what = "The pupil is slow: everything faster is noise. 0 switches this off."
+keywords = ["smoothing (hz)"]
+
+[[entry]]
+id = "eye.pupil.event_label"
+name = "Event"
+what = "The label of the events whose answer is averaged, such as light. Empty means that only the cleaning is done."
+keywords = ["event"]
+
+[[entry]]
+id = "emg.cycles.every"
+name = "Every so many markers"
+what = "Take every second marker, for example, when both feet are marked with the same label."
+keywords = ["every so many markers"]
+
+[[entry]]
+id = "emg.cycles.event_label"
+name = "Start of a cycle"
+what = "The label of the marker at which every cycle starts, such as right heel strike."
+purpose = "Or connect detected steps as the second input."
+keywords = ["start of a cycle"]
+
+[[entry]]
+id = "emg.conduction.distance_mm"
+name = "Distance of the electrodes (mm)"
+what = "From the middle of one electrode to the middle of the other, along the fibres."
+keywords = ["distance of the electrodes (mm)"]
+
+[[entry]]
+id = "emg.conduction.longest_ms"
+name = "Longest delay (ms)"
+what = "The program looks for the delay between minus and plus this time."
+keywords = ["longest delay (ms)"]
+
+[[entry]]
+id = "emg.turns.min_change_uv"
+name = "Smallest change (µV)"
+what = "The signal must move by so much between two turns."
+purpose = "100 µV is the published value."
+keywords = ["smallest change (µv)"]
+
+[[entry]]
+id = "emg.evoked.event_label"
+name = "Stimulus"
+what = "The label of the stimuli."
+keywords = ["stimulus"]
+
+[[entry]]
+id = "emg.evoked.m_from_ms"
+name = "First wave: from (ms)"
+what = "Where the window of the direct wave starts. The artifact of the stimulus must lie before it."
+keywords = ["first wave: from (ms)"]
+
+[[entry]]
+id = "emg.evoked.m_to_ms"
+name = "First wave: to (ms)"
+what = "Where the window of the direct wave ends."
+keywords = ["first wave: to (ms)"]
+
+[[entry]]
+id = "emg.evoked.h_from_ms"
+name = "Second wave: from (ms)"
+what = "Where the window of the reflex starts."
+keywords = ["second wave: from (ms)"]
+
+[[entry]]
+id = "emg.evoked.h_to_ms"
+name = "Second wave: to (ms)"
+what = "Where the window of the reflex ends."
+keywords = ["second wave: to (ms)"]
+
+[[entry]]
+id = "motion.strength.measure"
+name = "Measure"
+what = "magnitude is the length of the acceleration, enmo what is left above one g, dynamic the length without gravity."
+purpose = "Use enmo for activity levels and magnitude for steps."
+keywords = ["measure"]
+
+[[entry]]
+id = "motion.steps.low_hz"
+name = "Lower frequency (Hz)"
+what = "Slower movements, such as turning, are taken out."
+keywords = ["lower frequency (hz)"]
+
+[[entry]]
+id = "motion.steps.high_hz"
+name = "Upper frequency (Hz)"
+what = "Faster movements, such as the shock of the heel, are taken out."
+keywords = ["upper frequency (hz)"]
+
+[[entry]]
+id = "motion.steps.min_step_s"
+name = "Shortest step (s)"
+what = "Two steps cannot be closer together than this."
+purpose = "0.3 s for walking, 0.2 s for running."
+keywords = ["shortest step (s)"]
+
+[[entry]]
+id = "motion.steps.min_height_g"
+name = "Smallest step (g)"
+what = "Smaller hills do not count."
+purpose = "Lower it for slow walkers and for a sensor on the trunk."
+keywords = ["smallest step (g)"]
+
+[[entry]]
+id = "motion.gait.event_label"
+name = "Stretch of walking"
+what = "The label of an event with a duration, such as walking. Empty means the longest stretch of movement."
+keywords = ["stretch of walking"]
+
+[[entry]]
+id = "motion.gait.trim_s"
+name = "Leave out at both ends (s)"
+what = "The first and last steps speed up and slow down; they are left out."
+keywords = ["leave out at both ends (s)"]
+
+[[entry]]
+id = "motion.activity.epoch_s"
+name = "Epoch (s)"
+what = "The movement is averaged over so many seconds."
+purpose = "The usual limits were made with 1 to 5 s; long epochs hide short efforts."
+keywords = ["epoch (s)"]
+
+[[entry]]
+id = "motion.activity.light_mg"
+name = "Limit of rest (mg)"
+what = "Below this the person sits or lies."
+watch_out = "It depends on the place of the sensor."
+keywords = ["limit of rest (mg)"]
+
+[[entry]]
+id = "motion.activity.moderate_mg"
+name = "Limit of moderate movement (mg)"
+what = "From here on the movement counts as moderate, such as fast walking."
+purpose = "100 mg at the wrist, about 70 mg at the hip."
+keywords = ["limit of moderate movement (mg)"]
+
+[[entry]]
+id = "motion.activity.vigorous_mg"
+name = "Limit of vigorous movement (mg)"
+what = "From here on the movement counts as vigorous, such as running."
+purpose = "430 mg at the wrist, about 260 mg at the hip."
+keywords = ["limit of vigorous movement (mg)"]
+
+[[entry]]
+id = "motion.tremor.low_hz"
+name = "Lowest tremor (Hz)"
+what = "Slower movements are not taken for tremor."
+keywords = ["lowest tremor (hz)"]
+
+[[entry]]
+id = "motion.tremor.high_hz"
+name = "Highest tremor (Hz)"
+what = "Faster movements are not taken for tremor."
+keywords = ["highest tremor (hz)"]
+
+[[entry]]
+id = "motion.tremor.window_s"
+name = "Window (s)"
+what = "Longer windows find the frequency more exactly, shorter ones follow its changes."
+keywords = ["window (s)"]
+
+[[entry]]
+id = "motion.tremor.event_label"
+name = "Stretch"
+what = "The label of an event with a duration, such as hand at rest. Empty means all of the recording."
+keywords = ["stretch"]
+
+[[entry]]
+id = "motion.posture.cutoff_hz"
+name = "Cutoff (Hz)"
+what = "Everything faster is movement, not posture."
+keywords = ["cutoff (hz)"]
+
+[[entry]]
+id = "motion.posture.reference_s"
+name = "First seconds (s)"
+what = "The mean posture of these seconds counts as upright. Let the person stand still then."
+keywords = ["first seconds (s)"]
+
+[[entry]]
+id = "motion.posture.limit_deg"
+name = "Limit of leaning (degrees)"
+what = "The share of the time beyond this angle is reported."
+keywords = ["limit of leaning (degrees)"]
+
+[[entry]]
+id = "motion.balance.input_is"
+name = "Direction of the input"
+what = "side: the input moves from side to side; front: from front to back; auto: the names of the channels decide."
+purpose = "Makers of force plates do not agree whether x points forwards or sideways."
+watch_out = "When the names say nothing, auto takes the input as side to side and tells you so."
+keywords = ["direction", "front", "side", "anterior", "lateral", "axis"]
+
+[[entry]]
+id = "motion.balance.other_channel"
+name = "Channel of the other direction"
+what = "The front-to-back channel when the input is the side-to-side one, or the other way round."
+purpose = "Left empty, the program takes the other channel of the same plate."
+keywords = ["channel of the other direction"]
+
+[[entry]]
+id = "motion.balance.cutoff_hz"
+name = "Cutoff (Hz)"
+what = "Everything faster is noise of the plate, which would make the path longer."
+purpose = "10 Hz is usual."
+keywords = ["cutoff (hz)"]
+
+[[entry]]
+id = "motion.balance.event_label"
+name = "Stretch"
+what = "The label of an event with a duration, such as eyes closed. Empty means all of the recording."
+keywords = ["stretch"]
+
+[[entry]]
+id = "motion.jump.still_s"
+name = "Standing still at the start (s)"
+what = "The body weight is measured in these seconds."
+watch_out = "Any movement then gives a wrong weight and a wrong height."
+keywords = ["standing still at the start (s)"]
+
+[[entry]]
+id = "bp.baroreflex.min_beats"
+name = "Fewest beats in a run"
+what = "So many beats in a row must rise or fall together."
+keywords = ["fewest beats in a run"]
+
+[[entry]]
+id = "bp.baroreflex.min_mmhg"
+name = "Smallest change of the pressure (mmHg)"
+what = "From each beat to the next."
+keywords = ["smallest change of the pressure (mmhg)"]
+
+[[entry]]
+id = "bp.baroreflex.min_ms"
+name = "Smallest change of the interval (ms)"
+what = "From each beat to the next."
+keywords = ["smallest change of the interval (ms)"]
+
+[[entry]]
+id = "bp.baroreflex.min_r"
+name = "Smallest correlation"
+what = "Runs in which pressure and interval do not lie on a line are left out."
+keywords = ["smallest correlation"]
+
+[[entry]]
+id = "bp.baroreflex.lag_beats"
+name = "Delay (beats)"
+what = "The heart answers in the same beat (0) or one or more beats later."
+keywords = ["delay (beats)"]
+
+[[entry]]
+id = "bp.baroreflex.min_coherence"
+name = "Smallest coherence"
+what = "The spectral value uses only frequencies at which both signals belong together."
+keywords = ["smallest coherence"]
+
+[[entry]]
+id = "bp.baroreflex.other_channel"
+name = "ECG channel"
+what = "Its R peaks give the intervals. Left empty, the ECG of the recording is taken, or the pressure waves themselves."
+keywords = ["ecg channel"]
+
+[[entry]]
+id = "icg.beats.b_point"
+name = "How B is found"
+what = "bend is the strongest upward bend before the peak, zero the last crossing of zero, lozano a formula from the time of the peak."
+purpose = "Take bend first; try zero when the wave is noisy."
+keywords = ["how b is found"]
+
+[[entry]]
+id = "icg.beats.q_to_r_ms"
+name = "From the start of the QRS to R (ms)"
+what = "The pre-ejection period starts with the QRS, not with its peak. This time is added."
+purpose = "Measure it in the ECG when you compare people."
+keywords = ["from the start of the qrs to r (ms)"]
+
+[[entry]]
+id = "icg.beats.z0_ohm"
+name = "Base impedance (ohm)"
+what = "The mean impedance of the chest. 0 takes it from the channel Z0 of the recording."
+keywords = ["base impedance (ohm)"]
+
+[[entry]]
+id = "icg.beats.distance_cm"
+name = "Distance of the electrodes (cm)"
+what = "Between the two measuring electrodes, neck to chest."
+purpose = "Some studies take 17% of the height instead."
+keywords = ["distance of the electrodes (cm)"]
+
+[[entry]]
+id = "icg.beats.blood_ohm_cm"
+name = "Resistivity of the blood (ohm cm)"
+what = "135 is usual; some studies use 150."
+keywords = ["resistivity of the blood (ohm cm)"]
+
+[[entry]]
+id = "icg.beats.other_channel"
+name = "ECG channel"
+what = "Its R peaks mark the beats. Left empty, the ECG of the recording is taken."
+keywords = ["ecg channel"]
+
+[[entry]]
+id = "bp.cuff.systolic_share"
+name = "Share for the systolic pressure"
+what = "At the systolic pressure the pulses have this share of the largest one."
+keywords = ["share for the systolic pressure"]
+
+[[entry]]
+id = "bp.cuff.diastolic_share"
+name = "Share for the diastolic pressure"
+what = "At the diastolic pressure the pulses have this share of the largest one."
+keywords = ["share for the diastolic pressure"]
+
+[[entry]]
+id = "resp.volumes.positive_is"
+name = "Positive values mean"
+what = "Whether the flow is positive while breathing in or while breathing out."
+keywords = ["positive values mean"]
+
+[[entry]]
+id = "resp.volumes.level"
+name = "Smallest flow of a breath"
+what = "A share of the usual peak flow; smaller movements around zero are no breath."
+keywords = ["smallest flow of a breath"]
+
+[[entry]]
+id = "resp.spirometry.positive_is"
+name = "Positive values mean"
+what = "Lung laboratories draw the breath out upwards; other devices do the opposite."
+keywords = ["positive values mean"]
+
+[[entry]]
+id = "resp.desaturation.drop_pct"
+name = "Smallest fall (percent points)"
+what = "3 or 4 are usual; name it in the report."
+keywords = ["smallest fall (percent points)"]
+
+[[entry]]
+id = "resp.desaturation.longest_s"
+name = "Longest fall (s)"
+what = "Slower changes are drifts, not events."
+keywords = ["longest fall (s)"]
+
+[[entry]]
+id = "sleep.night.epoch_s"
+name = "Epoch (s)"
+what = "The length of one scored piece. The rules of sleep scoring use 30 s."
+keywords = ["epoch (s)"]
+
+[[entry]]
+id = "sleep.wrist.method"
+name = "Formula"
+what = "Cole-Kripke for the usual counts of adults, Sadeh for the counts of its own device and for young people."
+keywords = ["formula"]
+
+[[entry]]
+id = "sleep.wrist.scale"
+name = "Scale of the counts"
+what = "The counts are multiplied by this number first."
+purpose = "Counts of another device can be brought to the size for which the formulas were made."
+keywords = ["scale of the counts"]
+
+[[entry]]
+id = "sleep.wrist.pause_min"
+name = "Longest waking inside a night (min)"
+what = "A longer waking ends the main sleep."
+keywords = ["longest waking inside a night (min)"]
+
+[[entry]]
+id = "sleep.wrist.start_hour"
+name = "Hour of the start"
+what = "The time of the day at which the recording starts, such as 21.5 for half past nine in the evening."
+purpose = "With -1 the program takes it from the recording when that knows it, and counts from the start otherwise."
+keywords = ["hour of the start"]
+
+[[entry]]
+id = "rhythm.cosinor.start_hour"
+name = "Hour of the start"
+what = "The time of the day at which the recording starts, such as 21.5 for half past nine in the evening."
+purpose = "With -1 the program takes it from the recording when that knows it, and counts from the start otherwise."
+keywords = ["hour of the start"]
+
+[[entry]]
+id = "rhythm.rest_activity.start_hour"
+name = "Hour of the start"
+what = "The time of the day at which the recording starts, such as 21.5 for half past nine in the evening."
+purpose = "With -1 the program takes it from the recording when that knows it, and counts from the start otherwise."
+keywords = ["hour of the start"]
+
+[[entry]]
+id = "glucose.metrics.start_hour"
+name = "Hour of the start"
+what = "The time of the day at which the recording starts, such as 21.5 for half past nine in the evening."
+purpose = "With -1 the program takes it from the recording when that knows it, and counts from the start otherwise."
+keywords = ["hour of the start"]
+
+[[entry]]
+id = "rhythm.cosinor.period_h"
+name = "Period (h)"
+what = "The length of one wave: 24 for a day."
+purpose = "Use 28 days or a year for slower rhythms, or 1.5 h for sleep cycles."
+keywords = ["period (h)"]
+
+[[entry]]
+id = "stomach.rhythm.window_min"
+name = "Window (min)"
+what = "The rhythm is found in windows of this length."
+purpose = "Four minutes hold twelve slow waves."
+keywords = ["window (min)"]
+
+[[entry]]
+id = "resp.capnogram.min_breath_s"
+name = "Shortest breath (s)"
+what = "Shorter rises of the CO2 are the heart or noise, not a breath."
+keywords = ["shortest breath (s)"]
+
+[[entry]]
+id = "bci.flicker.window_s"
+name = "Length of a trial (s)"
+what = "So many seconds after the start are analysed."
+purpose = "Longer trials are recognised more surely, shorter ones make a faster interface."
+keywords = ["length of a trial (s)"]
+
+[[entry]]
+id = "bci.flicker.harmonics"
+name = "Harmonics"
+what = "How many multiples of the frequency of the light are looked for as well."
+purpose = "The brain also answers at twice and three times the frequency."
+keywords = ["harmonics"]
+
+[[entry]]
+id = "bp.baroreflex.second_input"
+name = "Heartbeats"
+what = "The step that finds the R peaks, or an ECG. Its intervals are compared with the pressure."
+keywords = ["heartbeats"]
+
+[[entry]]
+id = "icg.beats.second_input"
+name = "Heartbeats"
+what = "The step that finds the R peaks, or an ECG."
+keywords = ["heartbeats"]
+
+[[entry]]
+id = "emg.cycles.second_input"
+name = "Starts from a step"
+what = "A step that finds moments, such as 'Steps and cadence', instead of markers."
+keywords = ["starts from a step"]
+
+[[entry]]
+id = "emg.conduction.second_input"
+name = "Second electrode from a step"
+what = "The step with the signal of the second electrode, for example a filter."
+keywords = ["second electrode from a step"]
+
+[[entry]]
+id = "emg.conduction.other_channel"
+name = "Second electrode"
+what = "The channel of the second electrode along the fibres."
+keywords = ["second electrode"]
+
+[[entry]]
+id = "eeg.topography.low_hz"
+name = "Lower frequency (Hz)"
+what = "The lower edge of the rhythm that is drawn. Alpha is 8 to 13 Hz."
+keywords = ["lower frequency (hz)"]
+
+[[entry]]
+id = "eeg.topography.high_hz"
+name = "Upper frequency (Hz)"
+what = "The upper edge of the rhythm that is drawn. Alpha is 8 to 13 Hz."
+keywords = ["upper frequency (hz)"]

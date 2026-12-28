@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two devices, one clock | Fiduwave</title>
+<meta name="description" content="A chest strap and a watch recorded the same heart. Line them up through the heartbeats, see how exact that is, and compare them.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#synchronise">Synchronise</a></nav><h1>Two devices, one clock</h1><p class="lead">A chest strap and a watch recorded the same heart. Line them up through the heartbeats, see how exact that is, and compare them.</p><p class="meta">Researcher · 0:30</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/sync-devices.webp" aria-label="Two devices, one clock"><source src="../media/sync-devices.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.30"><time>0:02</time>Two recordings</button></li><li><button type="button" data-at="5.95"><time>0:06</time>The result</button></li><li><button type="button" data-at="17.08"><time>0:17</time>Use it</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/sync-devices.mp4" download>Film (MP4, 3.6 MB)</a> <a class="button small" href="../media/sync-devices.gif" download>Animated picture (GIF, 3.4 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>load a second recording</li><li>read offset, drift and timing error</li><li>see if the error is small enough</li><li>analyse both together</li></ul></section><section><h2>Try it yourself</h2><p>Open <code>sample-data/synthetic/device-a-ecg.csv</code>, which comes with the program, or let the program show the tutorial: <em>Tutorials</em>, then <em>Two devices, one clock</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>Two recordings</h3><p data-from="2.30">Device A, a chest strap, recorded an ECG. Device B, a watch, started later, and its clock runs a little fast.</p><h3>The result</h3><p data-from="5.95">From the heartbeats follow the start of device B, the drift of its clock, and the timing error that is left.</p><p data-from="9.58">Is that exact enough? That depends on the question. The list answers it for four kinds of analysis.</p><p data-from="12.97">How does it work? The time from beat to beat is like a fingerprint. Both devices show the same pattern, one line on the other.</p><h3>Use it</h3><p data-from="17.08">One click moves the pulse wave onto the clock of the ECG, as a new channel.</p><p data-from="20.53">Now one pipeline can use both. Here it computes the heart rate of the chest strap and of the watch.</p><p data-from="24.52">Do the two devices agree? The Bland-Altman plot shows the difference of every pair, and the limits within which 95 percent of them lie.</p><p class="note">The heart and the wrist do not beat at the same moment. The mean travel time of the pulse cannot be told apart from the offset of the clocks, but its changes can be measured.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/source-channel.html">Pick a channel</a><a class="chip" href="../blocks/ecg-heart-rate.html">Heart rate signal</a><a class="chip" href="../blocks/stats-bland-altman.html">Bland–Altman &amp; concordance</a></p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/trust-noise.html"><small>Before</small>Test your pipeline with noise</a><a class="next" href="../tutorials/share-report.html"><small>Next</small>A report with one click</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

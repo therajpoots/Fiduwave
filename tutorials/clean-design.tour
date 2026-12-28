@@ -1,0 +1,46 @@
+title: Design a filter from its specification
+group: Clean the signal
+order: 470
+level: Expert
+summary: State what must pass and what must go. Get the order, compare the families, and look at the impulse response.
+learn: estimate the order | compare filter families | read impulse and step responses
+blocks: filter.order_estimate, zdomain.filter_design, zdomain.impulse_step, filter.design_more, filter.analyze, filter.allpass
+setup: synth eeg
+setup: tab clean
+setup: clear
+setup: add filter.order_estimate as order after input passband_hz=35 stopband_hz=50 stopband_attenuation_db=40
+setup: add zdomain.filter_design as design after input method=elliptic high_hz=35 order=5
+setup: add zdomain.impulse_step as impulse after design
+setup: run
+setup: fit
+---
+## How sharp?
+say The task: keep everything up to 35 Hz, and weaken 50 Hz by 40 decibels.
+click node:order
+wait 0.4
+zoom pane:values
+say The table tells the order that each family needs. Elliptic filters are the sharpest.
+wait 1
+## Compare
+say Here is that elliptic filter. The price of its sharpness is a ripple in the band that passes.
+zoom out
+click node:design
+wait 0.4
+zoom pane:freqresp
+wait 1
+say Change the family and run again to compare. Butterworth is smooth, but needs a higher order.
+zoom out
+click param:method
+wait 0.4
+click "butterworth"
+click "Run"
+wait run
+zoom pane:freqresp
+wait 1
+## In time
+say The impulse response shows how long the filter rings after a sudden change: here about a tenth of a second.
+zoom out
+click node:impulse
+wait 0.5
+double tab:figures
+wait 1.8

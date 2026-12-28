@@ -1,0 +1,42 @@
+title: A night with too little oxygen
+group: Breath and voice
+order: 562
+level: Beginner
+summary: Eight hours of a real patient with sleep apnoea. Count how often the oxygen falls, and how long it stays low.
+learn: open a whole night | count falls of the oxygen | read the time below 90 percent
+blocks: resp.desaturation, resp.apnoea
+setup: open sample-data/real/oxygen-night.csv
+setup: tab analyse
+setup: run
+setup: fit
+---
+## Up and down
+say The oxygen in the blood of one night. It should be a flat line close to 97 percent.
+click "All"
+zoom pane:timeline
+wait 1.8
+say In detail: again and again the breath stops, the oxygen falls, and the sleeper wakes up a little.
+zoom out
+click node:oxygen
+click tab:timeline
+do view 6000 6600
+wait 0.4
+zoom pane:timeline
+wait 2.0
+## In numbers
+say 596 falls, 73 in every hour. Almost half of the night is below 90 percent.
+zoom out
+click node:oxygen
+click tab:values
+wait 0.4
+zoom pane:values
+wait 2.0
+say The curve on the right shows how much of the night lies below each level.
+zoom out
+click node:oxygen
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 2.0
+note Record a01 of the Apnea-ECG Database on PhysioNet, a patient with severe sleep apnoea. The program counts for research; the diagnosis belongs to a sleep laboratory.
+zoom out

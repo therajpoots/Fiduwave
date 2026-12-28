@@ -1,0 +1,13 @@
+# Power spectrum of any signal.
+[pipeline]
+name = "Power spectrum"
+version = 1
+description = "Mean removal and Welch spectrum."
+target = "spec.peak_hz"
+
+[[step]]
+id = "spec"
+block = "spectrum.welch"
+input = "input"
+[step.params]
+window_s = 4.0

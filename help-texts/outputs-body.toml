@@ -1,0 +1,1587 @@
+# Results of the blocks in blocks-body.toml.
+
+[[entry]]
+id = "eeg.topography.out.strongest_value"
+name = "Strongest value"
+what = "The largest value of all electrodes."
+keywords = ["strongest value"]
+
+[[entry]]
+id = "eeg.topography.out.weakest_value"
+name = "Weakest value"
+what = "The smallest value of all electrodes."
+keywords = ["weakest value"]
+
+[[entry]]
+id = "eeg.topography.out.n_electrodes"
+name = "Electrodes"
+what = "Channels whose place on the head is known."
+keywords = ["electrodes"]
+
+[[entry]]
+id = "eeg.rhythms.out.largest_rise_db"
+name = "Largest rise"
+what = "The strongest growth of a rhythm after the event, against the time before it. 3 dB is twice the power."
+keywords = ["largest rise"]
+
+[[entry]]
+id = "eeg.rhythms.out.rise_at_hz"
+name = "Largest rise: frequency"
+what = "The frequency of the strongest growth."
+keywords = ["largest rise: frequency"]
+
+[[entry]]
+id = "eeg.rhythms.out.rise_at_ms"
+name = "Largest rise: time"
+what = "Milliseconds from the event to the strongest growth."
+keywords = ["largest rise: time"]
+
+[[entry]]
+id = "eeg.rhythms.out.largest_fall_db"
+name = "Largest fall"
+what = "The strongest loss of a rhythm after the event. -3 dB is half the power."
+keywords = ["largest fall"]
+
+[[entry]]
+id = "eeg.rhythms.out.fall_at_hz"
+name = "Largest fall: frequency"
+what = "The frequency of the strongest loss."
+keywords = ["largest fall: frequency"]
+
+[[entry]]
+id = "eeg.rhythms.out.fall_at_ms"
+name = "Largest fall: time"
+what = "Milliseconds from the event to the strongest loss."
+keywords = ["largest fall: time"]
+
+[[entry]]
+id = "eeg.rhythms.out.largest_itc"
+name = "Largest phase agreement"
+what = "How well the waves of all trials line up at their best moment, from 0 to 1."
+keywords = ["largest phase agreement"]
+
+[[entry]]
+id = "eeg.rhythms.out.itc_by_chance"
+name = "Phase agreement by chance"
+what = "Chance reaches this value in one of a hundred cases with so many trials."
+keywords = ["phase agreement by chance"]
+
+[[entry]]
+id = "eeg.rhythms.out.n_trials"
+name = "Trials"
+what = "Events with enough signal around them."
+keywords = ["trials"]
+
+[[entry]]
+id = "eeg.components.out.peak"
+name = "Peak"
+what = "Height of the wave inside its window."
+keywords = ["peak"]
+
+[[entry]]
+id = "eeg.components.out.peak_ms"
+name = "Time of the peak"
+what = "Milliseconds from the event to the peak."
+keywords = ["time of the peak"]
+
+[[entry]]
+id = "eeg.components.out.mean"
+name = "Mean in the window"
+what = "Average over the window; noise moves it less than the peak."
+keywords = ["mean in the window"]
+
+[[entry]]
+id = "eeg.components.out.half_area_ms"
+name = "Half-area time"
+what = "The moment at which half of the area of the wave is reached; steadier than the time of the peak."
+keywords = ["half-area time"]
+
+[[entry]]
+id = "eeg.suppression.out.suppression_ratio_pct"
+name = "Suppression ratio"
+what = "Share of the time in which the EEG was flat."
+keywords = ["suppression ratio"]
+
+[[entry]]
+id = "eeg.suppression.out.highest_ratio_pct"
+name = "Highest ratio"
+what = "The largest share of flat EEG in one window."
+keywords = ["highest ratio"]
+
+[[entry]]
+id = "eeg.suppression.out.bursts_per_min"
+name = "Bursts per minute"
+what = "How often a flat stretch was followed by activity."
+keywords = ["bursts per minute"]
+
+[[entry]]
+id = "eeg.suppression.out.longest_flat_s"
+name = "Longest flat stretch"
+what = "Seconds without activity."
+keywords = ["longest flat stretch"]
+
+[[entry]]
+id = "eeg.suppression.out.n_flat"
+name = "Flat stretches"
+what = "Number of flat stretches."
+keywords = ["flat stretches"]
+
+[[entry]]
+id = "bci.motor_imagery.out.accuracy_pct"
+name = "Right answers"
+what = "Share of the trials that were recognised by filters that had not seen them."
+purpose = "Compare it with the value for guessing."
+keywords = ["right answers"]
+
+[[entry]]
+id = "bci.motor_imagery.out.chance_pct"
+name = "Right answers by guessing"
+what = "Guessing reaches this value in one of twenty cases with so many trials."
+keywords = ["right answers by guessing"]
+
+[[entry]]
+id = "bci.motor_imagery.out.n_trials_a"
+name = "Trials of kind A"
+what = "Number of trials with the first label."
+keywords = ["trials of kind a"]
+
+[[entry]]
+id = "bci.motor_imagery.out.n_trials_b"
+name = "Trials of kind B"
+what = "Number of trials with the second label."
+keywords = ["trials of kind b"]
+
+[[entry]]
+id = "bci.flicker.out.accuracy_pct"
+name = "Right answers"
+what = "Share of the trials whose light was recognised, when the markers name the frequency."
+keywords = ["right answers"]
+
+[[entry]]
+id = "bci.flicker.out.mean_correlation"
+name = "Mean correlation"
+what = "How well the brain followed the recognised light, from 0 to 1."
+keywords = ["mean correlation"]
+
+[[entry]]
+id = "bci.flicker.out.n_trials"
+name = "Trials"
+what = "Number of trials."
+keywords = ["trials"]
+
+[[entry]]
+id = "bci.flicker.out.n_electrodes"
+name = "Electrodes"
+what = "Channels that were used."
+keywords = ["electrodes"]
+
+[[entry]]
+id = "spikes.detect.out.n_spikes"
+name = "Spikes"
+what = "Number of spikes."
+keywords = ["spikes"]
+
+[[entry]]
+id = "spikes.detect.out.rate_hz"
+name = "Rate"
+what = "Spikes in a second."
+keywords = ["rate"]
+
+[[entry]]
+id = "spikes.detect.out.noise_level"
+name = "Noise level"
+what = "The usual size of the noise after the band-pass, from the median."
+keywords = ["noise level"]
+
+[[entry]]
+id = "spikes.sort.out.n_units"
+name = "Units"
+what = "Number of groups of spikes with the same shape. Each may be one cell."
+keywords = ["units"]
+
+[[entry]]
+id = "spikes.sort.out.separation"
+name = "Separation"
+what = "Mean silhouette: 1 for clearly separate groups, near 0 when they overlap."
+keywords = ["separation"]
+
+[[entry]]
+id = "spikes.sort.out.unit_spikes"
+name = "Spikes of a unit"
+what = "Number of spikes in this group."
+keywords = ["spikes of a unit"]
+
+[[entry]]
+id = "spikes.sort.out.unit_rate_hz"
+name = "Rate of a unit"
+what = "Spikes of this group in a second."
+keywords = ["rate of a unit"]
+
+[[entry]]
+id = "spikes.sort.out.unit_too_soon_pct"
+name = "Too soon"
+what = "Share of the intervals of this unit that are shorter than 2 ms. More than 1% means that two cells are mixed."
+keywords = ["too soon"]
+
+[[entry]]
+id = "spikes.train.out.rate_hz"
+name = "Rate"
+what = "Spikes in a second."
+keywords = ["rate"]
+
+[[entry]]
+id = "spikes.train.out.n_spikes"
+name = "Spikes"
+what = "Number of spikes."
+keywords = ["spikes"]
+
+[[entry]]
+id = "spikes.train.out.isi_mean_ms"
+name = "Mean interval"
+what = "Average time between two spikes."
+keywords = ["mean interval"]
+
+[[entry]]
+id = "spikes.train.out.isi_median_ms"
+name = "Median interval"
+what = "Half of the intervals are shorter."
+keywords = ["median interval"]
+
+[[entry]]
+id = "spikes.train.out.isi_cv"
+name = "Variation of the intervals (CV)"
+what = "Standard deviation over mean: 0 for a clock, 1 for random spikes, more for bursts."
+keywords = ["variation of the intervals"]
+
+[[entry]]
+id = "spikes.train.out.isi_cv2"
+name = "Local variation (CV2)"
+what = "Compares neighbouring intervals only, so a slow drift of the rate does not matter. 1 for random spikes."
+keywords = ["local variation"]
+
+[[entry]]
+id = "spikes.train.out.local_variation"
+name = "Local variation (LV)"
+what = "Another measure that ignores slow drifts: 0 for a clock, 1 for random spikes."
+keywords = ["local variation"]
+
+[[entry]]
+id = "spikes.train.out.fano_factor"
+name = "Fano factor"
+what = "Variance over mean of the counts in windows: 1 for random spikes."
+keywords = ["fano factor"]
+
+[[entry]]
+id = "spikes.train.out.refractory_violations_pct"
+name = "Too soon"
+what = "Share of intervals shorter than the recovery time of a cell. It should be below 1%."
+keywords = ["too soon"]
+
+[[entry]]
+id = "spikes.train.out.n_bursts"
+name = "Bursts"
+what = "Runs of at least three spikes with short gaps."
+keywords = ["bursts"]
+
+[[entry]]
+id = "spikes.train.out.spikes_in_bursts_pct"
+name = "Spikes in bursts"
+what = "Share of all spikes that belong to a burst."
+keywords = ["spikes in bursts"]
+
+[[entry]]
+id = "spikes.psth.out.peak_rate_hz"
+name = "Peak rate"
+what = "Highest firing rate after the event."
+keywords = ["peak rate"]
+
+[[entry]]
+id = "spikes.psth.out.latency_ms"
+name = "Latency"
+what = "Time from the event to the first clear rise of the rate. Empty when there is none."
+keywords = ["latency"]
+
+[[entry]]
+id = "spikes.psth.out.peak_time_ms"
+name = "Time of the peak"
+what = "Milliseconds from the event to the highest rate."
+keywords = ["time of the peak"]
+
+[[entry]]
+id = "spikes.psth.out.rate_before_hz"
+name = "Rate before"
+what = "Usual firing rate before the event."
+keywords = ["rate before"]
+
+[[entry]]
+id = "spikes.psth.out.n_trials"
+name = "Trials"
+what = "Number of events."
+keywords = ["trials"]
+
+[[entry]]
+id = "ieeg.ripples.out.events_per_min"
+name = "Events per minute"
+what = "How often a fast oscillation happens."
+keywords = ["events per minute"]
+
+[[entry]]
+id = "ieeg.ripples.out.mean_duration_ms"
+name = "Mean duration"
+what = "Average length of an event."
+keywords = ["mean duration"]
+
+[[entry]]
+id = "ieeg.ripples.out.mean_strength"
+name = "Mean strength"
+what = "RMS of the filtered signal inside the events."
+keywords = ["mean strength"]
+
+[[entry]]
+id = "eye.blinks.out.n_blinks"
+name = "Blinks"
+what = "Number of blinks."
+keywords = ["blinks"]
+
+[[entry]]
+id = "eye.blinks.out.blinks_per_min"
+name = "Blinks per minute"
+what = "Ten to twenty are usual at rest; fewer while reading."
+keywords = ["blinks per minute"]
+
+[[entry]]
+id = "eye.blinks.out.mean_duration_ms"
+name = "Mean duration"
+what = "Width of the blinks at half their height."
+keywords = ["mean duration"]
+
+[[entry]]
+id = "eye.blinks.out.mean_height"
+name = "Mean height"
+what = "Average height of a blink above the level around it."
+keywords = ["mean height"]
+
+[[entry]]
+id = "eye.blinks.out.closed_pct"
+name = "Time in blinks"
+what = "Share of the time in which the lids were moving or closed."
+keywords = ["time in blinks"]
+
+[[entry]]
+id = "eye.saccades.out.n_saccades"
+name = "Saccades"
+what = "Number of fast eye movements."
+keywords = ["saccades"]
+
+[[entry]]
+id = "eye.saccades.out.saccades_per_s"
+name = "Saccades per second"
+what = "About three while reading."
+keywords = ["saccades per second"]
+
+[[entry]]
+id = "eye.saccades.out.mean_amplitude_deg"
+name = "Mean size"
+what = "Average size of a saccade."
+keywords = ["mean size"]
+
+[[entry]]
+id = "eye.saccades.out.mean_peak_speed"
+name = "Mean peak speed"
+what = "Average of the highest speed of every saccade."
+keywords = ["mean peak speed"]
+
+[[entry]]
+id = "eye.saccades.out.mean_duration_ms"
+name = "Mean duration"
+what = "Average length of a saccade."
+keywords = ["mean duration"]
+
+[[entry]]
+id = "eye.saccades.out.n_fixations"
+name = "Fixations"
+what = "Pauses of at least 60 ms between two saccades."
+keywords = ["fixations"]
+
+[[entry]]
+id = "eye.saccades.out.mean_fixation_ms"
+name = "Mean fixation"
+what = "Average length of the pauses; 200 to 300 ms while reading."
+keywords = ["mean fixation"]
+
+[[entry]]
+id = "eye.saccades.out.main_sequence_r"
+name = "Main sequence (r)"
+what = "Correlation of size and peak speed. Above about 0.8 the movements behave like real saccades."
+keywords = ["main sequence"]
+
+[[entry]]
+id = "eye.pupil.out.valid_pct"
+name = "Valid samples"
+what = "Share of the samples that were kept."
+keywords = ["valid samples"]
+
+[[entry]]
+id = "eye.pupil.out.mean_size"
+name = "Mean size"
+what = "Average size of the pupil without blinks."
+keywords = ["mean size"]
+
+[[entry]]
+id = "eye.pupil.out.largest_change"
+name = "Largest change"
+what = "How far the average answer goes from the level before the event. Negative means narrower."
+keywords = ["largest change"]
+
+[[entry]]
+id = "eye.pupil.out.latency_ms"
+name = "Latency"
+what = "Time until a tenth of the largest change is reached."
+keywords = ["latency"]
+
+[[entry]]
+id = "eye.pupil.out.time_to_peak_ms"
+name = "Time of the largest change"
+what = "Milliseconds from the event."
+keywords = ["time of the largest change"]
+
+[[entry]]
+id = "emg.cycles.out.peak_at_pct"
+name = "Peak at"
+what = "Part of the cycle at which the muscle works most. 0% is the marker."
+keywords = ["peak at"]
+
+[[entry]]
+id = "emg.cycles.out.peak_level"
+name = "Peak level"
+what = "Highest value of the average cycle."
+keywords = ["peak level"]
+
+[[entry]]
+id = "emg.cycles.out.mean_level"
+name = "Mean level"
+what = "Average over the whole cycle."
+keywords = ["mean level"]
+
+[[entry]]
+id = "emg.cycles.out.active_pct"
+name = "Active part"
+what = "Share of the cycle above half of the range of the average."
+keywords = ["active part"]
+
+[[entry]]
+id = "emg.cycles.out.variance_ratio"
+name = "Variance ratio"
+what = "0 when all cycles are alike, about 1 when they have nothing in common."
+keywords = ["variance ratio"]
+
+[[entry]]
+id = "emg.conduction.out.speed"
+name = "Speed along the fibres"
+what = "How fast the potentials run. 3 to 5 m/s are usual."
+keywords = ["speed along the fibres"]
+
+[[entry]]
+id = "emg.conduction.out.delay_ms"
+name = "Delay"
+what = "Time from one electrode to the other. The sign tells the direction."
+keywords = ["delay"]
+
+[[entry]]
+id = "emg.conduction.out.correlation"
+name = "Correlation at this delay"
+what = "How much both signals resemble each other then."
+keywords = ["correlation at this delay"]
+
+[[entry]]
+id = "emg.turns.out.turns_per_s"
+name = "Turns per second"
+what = "How often the signal changes its direction."
+keywords = ["turns per second"]
+
+[[entry]]
+id = "emg.turns.out.amplitude_per_turn"
+name = "Amplitude per turn"
+what = "Average change from one turn to the next."
+keywords = ["amplitude per turn"]
+
+[[entry]]
+id = "emg.turns.out.n_turns"
+name = "Turns"
+what = "Number of turns."
+keywords = ["turns"]
+
+[[entry]]
+id = "emg.evoked.out.m_latency_ms"
+name = "First wave (M): latency"
+what = "Time from the stimulus to the start of the direct answer."
+keywords = ["first wave"]
+
+[[entry]]
+id = "emg.evoked.out.m_amplitude"
+name = "First wave (M): height"
+what = "From the lowest to the highest point."
+keywords = ["first wave"]
+
+[[entry]]
+id = "emg.evoked.out.m_area"
+name = "First wave (M): area"
+what = "Area under the rectified wave."
+keywords = ["first wave"]
+
+[[entry]]
+id = "emg.evoked.out.h_latency_ms"
+name = "Second wave (H): latency"
+what = "Time from the stimulus to the start of the reflex. About 30 ms in the calf."
+keywords = ["second wave"]
+
+[[entry]]
+id = "emg.evoked.out.h_amplitude"
+name = "Second wave (H): height"
+what = "From the lowest to the highest point."
+keywords = ["second wave"]
+
+[[entry]]
+id = "emg.evoked.out.h_area"
+name = "Second wave (H): area"
+what = "Area under the rectified wave."
+keywords = ["second wave"]
+
+[[entry]]
+id = "emg.evoked.out.h_m_ratio_pct"
+name = "H over M"
+what = "Height of the reflex in percent of the direct wave."
+keywords = ["h over m"]
+
+[[entry]]
+id = "emg.evoked.out.n_stimuli"
+name = "Stimuli"
+what = "Number of stimuli in the average."
+keywords = ["stimuli"]
+
+[[entry]]
+id = "motion.strength.out.mean_level"
+name = "Mean level"
+what = "Average of the result."
+keywords = ["mean level"]
+
+[[entry]]
+id = "motion.strength.out.peak_level"
+name = "Highest level"
+what = "Largest value of the result."
+keywords = ["highest level"]
+
+[[entry]]
+id = "motion.strength.out.still_level"
+name = "Level at rest"
+what = "Usual length of the acceleration. A good sensor at rest shows 1 g."
+keywords = ["level at rest"]
+
+[[entry]]
+id = "motion.strength.out.moving_pct"
+name = "Time in movement"
+what = "Share of the time with clear movement."
+keywords = ["time in movement"]
+
+[[entry]]
+id = "motion.strength.out.n_axes"
+name = "Axes"
+what = "Channels that were joined."
+keywords = ["axes"]
+
+[[entry]]
+id = "motion.steps.out.n_steps"
+name = "Steps"
+what = "Number of steps."
+keywords = ["steps"]
+
+[[entry]]
+id = "motion.steps.out.cadence_per_min"
+name = "Cadence"
+what = "Steps in a minute while walking. 100 to 120 are usual."
+keywords = ["cadence"]
+
+[[entry]]
+id = "motion.steps.out.walking_time_s"
+name = "Walking time"
+what = "Time spent in steps."
+keywords = ["walking time"]
+
+[[entry]]
+id = "motion.steps.out.step_time_ms"
+name = "Step time"
+what = "Average time from one step to the next."
+keywords = ["step time"]
+
+[[entry]]
+id = "motion.steps.out.step_time_cv_pct"
+name = "Variation of the step time"
+what = "Spread of the step time in percent of its mean. 2 to 4% are usual; more is unsteady."
+keywords = ["variation of the step time"]
+
+[[entry]]
+id = "motion.steps.out.n_bouts"
+name = "Stretches of movement"
+what = "How often the person started to move."
+keywords = ["stretches of movement"]
+
+[[entry]]
+id = "motion.gait.out.step_regularity"
+name = "Step regularity"
+what = "Likeness of each step to the next one, 0 to 1."
+keywords = ["step regularity"]
+
+[[entry]]
+id = "motion.gait.out.stride_regularity"
+name = "Stride regularity"
+what = "Likeness of each stride (two steps) to the next one, 0 to 1."
+keywords = ["stride regularity"]
+
+[[entry]]
+id = "motion.gait.out.symmetry"
+name = "Symmetry"
+what = "Step over stride regularity: 1 when the left leg does the same as the right one."
+keywords = ["symmetry"]
+
+[[entry]]
+id = "motion.gait.out.harmonic_ratio"
+name = "Harmonic ratio"
+what = "High for smooth walking, low for a limp."
+keywords = ["harmonic ratio"]
+
+[[entry]]
+id = "motion.gait.out.cadence_per_min"
+name = "Cadence"
+what = "Steps in a minute."
+keywords = ["cadence"]
+
+[[entry]]
+id = "motion.gait.out.step_time_ms"
+name = "Step time"
+what = "Time of one step."
+keywords = ["step time"]
+
+[[entry]]
+id = "motion.gait.out.stride_time_ms"
+name = "Stride time"
+what = "Time of two steps."
+keywords = ["stride time"]
+
+[[entry]]
+id = "motion.gait.out.n_strides"
+name = "Strides"
+what = "Strides that were compared."
+keywords = ["strides"]
+
+[[entry]]
+id = "motion.activity.out.minutes_rest"
+name = "Rest"
+what = "Minutes below the first limit."
+keywords = ["rest"]
+
+[[entry]]
+id = "motion.activity.out.minutes_light"
+name = "Light movement"
+what = "Minutes between the first and the second limit."
+keywords = ["light movement"]
+
+[[entry]]
+id = "motion.activity.out.minutes_moderate"
+name = "Moderate movement"
+what = "Minutes between the second and the third limit."
+keywords = ["moderate movement"]
+
+[[entry]]
+id = "motion.activity.out.minutes_vigorous"
+name = "Vigorous movement"
+what = "Minutes above the third limit."
+keywords = ["vigorous movement"]
+
+[[entry]]
+id = "motion.activity.out.mean_level"
+name = "Mean movement"
+what = "Average over all epochs, in thousandths of g."
+keywords = ["mean movement"]
+
+[[entry]]
+id = "motion.tremor.out.tremor_hz"
+name = "Frequency of the tremor"
+what = "The strongest rhythm between both limits."
+keywords = ["frequency of the tremor"]
+
+[[entry]]
+id = "motion.tremor.out.amplitude_mm"
+name = "Size of the movement"
+what = "How far the hand moves to each side of its middle."
+keywords = ["size of the movement"]
+
+[[entry]]
+id = "motion.tremor.out.amplitude_deg"
+name = "Size of the turn"
+what = "How far the hand turns to each side of its middle, from a gyroscope."
+keywords = ["size of the movement", "gyroscope", "angle"]
+
+[[entry]]
+id = "motion.tremor.out.tremor_rms"
+name = "Strength"
+what = "RMS within 1 Hz of the tremor, in the unit that was measured: g, m/s or degrees a second."
+keywords = ["strength"]
+
+[[entry]]
+id = "motion.tremor.out.tremor_share_pct"
+name = "Share of the movement"
+what = "How much of all movement between 2 and 20 Hz belongs to this rhythm."
+keywords = ["share of the movement"]
+
+[[entry]]
+id = "motion.tremor.out.width_hz"
+name = "Width of the peak"
+what = "Narrow for a regular tremor, wide for an irregular one."
+keywords = ["width of the peak"]
+
+[[entry]]
+id = "motion.posture.out.mean_lean_deg"
+name = "Mean lean"
+what = "Average angle away from the first posture."
+keywords = ["mean lean"]
+
+[[entry]]
+id = "motion.posture.out.largest_lean_deg"
+name = "Largest lean"
+what = "Largest angle away from the first posture."
+keywords = ["largest lean"]
+
+[[entry]]
+id = "motion.posture.out.leaning_pct"
+name = "Time leaning"
+what = "Share of the time beyond the limit."
+keywords = ["time leaning"]
+
+[[entry]]
+id = "motion.balance.out.speed_mm_per_s"
+name = "Speed"
+what = "Path divided by time: the most reliable single number of balance."
+keywords = ["speed"]
+
+[[entry]]
+id = "motion.balance.out.area_mm2"
+name = "Area (95% ellipse)"
+what = "The ellipse that holds 95 of 100 points."
+keywords = ["area"]
+
+[[entry]]
+id = "motion.balance.out.path_mm"
+name = "Path"
+what = "Length of the whole way. It grows with time."
+keywords = ["path"]
+
+[[entry]]
+id = "motion.balance.out.rms_side_mm"
+name = "Sway side to side"
+what = "Standard deviation of the side direction."
+keywords = ["sway side to side"]
+
+[[entry]]
+id = "motion.balance.out.rms_front_mm"
+name = "Sway front to back"
+what = "Standard deviation of the other direction."
+keywords = ["sway front to back"]
+
+[[entry]]
+id = "motion.balance.out.range_side_mm"
+name = "Range side to side"
+what = "From the leftmost to the rightmost point."
+keywords = ["range side to side"]
+
+[[entry]]
+id = "motion.balance.out.range_front_mm"
+name = "Range front to back"
+what = "From the hindmost to the foremost point."
+keywords = ["range front to back"]
+
+[[entry]]
+id = "motion.jump.out.height_impulse_cm"
+name = "Height from the push"
+what = "From the speed at take-off. The better value when the person stood still first."
+keywords = ["height from the push"]
+
+[[entry]]
+id = "motion.jump.out.height_flight_cm"
+name = "Height from the time in the air"
+what = "Too large when the knees are bent at the landing."
+keywords = ["height from the time in the air"]
+
+[[entry]]
+id = "motion.jump.out.flight_time_ms"
+name = "Time in the air"
+what = "From take-off to landing."
+keywords = ["time in the air"]
+
+[[entry]]
+id = "motion.jump.out.takeoff_speed"
+name = "Speed at take-off"
+what = "Upward speed when the feet leave the ground."
+keywords = ["speed at take-off"]
+
+[[entry]]
+id = "motion.jump.out.peak_force"
+name = "Highest force"
+what = "Largest force on the ground before take-off."
+keywords = ["highest force"]
+
+[[entry]]
+id = "motion.jump.out.push_time_ms"
+name = "Time of the push"
+what = "From the first movement to take-off."
+keywords = ["time of the push"]
+
+[[entry]]
+id = "motion.jump.out.mass_kg"
+name = "Body mass"
+what = "From the force while standing still."
+keywords = ["body mass"]
+
+[[entry]]
+id = "bp.beats.out.systolic"
+name = "Systolic pressure"
+what = "Mean of the highest pressures of all beats."
+keywords = ["systolic pressure"]
+
+[[entry]]
+id = "bp.beats.out.diastolic"
+name = "Diastolic pressure"
+what = "Mean of the lowest pressures of all beats."
+keywords = ["diastolic pressure"]
+
+[[entry]]
+id = "bp.beats.out.mean_pressure"
+name = "Mean pressure"
+what = "Average over every whole beat."
+keywords = ["mean pressure"]
+
+[[entry]]
+id = "bp.beats.out.pulse_pressure"
+name = "Pulse pressure"
+what = "Systolic minus diastolic pressure."
+keywords = ["pulse pressure"]
+
+[[entry]]
+id = "bp.beats.out.systolic_sd"
+name = "Spread of the systolic pressure"
+what = "Standard deviation from beat to beat."
+keywords = ["spread of the systolic pressure"]
+
+[[entry]]
+id = "bp.beats.out.pulse_rate_bpm"
+name = "Pulse rate"
+what = "Beats in a minute."
+keywords = ["pulse rate"]
+
+[[entry]]
+id = "bp.waveform.out.rise_time_ms"
+name = "Rise time"
+what = "From the foot to the top of the wave."
+keywords = ["rise time"]
+
+[[entry]]
+id = "bp.waveform.out.ejection_time_ms"
+name = "Ejection time"
+what = "From the foot to the notch: so long the heart pumps."
+keywords = ["ejection time"]
+
+[[entry]]
+id = "bp.waveform.out.notch_pressure"
+name = "Pressure at the notch"
+what = "Pressure when the valve closes."
+keywords = ["pressure at the notch"]
+
+[[entry]]
+id = "bp.waveform.out.steepest_rise"
+name = "Steepest rise"
+what = "Fastest growth of the pressure. It follows the force of the heart."
+keywords = ["steepest rise"]
+
+[[entry]]
+id = "bp.waveform.out.form_factor"
+name = "Form factor"
+what = "Where the mean lies between diastolic and systolic pressure: about 0.33 at the arm."
+keywords = ["form factor"]
+
+[[entry]]
+id = "bp.waveform.out.supply_demand_pct"
+name = "Supply over demand"
+what = "Area of the pause of the heart over the area of its beat."
+keywords = ["supply over demand"]
+
+[[entry]]
+id = "bp.waveform.out.decay_time_s"
+name = "Decay time"
+what = "Time constant of the falling pressure in the pause."
+keywords = ["decay time"]
+
+[[entry]]
+id = "bp.baroreflex.out.sensitivity"
+name = "Baroreflex sensitivity"
+what = "How many milliseconds longer the interval gets for each mmHg. 10 to 20 are usual in healthy young people."
+keywords = ["baroreflex sensitivity"]
+
+[[entry]]
+id = "bp.baroreflex.out.sensitivity_up"
+name = "Sensitivity when the pressure rises"
+what = "Mean slope of the rising runs."
+keywords = ["sensitivity when the pressure rises"]
+
+[[entry]]
+id = "bp.baroreflex.out.sensitivity_down"
+name = "Sensitivity when the pressure falls"
+what = "Mean slope of the falling runs."
+keywords = ["sensitivity when the pressure falls"]
+
+[[entry]]
+id = "bp.baroreflex.out.n_sequences"
+name = "Sequences"
+what = "Runs of beats in which both change together."
+keywords = ["sequences"]
+
+[[entry]]
+id = "bp.baroreflex.out.effectiveness_pct"
+name = "Effectiveness"
+what = "Share of all pressure runs that the heart answers."
+keywords = ["effectiveness"]
+
+[[entry]]
+id = "bp.baroreflex.out.alpha_low"
+name = "Spectral value (slow)"
+what = "From the ratio of both spectra between 0.04 and 0.15 Hz. Empty when the coherence is too low."
+keywords = ["spectral value"]
+
+[[entry]]
+id = "bp.baroreflex.out.alpha_high"
+name = "Spectral value (fast)"
+what = "From the ratio of both spectra between 0.15 and 0.4 Hz. Empty when the coherence is too low."
+keywords = ["spectral value"]
+
+[[entry]]
+id = "bp.baroreflex.out.coherence_low"
+name = "Coherence (slow)"
+what = "How much both rhythms belong together between 0.04 and 0.15 Hz, 0 to 1."
+keywords = ["coherence"]
+
+[[entry]]
+id = "bp.baroreflex.out.coherence_high"
+name = "Coherence (fast)"
+what = "How much both rhythms belong together between 0.15 and 0.4 Hz, 0 to 1."
+keywords = ["coherence"]
+
+[[entry]]
+id = "icg.beats.out.pep_ms"
+name = "Pre-ejection period"
+what = "From the start of the QRS to the opening of the valve. Short when the heart is driven hard."
+keywords = ["pre-ejection period"]
+
+[[entry]]
+id = "icg.beats.out.lvet_ms"
+name = "Ejection time"
+what = "From the opening to the closing of the valve. About 300 ms at rest."
+keywords = ["ejection time"]
+
+[[entry]]
+id = "icg.beats.out.pep_lvet_ratio"
+name = "PEP over LVET"
+what = "About 0.35 in a healthy heart; larger when it is weak."
+keywords = ["pep over lvet"]
+
+[[entry]]
+id = "icg.beats.out.stroke_volume_ml"
+name = "Stroke volume"
+what = "Blood of one beat after Kubicek."
+purpose = "Follow its changes; the absolute value is rough."
+keywords = ["stroke volume"]
+
+[[entry]]
+id = "icg.beats.out.cardiac_output"
+name = "Cardiac output"
+what = "Stroke volume times heart rate."
+keywords = ["cardiac output"]
+
+[[entry]]
+id = "icg.beats.out.b_ms"
+name = "Point B"
+what = "Opening of the valve, from the R peak."
+keywords = ["point b"]
+
+[[entry]]
+id = "icg.beats.out.c_ms"
+name = "Point C"
+what = "Fastest flow, from the R peak."
+keywords = ["point c"]
+
+[[entry]]
+id = "icg.beats.out.x_ms"
+name = "Point X"
+what = "Closing of the valve, from the R peak."
+keywords = ["point x"]
+
+[[entry]]
+id = "icg.beats.out.c_height"
+name = "Height of C"
+what = "Largest slope of the impedance above B."
+keywords = ["height of c"]
+
+[[entry]]
+id = "bp.cuff.out.systolic"
+name = "Systolic pressure"
+what = "Where the pulses have fallen to their share above the mean pressure."
+keywords = ["systolic pressure"]
+
+[[entry]]
+id = "bp.cuff.out.mean_pressure"
+name = "Mean pressure"
+what = "Pressure of the cuff at the largest pulse."
+keywords = ["mean pressure"]
+
+[[entry]]
+id = "bp.cuff.out.diastolic"
+name = "Diastolic pressure"
+what = "Where the pulses have fallen to their share below the mean pressure."
+keywords = ["diastolic pressure"]
+
+[[entry]]
+id = "bp.cuff.out.largest_pulse"
+name = "Largest pulse"
+what = "Size of the largest pulse in the cuff."
+keywords = ["largest pulse"]
+
+[[entry]]
+id = "resp.volumes.out.tidal_volume"
+name = "Tidal volume"
+what = "Air of one breath. About half a litre at rest."
+keywords = ["tidal volume"]
+
+[[entry]]
+id = "resp.volumes.out.minute_ventilation"
+name = "Minute ventilation"
+what = "Air breathed in a minute."
+keywords = ["minute ventilation"]
+
+[[entry]]
+id = "resp.volumes.out.breaths_per_min"
+name = "Breathing rate"
+what = "Breaths in a minute."
+keywords = ["breathing rate"]
+
+[[entry]]
+id = "resp.volumes.out.ti_s"
+name = "Time breathing in"
+what = "Average time of the breath in."
+keywords = ["time breathing in"]
+
+[[entry]]
+id = "resp.volumes.out.te_s"
+name = "Time breathing out"
+what = "Average time of the breath out."
+keywords = ["time breathing out"]
+
+[[entry]]
+id = "resp.volumes.out.duty_cycle_pct"
+name = "Share of breathing in"
+what = "Time of breathing in as a share of the whole breath."
+keywords = ["share of breathing in"]
+
+[[entry]]
+id = "resp.volumes.out.peak_flow_in"
+name = "Peak flow in"
+what = "Highest flow while breathing in."
+keywords = ["peak flow in"]
+
+[[entry]]
+id = "resp.volumes.out.peak_flow_out"
+name = "Peak flow out"
+what = "Highest flow while breathing out."
+keywords = ["peak flow out"]
+
+[[entry]]
+id = "resp.volumes.out.leak_pct"
+name = "Loss of air"
+what = "How much more goes in than comes out. More than 15% points to a leak or a wrong zero."
+keywords = ["loss of air"]
+
+[[entry]]
+id = "resp.spirometry.out.fev1"
+name = "FEV1"
+what = "Air blown out in the first second."
+keywords = ["fev1"]
+
+[[entry]]
+id = "resp.spirometry.out.fvc"
+name = "FVC"
+what = "All air blown out."
+keywords = ["fvc"]
+
+[[entry]]
+id = "resp.spirometry.out.fev1_fvc_pct"
+name = "FEV1 over FVC"
+what = "Low when the airways are narrow. The normal limit falls with age."
+keywords = ["fev1 over fvc"]
+
+[[entry]]
+id = "resp.spirometry.out.peak_flow"
+name = "Peak flow"
+what = "Highest flow of the breath out."
+keywords = ["peak flow"]
+
+[[entry]]
+id = "resp.spirometry.out.fef25_75"
+name = "Flow in the middle (FEF25-75)"
+what = "Mean flow over the middle half of the volume."
+keywords = ["flow in the middle"]
+
+[[entry]]
+id = "resp.spirometry.out.forced_time_s"
+name = "Time of the breath out"
+what = "Length of the forced breath."
+keywords = ["time of the breath out"]
+
+[[entry]]
+id = "resp.spirometry.out.back_extrapolated_ml"
+name = "Lost at the start"
+what = "Air that was out before the count of the time began."
+keywords = ["lost at the start"]
+
+[[entry]]
+id = "resp.spirometry.out.last_second_ml"
+name = "Air in the last second"
+what = "Below 25 ml the lungs were empty."
+keywords = ["air in the last second"]
+
+[[entry]]
+id = "resp.spirometry.out.start_ok"
+name = "Good start"
+what = "Yes when less than 5% of the FVC or 100 ml was lost at the start."
+keywords = ["good start"]
+
+[[entry]]
+id = "resp.spirometry.out.end_ok"
+name = "Good end"
+what = "Yes when nothing came out in the last second, or after 15 s."
+keywords = ["good end"]
+
+[[entry]]
+id = "resp.capnogram.out.end_tidal"
+name = "End-tidal CO2"
+what = "CO2 at the end of the breath out. 35 to 45 mmHg are usual."
+keywords = ["end-tidal co2"]
+
+[[entry]]
+id = "resp.capnogram.out.end_tidal_sd"
+name = "Spread of the end-tidal CO2"
+what = "Standard deviation from breath to breath."
+keywords = ["spread of the end-tidal co2"]
+
+[[entry]]
+id = "resp.capnogram.out.inspired"
+name = "CO2 breathed in"
+what = "It should be near zero; more means that old air is breathed again."
+keywords = ["co2 breathed in"]
+
+[[entry]]
+id = "resp.capnogram.out.plateau_slope"
+name = "Slope of the plateau"
+what = "Steep when the airways are narrow."
+keywords = ["slope of the plateau"]
+
+[[entry]]
+id = "resp.capnogram.out.breaths_per_min"
+name = "Breathing rate"
+what = "Breaths in a minute."
+keywords = ["breathing rate"]
+
+[[entry]]
+id = "resp.desaturation.out.mean_saturation"
+name = "Mean saturation"
+what = "Average oxygen saturation."
+keywords = ["mean saturation"]
+
+[[entry]]
+id = "resp.desaturation.out.lowest_saturation"
+name = "Lowest saturation"
+what = "Smallest valid value."
+keywords = ["lowest saturation"]
+
+[[entry]]
+id = "resp.desaturation.out.time_below_90_pct"
+name = "Time below 90% oxygen"
+what = "Share of the time with a saturation below 90%."
+keywords = ["time below 90%"]
+
+[[entry]]
+id = "resp.desaturation.out.mean_drop"
+name = "Mean fall"
+what = "Average size of the falls in percent points."
+keywords = ["mean fall"]
+
+[[entry]]
+id = "resp.desaturation.out.valid_pct"
+name = "Valid values"
+what = "Share of the values between 50 and 100%."
+keywords = ["valid values"]
+
+[[entry]]
+id = "sleep.night.out.total_sleep_min"
+name = "Sleep time"
+what = "Minutes in any stage of sleep."
+keywords = ["sleep time"]
+
+[[entry]]
+id = "sleep.night.out.sleep_efficiency_pct"
+name = "Sleep efficiency"
+what = "Sleep time over time in bed. Above 85% is good."
+keywords = ["sleep efficiency"]
+
+[[entry]]
+id = "sleep.night.out.sleep_latency_min"
+name = "Time to fall asleep"
+what = "From the start of the recording to the first sleep."
+keywords = ["time to fall asleep"]
+
+[[entry]]
+id = "sleep.night.out.rem_latency_min"
+name = "Time to the first REM sleep"
+what = "From falling asleep. About 90 minutes in adults."
+keywords = ["time to the first rem sleep"]
+
+[[entry]]
+id = "sleep.night.out.wake_after_onset_min"
+name = "Awake after falling asleep"
+what = "Minutes awake from the first sleep to the end."
+keywords = ["awake after falling asleep"]
+
+[[entry]]
+id = "sleep.night.out.awakenings"
+name = "Awakenings"
+what = "How often sleep was followed by waking."
+keywords = ["awakenings"]
+
+[[entry]]
+id = "sleep.night.out.n1_pct"
+name = "N1"
+what = "Share of the lightest sleep in the sleep time."
+keywords = ["n1"]
+
+[[entry]]
+id = "sleep.night.out.n2_pct"
+name = "N2"
+what = "Share of light sleep in the sleep time. About half."
+keywords = ["n2"]
+
+[[entry]]
+id = "sleep.night.out.n3_pct"
+name = "N3"
+what = "Share of deep sleep in the sleep time."
+keywords = ["n3"]
+
+[[entry]]
+id = "sleep.night.out.rem_pct"
+name = "REM"
+what = "Share of REM sleep in the sleep time. About a fifth to a quarter."
+keywords = ["rem"]
+
+[[entry]]
+id = "sleep.night.out.rem_periods"
+name = "REM periods"
+what = "Stretches of REM sleep at least 15 minutes apart."
+keywords = ["rem periods"]
+
+[[entry]]
+id = "sleep.night.out.stage_shifts_per_h"
+name = "Changes of stage"
+what = "How often the stage changes in an hour of sleep. Many mean restless sleep."
+keywords = ["changes of stage"]
+
+[[entry]]
+id = "sleep.night.out.time_in_bed_min"
+name = "Time in bed"
+what = "Length of all scored epochs."
+keywords = ["time in bed"]
+
+[[entry]]
+id = "sleep.wrist.out.sleep_h_per_night"
+name = "Sleep per night"
+what = "Mean hours of sleep inside the main sleep."
+keywords = ["sleep per night"]
+
+[[entry]]
+id = "sleep.wrist.out.sleep_efficiency_pct"
+name = "Sleep efficiency"
+what = "Share of sleep inside the main sleep."
+keywords = ["sleep efficiency"]
+
+[[entry]]
+id = "sleep.wrist.out.wake_after_onset_min"
+name = "Awake after falling asleep"
+what = "Mean minutes awake inside the main sleep."
+keywords = ["awake after falling asleep"]
+
+[[entry]]
+id = "sleep.wrist.out.awakenings"
+name = "Awakenings per night"
+what = "How often sleep was followed by waking."
+keywords = ["awakenings per night"]
+
+[[entry]]
+id = "sleep.wrist.out.falls_asleep_at"
+name = "Falls asleep at"
+what = "Mean time of the day at which the main sleep starts."
+keywords = ["falls asleep at"]
+
+[[entry]]
+id = "sleep.wrist.out.wakes_at"
+name = "Wakes at"
+what = "Mean time of the day at which the main sleep ends."
+keywords = ["wakes at"]
+
+[[entry]]
+id = "sleep.wrist.out.time_in_bed_h"
+name = "Length of the night"
+what = "Mean length of the main sleep with its wakings."
+keywords = ["length of the night"]
+
+[[entry]]
+id = "sleep.wrist.out.n_nights"
+name = "Nights"
+what = "Number of nights found."
+keywords = ["nights"]
+
+[[entry]]
+id = "rhythm.cosinor.out.mesor"
+name = "Mean level (mesor)"
+what = "The middle of the fitted wave."
+keywords = ["mean level"]
+
+[[entry]]
+id = "rhythm.cosinor.out.amplitude"
+name = "Amplitude"
+what = "Half of the swing of the fitted wave."
+keywords = ["amplitude"]
+
+[[entry]]
+id = "rhythm.cosinor.out.peak_hour"
+name = "Peak at"
+what = "Time of the top of the fitted wave."
+keywords = ["peak at"]
+
+[[entry]]
+id = "rhythm.cosinor.out.days"
+name = "Length"
+what = "Length of the recording in days."
+keywords = ["length"]
+
+[[entry]]
+id = "rhythm.rest_activity.out.stability"
+name = "Stability between days (IS)"
+what = "1 when every day is the same, near 0 without a daily rhythm."
+keywords = ["stability between days"]
+
+[[entry]]
+id = "rhythm.rest_activity.out.variability"
+name = "Variability within days (IV)"
+what = "Near 0 for one smooth wave a day, about 2 for noise. High values mean naps and broken nights."
+keywords = ["variability within days"]
+
+[[entry]]
+id = "rhythm.rest_activity.out.relative_amplitude"
+name = "Relative amplitude"
+what = "Difference of active and quiet hours over their sum: near 1 for active days and quiet nights."
+keywords = ["relative amplitude"]
+
+[[entry]]
+id = "rhythm.rest_activity.out.least_active_5h"
+name = "Five quietest hours (L5)"
+what = "Mean activity in the five quietest hours in a row."
+keywords = ["five quietest hours"]
+
+[[entry]]
+id = "rhythm.rest_activity.out.least_active_start"
+name = "Quietest hours start"
+what = "Time of the day at which they start."
+keywords = ["quietest hours start"]
+
+[[entry]]
+id = "rhythm.rest_activity.out.most_active_10h"
+name = "Ten most active hours (M10)"
+what = "Mean activity in the ten most active hours in a row."
+keywords = ["ten most active hours"]
+
+[[entry]]
+id = "rhythm.rest_activity.out.most_active_start"
+name = "Active hours start"
+what = "Time of the day at which they start."
+keywords = ["active hours start"]
+
+[[entry]]
+id = "rhythm.rest_activity.out.days"
+name = "Length"
+what = "Length of the recording in days."
+keywords = ["length"]
+
+[[entry]]
+id = "glucose.metrics.out.time_in_range_pct"
+name = "Time in range"
+what = "Share of values from 70 to 180 mg/dL. The usual aim is above 70%."
+keywords = ["time in range"]
+
+[[entry]]
+id = "glucose.metrics.out.time_below_70_pct"
+name = "Time below 70"
+what = "Share of values below 70 mg/dL. The usual aim is below 4%."
+keywords = ["time below 70"]
+
+[[entry]]
+id = "glucose.metrics.out.time_below_54_pct"
+name = "Time below 54"
+what = "Share of dangerously low values. The usual aim is below 1%."
+keywords = ["time below 54"]
+
+[[entry]]
+id = "glucose.metrics.out.time_above_180_pct"
+name = "Time above 180"
+what = "Share of values above 180 mg/dL. The usual aim is below 25%."
+keywords = ["time above 180"]
+
+[[entry]]
+id = "glucose.metrics.out.time_above_250_pct"
+name = "Time above 250"
+what = "Share of very high values. The usual aim is below 5%."
+keywords = ["time above 250"]
+
+[[entry]]
+id = "glucose.metrics.out.mean_glucose"
+name = "Mean glucose"
+what = "Average of all values."
+keywords = ["mean glucose"]
+
+[[entry]]
+id = "glucose.metrics.out.gmi_pct"
+name = "Glucose management indicator"
+what = "The HbA1c that belongs to this mean glucose."
+keywords = ["glucose management indicator"]
+
+[[entry]]
+id = "glucose.metrics.out.sd_glucose"
+name = "Spread of the glucose"
+what = "Standard deviation of all values."
+keywords = ["spread of the glucose"]
+
+[[entry]]
+id = "glucose.metrics.out.cv_pct"
+name = "Variation"
+what = "Spread in percent of the mean. Up to 36% counts as stable."
+keywords = ["variation"]
+
+[[entry]]
+id = "glucose.metrics.out.mage"
+name = "Mean size of the swings (MAGE)"
+what = "Average of the swings that are larger than one standard deviation."
+keywords = ["mean size of the swings"]
+
+[[entry]]
+id = "glucose.metrics.out.low_risk_index"
+name = "Risk of low values"
+what = "Low blood glucose index: above 2.5 the risk of a dangerous fall is raised."
+keywords = ["risk of low values"]
+
+[[entry]]
+id = "glucose.metrics.out.high_risk_index"
+name = "Risk of high values"
+what = "High blood glucose index."
+keywords = ["risk of high values"]
+
+[[entry]]
+id = "glucose.metrics.out.days"
+name = "Length"
+what = "Length of the recording in days."
+keywords = ["length"]
+
+[[entry]]
+id = "glucose.metrics.out.data_available_pct"
+name = "Values that are there"
+what = "Share of the values that the sensor delivered. At least 70% are needed."
+keywords = ["values that are there"]
+
+[[entry]]
+id = "stomach.rhythm.out.dominant_cpm"
+name = "Dominant rhythm"
+what = "Waves in a minute with the most power. About three are normal."
+keywords = ["dominant rhythm"]
+
+[[entry]]
+id = "stomach.rhythm.out.slow_pct"
+name = "Slow rhythm"
+what = "Share of the windows below 2 waves a minute."
+keywords = ["slow rhythm"]
+
+[[entry]]
+id = "stomach.rhythm.out.fast_pct"
+name = "Fast rhythm"
+what = "Share of the windows above 4 waves a minute."
+keywords = ["fast rhythm"]
+
+[[entry]]
+id = "stomach.rhythm.out.instability_pct"
+name = "Instability"
+what = "Spread of the rhythm in percent of its mean."
+keywords = ["instability"]
+
+[[entry]]
+id = "spikes.detect.out.threshold_level"
+name = "Limit"
+what = "The height a spike had to reach."
+keywords = ["limit"]
+
+[[entry]]
+id = "spikes.detect.out.mean_amplitude"
+name = "Mean height"
+what = "Average height of the spikes after the band-pass."
+keywords = ["mean height"]
+
+[[entry]]
+id = "spikes.detect.out.snr"
+name = "Height over noise"
+what = "Mean height of the spikes over the noise level. Above about 5 the shapes can be sorted well."
+keywords = ["height over noise"]
+
+[[entry]]
+id = "ieeg.ripples.out.mean_frequency_hz"
+name = "Mean frequency"
+what = "Average frequency of the waves inside the events."
+keywords = ["mean frequency"]
+
+[[entry]]
+id = "motion.balance.out.mean_frequency_hz"
+name = "Mean frequency of the sway"
+what = "How often in a second the body would go around a circle of the same size."
+keywords = ["mean frequency of the sway"]
+
+[[entry]]
+id = "motion.jump.out.peak_power"
+name = "Highest power"
+what = "Largest product of force and speed during the push."
+keywords = ["highest power"]
+
+[[entry]]
+id = "stomach.rhythm.out.normal_pct"
+name = "Normal rhythm"
+what = "Share of the windows with 2 to 4 waves a minute. Above 70% is usual."
+keywords = ["normal rhythm"]
+
+[[entry]]
+id = "emg.cycles.out.n_cycles"
+name = "Cycles"
+what = "Number of cycles in the average."
+keywords = ["cycles"]
+
+[[entry]]
+id = "emg.turns.out.ratio"
+name = "Turns over amplitude"
+what = "Turns per second divided by the amplitude per turn: high in diseases of the muscle, low in diseases of the nerve."
+keywords = ["turns over amplitude"]

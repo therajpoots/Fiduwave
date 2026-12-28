@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: windows | Fiduwave</title>
+<meta name="description" content="Windows for spectra and filters.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html" aria-current="page">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../functions/index.html">Functions</a></nav><h1>Windows</h1><p class="lead">Windows for spectra and filters.</p><nav class="names" aria-label="Functions"><a href="#barthannwin">barthannwin</a><a href="#bartlett">bartlett</a><a href="#blackman">blackman</a><a href="#blackmanharris">blackmanharris</a><a href="#bohmanwin">bohmanwin</a><a href="#boxcar">boxcar</a><a href="#chebwin">chebwin</a><a href="#enbw">enbw</a><a href="#flattopwin">flattopwin</a><a href="#gausswin">gausswin</a><a href="#hamming">hamming</a><a href="#hann">hann</a><a href="#hanning">hanning</a><a href="#kaiser">kaiser</a><a href="#nuttallwin">nuttallwin</a><a href="#parzenwin">parzenwin</a><a href="#rectwin">rectwin</a><a href="#triang">triang</a><a href="#tukeywin">tukeywin</a><a href="#window">window</a></nav><article class="function" id="barthannwin"><h2><code>barthannwin</code></h2><p>Bartlett-Hann window.</p><p class="calls"><code>w = name(n)</code></p><pre data-language="matlab"><code>plot(barthannwin(64))</code></pre>
+<img class="figure" src="../assets/figures/barthannwin.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="bartlett"><h2><code>bartlett</code></h2><p>Bartlett window.</p><p class="calls"><code>w = name(n)</code></p><pre data-language="matlab"><code>plot(bartlett(64))</code></pre>
+<img class="figure" src="../assets/figures/bartlett.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="blackman"><h2><code>blackman</code></h2><p>Blackman window.</p><p class="calls"><code>w = name(n)</code></p><pre data-language="matlab"><code>blackman(5)</code></pre>
+<pre class="answer"><samp>ans =
+
+   -0.0000
+    0.3400
+    1.0000
+    0.3400
+   -0.0000</samp></pre></article><article class="function" id="blackmanharris"><h2><code>blackmanharris</code></h2><p>Blackman-Harris window.</p><p class="calls"><code>w = name(n)</code></p><pre data-language="matlab"><code>plot(20 * log10(blackmanharris(64)))</code></pre>
+<img class="figure" src="../assets/figures/blackmanharris.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="bohmanwin"><h2><code>bohmanwin</code></h2><p>Bohman window.</p><p class="calls"><code>w = name(n)</code></p><pre data-language="matlab"><code>plot(bohmanwin(64))</code></pre>
+<img class="figure" src="../assets/figures/bohmanwin.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="boxcar"><h2><code>boxcar</code></h2><p>Rectangular window.</p><p class="calls"><code>w = name(n)</code></p><pre data-language="matlab"><code>sum(boxcar(64))</code></pre>
+<pre class="answer"><samp>ans =
+
+    64</samp></pre></article><article class="function" id="chebwin"><h2><code>chebwin</code></h2><p>Dolph-Chebyshev window with r dB sidelobes.</p><p class="calls"><code>chebwin(n, r)</code></p><pre data-language="matlab"><code>plot(chebwin(64, 60))</code></pre>
+<img class="figure" src="../assets/figures/chebwin.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="enbw"><h2><code>enbw</code></h2><p>Equivalent noise bandwidth of a window in bins.</p><p class="calls"><code>enbw(w)</code></p><pre data-language="matlab"><code>enbw(hann(1000))</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.5015</samp></pre></article><article class="function" id="flattopwin"><h2><code>flattopwin</code></h2><p>Flat-top window.</p><p class="calls"><code>w = name(n)</code></p><pre data-language="matlab"><code>plot(flattopwin(64))</code></pre>
+<img class="figure" src="../assets/figures/flattopwin.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="gausswin"><h2><code>gausswin</code></h2><p>Gaussian window.</p><p class="calls"><code>gausswin(n, alpha)</code></p><pre data-language="matlab"><code>plot(gausswin(64))</code></pre>
+<img class="figure" src="../assets/figures/gausswin.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="hamming"><h2><code>hamming</code></h2><p>Hamming window.</p><p class="calls"><code>w = name(n)</code></p><pre data-language="matlab"><code>hamming(5)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0800
+    0.5400
+    1.0000
+    0.5400
+    0.0800</samp></pre></article><article class="function" id="hann"><h2><code>hann</code></h2><p>Hann window.</p><p class="calls"><code>w = name(n)</code></p><pre data-language="matlab"><code>hann(5)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0000
+    0.5000
+    1.0000
+    0.5000
+    0.0000</samp></pre></article><article class="function" id="hanning"><h2><code>hanning</code></h2><p>Hann window.</p><p class="calls"><code>w = name(n)</code></p><pre data-language="matlab"><code>plot(hanning(64))</code></pre>
+<img class="figure" src="../assets/figures/hanning.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="kaiser"><h2><code>kaiser</code></h2><p>Kaiser window.</p><p class="calls"><code>kaiser(n, beta)</code></p><pre data-language="matlab"><code>kaiser(5, 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.4387
+    0.8348
+    1.0000
+    0.8348
+    0.4387</samp></pre></article><article class="function" id="nuttallwin"><h2><code>nuttallwin</code></h2><p>Nuttall window.</p><p class="calls"><code>w = name(n)</code></p><pre data-language="matlab"><code>plot(nuttallwin(64))</code></pre>
+<img class="figure" src="../assets/figures/nuttallwin.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="parzenwin"><h2><code>parzenwin</code></h2><p>Parzen window.</p><p class="calls"><code>w = name(n)</code></p><pre data-language="matlab"><code>plot(parzenwin(64))</code></pre>
+<img class="figure" src="../assets/figures/parzenwin.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="rectwin"><h2><code>rectwin</code></h2><p>Rectangular window.</p><p class="calls"><code>w = name(n)</code></p><pre data-language="matlab"><code>rectwin(3)</code></pre>
+<pre class="answer"><samp>ans =
+
+     1
+     1
+     1</samp></pre></article><article class="function" id="triang"><h2><code>triang</code></h2><p>Triangular window.</p><p class="calls"><code>w = name(n)</code></p><pre data-language="matlab"><code>plot(triang(64))</code></pre>
+<img class="figure" src="../assets/figures/triang.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="tukeywin"><h2><code>tukeywin</code></h2><p>Tukey (tapered cosine) window.</p><p class="calls"><code>tukeywin(n, r)</code></p><pre data-language="matlab"><code>plot(tukeywin(64, 0.5))</code></pre>
+<img class="figure" src="../assets/figures/tukeywin.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="window"><h2><code>window</code></h2><p>A window by name.</p><p class="calls"><code>window('hann', n)</code></p><pre data-language="matlab"><code>window('hann', 5)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0000
+    0.5000
+    1.0000
+    0.5000
+    0.0000</samp></pre></article>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

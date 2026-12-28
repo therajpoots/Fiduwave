@@ -1,0 +1,493 @@
+# Hover help for the blocks of nerve cells, EEG maps and interfaces, eyes, muscles, movement, circulation,
+# breath, sleep and metabolism. One [[entry]] per block id.
+
+[[entry]]
+id = "spikes.detect"
+name = "Spike detection"
+what = "Finds the short electrical pulses of nerve cells near an electrode."
+purpose = "The first step for firing rates, sorting and answers to a stimulus."
+right_now = "Between {low_hz} and {high_hz} Hz, everything beyond {threshold_sd} times the noise level is a spike."
+watch_out = "A limit set too low takes noise for spikes; look at the bundle of shapes in the figure."
+student = "Nerve cells talk in short pulses. This marks every one of them."
+learn_more = """The signal is band-passed (300 to 3000 Hz) and compared with a multiple of its noise level.
+The noise comes from the median, `sigma = median(|x|) / 0.6745`, so that many spikes do not raise it as they would raise
+a standard deviation. Within the dead time only the highest point counts. Reference: Quiroga, Nadasdy & Ben-Shaul 2004."""
+keywords = ["spike", "action potential", "neuron", "extracellular", "threshold", "single unit", "multi unit"]
+
+[[entry]]
+id = "spikes.sort"
+name = "Spike sorting"
+what = "Puts spikes of the same shape into one group: one group for each cell."
+purpose = "An electrode hears several cells at once; sorting tells them apart."
+watch_out = "Two cells with the same shape stay in one group. Check the share of spikes that come too soon after another."
+student = "Every cell has its own voice. This step sorts the pulses by their voice."
+learn_more = """Each spike becomes a few numbers by principal components of its shape, and these points are grouped by k-means from
+several starts. With `units = 0` the number of groups with the best silhouette is taken; a silhouette below 0.45 means one cloud, so
+one unit. The spikes get the labels `unit 1`, `unit 2` and so on, which 'Spike train statistics' and 'Answer to an event' can use.
+References: Lewicki 1998; Quiroga 2012."""
+keywords = ["spike sorting", "clustering", "units", "neurons", "waveform", "pca"]
+
+[[entry]]
+id = "spikes.train"
+name = "Spike train statistics"
+what = "How fast, how regularly and in what bursts a cell fires."
+purpose = "Describing a cell, and checking that a sorted unit really is one cell."
+watch_out = "The coefficient of variation grows when the rate drifts; CV2 and the local variation do not mind."
+student = "Is the cell a steady clock, a random clicker or a machine gun?"
+learn_more = """For the intervals I between spikes: `CV = SD(I) / mean(I)`, `CV2 = mean(2 |I2 - I1| / (I1 + I2))` and
+`LV = mean(3 ((I1 - I2) / (I1 + I2))^2)`. All three are 1 for random (Poisson) spikes and 0 for a clock. The Fano factor is the variance
+of the counts in windows divided by their mean. References: Holt et al. 1996; Shinomoto et al. 2003."""
+keywords = ["firing rate", "interspike interval", "isi", "cv2", "fano factor", "burst", "regularity"]
+
+[[entry]]
+id = "spikes.psth"
+name = "Answer to an event (raster, PSTH)"
+what = "Shows the spikes around every event and the mean firing rate before and after it."
+purpose = "Finding out whether a cell answers to a light, a tone or a touch, and how fast."
+watch_out = "Name the event, or every marker of the recording is used."
+student = "Does the cell wake up when the light goes on?"
+learn_more = """The raster has one row for each event. The histogram below counts the spikes in small bins and divides by the number of
+events and the width of the bin. The latency is the start of the first two bins in a row above the usual rate plus three standard
+deviations. Reference: Gerstein & Kiang 1960."""
+keywords = ["psth", "raster", "peristimulus", "latency", "evoked", "response", "stimulus"]
+
+[[entry]]
+id = "ieeg.ripples"
+name = "Fast oscillations (ripples, HFO)"
+what = "Finds short bursts of fast waves, 80 to 500 a second, in electrodes inside the brain."
+purpose = "Research on memory (ripples of the hippocampus) and on epilepsy."
+watch_out = "A sharp spike becomes an oscillation when it is filtered. Look at the raw signal of every event."
+student = "The brain sometimes hums very high for a twentieth of a second."
+learn_more = """The signal is band-passed, its RMS is taken over 3 ms, and an event is a stretch of at least 6 ms above the mean plus
+five standard deviations with at least six single waves. Reference: Staba et al. 2002. The effect of the filter on sharp spikes is
+described by Bénar et al. 2010."""
+keywords = ["ripple", "high frequency oscillation", "hfo", "epilepsy", "hippocampus", "ieeg", "seeg"]
+
+[[entry]]
+id = "eeg.topography"
+name = "Map of the scalp"
+what = "Colours the head by the strength of the signal at every electrode."
+purpose = "Seeing where a rhythm or an answer is strongest."
+watch_out = "Between the electrodes the colours are calculated, not measured."
+student = "A weather map of the head."
+learn_more = """The names of the electrodes give their places on a round head (10-20 and 10-10 system). The values between them come from
+spherical splines (Perrin et al. 1989). The map is seen from above with the nose at the top. `band_power` and `relative_power` use
+Welch spectra, `amplitude` the RMS, and `response` the average after an event at one moment."""
+keywords = ["topography", "topoplot", "scalp map", "head", "electrodes", "alpha", "brain map"]
+
+[[entry]]
+id = "eeg.rhythms"
+name = "Rhythms after an event (ERSP, ITC)"
+what = "Shows which rhythms grow or fade after an event, and whether their waves start together."
+purpose = "Answers that an average hides, because their waves do not line up from trial to trial."
+watch_out = "At low frequencies the wavelets are long; give them enough time before the event."
+student = "Which brain waves become louder or quieter after the tone?"
+learn_more = """Every trial is analysed with Morlet wavelets. ERSP is `10 log10(P(f, t) / P_rest(f))` in dB, where the rest is the time
+before the event. ITC is the length of the mean unit vector of the phases: 1 when all trials agree, near 0 when they do not. By
+chance it reaches `sqrt(-ln(0.01) / n)` in one of a hundred cases. References: Makeig 1993; Tallon-Baudry et al. 1996."""
+keywords = ["ersp", "itc", "time frequency", "event related", "desynchronisation", "erd", "ers", "phase locking", "morlet"]
+
+[[entry]]
+id = "eeg.components"
+name = "Peaks of a response (N1, P3 ...)"
+what = "Measures height and time of the named waves of an averaged response."
+purpose = "The numbers of an ERP study: N1, P2, P3, N400."
+watch_out = "Choose the windows before you look at the average, or chance looks like an effect."
+student = "How high is the wave, and how late does it come?"
+learn_more = """For each window the block gives the peak, its time, the mean and the moment at which half of the area is reached. The mean and
+the half-area time suffer less from noise than the peak does. A sign after the window tells whether the wave goes up (+) or down (-).
+Reference: Luck 2014."""
+keywords = ["p300", "n100", "erp", "component", "latency", "amplitude", "evoked potential", "n400"]
+
+[[entry]]
+id = "eeg.suppression"
+name = "Burst suppression"
+what = "Finds flat stretches of the EEG and gives their share of the time."
+purpose = "The depth of anaesthesia or of a coma in research."
+watch_out = "Muscle activity and mains hum hide flat stretches; clean the signal first."
+student = "In very deep sleep-like states the EEG goes silent again and again."
+learn_more = """The signal is band-passed (0.5 to 30 Hz). A stretch counts as flat when it stays within the limit (5 µV) for at least half a
+second. The suppression ratio is the flat time in percent of each minute. Reference: Rampil 1998."""
+keywords = ["burst suppression", "anaesthesia", "coma", "bsr", "flat eeg", "isoelectric"]
+
+[[entry]]
+id = "bci.motor_imagery"
+name = "Imagined movement (CSP)"
+what = "Learns filters over the electrodes that tell two kinds of trials apart, and tests them on trials they have not seen."
+purpose = "Brain-computer interfaces that follow the thought of moving the left or the right hand."
+watch_out = "With few trials a good result can be luck. Compare the accuracy with the value for guessing beside it."
+student = "Can a computer tell which hand you thought of?"
+learn_more = """Common spatial patterns make the power of one class large and that of the other small: they solve
+`C_a w = lambda (C_a + C_b) w` for the mean covariances of both classes. The log powers behind the filters go into a linear
+discriminant. Filters and classifier are made anew in every round without the trials they are tested on, so nothing leaks. The limit for
+guessing comes from the binomial distribution (p = 0.05). Reference: Ramoser, Müller-Gerking & Pfurtscheller 2000."""
+keywords = ["bci", "brain computer interface", "csp", "motor imagery", "mu rhythm", "classification", "left hand", "right hand"]
+
+[[entry]]
+id = "bci.flicker"
+name = "Flicker recognition (SSVEP)"
+what = "Tells which flickering light a person looked at, from the rhythm at the back of the head."
+purpose = "Fast brain-computer interfaces for spelling and choosing."
+watch_out = "Frequencies that are multiples of each other (8 and 16 Hz) are easily confused."
+student = "The brain flickers along with the light you look at."
+learn_more = """For each candidate frequency, canonical correlation finds the best mix of the electrodes and the best mix of sine and cosine
+waves of that frequency and its harmonics. The frequency with the largest correlation wins. Reference: Lin et al. 2006."""
+keywords = ["ssvep", "flicker", "cca", "bci", "visual evoked", "steady state"]
+
+[[entry]]
+id = "eye.blinks"
+name = "Blinks"
+what = "Finds blinks in a vertical EOG or a frontal EEG channel."
+purpose = "Blink rate and duration for studies of attention and tiredness, and marks for cleaning an EEG."
+watch_out = "Looking up and down makes steps, not hills; very fast glances can still be taken for blinks."
+student = "Counts how often the eyes close."
+learn_more = """The slow level (a running median over two seconds) is taken away. A blink is a single hill above the limit that is as wide as
+a blink at half its height (50 to 500 ms) and at least a third as high as the usual one. The sign of the hills does not matter."""
+keywords = ["blink", "eog", "eyelid", "drowsiness", "tiredness", "fp1"]
+
+[[entry]]
+id = "eye.saccades"
+name = "Saccades and fixations"
+what = "Finds the fast jumps of the eyes and the pauses between them."
+purpose = "Reading, search and attention studies, and tests of the brain stem."
+watch_out = "Electrodes measure volts, not degrees; the size is only right after a calibration."
+student = "The eyes do not glide, they jump. This counts the jumps."
+learn_more = """The speed is the mean slope over five points, `v = (x[2] + x[1] - x[-1] - x[-2]) / (6 dt)`. A saccade is faster than `lambda`
+times the median-based spread of the speed in both directions together, for at least 12 ms. In the main sequence larger saccades are
+faster; a high correlation there says that real saccades were found. Reference: Engbert & Kliegl 2003."""
+keywords = ["saccade", "fixation", "eye movement", "gaze", "eye tracking", "microsaccade", "main sequence", "eog"]
+
+[[entry]]
+id = "eye.pupil"
+name = "Pupil size"
+what = "Takes blinks out of a pupil recording and averages the answer of the pupil to an event."
+purpose = "Reactions to light, and to effort and surprise."
+watch_out = "Light changes the pupil far more than thinking does; keep the brightness of the screen constant."
+student = "The pupil narrows in the light and widens when you think hard."
+learn_more = """Samples that are missing, zero or change faster than a pupil can are removed with 50 ms around them. Gaps shorter than the limit
+are bridged by a straight line; longer ones stay empty. For an event the mean of the time before it is subtracted from every trial.
+Reference: Kret & Sjak-Shie 2019."""
+keywords = ["pupil", "pupillometry", "light reflex", "dilation", "constriction", "arousal"]
+
+[[entry]]
+id = "emg.energy"
+name = "Teager-Kaiser energy"
+what = "Raises the parts of the signal that are both strong and fast."
+purpose = "Finding the start of a contraction more exactly: put it before the envelope."
+watch_out = "It has the square of the unit; do not report it as an amplitude."
+student = "Makes the beginning of a muscle burst stand out from the noise."
+learn_more = """`psi[n] = x[n]^2 - x[n-1] x[n+1]`. For a sine wave this is the square of its amplitude times the square of the sine of its
+frequency, so noise of low frequency almost vanishes. References: Li, Zhou & Aruin 2007; Solnik et al. 2010."""
+keywords = ["tkeo", "teager", "energy operator", "onset", "burst"]
+
+[[entry]]
+id = "emg.cycles"
+name = "Activity over the movement cycle"
+what = "Stretches every step or pedal turn to 0 to 100% and averages the activity of the muscle."
+purpose = "Seeing in which part of the walk a muscle works."
+watch_out = "Use the envelope, not the raw EMG, and mark the start of every cycle."
+student = "When in the step does the calf work?"
+learn_more = """Each cycle, from one marker to the next, is brought to 101 points. Cycles that differ from the usual length by more than 35% are
+left out. The variance ratio is the variance between the cycles divided by the variance of all values: 0 for identical cycles, about 1
+for cycles with nothing in common. Reference: Hershler & Milner 1978."""
+keywords = ["gait cycle", "stride", "normalised time", "heel strike", "pedalling", "ensemble average"]
+
+[[entry]]
+id = "emg.conduction"
+name = "Speed along the muscle fibres"
+what = "Measures how fast the potentials run along the muscle between two electrodes."
+purpose = "Tiredness of a muscle, which slows its fibres, and research on muscle disease."
+watch_out = "Both electrodes must lie along the fibres and on the same side of the place where the nerve enters."
+student = "The electricity of a muscle runs about as fast as a good runner."
+learn_more = """The delay is the top of the cross-correlation of both signals, found between the samples with a parabola. The speed is the
+distance divided by the delay; 3 to 5 m/s are usual. Reference: Farina & Merletti 2004."""
+keywords = ["conduction velocity", "mfcv", "array", "high density", "delay", "propagation"]
+
+[[entry]]
+id = "emg.turns"
+name = "Turns and amplitudes (needle EMG)"
+what = "Counts how often the needle signal changes its direction, and by how much."
+purpose = "Research on nerve and muscle disease: few and high changes against many and small ones."
+watch_out = "The numbers depend on the force of the contraction; compare at the same force."
+student = "How jagged is the signal of the needle?"
+learn_more = """A turn is a change of direction after which the signal moves by at least 100 µV. In diseased nerves the remaining motor units are
+large, so the amplitude per turn rises; in diseased muscles the units are small and the ratio of turns to amplitude rises.
+Reference: Willison 1964."""
+keywords = ["willison", "needle emg", "neuropathy", "myopathy", "interference pattern", "turns"]
+
+[[entry]]
+id = "emg.evoked"
+name = "Stimulated nerve (M and H wave)"
+what = "Averages the answers of a muscle to a stimulus of its nerve and measures both waves."
+purpose = "Nerve conduction and reflex studies."
+watch_out = "The windows must not contain the artifact of the stimulus."
+student = "A small shock to the nerve, and the muscle answers twice."
+learn_more = """The first wave (M) comes directly from the motor nerve. The second one (H) has gone to the spinal cord and back: it is the
+electrical form of the tendon reflex. The latency is the first moment at which the average leaves the noise. H divided by M tells how
+excitable the reflex is. Reference: Palmieri, Ingersoll & Hoffman 2004."""
+keywords = ["h reflex", "m wave", "nerve conduction", "latency", "stimulation", "evoked emg"]
+
+[[entry]]
+id = "motion.strength"
+name = "Movement strength"
+what = "Joins the three axes of a movement sensor into one signal that does not depend on how it is worn."
+purpose = "The start for activity levels, steps and quality checks."
+watch_out = "Without a unit the values are taken as g. At rest the sensor must show 1 g."
+student = "How strongly does the sensor move, in any direction?"
+learn_more = """The length of the vector is `sqrt(x^2 + y^2 + z^2)`. ENMO takes one g of gravity away and sets negative values to zero:
+`max(length - 1, 0)`, in thousandths of g. Reference: van Hees et al. 2013."""
+keywords = ["accelerometer", "magnitude", "enmo", "vector", "activity", "imu", "acceleration"]
+
+[[entry]]
+id = "motion.steps"
+name = "Steps and cadence"
+what = "Finds every step in the acceleration of the body."
+purpose = "Counting steps, and the rhythm of walking."
+watch_out = "Shaking in a car or typing can look like steps."
+student = "Counts your steps like a pedometer."
+learn_more = """The signal is band-passed around the rhythm of walking (0.7 to 3 Hz). Inside stretches of movement every hill higher than the limit
+and at least 0.3 s after the last one is a step. The variability of the step time (CV) rises with age and with diseases of the brain."""
+keywords = ["steps", "step count", "cadence", "walking", "pedometer", "gait"]
+
+[[entry]]
+id = "motion.gait"
+name = "Regularity and symmetry of walking"
+what = "Compares every step with the next one and every stride with the next one."
+purpose = "Limping, unsteady walking and progress in rehabilitation."
+watch_out = "The sensor must sit near the middle of the body, and the walk must be straight and steady."
+student = "Is the left step like the right step?"
+learn_more = """The unbiased autocorrelation of the vertical acceleration has a first peak one step later (step regularity) and a second one a
+stride later (stride regularity). Their ratio is the symmetry: 1 when both legs do the same. The harmonic ratio divides the even
+harmonics of the stride by the odd ones; smooth walking gives high values. References: Moe-Nilssen & Helbostad 2004; Menz et al. 2003."""
+keywords = ["gait", "symmetry", "regularity", "limp", "harmonic ratio", "stride", "autocorrelation"]
+
+[[entry]]
+id = "motion.activity"
+name = "Activity levels"
+what = "Sorts every few seconds into rest, light, moderate or vigorous movement and adds up the minutes."
+purpose = "Daily activity of patients and in public health studies."
+watch_out = "The limits belong to one place on the body; the usual ones here are for the wrist."
+student = "How many minutes did you really move today?"
+learn_more = """The ENMO is averaged over epochs (5 s) and compared with limits in thousandths of g: 100 and 430 mg at the non-dominant wrist and
+about 70 and 260 mg at the hip separate light from moderate and moderate from vigorous. Reference: Hildebrand et al. 2014."""
+keywords = ["physical activity", "mvpa", "sedentary", "cut points", "minutes", "wearable", "enmo"]
+
+[[entry]]
+id = "motion.tremor"
+name = "Tremor"
+what = "Finds the rhythm of a trembling hand, its strength and how far the hand moves."
+purpose = "Telling kinds of tremor apart and following a treatment."
+watch_out = "A share below 50% means that no single rhythm stands out."
+student = "How fast and how far does the hand shake?"
+learn_more = """The spectra of all axes are added. The highest peak between 3 and 12 Hz is the tremor frequency. From the acceleration `a` within
+1 Hz of it the movement to each side is `sqrt(2) a / (2 pi f)^2`; from a speed `v`, as a laser or a gyroscope measures it, `sqrt(2) v / (2 pi f)`. Rest tremor in Parkinson's disease lies near 4 to 6 Hz, essential tremor
+between 4 and 12 Hz. References: Deuschl et al. 1998; Elble & McNames 2016."""
+keywords = ["tremor", "parkinson", "essential tremor", "shaking", "hand", "frequency"]
+
+[[entry]]
+id = "motion.posture"
+name = "Posture"
+what = "Gives the tilt of the sensor and how far the body leans away from its first position."
+purpose = "Bending at work, slumping, and time spent lying down."
+watch_out = "Only slow movements are right: fast ones add to gravity."
+student = "How far do you lean?"
+learn_more = """Below the cutoff the sensor measures gravity alone, and its direction gives the angles:
+`pitch = atan2(-x, sqrt(y^2 + z^2))`, `roll = atan2(y, z)`. The lean is the angle between gravity now and gravity in the first seconds."""
+keywords = ["posture", "tilt", "inclination", "angle", "pitch", "roll", "bending", "trunk"]
+
+[[entry]]
+id = "motion.balance"
+name = "Balance"
+what = "Measures how much the centre of pressure moves while a person stands on a force plate."
+purpose = "Risk of falling, effects of age, disease and training."
+watch_out = "Path and area grow with the length of the recording; compare equal lengths only."
+student = "How still can you stand?"
+learn_more = """The path is the sum of all small moves after a low-pass filter. The ellipse holds 95 of 100 points; its area is
+`2 pi F sqrt(sx^2 sy^2 - sxy^2)` with F from the F distribution. Reference: Prieto et al. 1996."""
+keywords = ["balance", "sway", "centre of pressure", "cop", "stabilogram", "force plate", "posturography"]
+
+[[entry]]
+id = "motion.jump"
+name = "Jump"
+what = "Height, speed and power of a vertical jump from the force on the ground."
+purpose = "Sports science and rehabilitation of the legs."
+watch_out = "The person must stand still first. Landing with bent knees makes the time in the air too long."
+student = "How high did you jump? The ground knows."
+learn_more = """The force above the body weight, added up over the push, gives the speed at take-off: `v = integral((F - mg) dt) / m`, and the height
+`v^2 / (2 g)`. The time in the air gives a second estimate, `g t^2 / 8`. The power is force times speed. Reference: Linthorne 2001."""
+keywords = ["jump", "countermovement", "force plate", "power", "flight time", "impulse"]
+
+[[entry]]
+id = "bp.beats"
+name = "Pressure of every beat"
+what = "Finds systolic, diastolic and mean pressure of every heartbeat."
+purpose = "Following the blood pressure beat by beat."
+watch_out = "Calibration pulses and a flat line of the device are not beats; cut them out."
+student = "The highest and the lowest pressure of every beat."
+learn_more = """Every pulse wave runs from its foot to the next one. The systolic pressure is its top, the diastolic pressure its foot, and the mean
+is the average of all samples between, which is more exact than the rule of a third."""
+keywords = ["blood pressure", "systolic", "diastolic", "arterial line", "finapres", "beat to beat", "map"]
+
+[[entry]]
+id = "bp.waveform"
+name = "Shape of the pressure wave"
+what = "Averages the pulse waves and measures the parts of their shape."
+purpose = "Stiffness of the arteries, strength of the heart, supply of the heart muscle."
+watch_out = "The shape changes from the heart to the finger; compare the same place only."
+student = "The form of a pulse tells about heart and vessels."
+learn_more = """The notch marks the closing of the aortic valve, so the time up to it is the ejection time. The form factor is
+`(mean - diastolic) / (systolic - diastolic)`. The supply-demand ratio is the area after the notch over the area before it. The decay time
+is that of an exponential through the fall after the notch. Reference: Nichols, O'Rourke & Vlachopoulos."""
+keywords = ["pulse wave", "dicrotic notch", "ejection time", "dp/dt", "form factor", "arterial stiffness"]
+
+[[entry]]
+id = "bp.baroreflex"
+name = "Baroreflex sensitivity"
+what = "Measures how much the heartbeat slows down when the blood pressure rises."
+purpose = "The reflex that keeps the blood pressure steady; it is weak in many diseases."
+watch_out = "Some runs of beats happen by chance. Trust the value when effectiveness and coherence are high."
+student = "Pressure up, heart slower: how strong is this brake?"
+learn_more = """Sequence method: runs of at least three beats in which the pressure rises by 1 mmHg and the interval by 4 ms each time, or both fall.
+The slope of each run is in ms/mmHg. The effectiveness is the share of all pressure runs that the heart answers. Spectral method:
+`alpha = sqrt(P_interval / P_pressure)` where both rhythms are coherent. References: Bertinieri et al. 1985; Di Rienzo et al. 2001;
+Laude et al. 2004."""
+keywords = ["baroreflex", "brs", "sequence method", "bei", "alpha index", "autonomic", "blood pressure"]
+
+[[entry]]
+id = "icg.beats"
+name = "Impedance cardiography"
+what = "Reads from the impedance of the chest when the heart starts and stops pumping, and how much."
+purpose = "Pre-ejection period, ejection time and stroke volume without a needle."
+watch_out = "Look at the marks B, C and X in the figure: a wrong B changes everything."
+student = "Blood conducts electricity, so every beat changes the resistance of the chest."
+learn_more = """In the average of dZ/dt around the R peaks, B is the opening of the aortic valve, C the fastest flow and X the closing. PEP runs from
+the start of the QRS to B, LVET from B to X. Kubicek: `SV = rho (L / Z0)^2 LVET dZ/dt_max` with the resistivity of blood rho = 135 ohm cm.
+References: Kubicek et al. 1966; Lozano et al. 2007."""
+keywords = ["icg", "impedance cardiography", "pep", "lvet", "stroke volume", "cardiac output", "kubicek", "systolic time"]
+
+[[entry]]
+id = "bp.cuff"
+name = "Pressure from a cuff"
+what = "Reads the blood pressure from the small pulses in a cuff that empties slowly."
+purpose = "Understanding what an automatic device does, and checking it."
+watch_out = "The shares for systolic and diastolic are rules of thumb and differ between devices."
+student = "The cuff trembles with every pulse, most at the mean pressure."
+learn_more = """The pulses are largest when the pressure in the cuff equals the mean arterial pressure. The systolic pressure lies above it where
+they have fallen to about 55% of the largest one, the diastolic pressure below it at about 82%. Reference: Geddes et al. 1982."""
+keywords = ["cuff", "oscillometric", "nibp", "blood pressure", "sphygmomanometer"]
+
+[[entry]]
+id = "resp.volumes"
+name = "Tidal volume and ventilation"
+what = "Adds up the flow of air to litres for every breath."
+purpose = "How much a person breathes in a minute."
+watch_out = "Needs a calibrated flow meter. A belt around the chest cannot give litres."
+student = "How much air goes in with one breath?"
+learn_more = """The volume is the integral of the flow between two changes of its direction. Breaths begin where the flow rises above a share of its
+usual peak, so that shivers around zero do not count. Minute ventilation is the tidal volume times the breaths in a minute."""
+keywords = ["tidal volume", "minute ventilation", "airflow", "pneumotachograph", "inspiration", "expiration", "duty cycle"]
+
+[[entry]]
+id = "resp.spirometry"
+name = "Lung function test"
+what = "Measures a forced breath out: FEV1, FVC, peak flow, and whether the test was good enough."
+purpose = "Asthma, COPD and other limits of the lungs, in research and teaching."
+watch_out = "Too small an FVC comes from stopping too early. Read the two checks first."
+student = "Blow as hard and as long as you can."
+learn_more = """The start of the time is found by back-extrapolation from the steepest part of the volume. FEV1 is the volume after one second, FVC all
+of it, FEF25-75 the mean flow over the middle half. The start is good when less than 5% of the FVC or 0.1 L was out before it; the end
+is good with less than 25 ml in the last second or after 15 s. Reference: Graham et al. 2019 (ATS and ERS)."""
+keywords = ["spirometry", "fev1", "fvc", "lung function", "asthma", "copd", "flow volume loop", "peak flow"]
+
+[[entry]]
+id = "resp.capnogram"
+name = "CO2 of every breath"
+what = "Finds the breaths in a CO2 signal and the value at the end of each of them."
+purpose = "Watching the breathing during anaesthesia, sleep and exercise."
+watch_out = "A leak at the mask makes the plateau too low."
+student = "What you breathe out tells how well you breathe."
+learn_more = """While breathing out the CO2 rises to a plateau; its last value is the end-tidal CO2, usually 35 to 45 mmHg. The slope of the plateau
+grows when the airways are narrow. The lowest value of the breath in should be near zero. Reference: Bhavani-Shankar et al. 1995."""
+keywords = ["capnography", "etco2", "end tidal", "carbon dioxide", "ventilation", "plateau"]
+
+[[entry]]
+id = "resp.desaturation"
+name = "Oxygen falls"
+what = "Counts how often the oxygen in the blood falls by some percent, and how low it gets."
+purpose = "Research on sleep apnoea and high altitude."
+watch_out = "It is a count for research, not a diagnosis."
+student = "How often does the oxygen drop in the night?"
+learn_more = """An event is a fall of at least 3 percent points that takes 10 to 120 s and recovers by two thirds. The number for each hour is the
+oxygen desaturation index (ODI). The time below 90% tells how long the oxygen was low. Reference: Berry et al. 2012 (AASM)."""
+keywords = ["spo2", "odi", "desaturation", "sleep apnoea", "oximetry", "oxygen", "t90"]
+
+[[entry]]
+id = "sleep.night"
+name = "Summary of a night"
+what = "Turns scored sleep stages into the numbers of a sleep report and draws the hypnogram."
+purpose = "Sleep time, how fast one falls asleep, deep and REM sleep."
+watch_out = "It does not score the sleep: the stages must be in the recording as events or as a channel."
+student = "The story of a night in one picture."
+learn_more = """The recording should run from lights out to lights on. Sleep efficiency is sleep time over time in bed. The latency runs to the first
+epoch of sleep; REM latency from there to the first REM epoch. Stages 3 and 4 of the old rules are N3 today. Definitions: AASM manual."""
+keywords = ["hypnogram", "sleep stages", "rem", "deep sleep", "sleep efficiency", "polysomnography", "waso"]
+
+[[entry]]
+id = "sleep.wrist"
+name = "Sleep from wrist movement"
+what = "Guesses for every minute whether a person slept, from the movement of the wrist."
+purpose = "Sleep over weeks at home."
+watch_out = "Lying still and awake counts as sleep, so sleep time comes out too long."
+student = "A watch that knows when you slept."
+learn_more = """Cole-Kripke: a minute is sleep when the weighted sum of the counts from four minutes before to two after it is below 1. Sadeh uses
+the mean, the spread and the number of middling counts in eleven minutes. Both were made for the counts of certain devices; use the scale
+for others. References: Cole et al. 1992; Sadeh et al. 1994."""
+keywords = ["actigraphy", "sleep wake", "cole kripke", "sadeh", "wrist", "wearable", "sleep diary"]
+
+[[entry]]
+id = "rhythm.cosinor"
+name = "Daily rhythm (cosinor)"
+what = "Fits a wave of 24 hours to a long recording."
+purpose = "The time of day at which temperature, movement or heart rate is highest, and by how much."
+watch_out = "A wave is fitted to anything; look at R squared and p before you believe in a rhythm."
+student = "When in the day is your body at its peak?"
+learn_more = """Least squares of `y = M + A cos(2 pi (t - peak) / period)`. M (mesor) is the mean level of the wave, A half of its swing. The p-value
+is that of an F test against no rhythm at all; it is too optimistic when neighbouring values resemble each other, as they do in most
+recordings. Reference: Cornelissen 2014."""
+keywords = ["circadian", "cosinor", "acrophase", "mesor", "daily rhythm", "body clock", "temperature"]
+
+[[entry]]
+id = "rhythm.rest_activity"
+name = "Rest and activity"
+what = "Describes the rhythm of rest and movement without assuming a smooth wave."
+purpose = "Body clock, shift work, dementia, recovery."
+watch_out = "Needs several days; a week is better."
+student = "How regular are your days?"
+learn_more = """IS (stability) is the variance of the average day over that of all hours: 1 when all days are alike. IV (variability) compares the
+changes from hour to hour with all variance: near 0 for a smooth wave, about 2 for noise. L5 and M10 are the five quietest and the ten most
+active hours. References: Witting et al. 1990; van Someren et al. 1999."""
+keywords = ["interdaily stability", "intradaily variability", "l5", "m10", "relative amplitude", "circadian", "actigraphy"]
+
+[[entry]]
+id = "glucose.metrics"
+name = "Glucose"
+what = "The standard numbers of continuous glucose monitoring and the average day."
+purpose = "Diabetes research and teaching."
+watch_out = "Not for treatment decisions. Fourteen days with 70% of the values are needed."
+student = "How long is the sugar in the good range?"
+learn_more = """Time in range is the share of values from 70 to 180 mg/dL. The glucose management indicator is `3.31 + 0.02392 mean`. The risk
+indices use `f = 1.509 (ln(g)^1.084 - 5.381)` and `22.77 f^2`, for low and high values apart. MAGE is the mean of the swings larger than one
+standard deviation. References: Battelino et al. 2019; Kovatchev et al. 1997; Bergenstal et al. 2018."""
+keywords = ["cgm", "glucose", "time in range", "gmi", "mage", "hypoglycaemia", "diabetes", "blood sugar", "agp"]
+
+[[entry]]
+id = "stomach.rhythm"
+name = "Slow waves of the stomach"
+what = "Finds the rhythm of the stomach in electrodes on the belly."
+purpose = "Nausea, slow emptying and other troubles of digestion, in research."
+watch_out = "Movement and breathing disturb this weak signal; the person must lie still."
+student = "The stomach makes three slow waves a minute."
+learn_more = """The dominant frequency between 0.5 and 9 waves a minute is found for all of the recording and for windows of four minutes. Two to four
+waves a minute are normal; slower is called bradygastria, faster tachygastria. The instability is the spread of the frequency in percent
+of its mean. Reference: Yin & Chen 2013."""
+keywords = ["electrogastrogram", "egg", "stomach", "gastric", "slow wave", "tachygastria", "digestion"]

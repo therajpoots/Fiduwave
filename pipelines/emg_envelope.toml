@@ -1,0 +1,44 @@
+# Surface EMG: band-pass, notch, envelope, onsets and median frequency.
+[pipeline]
+name = "EMG envelope and onsets"
+version = 1
+description = "20-450 Hz band-pass, mains notch, linear envelope, onset detection, RMS and median frequency."
+target = "onsets.n_bursts"
+
+[[step]]
+id = "band"
+block = "filter.bandpass"
+input = "input"
+[step.params]
+low_hz = 20.0
+high_hz = 450.0
+order = 4
+
+[[step]]
+id = "notch"
+block = "filter.notch"
+input = "band"
+[step.params]
+mains_hz = 50.0
+
+[[step]]
+id = "env"
+block = "emg.envelope"
+input = "notch"
+[step.params]
+cutoff_hz = 6.0
+
+[[step]]
+id = "onsets"
+block = "emg.onsets"
+input = "env"
+
+[[step]]
+id = "rms"
+block = "emg.rms"
+input = "notch"
+
+[[step]]
+id = "mdf"
+block = "emg.median_frequency"
+input = "notch"

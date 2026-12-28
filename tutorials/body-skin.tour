@@ -1,0 +1,63 @@
+title: Skin conductance
+group: Sleep, skin and metabolism
+order: 581
+level: Beginner
+summary: Separate the slow level from the quick responses, count the responses, and see which of them follow a stimulus.
+learn: split the slow and the quick part | detect responses | relate responses to stimuli | choose between methods
+blocks: eda.decompose, eda.scr, eda.event_related, eda.artifacts
+setup: open sample-data/synthetic/eda.csv
+setup: tab analyse
+setup: clear
+setup: add filter.lowpass as smooth cutoff_hz=1
+setup: add eda.decompose as parts after smooth
+setup: add eda.scr as responses after smooth
+setup: add eda.event_related as related after smooth event_label=stimulus
+setup: run
+setup: fit
+---
+## Two parts
+say The skin conducts better when we sweat a little. This is one recording of five minutes.
+click node:smooth
+click "All"
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say This step takes it apart: a slow level, and below it the quick responses alone.
+zoom out
+click node:parts
+wait 0.4
+zoom pane:timeline
+wait 1.8
+## Responses
+say One response from near. It rises within two seconds and falls back slowly. The yellow mark is the stimulus before it.
+do view 15 45
+wait 1.8
+say The next step finds every response, and measures its height, how fast it rises, and how many come in a minute.
+zoom out
+click node:responses
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.8
+## Stimuli
+say Which responses belong to a stimulus? The last step looks from one to four seconds after every yellow mark.
+zoom out
+click node:related
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1
+note Here all 14 stimuli got an answer, of 0.2 microsiemens on average. That is right: this synthetic recording was made with 14 responses.
+wait 1.4
+## The method
+say There is more than one way to separate the parts. Double-click the step to choose another one.
+zoom out
+double node:parts
+wait 0.4
+zoom dialog
+hover param:method 1.4
+wait 0.6
+note You do not have to guess. The robustness test runs every listed alternative, and shows how much your result depends on the choice.
+wait 1.2
+key Esc
+zoom out

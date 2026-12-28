@@ -1,0 +1,54 @@
+title: Find the best value
+group: Mathematics
+order: 830
+level: Expert
+summary: Find the lowest point of a function, the best plan under limits, and the roots of a polynomial.
+learn: minimise a function | choose a method | solve a linear program | find roots
+blocks: math.optimize, math.linprog, math.polynomial, math.matrix
+setup: synth eeg
+setup: tab analyse
+setup: clear
+setup: add math.optimize as valley after input expression=100*(x2-x1^2)^2~+~(1-x1)^2 start=-1.2,~1
+setup: add math.linprog as plan after input
+setup: add math.polynomial as roots after input coefficients=1,~-6,~11,~-6
+setup: run
+setup: fit
+---
+## A valley
+say This function of x1 and x2 has its lowest point in a long bent valley. It is a classic test for a search.
+click node:valley
+wait 0.3
+zoom pane:inspector
+wait 1.8
+say The search starts far away and arrives at x1 = 1 and x2 = 1. That is the true answer.
+zoom out
+click tab:values
+wait 0.3
+zoom pane:values
+wait 1.8
+say Seven methods are ready: simplex, Brent, BFGS, search inside limits, particle swarm, genetic algorithm and root finding.
+zoom out
+click param:method
+wait 1.4
+key Escape
+note Start from several places. A search only finds the lowest point near its start; particle swarm and genetic algorithm look around more widely.
+## A plan
+say Linear programming finds the best mix under limits. Costs and limits are typed as lists.
+click node:plan
+wait 0.3
+zoom pane:inspector
+wait 1.6
+say The best plan uses four of the first and none of the second.
+zoom out
+click tab:values
+zoom pane:values
+wait 1.6
+## Roots
+say The roots of a polynomial come from its coefficients. Here they are 3, 2 and 1.
+zoom out
+click node:roots
+wait 0.4
+click tab:values
+zoom pane:values
+wait 1.6
+zoom out

@@ -1,0 +1,55 @@
+title: Take a signal apart
+group: Mathematics
+order: 730
+level: Researcher
+summary: Separate a mixture into its parts without choosing frequencies first, with EMD and VMD, and find what many channels share with PCA.
+learn: separate rhythms with EMD | use VMD for a clean split | find common patterns with PCA | know when to use which
+blocks: decomp.emd, decomp.eemd, decomp.vmd, decomp.pca, decomp.nmf, gen.expression
+setup: open sample-data/synthetic/eeg.csv
+setup: tab analyse
+setup: clear
+setup: add gen.expression as mixture after input expression=sin(2*pi*1*t)~+~0.6*sin(2*pi*7*t)~+~0.15*t fs=200 duration_s=10
+setup: add decomp.emd as emd after mixture max_imfs=3
+setup: add decomp.vmd as vmd after mixture n_modes=3
+setup: add source.all_channels as all after input signal_type=eeg
+setup: add decomp.pca as pca after all n_components=3
+setup: run
+setup: fit
+---
+## The mixture
+say A slow wave, a fast wave and a rising line, added together. Can the parts be found again?
+click node:mixture
+click "All" in pane:timeline
+wait 0.4
+zoom pane:timeline
+wait 1.4
+## Peel off layers
+say Empirical mode decomposition peels off the fastest part first, then the next, until only the trend is left.
+zoom out
+click node:emd
+wait 0.4
+double tab:timeline
+wait 1.8
+note Nothing was said about frequencies. EMD follows the highs and lows of the signal itself. With noise its layers can mix; the block "EEMD" averages that away.
+## All at once
+say Variational mode decomposition looks for all parts at the same time, each around a frequency of its own.
+click "Back to the workspace"
+click node:vmd
+wait 0.4
+double tab:timeline
+wait 1.8
+## What channels share
+say Principal components ask another question: what do eight EEG channels have in common?
+click "Back to the workspace"
+click node:pca
+click "10 s" in pane:timeline
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say The numbers tell how much of all the variation each component explains.
+zoom out
+click tab:values
+zoom pane:values
+wait 1.8
+note For eye blinks and heartbeats in EEG, independent components are the better tool. See the tutorial "Remove eye blinks from EEG".
+zoom out

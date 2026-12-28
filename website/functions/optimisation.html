@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: optimisation | Fiduwave</title>
+<meta name="description" content="Find minima, roots, integrals and solutions of differential equations.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html" aria-current="page">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../functions/index.html">Functions</a></nav><h1>Optimisation</h1><p class="lead">Find minima, roots, integrals and solutions of differential equations.</p><nav class="names" aria-label="Functions"><a href="#fminbnd">fminbnd</a><a href="#fminsearch">fminsearch</a><a href="#fminunc">fminunc</a><a href="#fzero">fzero</a><a href="#ga">ga</a><a href="#integral">integral</a><a href="#linprog">linprog</a><a href="#ode23">ode23</a><a href="#ode45">ode45</a><a href="#particleswarm">particleswarm</a><a href="#quad">quad</a><a href="#quadgk">quadgk</a></nav><article class="function" id="fminbnd"><h2><code>fminbnd</code></h2><p>Minimum of a scalar function on an interval.</p><p class="calls"><code>[x, fval] = fminbnd(f, a, b)</code></p><pre data-language="matlab"><code>[x, fval] = fminbnd(@(x) (x - 2)^2 + 1, 0, 5)</code></pre>
+<pre class="answer"><samp>x =
+
+     2
+
+fval =
+
+     1</samp></pre></article><article class="function" id="fminsearch"><h2><code>fminsearch</code></h2><p>Nelder-Mead unconstrained minimisation.</p><p class="calls"><code>[x, fval] = fminsearch(f, x0)</code></p><pre data-language="matlab"><code>[x, fval] = fminsearch(@(p) (p(1) - 1)^2 + (p(2) + 2)^2, [0 0])</code></pre>
+<pre class="answer"><samp>x =
+
+    1.0000   -2.0000
+
+fval =
+
+   2.6789e-09</samp></pre></article><article class="function" id="fminunc"><h2><code>fminunc</code></h2><p>Unconstrained minimisation (Nelder-Mead).</p><p class="calls"><code>[x, fval] = fminunc(f, x0)</code></p><pre data-language="matlab"><code>x = fminunc(@(p) 100 * (p(2) - p(1)^2)^2 + (1 - p(1))^2, [-1.2 1])</code></pre>
+<pre class="answer"><samp>x =
+
+    1.0000    1.0000</samp></pre></article><article class="function" id="fzero"><h2><code>fzero</code></h2><p>Root of a scalar function.</p><p class="calls"><code>x = fzero(f, x0), fzero(f, [a b])</code></p><pre data-language="matlab"><code>fzero(@cos, [1 2])</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.5708</samp></pre></article><article class="function" id="ga"><h2><code>ga</code></h2><p>Genetic algorithm minimisation within bounds.</p><p class="calls"><code>x = ga(f, nvars, lb, ub)</code></p><pre data-language="matlab"><code>rng(1);
+x = ga(@(p) sum((p - [1 2]).^2), 2, [-5 -5], [5 5])</code></pre>
+<pre class="answer"><samp>x =
+
+    1.0055    2.0003</samp></pre></article><article class="function" id="integral"><h2><code>integral</code></h2><p>Numerical integration of a function handle.</p><p class="calls"><code>integral(f, a, b)</code></p><pre data-language="matlab"><code>integral(@(x) exp(-x.^2), -5, 5)^2</code></pre>
+<pre class="answer"><samp>ans =
+
+    3.1416</samp></pre></article><article class="function" id="linprog"><h2><code>linprog</code></h2><p>Linear programming: minimise f'x subject to A x &lt;= b, x &gt;= 0.</p><p class="calls"><code>x = linprog(f, A, b)</code></p><pre data-language="matlab"><code>x = linprog([-3 -5], [1 0; 0 2; 3 2], [4 12 18])</code></pre>
+<pre class="answer"><samp>x =
+
+     2
+     6</samp></pre></article><article class="function" id="ode23"><h2><code>ode23</code></h2><p>Solve an ordinary differential equation.</p><p class="calls"><code>[t, y] = ode23(@(t, y) f, tspan, y0)</code></p><pre data-language="matlab"><code>[t, y] = ode23(@(t, y) -0.5 * y, [0 10], 1);
+plot(t, y)</code></pre>
+<img class="figure" src="../assets/figures/ode23.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="ode45"><h2><code>ode45</code></h2><p>Solve an ordinary differential equation (Dormand-Prince).</p><p class="calls"><code>[t, y] = ode45(@(t, y) f, tspan, y0)</code></p><pre data-language="matlab"><code>[t, y] = ode45(@(t, y) [y(2); -y(1)], [0 20], [1; 0]);
+plot(t, y)</code></pre>
+<img class="figure" src="../assets/figures/ode45.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="particleswarm"><h2><code>particleswarm</code></h2><p>Particle swarm minimisation within bounds.</p><p class="calls"><code>x = particleswarm(f, nvars, lb, ub)</code></p><pre data-language="matlab"><code>rng(1);
+x = particleswarm(@(p) sum((p - [1 2]).^2), 2, [-5 -5], [5 5])</code></pre>
+<pre class="answer"><samp>x =
+
+    1.0000    2.0000</samp></pre></article><article class="function" id="quad"><h2><code>quad</code></h2><p>Numerical integration (same as integral).</p><p class="calls"><code>quad(f, a, b)</code></p><pre data-language="matlab"><code>quad(@sin, 0, pi)</code></pre>
+<pre class="answer"><samp>ans =
+
+    2.0000</samp></pre></article><article class="function" id="quadgk"><h2><code>quadgk</code></h2><p>Numerical integration (same as integral).</p><p class="calls"><code>quadgk(f, a, b)</code></p><pre data-language="matlab"><code>4 * quadgk(@(x) 1 ./ (1 + x.^2), 0, 1)</code></pre>
+<pre class="answer"><samp>ans =
+
+    3.1416</samp></pre></article>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

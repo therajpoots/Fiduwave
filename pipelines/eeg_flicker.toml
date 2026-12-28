@@ -1,0 +1,36 @@
+# Which of four flickering lights did the person look at?
+[pipeline]
+name = "EEG: which light was it?"
+version = 1
+description = "Canonical correlation compares the back of the head with sine waves of every candidate frequency and picks the best one for each trial."
+target = "recognise.accuracy_pct"
+
+[[step]]
+id = "all"
+block = "source.all_channels"
+input = "input"
+[step.params]
+signal_type = "eeg"
+
+[[step]]
+id = "recognise"
+block = "bci.flicker"
+input = "all"
+[step.params]
+frequencies = "8, 10, 12, 15"
+event_label = "Hz"
+window_s = 4.0
+
+[[step]]
+id = "back"
+block = "source.channel"
+input = "input"
+[step.params]
+other_channel = "O1"
+
+[[step]]
+id = "map"
+block = "timefreq.spectrogram"
+input = "back"
+[step.params]
+window_s = 4.0

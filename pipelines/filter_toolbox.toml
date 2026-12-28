@@ -1,0 +1,40 @@
+# Filter design extras: order estimation, a Yule–Walker design that follows a drawn magnitude, and the full analysis.
+[pipeline]
+name = "Filter toolbox (order estimate, Yule–Walker, analysis)"
+version = 1
+description = "Estimates the minimum order for a 40/60 Hz low-pass specification in every family, designs a Yule–Walker IIR from a drawn magnitude, analyses it (poles, sections, phase and group delay) and applies it by FFT filtering."
+target = "order.order_butterworth"
+
+[[step]]
+id = "order"
+block = "filter.order_estimate"
+input = "input"
+[step.params]
+kind = "lowpass"
+passband_hz = "40"
+stopband_hz = "60"
+passband_ripple_db = 1.0
+stopband_attenuation_db = 40.0
+
+[[step]]
+id = "design"
+block = "filter.design_more"
+input = "input"
+[step.params]
+method = "yulewalk"
+order = 8
+frequencies_hz = "0, 30, 45, 125"
+magnitudes = "1, 1, 0, 0"
+
+[[step]]
+id = "analysis"
+block = "filter.analyze"
+input = "design"
+
+[[step]]
+id = "apply"
+block = "filter.apply_more"
+input = "input"
+[step.params]
+method = "fftfilt"
+second_input = "design"

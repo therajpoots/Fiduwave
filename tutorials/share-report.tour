@@ -1,0 +1,35 @@
+title: A report with one click
+group: Share
+order: 1300
+level: Beginner
+summary: Results, settings, warnings, figures and a methods paragraph, written from what was really run.
+learn: read the report | jump to a chapter | find the methods text | export the report folder
+setup: open sample-data/synthetic/emg.csv
+setup: template emg_full
+setup: tab report
+setup: run
+---
+## Read it
+say The report is ready after every run. It starts with the recording, the main result, and how far it can be trusted.
+zoom pane:report 1.7
+wait 1.8
+say A click on a chapter jumps there. Here are all results, each one with its unit and its meaning.
+click "Results"
+wait 2
+say And here is every step with every setting, so nobody has to remember what was chosen.
+click "Steps"
+wait 2
+## Methods
+say The methods paragraph is written from what was really done. It is a draft for your paper.
+click "Methods"
+wait 2.2
+## Export
+say Export writes a folder with the report, all numbers, the figures, the pipeline and a Python script.
+zoom out
+answer saved/report
+click "Export the report folder"
+wait 0.8
+mark "Show in folder"
+wait 1.6
+mark off
+note Every report holds the BLAKE3 checksum of the recording, so nobody can mix up the files.

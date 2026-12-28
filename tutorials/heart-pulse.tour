@@ -1,0 +1,79 @@
+title: The pulse wave
+group: Heart and blood
+order: 545
+level: Beginner
+summary: Find the pulses in a PPG, keep the good ones, measure their shape, and the time a pulse needs from the heart to the wrist.
+learn: detect pulses | leave out pulses that movement has bent | measure the shape of a pulse | compute the pulse arrival time | why PRV is not HRV
+blocks: ppg.pulses, ppg.quality, ppg.morphology, ppg.pat, ppg.derived_respiration, ppg.spo2
+setup: open sample-data/synthetic/wearable.csv
+setup: channel PPG
+setup: tab analyse
+setup: clear
+setup: add ppg.pulses as pulses after input
+setup: add ppg.quality as good after pulses
+setup: add ppg.morphology as shape after good
+setup: add ppg.derived_respiration as breathing after good
+setup: add source.channel as ecg after input other_channel=ECG
+setup: add ecg.rpeaks as beats after ecg
+setup: add ppg.pat as arrival after pulses second_input=beats
+setup: run
+setup: fit
+---
+## Pulses
+say A PPG shines light into the skin. Every heartbeat sends a wave of blood through it, and less light comes back.
+click node:pulses
+do view 20 28
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say The step marks the top of every pulse. The small second hill is the wave that returns from the body.
+mark lane:PPG
+wait 1.8
+mark off
+## When the arm moves
+say At second 99 this person starts to walk. The swinging arm bends the pulses, and swings are counted as heartbeats.
+do view 93 107
+wait 2
+say So the next step compares every pulse with the typical one, and keeps only those that look like it.
+zoom out
+click node:good
+wait 0.4
+zoom pane:timeline
+wait 1.8
+## The shape
+say From the good pulses it measures how fast a pulse rises, how wide it is, and how high the second hill is.
+zoom out
+click node:shape
+click tab:values
+wait 0.4
+zoom pane:values
+wait 2
+## From heart to wrist
+say With an ECG beside it, the program measures how long each pulse travels, to its foot and to its peak.
+zoom out
+click node:arrival
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.4
+note This is a synthetic recording, and its true time from the R peak to the top of the pulse is 360 milliseconds. Bent pulses are left out by themselves.
+wait 1.6
+## Breathing
+say Breathing changes the height of the pulses. From that alone the step finds 15 breaths a minute.
+zoom out
+click node:breathing
+click tab:timeline
+do view 10 60
+wait 0.4
+zoom pane:timeline
+wait 1.8
+## The right name
+say Variability from pulses is called PRV, not HRV. Put an HRV step behind the pulses, and a rule tells you.
+zoom out
+do add hrv.time_domain as variability after pulses
+click "Run"
+wait run
+click tab:findings
+wait 0.3
+zoom pane:findings
+wait 1.8

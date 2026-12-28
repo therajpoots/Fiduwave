@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive mains canceller | Fiduwave</title>
+<meta name="description" content="Fits a sine and cosine at the mains frequency (and harmonics) that track the hum's amplitude and phase, then subtracts them.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#filters">Filters</a></nav><h1>Adaptive mains canceller</h1><p class="lead">Fits a sine and cosine at the mains frequency (and harmonics) that track the hum's amplitude and phase, then subtracts them.</p><p class="meta"><code>filter.adaptive_mains</code> · takes a signal · gives a signal</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-filter-adaptive-mains.webp" aria-label="The block Adaptive mains canceller at work"><source src="../media/block-filter-adaptive-mains.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Removing 50/60 Hz hum without the dip of a notch filter, especially when the hum drifts.</p></section><section class="watch-out"><h2>Watch out</h2><p>Set the mains frequency for the country of recording.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Mains frequency (Hz)</strong><br><code>mains_hz</code></td><td><code>50</code></td><td>10 to 400</td><td>The power-line frequency of the country where the data was recorded. <span class="also">The robustness test also tries <code>60</code>.</span></td></tr><tr><td><strong>Harmonics</strong><br><code>harmonics</code></td><td><code>2</code></td><td>1 to 10</td><td>How many multiples of the mains frequency to treat. <span class="also">The robustness test also tries <code>1</code>, <code>3</code>.</span></td></tr><tr><td><strong>Step size</strong><br><code>step_size</code></td><td><code>0.005</code></td><td>1.00e-6 to 0.500</td><td>How fast the adaptive filter updates its weights. <span class="careful">NLMS: keep well below 2; LMS: depends on signal power.</span> <span class="also">The robustness test also tries <code>0.002</code>, <code>0.01</code>.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Removed energy fraction</strong><br><code>removed_energy_fraction</code></td><td>Energy of the removed part relative to the input.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#GEN-010">GEN-010</a> The notch must sit at the mains frequency of the recording site: 50 or 60 Hz.</li></ul><h2>In the methods text</h2><blockquote>Adaptive mains canceller, with harmonics = 2, mains hz = 50, step size = 0.005.</blockquote><h2>Source</h2><p>Widrow et al. 1975</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/clean-mains.html">Get rid of mains hum</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#quality_mains">Quality, artifacts, mains hum</a></li></ul></section></div><h2>More from Filters</h2><p class="chips"><a class="chip" href="../blocks/filter-lowpass.html">Low-pass filter</a><a class="chip" href="../blocks/filter-highpass.html">High-pass filter</a><a class="chip" href="../blocks/filter-bandpass.html">Band-pass filter</a><a class="chip" href="../blocks/filter-bandstop.html">Band-stop filter</a><a class="chip" href="../blocks/filter-notch.html">Notch filter</a><a class="chip" href="../blocks/filter-fir.html">FIR filter</a><a class="chip" href="../blocks/filter-adaptive.html">Adaptive filter</a><a class="chip" href="../blocks/filter-line-enhancer.html">Adaptive line enhancer</a><a class="chip" href="../blocks/filter-kalman.html">Kalman smoother</a><a class="chip" href="../blocks/filter-comb.html">Comb notch</a><a class="chip" href="../blocks/filter-spectral-interpolation.html">Spectral interpolation</a><a class="chip" href="../blocks/filter-savgol.html">Savitzky–Golay smoothing / derivative</a><a class="chip" href="../blocks/filter-design-more.html">More filter designs</a><a class="chip" href="../blocks/filter-allpass.html">Allpass tools</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

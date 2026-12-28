@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat classification (RR + shape) | Fiduwave</title>
+<meta name="description" content="Labels each beat as normal, premature, premature-wide or late from RR timing and shape.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#ecg">ECG</a></nav><h1>Beat classification (RR + shape)</h1><p class="lead">Labels each beat as normal, premature, premature-wide or late from RR timing and shape.</p><p class="meta"><code>ecg.classify_beats</code> · takes marked beats or peaks · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-ecg-classify-beats.webp" aria-label="The block Beat classification (RR + shape) at work"><source src="../media/block-ecg-classify-beats.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Counting ectopic beats and marking them as events.</p></section><section class="watch-out"><h2>Watch out</h2><p>A screening rule, not a clinical classifier.</p></section></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Normal beats</strong><br><code>normal_count</code></td><td>Beats with regular timing and shape.</td></tr><tr><td><strong>Normal beats (%)</strong><br><code>normal_pct</code></td><td>Share of normal beats.</td></tr><tr><td><strong>Premature beats</strong><br><code>premature_count</code></td><td>Beats arriving early.</td></tr><tr><td><strong>Premature beats (%)</strong><br><code>premature_pct</code></td><td>Share of premature beats.</td></tr><tr><td><strong>Premature wide beats</strong><br><code>premature_wide_count</code></td><td>Early beats with a different shape and a pause after.</td></tr><tr><td><strong>Premature wide beats (%)</strong><br><code>premature_wide_pct</code></td><td>Share of premature wide beats.</td></tr><tr><td><strong>Late beats</strong><br><code>late_count</code></td><td>Beats arriving much later than expected.</td></tr><tr><td><strong>Late beats (%)</strong><br><code>late_pct</code></td><td>Share of late beats.</td></tr></table></div><h2>In the methods text</h2><blockquote>Beat classification, with default settings.</blockquote><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/heart-rhythm.html">Intervals and rhythm</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#ecg_full">Beats, intervals, arrhythmia screen</a></li></ul></section></div><h2>More from ECG</h2><p class="chips"><a class="chip" href="../blocks/ecg-rpeaks.html">R-peak detection</a><a class="chip" href="../blocks/ecg-quality.html">ECG signal quality</a><a class="chip" href="../blocks/ecg-template-beat.html">Average beat</a><a class="chip" href="../blocks/ecg-respiration.html">Breathing from the ECG</a><a class="chip" href="../blocks/ecg-detect.html">R-peaks</a><a class="chip" href="../blocks/ecg-heart-rate.html">Heart rate signal</a><a class="chip" href="../blocks/ecg-resting-hr.html">Resting heart rate</a><a class="chip" href="../blocks/ecg-hr-recovery.html">Heart-rate recovery</a><a class="chip" href="../blocks/ecg-intervals.html">Intervals: QRS, QT/QTc, PR, ST</a><a class="chip" href="../blocks/ecg-arrhythmia-screen.html">Arrhythmia screen</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1709 @@
+# Shared hover help for block parameters: id = "param.<parameter>". Used when a block has no more specific
+# "<block>.<parameter>" entry. Every sentence is fixed and reviewed; nothing is generated.
+
+[[entry]]
+id = "param.second_input"
+name = "Second input"
+what = "The id of another step whose output is this block's second input."
+purpose = "Two-signal blocks (coherence, Bland–Altman, adaptive filter) take their reference here; leave empty to use 'other channel' instead."
+watch_out = "The step must come before this one and be enabled."
+keywords = ["second input"]
+
+[[entry]]
+id = "param.other_channel"
+name = "Other channel"
+what = "The name of another channel of the recording."
+purpose = "Used when no second-input step is given, for example the PPG next to the ECG."
+keywords = ["other channel"]
+
+[[entry]]
+id = "param.window_s"
+name = "Window length (s)"
+what = "How long each analysis window is, in seconds."
+purpose = "Longer windows average more (smoother, finer frequency resolution) but blur changes over time."
+keywords = ["window s"]
+
+[[entry]]
+id = "param.method"
+name = "Method"
+what = "Which algorithm variant to use."
+purpose = "Different methods make different assumptions; the report records the choice."
+keywords = ["method"]
+
+[[entry]]
+id = "param.low_hz"
+name = "Lower frequency (Hz)"
+what = "The lower edge of the band in hertz."
+purpose = "Everything below it is removed or ignored."
+watch_out = "Must be below the upper edge and below half the sampling rate."
+keywords = ["low hz"]
+
+[[entry]]
+id = "param.high_hz"
+name = "Upper frequency (Hz)"
+what = "The upper edge of the band in hertz."
+purpose = "Everything above it is removed or ignored."
+watch_out = "Must be below half the sampling rate."
+keywords = ["high hz"]
+
+[[entry]]
+id = "param.seed"
+name = "Random seed"
+what = "The starting number of the pseudo-random generator."
+purpose = "The same seed gives exactly the same result every run."
+keywords = ["seed"]
+
+[[entry]]
+id = "param.highest_formant_hz"
+name = "Highest formant (Hz)"
+what = "The program looks for formants below this frequency, and brings the sound to twice this rate first."
+purpose = "Use about 5000 Hz for men, 5500 Hz for women and more for children, because a shorter mouth has higher resonances."
+watch_out = "Far too high or too low a value makes the model miss a formant or invent one."
+keywords = ["highest formant hz", "formant ceiling", "vocal tract"]
+
+[[entry]]
+id = "param.frame_s"
+name = "Frame length (s)"
+what = "Length of each short analysis frame in seconds."
+purpose = "Audio features are computed frame by frame; 20–40 ms is usual for speech."
+keywords = ["frame s"]
+
+[[entry]]
+id = "param.duration_s"
+name = "Duration (s)"
+what = "How many seconds to generate; 0 copies the input's duration."
+purpose = "Sets the length of the generated signal."
+keywords = ["duration s"]
+
+[[entry]]
+id = "param.order"
+name = "Order"
+what = "The order of the filter or model."
+purpose = "Higher orders cut more sharply or model more detail, at the cost of ringing or overfitting."
+keywords = ["order"]
+
+[[entry]]
+id = "param.max_iter"
+name = "Maximum iterations"
+what = "How many iterations the algorithm may run before stopping."
+purpose = "A safety limit; convergence usually comes earlier."
+keywords = ["max iter"]
+
+[[entry]]
+id = "param.f_min_hz"
+name = "Lowest frequency (Hz)"
+what = "Where the frequency axis starts."
+purpose = "Limits the analysis to the range you care about."
+keywords = ["f min hz"]
+
+[[entry]]
+id = "param.f_max_hz"
+name = "Highest frequency (Hz)"
+what = "Where the frequency axis ends."
+purpose = "Limits the analysis to the range you care about."
+watch_out = "Cannot exceed half the sampling rate."
+keywords = ["f max hz"]
+
+[[entry]]
+id = "param.hop_s"
+name = "Hop (s)"
+what = "Time step between consecutive frames in seconds."
+purpose = "Smaller hops give more frames and smoother tracks."
+keywords = ["hop s"]
+
+[[entry]]
+id = "param.expression"
+name = "Expression"
+what = "A formula using +, −, *, /, ^, parentheses and functions such as sin, cos, exp, ln, sqrt, abs."
+purpose = "Describes exactly what to compute."
+watch_out = "Only the listed variables are known; anything else is an error."
+keywords = ["expression"]
+
+[[entry]]
+id = "transform.hilbert.output"
+name = "Which output"
+what = "The envelope, the phase that keeps growing from cycle to cycle (phase), the phase from -pi to pi within each cycle (wrapped_phase), the momentary frequency, or the shifted signal itself (analytic_imag)."
+purpose = "The envelope shows strength, the phase the place within a cycle, the frequency the speed."
+keywords = ["output", "envelope", "phase", "frequency"]
+
+[[entry]]
+id = "param.output"
+name = "Which output"
+what = "Which of the block's possible results becomes the signal that flows on."
+purpose = "Lets one block serve several purposes."
+keywords = ["output"]
+
+[[entry]]
+id = "param.step_s"
+name = "Step (s)"
+what = "How far the window moves each time, in seconds."
+purpose = "Smaller steps give more points along time."
+keywords = ["step s"]
+
+[[entry]]
+id = "param.before_s"
+name = "Before (s)"
+what = "How much time to include before each event."
+purpose = "Sets the pre-event (baseline) part of each epoch."
+keywords = ["before s"]
+
+[[entry]]
+id = "param.after_s"
+name = "After (s)"
+what = "How much time to include after each event."
+purpose = "Sets the post-event part of each epoch."
+keywords = ["after s"]
+
+[[entry]]
+id = "param.event_label"
+name = "Event label filter"
+what = "Only events whose label contains this text are used; empty means all events."
+purpose = "Selecting one condition from mixed markers."
+keywords = ["event label"]
+
+[[entry]]
+id = "param.window"
+name = "Window function"
+what = "The taper applied to each segment before the Fourier transform."
+purpose = "Reduces leakage from strong components into neighbouring frequencies."
+keywords = ["window"]
+
+[[entry]]
+id = "param.wavelet"
+name = "Wavelet"
+what = "Which wavelet family to use."
+purpose = "Haar is blocky, db4 smoother; Morlet suits oscillations."
+keywords = ["wavelet"]
+
+[[entry]]
+id = "param.step_size"
+name = "Step size"
+what = "How fast the adaptive filter updates its weights."
+purpose = "Larger steps adapt faster but with more noise and risk of instability."
+watch_out = "NLMS: keep well below 2; LMS: depends on signal power."
+keywords = ["step size"]
+
+[[entry]]
+id = "param.mains_hz"
+name = "Mains frequency (Hz)"
+what = "The power-line frequency of the country where the data was recorded."
+purpose = "50 Hz in Europe, Asia and most of the world; 60 Hz in the Americas."
+keywords = ["mains hz"]
+
+[[entry]]
+id = "param.harmonics"
+name = "Harmonics"
+what = "How many multiples of the mains frequency to treat."
+purpose = "Hum often has energy at 100, 150 Hz and so on."
+keywords = ["harmonics"]
+
+[[entry]]
+id = "param.model"
+name = "Model"
+what = "Which mathematical model to fit or use."
+purpose = "Chooses the equation whose parameters are estimated."
+keywords = ["model"]
+
+[[entry]]
+id = "param.mode"
+name = "Mode"
+what = "The variant of the operation."
+purpose = "Changes how the block cuts or combines data."
+keywords = ["mode"]
+
+[[entry]]
+id = "param.points"
+name = "Points"
+what = "How many points to compute along the axis."
+purpose = "More points give finer curves at the cost of time."
+keywords = ["points"]
+
+[[entry]]
+id = "param.operation"
+name = "Operation"
+what = "Which arithmetic or function to apply."
+purpose = "Selects the computation."
+keywords = ["operation"]
+
+[[entry]]
+id = "param.bins"
+name = "Bins"
+what = "Number of bins (intervals) used for histograms or probability estimates."
+purpose = "More bins give more detail but need more data."
+keywords = ["bins"]
+
+[[entry]]
+id = "param.nfft"
+name = "FFT length"
+what = "Number of points in the FFT; 0 uses the segment length."
+purpose = "Zero-padding (larger NFFT) interpolates the spectrum; it does not add resolution."
+keywords = ["nfft"]
+
+[[entry]]
+id = "param.db"
+name = "Decibel scale"
+what = "Show the result in decibels (10·log10 of power or 20·log10 of magnitude)."
+purpose = "Makes small and large components visible together."
+keywords = ["db"]
+
+[[entry]]
+id = "param.smooth_s"
+name = "Smoothing (s)"
+what = "Length of a moving-average smoother applied to the result; 0 = none."
+purpose = "Takes out jitter from instantaneous estimates."
+keywords = ["smooth s"]
+
+[[entry]]
+id = "param.max_lag_s"
+name = "Maximum lag (s)"
+what = "The largest delay examined, in seconds."
+purpose = "Limits the correlation search to plausible delays."
+keywords = ["max lag s"]
+
+[[entry]]
+id = "param.segment_s"
+name = "Segment length (s)"
+what = "Length of each averaged segment in seconds."
+purpose = "Sets the frequency resolution (1/segment)."
+keywords = ["segment s"]
+
+[[entry]]
+id = "param.levels"
+name = "Levels"
+what = "How many wavelet decomposition levels to compute."
+purpose = "Each level halves the frequency range."
+keywords = ["levels"]
+
+[[entry]]
+id = "param.n_components"
+name = "Number of components"
+what = "How many components to extract."
+purpose = "Fewer components summarise; more components separate finer sources."
+keywords = ["n components"]
+
+[[entry]]
+id = "param.cutoff_hz"
+name = "Cutoff (Hz)"
+what = "The frequency where the filter starts to act."
+purpose = "Separates what is kept from what is removed."
+keywords = ["cutoff hz"]
+
+[[entry]]
+id = "param.median_s"
+name = "Median window (s)"
+what = "Length of the running median in seconds."
+purpose = "Longer windows follow slower trends only."
+keywords = ["median s"]
+
+[[entry]]
+id = "param.tr_s"
+name = "Repetition time TR (s)"
+what = "Time between fMRI volumes; 0 takes it from the channel's sampling rate."
+purpose = "Sets the time axis of BOLD series."
+keywords = ["tr s"]
+
+[[entry]]
+id = "param.fs"
+name = "Sampling rate (Hz)"
+what = "Samples per second; 0 copies the input's rate."
+purpose = "Defines the time axis of generated signals."
+keywords = ["fs"]
+
+[[entry]]
+id = "param.algorithm"
+name = "Algorithm"
+what = "Which adaptive update rule to use."
+purpose = "LMS is simplest, NLMS normalises by power, RLS converges fastest."
+keywords = ["algorithm"]
+
+[[entry]]
+id = "param.taps"
+name = "Taps"
+what = "Number of filter coefficients."
+purpose = "More taps model longer echoes or delays."
+keywords = ["taps"]
+
+[[entry]]
+id = "param.forgetting"
+name = "Forgetting factor"
+what = "How quickly RLS forgets old samples (1 = never)."
+purpose = "Values near 0.999 track slow changes."
+keywords = ["forgetting"]
+
+[[entry]]
+id = "param.zero_phase"
+name = "Zero phase"
+what = "Apply the filter forwards and backwards so nothing shifts in time."
+purpose = "Keeps peak timing; doubles the effective order and cannot run live."
+keywords = ["zero phase"]
+
+[[entry]]
+id = "param.degree"
+name = "Polynomial degree"
+what = "The highest power in the polynomial."
+purpose = "Higher degrees bend more."
+watch_out = "Very high degrees oscillate between points."
+keywords = ["degree"]
+
+[[entry]]
+id = "param.max_gap_s"
+name = "Maximum gap (s)"
+what = "Gaps longer than this are not filled."
+purpose = "Prevents inventing data across long dropouts."
+keywords = ["max gap s"]
+
+[[entry]]
+id = "param.start_s"
+name = "Start (s)"
+what = "Where the window begins, in seconds from the recording start."
+purpose = "Selects the part of the signal to use."
+keywords = ["start s"]
+
+[[entry]]
+id = "param.samples"
+name = "Samples"
+what = "How many samples to use or generate."
+purpose = "Sets the length in samples."
+keywords = ["samples"]
+
+[[entry]]
+id = "param.detrend"
+name = "Detrend"
+what = "Remove a constant or a line from each segment before transforming."
+purpose = "Prevents the DC offset from dominating the spectrum."
+keywords = ["detrend"]
+
+[[entry]]
+id = "param.overlap"
+name = "Overlap"
+what = "Fraction of each segment shared with the next (0–0.95)."
+purpose = "More overlap gives smoother spectrograms and uses the data more fully."
+keywords = ["overlap"]
+
+[[entry]]
+id = "param.resolution_hz"
+name = "Resolution (Hz)"
+what = "Frequency step of the computed spectrum."
+purpose = "Finer steps resolve closer peaks."
+keywords = ["resolution hz"]
+
+[[entry]]
+id = "param.bands"
+name = "Bands"
+what = "A list of named bands: name:low-high, separated by commas."
+purpose = "Defines which frequency ranges are measured."
+keywords = ["bands"]
+
+[[entry]]
+id = "param.n_mels"
+name = "Mel bands"
+what = "Number of mel-spaced frequency bands."
+purpose = "More bands give finer spectral detail."
+keywords = ["n mels"]
+
+[[entry]]
+id = "param.max_imfs"
+name = "Maximum IMFs"
+what = "The most intrinsic mode functions to extract."
+purpose = "Stops the sifting after this many modes."
+keywords = ["max imfs"]
+
+[[entry]]
+id = "param.sd_threshold"
+name = "SD threshold"
+what = "How many standard deviations count as unusual."
+purpose = "Sets the sensitivity of the detector."
+keywords = ["sd threshold"]
+
+[[entry]]
+id = "param.alpha"
+name = "Alpha"
+what = "The bandwidth constraint of VMD."
+purpose = "Larger alpha gives narrower modes."
+keywords = ["alpha"]
+
+[[entry]]
+id = "param.min_breath_s"
+name = "Minimum breath interval (s)"
+what = "The shortest allowed time between breaths."
+purpose = "Prevents double counting within one breath."
+keywords = ["min breath s"]
+
+[[entry]]
+id = "param.threshold_sd"
+name = "Threshold (SD)"
+what = "Detection threshold in standard deviations above the mean."
+purpose = "Higher values detect only strong events."
+keywords = ["threshold sd"]
+
+[[entry]]
+id = "param.min_amplitude"
+name = "Minimum amplitude"
+what = "Smallest response amplitude that counts."
+purpose = "Filters out noise-sized responses."
+keywords = ["min amplitude"]
+
+[[entry]]
+id = "param.waveform"
+name = "Waveform"
+what = "The shape of the generated signal."
+purpose = "Choose sine, square, triangle, sawtooth, chirp, impulse, step, noise or DC."
+keywords = ["waveform"]
+
+[[entry]]
+id = "param.frequency_hz"
+name = "Frequency (Hz)"
+what = "Cycles per second of the generated waveform."
+purpose = "Sets the pitch of the test signal."
+keywords = ["frequency hz"]
+
+[[entry]]
+id = "param.amplitude"
+name = "Amplitude"
+what = "The peak value of the generated signal."
+purpose = "Sets its size in signal units."
+keywords = ["amplitude"]
+
+[[entry]]
+id = "param.offset"
+name = "Offset"
+what = "A constant added to every sample."
+purpose = "Shifts the signal up or down."
+keywords = ["offset"]
+
+[[entry]]
+id = "param.phase_deg"
+name = "Phase (degrees)"
+what = "The starting phase of the waveform."
+purpose = "Shifts the waveform in time."
+keywords = ["phase deg"]
+
+[[entry]]
+id = "param.end_frequency_hz"
+name = "End frequency (Hz)"
+what = "The frequency at the end of a chirp."
+purpose = "A chirp sweeps linearly from the start to this frequency."
+keywords = ["end frequency hz"]
+
+[[entry]]
+id = "param.duty"
+name = "Duty cycle"
+what = "Fraction of each period that a square wave is high."
+purpose = "0.5 gives a symmetric square wave."
+keywords = ["duty"]
+
+[[entry]]
+id = "param.at_s"
+name = "At (s)"
+what = "Time of the impulse or step."
+purpose = "Places the event in the generated signal."
+keywords = ["at s"]
+
+[[entry]]
+id = "param.signal_type"
+name = "Signal type"
+what = "Restricts to channels of this kind."
+purpose = "Picks for example only EEG channels."
+keywords = ["signal type"]
+
+[[entry]]
+id = "param.variable"
+name = "Variable"
+what = "The name of the variable in the expression."
+purpose = "Usually x or t."
+keywords = ["variable"]
+
+[[entry]]
+id = "param.center"
+name = "Expansion point"
+what = "The value around which the series is expanded."
+purpose = "Taylor polynomials are most accurate near this point."
+keywords = ["center"]
+
+[[entry]]
+id = "param.range_start"
+name = "Range start"
+what = "The first x value to evaluate."
+purpose = "Sets the plotted range."
+keywords = ["range start"]
+
+[[entry]]
+id = "param.range_end"
+name = "Range end"
+what = "The last x value to evaluate."
+purpose = "Sets the plotted range."
+keywords = ["range end"]
+
+[[entry]]
+id = "param.constant"
+name = "Constant"
+what = "The number used when no second signal is given."
+purpose = "For example the value to add or multiply by."
+keywords = ["constant"]
+
+[[entry]]
+id = "param.clip_low"
+name = "Clip low"
+what = "Values below this are raised to it."
+purpose = "Limits the range from below."
+keywords = ["clip low"]
+
+[[entry]]
+id = "param.clip_high"
+name = "Clip high"
+what = "Values above this are lowered to it."
+purpose = "Limits the range from above."
+keywords = ["clip high"]
+
+[[entry]]
+id = "param.target_fs"
+name = "Target sampling rate (Hz)"
+what = "The sampling rate of the output."
+purpose = "Sets the new time grid."
+keywords = ["target fs"]
+
+[[entry]]
+id = "param.n_params"
+name = "Number of parameters"
+what = "How many p0…pn parameters the custom expression uses."
+purpose = "Tells the fitter what to estimate."
+keywords = ["n params"]
+
+[[entry]]
+id = "param.initial"
+name = "Initial values"
+what = "Starting values for the parameters, comma separated; empty = automatic."
+purpose = "Helps nonlinear fits converge."
+keywords = ["initial"]
+
+[[entry]]
+id = "param.density"
+name = "Density"
+what = "Normalise the histogram so that the area is 1."
+purpose = "Compares distributions of different lengths."
+keywords = ["density"]
+
+[[entry]]
+id = "param.end_s"
+name = "End (s)"
+what = "Where the window ends, in seconds; 0 = the end of the signal."
+purpose = "Selects the part of the signal to use."
+keywords = ["end s"]
+
+[[entry]]
+id = "param.index"
+name = "Index"
+what = "Position (1 = first) of the channel to take."
+purpose = "Chooses a component by number."
+keywords = ["index"]
+
+[[entry]]
+id = "param.name"
+name = "Name"
+what = "Name of the channel to take; overrides the index when set."
+purpose = "Chooses a component by name."
+keywords = ["name"]
+
+[[entry]]
+id = "param.unwrap_phase"
+name = "Unwrap phase"
+what = "Remove the ±π jumps so the phase is continuous."
+purpose = "Makes delays readable from the phase slope."
+keywords = ["unwrap phase"]
+
+[[entry]]
+id = "param.inverse"
+name = "Inverse"
+what = "Apply the inverse transform instead."
+purpose = "Goes back from coefficients to samples."
+keywords = ["inverse"]
+
+[[entry]]
+id = "param.keep_coefficients"
+name = "Keep coefficients"
+what = "Number of leading coefficients to keep (0 = all)."
+purpose = "A crude low-pass or compression."
+keywords = ["keep coefficients"]
+
+[[entry]]
+id = "param.min_quefrency_s"
+name = "Minimum quefrency (s)"
+what = "Smallest delay searched for the cepstral peak."
+purpose = "Excludes the spectral envelope region."
+keywords = ["min quefrency s"]
+
+[[entry]]
+id = "param.max_quefrency_s"
+name = "Maximum quefrency (s)"
+what = "Largest delay searched for the cepstral peak."
+purpose = "Limits the pitch search to plausible periods."
+keywords = ["max quefrency s"]
+
+[[entry]]
+id = "param.kernel"
+name = "Kernel"
+what = "The convolution kernel as a list of numbers."
+purpose = "Used when no second input is given."
+keywords = ["kernel"]
+
+[[entry]]
+id = "emg.cocontraction.normalise"
+name = "Unit of strength"
+what = "own_maximum measures each muscle in units of its strongest activity in this recording; none takes the envelopes as they come in."
+purpose = "Two muscles can only be compared when their strengths have the same unit."
+keywords = ["normalise", "mvc", "maximum"]
+
+[[entry]]
+id = "param.normalise"
+name = "Normalise kernel"
+what = "Scale the kernel so its coefficients sum to 1."
+purpose = "Keeps the signal level unchanged for smoothing kernels."
+keywords = ["normalise"]
+
+[[entry]]
+id = "param.remove_mean_first"
+name = "Remove mean first"
+what = "Subtract the mean before integrating."
+purpose = "Prevents a growing ramp from any offset."
+keywords = ["remove mean first"]
+
+[[entry]]
+id = "param.kind"
+name = "Filter kind"
+what = "Low-pass, high-pass, band-pass or band-stop."
+purpose = "Which frequencies pass."
+keywords = ["kind"]
+
+[[entry]]
+id = "param.ripple_db"
+name = "Passband ripple (dB)"
+what = "Allowed ripple inside the passband."
+purpose = "Chebyshev I and elliptic designs trade ripple for sharpness."
+keywords = ["ripple db"]
+
+[[entry]]
+id = "param.stop_db"
+name = "Stopband attenuation (dB)"
+what = "Required attenuation in the stopband."
+purpose = "Chebyshev II and elliptic designs target this."
+keywords = ["stop db"]
+
+[[entry]]
+id = "param.numtaps"
+name = "Number of taps"
+what = "Length of the FIR filter (odd)."
+purpose = "Longer filters are sharper but delay more."
+keywords = ["numtaps"]
+
+[[entry]]
+id = "param.kaiser_beta"
+name = "Kaiser beta"
+what = "Shape parameter of the Kaiser window."
+purpose = "Larger beta gives more attenuation and a wider transition."
+keywords = ["kaiser beta"]
+
+[[entry]]
+id = "param.transition_hz"
+name = "Transition width (Hz)"
+what = "Width of the band between pass and stop for FIR designs."
+purpose = "Narrower transitions need more taps."
+keywords = ["transition hz"]
+
+[[entry]]
+id = "param.numerator_b"
+name = "Numerator b"
+what = "Coefficients of B(z), comma separated."
+purpose = "The zeros of the transfer function."
+keywords = ["numerator b"]
+
+[[entry]]
+id = "param.denominator_a"
+name = "Denominator a"
+what = "Coefficients of A(z), comma separated (a0 first)."
+purpose = "The poles of the transfer function."
+watch_out = "Poles outside the unit circle make the filter unstable."
+keywords = ["denominator a"]
+
+[[entry]]
+id = "param.scaling"
+name = "Scaling"
+what = "Density (units²/Hz) or spectrum (units²)."
+purpose = "Density is comparable across sampling rates."
+keywords = ["scaling"]
+
+[[entry]]
+id = "param.taper"
+name = "Taper"
+what = "DPSS (Slepian) or sine tapers."
+purpose = "DPSS are optimal; sine tapers are a cheap approximation."
+keywords = ["taper"]
+
+[[entry]]
+id = "param.time_bandwidth"
+name = "Time–bandwidth product"
+what = "NW of the Slepian tapers."
+purpose = "Larger NW smooths more and allows more tapers."
+keywords = ["time bandwidth"]
+
+[[entry]]
+id = "param.n_tapers"
+name = "Number of tapers"
+what = "How many tapers to average (usually 2NW − 1)."
+purpose = "More tapers lower the variance."
+keywords = ["n tapers"]
+
+[[entry]]
+id = "param.psd_scaling"
+name = "PSD scaling"
+what = "Scale the Lomb–Scargle power to units²/Hz."
+purpose = "Makes it comparable with Welch."
+keywords = ["psd scaling"]
+
+[[entry]]
+id = "param.max_hz"
+name = "Maximum frequency shown (Hz)"
+what = "Upper limit of the frequency axis; 0 = Nyquist."
+purpose = "Zooms the heat map."
+keywords = ["max hz"]
+
+[[entry]]
+id = "param.n_frequencies"
+name = "Number of frequencies"
+what = "How many frequency rows to compute."
+purpose = "More rows give a smoother scalogram."
+keywords = ["n frequencies"]
+
+[[entry]]
+id = "param.time_step"
+name = "Time step (samples)"
+what = "Compute every n-th sample along time."
+purpose = "Reduces size and time for long signals."
+keywords = ["time step"]
+
+[[entry]]
+id = "param.threshold_scale"
+name = "Threshold scale"
+what = "Multiplier on the universal threshold σ√(2 ln n)."
+purpose = "Above 1 removes more, below 1 keeps more."
+keywords = ["threshold scale"]
+
+[[entry]]
+id = "param.relative"
+name = "Relative"
+what = "Divide each band by the total power in all bands."
+purpose = "Removes overall amplitude differences."
+keywords = ["relative"]
+
+[[entry]]
+id = "param.max_sift"
+name = "Maximum sifting iterations"
+what = "Limit on sifting steps per mode."
+purpose = "A safety limit."
+keywords = ["max sift"]
+
+[[entry]]
+id = "param.noise_fraction"
+name = "Noise fraction"
+what = "Added noise SD as a fraction of the signal SD."
+purpose = "0.1–0.3 is typical for EEMD."
+keywords = ["noise fraction"]
+
+[[entry]]
+id = "param.ensemble"
+name = "Ensemble size"
+what = "How many noisy copies to average."
+purpose = "More copies give more stable modes."
+keywords = ["ensemble"]
+
+[[entry]]
+id = "param.n_modes"
+name = "Number of modes"
+what = "How many modes VMD extracts."
+purpose = "Must be chosen in advance."
+keywords = ["n modes"]
+
+[[entry]]
+id = "param.tau"
+name = "Tau"
+what = "Lagrangian step of VMD (0 = allow noise slack)."
+purpose = "Positive values enforce exact reconstruction."
+keywords = ["tau"]
+
+[[entry]]
+id = "param.dc_mode"
+name = "DC mode"
+what = "Pin the first mode to zero frequency."
+purpose = "Captures the trend as a mode."
+keywords = ["dc mode"]
+
+[[entry]]
+id = "param.auto_flag"
+name = "Auto-flag artifacts"
+what = "Remove components the heuristics mark as artifacts."
+purpose = "Automatic cleaning; check the text output."
+keywords = ["auto flag"]
+
+[[entry]]
+id = "param.remove_components"
+name = "Remove components"
+what = "Component numbers to remove, comma separated."
+purpose = "Manual selection in addition to the automatic flags."
+keywords = ["remove components"]
+
+[[entry]]
+id = "param.test"
+name = "Test"
+what = "Which statistical test to run."
+purpose = "Choose by design (paired or independent) and distribution (parametric or rank)."
+keywords = ["test"]
+
+[[entry]]
+id = "param.n_comparisons"
+name = "Number of comparisons"
+what = "How many tests you run in total."
+purpose = "Used for the Bonferroni-corrected p-value."
+keywords = ["n comparisons"]
+
+[[entry]]
+id = "param.p_values"
+name = "p-values"
+what = "A comma-separated list of p-values to correct."
+purpose = "Input to the correction."
+keywords = ["p values"]
+
+[[entry]]
+id = "param.n_groups"
+name = "Number of groups"
+what = "How many consecutive equal groups to split the input into."
+purpose = "Used when the input is a single series."
+keywords = ["n groups"]
+
+[[entry]]
+id = "param.lag_samples"
+name = "Lag (samples)"
+what = "Delay used for transfer entropy."
+purpose = "The history length in samples."
+keywords = ["lag samples"]
+
+[[entry]]
+id = "param.phase_low_hz"
+name = "Phase band low (Hz)"
+what = "Lower edge of the slow (phase) band."
+purpose = "Defines the modulating rhythm."
+keywords = ["phase low hz"]
+
+[[entry]]
+id = "param.phase_high_hz"
+name = "Phase band high (Hz)"
+what = "Upper edge of the slow (phase) band."
+purpose = "Defines the modulating rhythm."
+keywords = ["phase high hz"]
+
+[[entry]]
+id = "param.amp_low_hz"
+name = "Amplitude band low (Hz)"
+what = "Lower edge of the fast (amplitude) band."
+purpose = "Defines the modulated rhythm."
+keywords = ["amp low hz"]
+
+[[entry]]
+id = "param.amp_high_hz"
+name = "Amplitude band high (Hz)"
+what = "Upper edge of the fast (amplitude) band."
+purpose = "Defines the modulated rhythm."
+watch_out = "Must be wide enough to include the sidebands."
+keywords = ["amp high hz"]
+
+[[entry]]
+id = "param.measure"
+name = "Measure"
+what = "Which coupling measure fills the matrix."
+purpose = "Correlation is fastest; PLI resists volume conduction."
+keywords = ["measure"]
+
+[[entry]]
+id = "param.end_exercise_s"
+name = "End of exercise (s)"
+what = "When exercise stopped; 0 = use the heart-rate peak."
+purpose = "Defines the recovery start."
+keywords = ["end exercise s"]
+
+[[entry]]
+id = "param.max_scale"
+name = "Maximum scale"
+what = "The coarsest scale of multiscale entropy."
+purpose = "Each scale averages that many intervals."
+keywords = ["max scale"]
+
+[[entry]]
+id = "param.max_delay_s"
+name = "Maximum delay (s)"
+what = "Longest plausible delay between the R-peak and the pulse."
+purpose = "Rejects mismatched beats."
+keywords = ["max delay s"]
+
+[[entry]]
+id = "param.calib_a"
+name = "Calibration a"
+what = "Intercept of SpO2 = a − b·R."
+purpose = "Device-specific calibration."
+keywords = ["calib a"]
+
+[[entry]]
+id = "param.calib_b"
+name = "Calibration b"
+what = "Slope of SpO2 = a − b·R."
+purpose = "Device-specific calibration."
+keywords = ["calib b"]
+
+[[entry]]
+id = "param.min_template_corr"
+name = "Minimum template correlation"
+what = "Pulses correlating below this with the average pulse are rejected."
+purpose = "Sets the strictness of pulse quality."
+keywords = ["min template corr"]
+
+[[entry]]
+id = "param.prominence_fraction"
+name = "Prominence (fraction of SD)"
+what = "Minimum peak prominence as a fraction of the signal SD."
+purpose = "Rejects small wiggles."
+keywords = ["prominence fraction"]
+
+[[entry]]
+id = "param.amplitude_fraction"
+name = "Amplitude fraction"
+what = "Breaths smaller than this fraction of the median count as shallow."
+purpose = "Defines shallow breathing."
+keywords = ["amplitude fraction"]
+
+[[entry]]
+id = "param.mvc_value"
+name = "MVC value"
+what = "Maximum voluntary contraction amplitude in the signal's units; 0 = use the recording's 99th percentile."
+purpose = "The reference for 100%."
+keywords = ["mvc value"]
+
+[[entry]]
+id = "param.n_synergies"
+name = "Number of synergies"
+what = "How many synergies to extract."
+purpose = "Chosen in advance; check the VAF."
+keywords = ["n synergies"]
+
+[[entry]]
+id = "param.reject_amplitude"
+name = "Reject amplitude"
+what = "Epochs with any sample beyond ± this many microvolts are dropped; 0 = keep all."
+purpose = "Simple artifact rejection. For a signal that is not a voltage the number is in its own unit."
+keywords = ["reject amplitude"]
+
+[[entry]]
+id = "param.baseline_s"
+name = "Baseline (s)"
+what = "Length of the pre-event period subtracted from each epoch."
+purpose = "Removes offsets before averaging."
+keywords = ["baseline s"]
+
+[[entry]]
+id = "param.n_states"
+name = "Number of states"
+what = "How many microstate templates to fit."
+purpose = "4 is the classic choice."
+keywords = ["n states"]
+
+[[entry]]
+id = "param.z_threshold"
+name = "z threshold"
+what = "Robust z-score of the log variance beyond which a channel is bad."
+purpose = "Sets the strictness."
+keywords = ["z threshold"]
+
+[[entry]]
+id = "param.min_correlation"
+name = "Minimum correlation"
+what = "A channel correlating less than this with every other is bad."
+purpose = "Finds disconnected electrodes."
+keywords = ["min correlation"]
+
+[[entry]]
+id = "param.drop_bad"
+name = "Drop bad channels"
+what = "Remove the flagged channels from the output."
+purpose = "Otherwise they are only reported."
+keywords = ["drop bad"]
+
+[[entry]]
+id = "param.slow_wave_min_amplitude"
+name = "Slow-wave minimum amplitude"
+what = "How deep the negative half of a slow wave must go, in microvolts whatever the unit of the file."
+purpose = "Leaves out small waves; for a whole wave from top to bottom sleep laboratories ask for 75 µV."
+keywords = ["slow wave min amplitude"]
+
+[[entry]]
+id = "param.max_abs"
+name = "Maximum absolute value"
+what = "Epochs with any sample beyond this many microvolts are rejected."
+purpose = "Simple amplitude rejection. For a signal that is not a voltage the number is in its own unit."
+keywords = ["max abs"]
+
+[[entry]]
+id = "param.max_peak_to_peak"
+name = "Maximum peak-to-peak"
+what = "Epochs whose range is larger than this many microvolts are rejected; 0 = off."
+purpose = "Catches drifting epochs."
+keywords = ["max peak to peak"]
+
+[[entry]]
+id = "param.min_distance_s"
+name = "Minimum distance (s)"
+what = "Minimum time between detected responses."
+purpose = "Prevents double detection."
+keywords = ["min distance s"]
+
+[[entry]]
+id = "param.window_start_s"
+name = "Window start (s)"
+what = "Start of the response window after each event."
+purpose = "Responses before it do not count."
+keywords = ["window start s"]
+
+[[entry]]
+id = "param.window_end_s"
+name = "Window end (s)"
+what = "End of the response window after each event."
+purpose = "Responses after it do not count."
+keywords = ["window end s"]
+
+[[entry]]
+id = "param.n_mfcc"
+name = "Number of MFCCs"
+what = "How many cepstral coefficients to keep."
+purpose = "13 is standard."
+keywords = ["n mfcc"]
+
+[[entry]]
+id = "param.margin_db"
+name = "Margin (dB)"
+what = "How far above the noise floor a frame must be to count as active."
+purpose = "Sets the sensitivity of activity detection."
+keywords = ["margin db"]
+
+[[entry]]
+id = "param.min_duration_s"
+name = "Minimum duration (s)"
+what = "Shortest segment kept."
+purpose = "Removes brief blips."
+keywords = ["min duration s"]
+
+[[entry]]
+id = "param.noise_frames"
+name = "Noise frames"
+what = "How many of the quietest frames estimate the noise spectrum."
+purpose = "More frames give a steadier estimate."
+keywords = ["noise frames"]
+
+[[entry]]
+id = "param.over_subtraction"
+name = "Over-subtraction"
+what = "Multiplier on the noise estimate before subtracting."
+purpose = "Above 1 removes more noise but can distort."
+keywords = ["over subtraction"]
+
+[[entry]]
+id = "param.floor"
+name = "Spectral floor"
+what = "Fraction of the original magnitude kept as a minimum."
+purpose = "Reduces musical noise."
+keywords = ["floor"]
+
+[[entry]]
+id = "param.crackle_threshold"
+name = "Crackle threshold"
+what = "Envelope ratio over the local median that marks a crackle."
+purpose = "Higher values detect only loud crackles."
+keywords = ["crackle threshold"]
+
+[[entry]]
+id = "param.wheeze_peak_ratio"
+name = "Wheeze peak ratio"
+what = "Spectral peak-to-median ratio that marks a wheeze frame."
+purpose = "Higher values detect only strong tones."
+keywords = ["wheeze peak ratio"]
+
+[[entry]]
+id = "param.wheeze_min_duration_s"
+name = "Wheeze minimum duration (s)"
+what = "Shortest tone that counts as a wheeze."
+purpose = "CORSA suggests about 80–100 ms."
+keywords = ["wheeze min duration s"]
+
+[[entry]]
+id = "param.wavelength1_nm"
+name = "Wavelength 1 (nm)"
+what = "Wavelength of the first optical-density input."
+purpose = "Needed for the extinction coefficients."
+keywords = ["wavelength1 nm"]
+
+[[entry]]
+id = "param.wavelength2_nm"
+name = "Wavelength 2 (nm)"
+what = "Wavelength of the second optical-density input."
+purpose = "Needed for the extinction coefficients."
+keywords = ["wavelength2 nm"]
+
+[[entry]]
+id = "param.distance_cm"
+name = "Source–detector distance (cm)"
+what = "Separation between source and detector."
+purpose = "Scales the path length."
+keywords = ["distance cm"]
+
+[[entry]]
+id = "param.dpf1"
+name = "DPF 1"
+what = "Differential path-length factor at wavelength 1."
+purpose = "About 6 for adults."
+keywords = ["dpf1"]
+
+[[entry]]
+id = "param.dpf2"
+name = "DPF 2"
+what = "Differential path-length factor at wavelength 2."
+purpose = "About 6 for adults."
+keywords = ["dpf2"]
+
+[[entry]]
+id = "param.threshold"
+name = "Threshold"
+what = "The decision threshold."
+purpose = "Values at or above it pass."
+keywords = ["threshold"]
+
+[[entry]]
+id = "param.conditions"
+name = "Conditions"
+what = "Comma-separated event labels, one regressor each; empty = all events as one condition."
+purpose = "Defines the design matrix."
+keywords = ["conditions"]
+
+[[entry]]
+id = "param.bandpass"
+name = "Band-pass"
+what = "Apply the band-pass filter."
+purpose = "Switch off to keep all frequencies."
+keywords = ["bandpass"]
+
+[[entry]]
+id = "param.global_signal_regression"
+name = "Global signal regression"
+what = "Regress out the global mean series."
+purpose = "Controversial; report it either way."
+keywords = ["global signal regression"]
+
+[[entry]]
+id = "param.nuisance_channels"
+name = "Nuisance channels"
+what = "Channel names to regress out, comma separated."
+purpose = "Motion parameters, white matter or CSF series."
+keywords = ["nuisance channels"]
+
+[[entry]]
+id = "param.motion_channels"
+name = "Motion channels"
+what = "Six motion-parameter channel names, comma separated; empty = detect trans*/rot*."
+purpose = "Needed for framewise displacement."
+keywords = ["motion channels"]
+
+[[entry]]
+id = "param.fd_threshold_mm"
+name = "FD threshold (mm)"
+what = "Framewise displacement above which a volume is scrubbed."
+purpose = "0.2–0.5 mm are common."
+keywords = ["fd threshold mm"]
+
+[[entry]]
+id = "param.fd_channel"
+name = "FD channel"
+what = "Name of the framewise-displacement channel."
+purpose = "Used when no second input is given."
+keywords = ["fd channel"]
+
+[[entry]]
+id = "param.times_ms"
+name = "Times (ms)"
+what = "Echo or inversion times, comma separated."
+purpose = "The x values of the fit."
+keywords = ["times ms"]
+
+[[entry]]
+id = "param.signal_values"
+name = "Signal values"
+what = "Signal at each time, comma separated (used when no input)."
+purpose = "The y values of the fit."
+keywords = ["signal values"]
+
+[[entry]]
+id = "param.path"
+name = "File path"
+what = "Full path of the file to read."
+purpose = "The block loads it directly."
+keywords = ["path"]
+
+[[entry]]
+id = "param.slice_z"
+name = "Slice z"
+what = "Axial slice index (0 = middle)."
+purpose = "Which slice to show."
+keywords = ["slice z"]
+
+[[entry]]
+id = "param.volume_t"
+name = "Volume t"
+what = "Which time point (volume) to show."
+purpose = "Picks one volume of a 4-D file."
+keywords = ["volume t"]
+
+[[entry]]
+id = "param.preview_index"
+name = "Preview index"
+what = "Which preview image of the recording to show."
+purpose = "0 = mean image, 1 = region map."
+keywords = ["preview index"]
+
+[[entry]]
+id = "param.keep_fraction"
+name = "Keep fraction"
+what = "Fraction of central k-space rows kept (simulated undersampling)."
+purpose = "Shows how undersampling blurs the image."
+keywords = ["keep fraction"]
+
+[[entry]]
+id = "param.to_unit"
+name = "Target unit"
+what = "The unit to convert to or declare."
+purpose = "Fixes wrong or missing units."
+keywords = ["to unit"]
+
+[[entry]]
+id = "param.gain"
+name = "Gain"
+what = "Multiplier applied to every sample when not 1."
+purpose = "Amplifier gain or scaling."
+keywords = ["gain"]
+
+[[entry]]
+id = "param.declare_only"
+name = "Declare only"
+what = "Change the unit label without changing the values."
+purpose = "Use when the numbers are right but the label is wrong."
+keywords = ["declare only"]
+
+[[entry]]
+id = "param.reference"
+name = "Reference"
+what = "Average, one channel, or linked channels."
+purpose = "How to re-reference."
+keywords = ["reference"]
+
+[[entry]]
+id = "param.linked_channels"
+name = "Linked channels"
+what = "Channel names averaged as the reference, comma separated."
+purpose = "For linked mastoids."
+keywords = ["linked channels"]
+
+[[entry]]
+id = "param.time_constant_s"
+name = "Time constant (s)"
+what = "Time for the smoother to reach 63% of a step."
+purpose = "Longer is smoother and slower."
+keywords = ["time constant s"]
+
+[[entry]]
+id = "param.fraction"
+name = "Fraction"
+what = "Fraction of points in each local fit (LOWESS span)."
+purpose = "Larger spans are smoother."
+keywords = ["fraction"]
+
+[[entry]]
+id = "param.iterations"
+name = "Iterations"
+what = "Robustness iterations of LOWESS."
+purpose = "More iterations down-weight outliers further."
+keywords = ["iterations"]
+
+[[entry]]
+id = "param.subtract"
+name = "Subtract"
+what = "Output the residual (signal minus smooth) instead of the smooth curve."
+purpose = "Turns the smoother into a detrender."
+keywords = ["subtract"]
+
+[[entry]]
+id = "param.n_sigma"
+name = "n sigma"
+what = "How many robust SDs from the local median count as an outlier."
+purpose = "3 is typical."
+keywords = ["n sigma"]
+
+[[entry]]
+id = "param.good_threshold"
+name = "Good threshold"
+what = "Score at or above which a window is 'good'."
+purpose = "Sets the colour strip."
+keywords = ["good threshold"]
+
+[[entry]]
+id = "param.fair_threshold"
+name = "Fair threshold"
+what = "Score at or above which a window is 'fair'."
+purpose = "Sets the colour strip."
+keywords = ["fair threshold"]
+
+[[entry]]
+id = "param.flat_min_s"
+name = "Flat minimum (s)"
+what = "Shortest stretch of identical samples reported as flat."
+purpose = "Finds disconnected sensors."
+keywords = ["flat min s"]
+
+[[entry]]
+id = "param.clip_fraction"
+name = "Clip fraction"
+what = "Fraction of the maximum that counts as clipping."
+purpose = "0.99 = within 1% of full scale."
+keywords = ["clip fraction"]
+
+[[entry]]
+id = "param.jump_sd"
+name = "Jump (SD)"
+what = "Step size in SDs that counts as a baseline jump."
+purpose = "Finds electrode movement."
+keywords = ["jump sd"]
+
+[[entry]]
+id = "param.spike_sd"
+name = "Spike (SD)"
+what = "Robust z-score beyond which a sample is a spike."
+purpose = "Finds pops."
+keywords = ["spike sd"]
+
+[[entry]]
+id = "param.noise"
+name = "Noise type"
+what = "Kind of noise to add."
+purpose = "White, mains, EMG-like, baseline wander or motion bursts."
+keywords = ["noise"]
+
+[[entry]]
+id = "param.snr_db"
+name = "SNR (dB)"
+what = "Signal-to-noise ratio of the added noise."
+purpose = "Lower values mean more noise."
+keywords = ["snr db"]
+
+[[entry]]
+id = "param.polyorder"
+name = "Polynomial order"
+what = "Order of the local polynomial."
+purpose = "Higher orders keep sharper peaks."
+keywords = ["polyorder"]
+
+[[entry]]
+id = "param.derivative"
+name = "Derivative"
+what = "Which derivative to output (0 = smoothed signal)."
+purpose = "1 gives the slope."
+keywords = ["derivative"]
+
+[[entry]]
+id = "param.q"
+name = "Q factor"
+what = "Sharpness of each notch (centre frequency / bandwidth)."
+purpose = "Higher Q removes a narrower band."
+keywords = ["q"]
+
+[[entry]]
+id = "param.width_hz"
+name = "Width (Hz)"
+what = "Width of the frequency range replaced around the mains frequency."
+purpose = "Covers the hum and its drift."
+keywords = ["width hz"]
+
+[[entry]]
+id = "param.delay_samples"
+name = "Delay (samples)"
+what = "Delay of the reference copy in the line enhancer."
+purpose = "Must exceed the noise correlation length."
+keywords = ["delay samples"]
+
+[[entry]]
+id = "param.process_variance"
+name = "Process variance"
+what = "How much the true level may change per sample."
+purpose = "Larger values follow changes faster."
+keywords = ["process variance"]
+
+[[entry]]
+id = "param.measurement_variance"
+name = "Measurement variance"
+what = "The noise variance of each sample."
+purpose = "Larger values smooth more."
+keywords = ["measurement variance"]
+
+[[entry]]
+id = "param.figure"
+name = "Figure"
+what = "The name of the figure window this plot goes into."
+purpose = "Several plot nodes with the same figure name share one figure; different names make separate figures (MATLAB figure)."
+keywords = ["figure", "window", "name"]
+
+[[entry]]
+id = "param.rows"
+name = "Subplot rows"
+what = "How many rows of subplots the figure grid has."
+purpose = "Laying out several plots in one figure (MATLAB subplot(rows, cols, index))."
+keywords = ["subplot", "rows", "grid", "tiledlayout"]
+
+[[entry]]
+id = "param.cols"
+name = "Subplot columns"
+what = "How many columns of subplots the figure grid has."
+purpose = "Laying out several plots in one figure."
+keywords = ["subplot", "columns", "grid"]
+
+[[entry]]
+id = "param.title"
+name = "Title"
+what = "The title written above the axes."
+purpose = "Saying what the plot shows (MATLAB title)."
+keywords = ["title"]
+
+[[entry]]
+id = "param.x_label"
+name = "X label"
+what = "The text written under the horizontal axis."
+purpose = "Naming the quantity and unit on the x axis (MATLAB xlabel). Empty: the plot chooses time or frequency."
+keywords = ["xlabel", "axis label"]
+
+[[entry]]
+id = "param.y_label"
+name = "Y label"
+what = "The text written beside the vertical axis."
+purpose = "Naming the quantity and unit on the y axis (MATLAB ylabel). Empty: the signal's unit."
+keywords = ["ylabel", "axis label"]
+
+[[entry]]
+id = "param.legend_label"
+name = "Legend label"
+what = "The name of this series in the legend."
+purpose = "Telling series apart when several share one axes (MATLAB legend, DisplayName). Empty: the signal's name."
+keywords = ["legend", "label", "displayname"]
+
+[[entry]]
+id = "param.color"
+name = "Colour"
+what = "The colour of the series: a MATLAB letter (b r g c m y k w), a name (blue, orange, grey …), #rrggbb, or r,g,b."
+purpose = "Choosing colours yourself; 'auto' takes the next colour of the figure's palette (MATLAB colororder)."
+watch_out = "auto = next palette colour."
+keywords = ["color", "colour", "linespec", "rgb", "hex"]
+
+[[entry]]
+id = "param.line_style"
+name = "Line style"
+what = "Solid, dashed, dotted, dash-dot, or no line (markers only)."
+purpose = "Telling series apart in black and white (MATLAB LineStyle '-', '--', ':', '-.', 'none')."
+keywords = ["linestyle", "dashed", "dotted"]
+
+[[entry]]
+id = "param.marker"
+name = "Marker"
+what = "The symbol drawn at each sample: o + * . x s d ^ v, or none."
+purpose = "Showing individual samples (MATLAB Marker)."
+keywords = ["marker", "symbol", "o", "x", "square", "diamond", "triangle"]
+
+[[entry]]
+id = "param.line_width"
+name = "Line width"
+what = "Thickness of the line in points."
+purpose = "Thicker lines read better in slides, thinner ones in dense plots (MATLAB LineWidth)."
+keywords = ["linewidth", "thickness"]
+
+[[entry]]
+id = "param.marker_size"
+name = "Marker size"
+what = "Size of the markers in points."
+purpose = "Matching marker size to the density of samples (MATLAB MarkerSize)."
+keywords = ["markersize"]
+
+[[entry]]
+id = "param.grid"
+name = "Grid"
+what = "Shows grid lines behind the data."
+purpose = "Reading values off the axes (MATLAB grid on/off)."
+keywords = ["grid"]
+
+[[entry]]
+id = "param.legend"
+name = "Legend"
+what = "Shows the legend box with the series names."
+purpose = "Identifying the series; turn it off for single-series plots in papers (MATLAB legend)."
+keywords = ["legend"]
+
+[[entry]]
+id = "param.scale"
+name = "Axis scale"
+what = "Linear axes, or logarithmic x (semilogx), y (semilogy) or both (loglog)."
+purpose = "Spectra and power laws read better on log axes (MATLAB semilogx, semilogy, loglog)."
+watch_out = "Values that are zero or negative cannot be shown on a log axis and are dropped."
+keywords = ["semilogx", "semilogy", "loglog", "log axis", "scale"]
+
+[[entry]]
+id = "param.xlim"
+name = "X limits"
+what = "Two numbers 'low, high' fixing the horizontal axis range; empty = fit the data."
+purpose = "Zooming the exported figure to the part that matters (MATLAB xlim, axis)."
+keywords = ["xlim", "axis limits", "range"]
+
+[[entry]]
+id = "param.ylim"
+name = "Y limits"
+what = "Two numbers 'low, high' fixing the vertical axis range; empty = fit the data."
+purpose = "Comparing subplots on the same scale (MATLAB ylim, axis)."
+keywords = ["ylim", "axis limits", "range"]
+
+[[entry]]
+id = "param.stack_offset"
+name = "Stack offset"
+what = "Vertical offset added to each successive channel of a multi-channel input."
+purpose = "Separating EEG channels or components vertically instead of overlaying them."
+keywords = ["stack", "offset", "channels"]
+
+[[entry]]
+id = "param.equal_aspect"
+name = "Equal aspect"
+what = "Uses the same scale for x and y."
+purpose = "Phase portraits, Lissajous figures and Poincaré-style plots (MATLAB axis equal)."
+keywords = ["axis equal", "aspect"]
+
+[[entry]]
+id = "param.normalization"
+name = "Normalisation"
+what = "Bar heights as counts, probabilities, a probability density, or cumulative counts."
+purpose = "Comparing histograms of different lengths (MATLAB histogram Normalization)."
+keywords = ["normalization", "probability", "pdf", "count"]
+
+[[entry]]
+id = "param.spread"
+name = "Spread measure"
+what = "What the error bars show: standard deviation, standard error, half the interquartile range, or half the range."
+purpose = "Choosing the variability measure the figure legend should quote (MATLAB errorbar)."
+keywords = ["errorbar", "std", "sem", "iqr"]
+
+[[entry]]
+id = "param.colormap"
+name = "Colour map"
+what = "The colour scale for the image: viridis, parula, jet, turbo, hot, gray, bone, cool, or a blue–white–red diverging map."
+purpose = "Perceptually uniform maps (viridis, parula) are safer for reading values; diverging maps suit signed data (MATLAB colormap)."
+watch_out = "jet hides structure and misleads colour-blind readers; prefer viridis or parula."
+keywords = ["colormap", "parula", "jet", "viridis", "turbo", "gray"]
+
+[[entry]]
+id = "param.colorbar"
+name = "Colour bar"
+what = "Shows the colour scale with its limits beside the image."
+purpose = "Letting the reader convert colours to values (MATLAB colorbar)."
+keywords = ["colorbar", "scale"]
+
+[[entry]]
+id = "param.clim"
+name = "Colour limits"
+what = "Two numbers 'low, high' mapped to the ends of the colour scale; empty = the 2nd–98th percentile of the data."
+purpose = "Comparing several images on the same colour scale (MATLAB clim, caxis)."
+keywords = ["clim", "caxis", "colour limits"]
+
+[[entry]]
+id = "param.values_are_angles"
+name = "Values are angles"
+what = "Treats the input samples directly as angles in radians instead of taking the instantaneous phase."
+purpose = "Rose plots of precomputed phases or directions."
+keywords = ["angles", "radians", "phase"]
+
+[[entry]]
+id = "param.xlines"
+name = "Vertical lines"
+what = "Positions of vertical reference lines, separated by semicolons, each optionally with a label after @: '0.5 @ onset; 2'."
+purpose = "Marking events, thresholds or band edges (MATLAB xline)."
+keywords = ["xline", "vertical line", "marker"]
+
+[[entry]]
+id = "param.ylines"
+name = "Horizontal lines"
+what = "Positions of horizontal reference lines, separated by semicolons, each optionally with a label after @: '0 @ baseline'."
+purpose = "Marking thresholds and reference levels (MATLAB yline)."
+keywords = ["yline", "horizontal line", "threshold"]
+
+[[entry]]
+id = "param.texts"
+name = "Text annotations"
+what = "Labels placed at coordinates: 'label @ x, y; other @ x, y'."
+purpose = "Pointing at features in a figure (MATLAB text, annotation)."
+keywords = ["text", "annotation", "label"]
+
+[[entry]]
+id = "param.mark_events"
+name = "Mark events"
+what = "Draws a vertical line at every event known at this point of the pipeline (file markers and detector events)."
+purpose = "Showing beats, breaths, SCRs or triggers on the plot."
+keywords = ["events", "markers", "xline"]
+
+[[entry]]
+id = "param.size"
+name = "Figure size"
+what = "A journal size preset (single column 85 × 60 mm, 1.5 column 120 × 80 mm, double column 170 × 110 mm, slide 254 × 143 mm) or custom."
+purpose = "Exporting figures at the size the journal asks for, so fonts come out right."
+keywords = ["figure size", "journal", "column", "mm"]
+
+[[entry]]
+id = "param.width_mm"
+name = "Width (mm)"
+what = "Width of the exported figure in millimetres (custom size)."
+purpose = "Matching a journal's column width."
+keywords = ["width", "mm"]
+
+[[entry]]
+id = "param.height_mm"
+name = "Height (mm)"
+what = "Height of the exported figure in millimetres (custom size)."
+purpose = "Matching the space available in the paper."
+keywords = ["height", "mm"]
+
+[[entry]]
+id = "param.font_pt"
+name = "Font size (pt)"
+what = "Size of axis labels and tick labels in points in the exported figure."
+purpose = "Journals usually ask for 8–10 pt text in figures (MATLAB FontSize)."
+keywords = ["font", "fontsize", "pt"]
+
+[[entry]]
+id = "param.palette"
+name = "Colour palette"
+what = "The colour order for series without an explicit colour: MATLAB's default order, the Okabe–Ito colour-blind-safe set, or greys."
+purpose = "Colour-blind-safe figures and black-and-white printing (MATLAB colororder)."
+keywords = ["palette", "colororder", "colour blind", "okabe"]
+
+[[entry]]
+id = "param.suptitle"
+name = "Figure title"
+what = "A title above all subplots."
+purpose = "Naming the whole figure (MATLAB sgtitle)."
+keywords = ["sgtitle", "suptitle", "figure title"]
+
+[[entry]]
+id = "param.link_x"
+name = "Link x axes"
+what = "Pans and zooms every subplot of the figure together along the time axis."
+purpose = "Comparing signals at the same moment across subplots (MATLAB linkaxes)."
+keywords = ["linkaxes", "link", "zoom"]

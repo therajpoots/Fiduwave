@@ -1,0 +1,11 @@
+# The standard report of continuous glucose monitoring.
+[pipeline]
+name = "Glucose of two weeks"
+version = 1
+description = "Time in range, variability, risk of low and high values and the average day."
+target = "report.time_in_range_pct"
+
+[[step]]
+id = "report"
+block = "glucose.metrics"
+input = "input"

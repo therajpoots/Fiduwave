@@ -1,0 +1,35 @@
+# Heart sounds: envelope, S1 and S2 with systole and diastole, and the spectrogram.
+[pipeline]
+name = "Heart sounds"
+version = 1
+description = "Band-pass 25-400 Hz, Shannon energy envelope, first and second heart sound with the length of systole and diastole, energy between the sounds as a murmur measure, and a spectrogram."
+target = "sounds.heart_rate_bpm"
+
+[[step]]
+id = "band"
+block = "filter.bandpass"
+input = "input"
+[step.params]
+low_hz = 25.0
+high_hz = 400.0
+order = 4
+
+[[step]]
+id = "envelope"
+block = "pcg.envelope"
+input = "band"
+[step.params]
+window_s = 0.06
+
+[[step]]
+id = "sounds"
+block = "pcg.s1s2"
+input = "band"
+
+[[step]]
+id = "spectrogram"
+block = "timefreq.spectrogram"
+input = "band"
+[step.params]
+window_s = 0.08
+max_hz = 400.0

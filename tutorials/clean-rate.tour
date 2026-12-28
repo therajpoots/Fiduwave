@@ -1,0 +1,42 @@
+title: Change the sampling rate safely
+group: Clean the signal
+order: 450
+level: Researcher
+summary: Fewer samples make smaller files, but fast parts fold into slow ones if you are careless. See how the program protects you.
+learn: resample | understand aliasing | see a rule stop a mistake
+blocks: resample, preprocess.rate, math.interpolate
+expect: trouble
+setup: open sample-data/mitdb/100.hea
+setup: tab clean
+setup: clear
+setup: add resample as resample target_fs=100
+setup: run
+---
+## Resample
+say This ECG has 360 samples per second. Here it is reduced to 100.
+click node:resample
+wait 0.3
+do view 4 7
+zoom pane:timeline
+wait 0.8
+say The heartbeats look the same, because everything too fast was filtered out first.
+wait 0.6
+## The mistake
+say Now switch that protection off, as many scripts do without noticing.
+zoom out
+click param:anti_alias@0.1,0.5
+wait 0.4
+click "Run"
+wait run
+click tab:findings
+wait 0.3
+zoom pane:findings
+say The rule stops the run: frequencies above half the new rate would fold back and look real.
+wait 1.2
+## Safe again
+say Switch the filter on again, and the run goes through.
+zoom out
+key Ctrl+Z
+click "Run"
+wait run
+wait 0.6

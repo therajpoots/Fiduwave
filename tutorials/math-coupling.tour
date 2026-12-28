@@ -1,0 +1,53 @@
+title: Do two signals belong together?
+group: Mathematics
+order: 800
+level: Researcher
+summary: Coherence, delay and direction between two signals, shown on the heart and the pulse at the wrist.
+learn: compute coherence | find the delay | test the direction | know the traps
+blocks: coupling.coherence, coupling.lagged_correlation, coupling.granger, coupling.phase_sync, coupling.pac, coupling.information, transform.cross_correlation, measure.alignment, wavelet.coherence
+setup: open sample-data/synthetic/wearable.csv
+setup: tab analyse
+setup: clear
+setup: add math.crop as rest after input start_s=0 end_s=90
+setup: add source.channel as pulse after input other_channel=PPG
+setup: add math.crop as pulse_rest after pulse start_s=0 end_s=90
+setup: add coupling.coherence as coherence after rest second_input=pulse_rest high_hz=15
+setup: add math.moving as beats after rest statistic=std window_s=0.1
+setup: add coupling.lagged_correlation as delay after beats second_input=pulse_rest max_lag_s=1
+setup: add coupling.information as information after rest second_input=pulse_rest
+setup: run
+setup: fit
+---
+## Two inputs
+say A minute and a half of rest, from a watch that records the heart and the pulse.
+zoom canvas 1.7
+wait 1
+say Every step has one input. The second signal is chosen in the settings: here the pulse.
+zoom out
+click node:coherence
+wait 0.3
+zoom pane:inspector
+wait 1.4
+## At which speed?
+say Coherence is close to one where both share a rhythm: at the heart rate and its multiples, up to about 6 hertz.
+zoom out
+zoom pane:figures
+wait 1.8
+note The lower panel shows the phase, but only where the coherence is high enough for a phase to mean something.
+## How late?
+say Shift one signal against the other, and correlate at every delay. The peak lies at 0.36 seconds.
+zoom out
+click node:delay
+wait 0.5
+zoom pane:figures
+wait 1.8
+note The moving spread of the ECG is used here, because the sharp spikes themselves hardly correlate with a round pulse wave. The answer is right: in this test recording the top of the pulse was placed 0.36 seconds behind the heartbeat.
+## Who leads?
+say Transfer entropy asks which signal helps to predict the other. The difference between both directions is what counts.
+zoom out
+click node:information
+wait 0.4
+zoom pane:values
+wait 1.8
+note Filtering before Granger causality distorts it, and neighbouring EEG electrodes always look coupled. Rules warn you about both.
+zoom out

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: cells | Fiduwave</title>
+<meta name="description" content="Cells, structures and functions that work on them.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html" aria-current="page">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../functions/index.html">Functions</a></nav><h1>Cells</h1><p class="lead">Cells, structures and functions that work on them.</p><nav class="names" aria-label="Functions"><a href="#arrayfun">arrayfun</a><a href="#cell">cell</a><a href="#cell2mat">cell2mat</a><a href="#cell2struct">cell2struct</a><a href="#cellfun">cellfun</a><a href="#cellfun_isempty">cellfun_isempty</a><a href="#deal">deal</a><a href="#fieldnames">fieldnames</a><a href="#getfield">getfield</a><a href="#iscellstr">iscellstr</a><a href="#isfield">isfield</a><a href="#isstruct_field_count">isstruct_field_count</a><a href="#num2cell">num2cell</a><a href="#numfields">numfields</a><a href="#orderfields">orderfields</a><a href="#rmfield">rmfield</a><a href="#setfield">setfield</a><a href="#struct">struct</a><a href="#struct2cell">struct2cell</a><a href="#structfun">structfun</a></nav><article class="function" id="arrayfun"><h2><code>arrayfun</code></h2><p>Apply a function to every element.</p><p class="calls"><code>arrayfun(f, A, ..., 'UniformOutput', false)</code></p><pre data-language="matlab"><code>arrayfun(@(k) k^2, 1:4)</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     4     9    16</samp></pre></article><article class="function" id="cell"><h2><code>cell</code></h2><p>A cell array of empty matrices.</p><p class="calls"><code>cell(n), cell(m, n)</code></p><pre data-language="matlab"><code>size(cell(2, 3))</code></pre>
+<pre class="answer"><samp>ans =
+
+     2     3</samp></pre></article><article class="function" id="cell2mat"><h2><code>cell2mat</code></h2><p>Concatenate the contents of a cell array into one array.</p><p class="calls"><code>cell2mat(c)</code></p><pre data-language="matlab"><code>cell2mat({1 2; 3 4})</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     2
+     3     4</samp></pre></article><article class="function" id="cell2struct"><h2><code>cell2struct</code></h2><p>A struct from a cell of values and a cell of names.</p><p class="calls"><code>cell2struct(c, fields)</code></p><pre data-language="matlab"><code>cell2struct({1; 'x'}, {'a', 'b'})</code></pre>
+<pre class="answer"><samp>ans =
+
+  struct with fields:
+
+    a: 1
+    b: 'x'</samp></pre></article><article class="function" id="cellfun"><h2><code>cellfun</code></h2><p>Apply a function to every cell.</p><p class="calls"><code>cellfun(f, c, ..., 'UniformOutput', false)</code></p><pre data-language="matlab"><code>cellfun(@numel, {'a', 'bcd', ''})</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     3     0</samp></pre></article><article class="function" id="cellfun_isempty"><h2><code>cellfun_isempty</code></h2><p>True for every empty cell.</p><p class="calls"><code>cellfun_isempty(c)</code></p><pre data-language="matlab"><code>cellfun_isempty({1, [], 'a', ''})</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×4 logical array
+
+   0   1   0   1</samp></pre></article><article class="function" id="deal"><h2><code>deal</code></h2><p>Copy inputs to outputs.</p><p class="calls"><code>[a, b] = deal(x), [a, b] = deal(x, y)</code></p><pre data-language="matlab"><code>[a, b] = deal(1, 2)</code></pre>
+<pre class="answer"><samp>a =
+
+     1
+
+b =
+
+     2</samp></pre></article><article class="function" id="fieldnames"><h2><code>fieldnames</code></h2><p>Field names as a cell array.</p><p class="calls"><code>fieldnames(s)</code></p><pre data-language="matlab"><code>fieldnames(struct('name', 'S01', 'age', 34))</code></pre>
+<pre class="answer"><samp>ans =
+
+  2×1 cell array
+
+    {'name'}
+    {'age'}</samp></pre></article><article class="function" id="getfield"><h2><code>getfield</code></h2><p>Read a field.</p><p class="calls"><code>getfield(s, 'name')</code></p><pre data-language="matlab"><code>getfield(struct('a', 7), 'a')</code></pre>
+<pre class="answer"><samp>ans =
+
+     7</samp></pre></article><article class="function" id="iscellstr"><h2><code>iscellstr</code></h2><p>True for a cell array of character arrays.</p><p class="calls"><code>iscellstr(c)</code></p><pre data-language="matlab"><code>iscellstr({'a', 'b'})</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="isfield"><h2><code>isfield</code></h2><p>True when the struct has the field.</p><p class="calls"><code>isfield(s, 'name'), isfield(s, {'a', 'b'})</code></p><pre data-language="matlab"><code>isfield(struct('age', 34), 'age')</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="isstruct_field_count"><h2><code>isstruct_field_count</code></h2><p>Number of fields.</p><p class="calls"><code>isstruct_field_count(s)</code></p><pre data-language="matlab"><code>isstruct_field_count(struct('a', 1, 'b', 2))</code></pre>
+<pre class="answer"><samp>ans =
+
+     2</samp></pre></article><article class="function" id="num2cell"><h2><code>num2cell</code></h2><p>Each element in its own cell.</p><p class="calls"><code>num2cell(A)</code></p><pre data-language="matlab"><code>num2cell([1 2 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×3 cell array
+
+    {[1]}  {[2]}  {[3]}</samp></pre></article><article class="function" id="numfields"><h2><code>numfields</code></h2><p>Number of fields of a struct.</p><p class="calls"><code>numfields(s)</code></p><pre data-language="matlab"><code>numfields(struct('a', 1, 'b', 2))</code></pre>
+<pre class="answer"><samp>ans =
+
+     2</samp></pre></article><article class="function" id="orderfields"><h2><code>orderfields</code></h2><p>Sort the fields alphabetically.</p><p class="calls"><code>orderfields(s)</code></p><pre data-language="matlab"><code>orderfields(struct('b', 1, 'a', 2))</code></pre>
+<pre class="answer"><samp>ans =
+
+  struct with fields:
+
+    a: 2
+    b: 1</samp></pre></article><article class="function" id="rmfield"><h2><code>rmfield</code></h2><p>Remove a field.</p><p class="calls"><code>rmfield(s, 'name')</code></p><pre data-language="matlab"><code>rmfield(struct('a', 1, 'b', 2), 'a')</code></pre>
+<pre class="answer"><samp>ans =
+
+  struct with fields:
+
+    b: 2</samp></pre></article><article class="function" id="setfield"><h2><code>setfield</code></h2><p>Set a field.</p><p class="calls"><code>setfield(s, 'name', value)</code></p><pre data-language="matlab"><code>s = setfield(struct('a', 1), 'b', 2)</code></pre>
+<pre class="answer"><samp>s =
+
+  struct with fields:
+
+    a: 1
+    b: 2</samp></pre></article><article class="function" id="struct"><h2><code>struct</code></h2><p>A struct with the given fields.</p><p class="calls"><code>struct('a', 1, 'b', 'x')</code></p><pre data-language="matlab"><code>s = struct('name', 'S01', 'age', 34)</code></pre>
+<pre class="answer"><samp>s =
+
+  struct with fields:
+
+    name: 'S01'
+     age: 34</samp></pre></article><article class="function" id="struct2cell"><h2><code>struct2cell</code></h2><p>Field values as a column cell array.</p><p class="calls"><code>struct2cell(s)</code></p><pre data-language="matlab"><code>struct2cell(struct('a', 1, 'b', 'x'))</code></pre>
+<pre class="answer"><samp>ans =
+
+  2×1 cell array
+
+    {[1]}
+    {'x'}</samp></pre></article><article class="function" id="structfun"><h2><code>structfun</code></h2><p>Apply a function to every field of a struct.</p><p class="calls"><code>structfun(f, s, 'UniformOutput', false)</code></p><pre data-language="matlab"><code>structfun(@(v) v * 2, struct('a', 1, 'b', 5))</code></pre>
+<pre class="answer"><samp>ans =
+
+     2
+    10</samp></pre></article>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

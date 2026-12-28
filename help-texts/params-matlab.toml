@@ -1,0 +1,1468 @@
+# Hover help for the parameters of the MATLAB-coverage blocks: id = "<block>.<parameter>".
+
+[[entry]]
+id = "math.curve_fit.lower"
+name = "Lower bounds"
+what = "Comma-separated lower limits for the parameters, in the order they are listed."
+purpose = "Keeping a fit physically meaningful (a positive rate, a frequency above zero)."
+keywords = ["lower bounds"]
+
+[[entry]]
+id = "math.curve_fit.upper"
+name = "Upper bounds"
+what = "Comma-separated upper limits for the parameters."
+purpose = "Stopping the optimiser from wandering into impossible values."
+keywords = ["upper bounds"]
+
+[[entry]]
+id = "math.curve_fit.robust"
+name = "Robust weighting"
+what = "Off for plain least squares; LAR minimises absolute residuals; bisquare down-weights points far from the curve."
+purpose = "Fitting when a few samples are outliers."
+watch_out = "Robust fits need more iterations and can ignore real features if the model is wrong."
+keywords = ["robust weighting"]
+
+[[entry]]
+id = "math.curve_fit.confidence"
+name = "Confidence level"
+what = "Level (0.95 = 95%) of the parameter and prediction bounds."
+keywords = ["confidence level"]
+
+[[entry]]
+id = "math.curve_fit.bounds"
+name = "Output prediction bounds"
+what = "Also output the lower and upper prediction bounds of a new observation as two extra channels."
+purpose = "Showing the uncertainty band on a plot."
+keywords = ["output prediction bounds"]
+
+[[entry]]
+id = "measure.transitions.lower_pct"
+name = "Lower reference level (%)"
+what = "Where a transition is considered to start, as a percentage of the distance between the two states (10% by default)."
+keywords = ["lower reference level (%)"]
+
+[[entry]]
+id = "measure.transitions.upper_pct"
+name = "Upper reference level (%)"
+what = "Where a transition is considered complete, as a percentage of the state separation (90% by default)."
+keywords = ["upper reference level (%)"]
+
+[[entry]]
+id = "measure.transitions.tolerance_pct"
+name = "Settling tolerance (%)"
+what = "The band around the final state within which the signal must stay to count as settled (2% by default)."
+keywords = ["settling tolerance (%)"]
+
+[[entry]]
+id = "measure.spectral.n_harmonics"
+name = "Harmonics"
+what = "How many harmonics of the fundamental are included in the THD and excluded from the noise."
+keywords = ["harmonics"]
+
+[[entry]]
+id = "measure.spectral.obw_fraction"
+name = "Occupied-bandwidth fraction"
+what = "The share of the total power that defines the occupied bandwidth (0.99 = 99%)."
+keywords = ["occupied-bandwidth fraction"]
+
+[[entry]]
+id = "measure.spectral.powerbw_drop_db"
+name = "Power-bandwidth drop (dB)"
+what = "How far below the peak the power may fall before the band ends (3 dB = half power)."
+keywords = ["power-bandwidth drop (db)"]
+
+[[entry]]
+id = "measure.change_points.statistic"
+name = "Statistic"
+what = "Which property must change between segments: mean, RMS, standard deviation or linear trend."
+keywords = ["statistic"]
+
+[[entry]]
+id = "measure.change_points.max_changes"
+name = "Maximum changes"
+what = "At most this many change points (0 = decide by the threshold only)."
+watch_out = "More allowed changes always fit the data better; keep it small and justified."
+keywords = ["maximum changes"]
+
+[[entry]]
+id = "measure.change_points.min_threshold"
+name = "Minimum improvement"
+what = "A change point is kept only if it lowers the residual error by at least this much (0 = off)."
+keywords = ["minimum improvement"]
+
+[[entry]]
+id = "measure.change_points.control_limit"
+name = "CUSUM control limit"
+what = "Number of standard deviations the cumulative sum may drift before an alarm."
+keywords = ["cusum control limit"]
+
+[[entry]]
+id = "measure.change_points.minimum_shift"
+name = "CUSUM minimum shift"
+what = "The smallest level shift, in standard deviations, that the chart is designed to detect."
+keywords = ["cusum minimum shift"]
+
+[[entry]]
+id = "measure.alignment.dtw_radius"
+name = "DTW radius"
+what = "Sakoe–Chiba band half-width in samples (0 = unconstrained); limits how far the warping path may drift from the diagonal."
+watch_out = "A small radius is much faster on long signals."
+keywords = ["dtw radius"]
+
+[[entry]]
+id = "measure.alignment.edr_tolerance"
+name = "EDR tolerance"
+what = "Two samples count as matching in the edit distance when they differ by less than this (0 = a tenth of the standard deviation)."
+keywords = ["edr tolerance"]
+
+[[entry]]
+id = "measure.alignment.match_threshold"
+name = "Match threshold"
+what = "Largest normalised distance at which a window still counts as an occurrence of the template."
+keywords = ["match threshold"]
+
+[[entry]]
+id = "measure.window_metrics.length"
+name = "Window length"
+what = "Number of points in the generated window."
+keywords = ["window length"]
+
+[[entry]]
+id = "measure.window_metrics.beta"
+name = "Kaiser beta"
+what = "Shape parameter of the Kaiser window (higher = lower sidelobes, wider main lobe); ignored by other windows."
+keywords = ["kaiser beta"]
+
+[[entry]]
+id = "measure.ridge.penalty"
+name = "Ridge penalty"
+what = "Cost of jumping to another frequency bin between neighbouring times; 0 follows the maximum freely."
+keywords = ["ridge penalty"]
+
+[[entry]]
+id = "sysid.ar_model.n_freqs"
+name = "Spectrum points"
+what = "Number of frequencies at which the model spectrum is evaluated."
+keywords = ["spectrum points"]
+
+[[entry]]
+id = "sysid.identify.numerator_order"
+name = "Numerator order"
+what = "Number of zeros of the fitted transfer function."
+keywords = ["numerator order"]
+
+[[entry]]
+id = "sysid.identify.denominator_order"
+name = "Denominator order"
+what = "Number of poles of the fitted transfer function."
+keywords = ["denominator order"]
+
+[[entry]]
+id = "filter.design_more.frequencies_hz"
+name = "Frequencies (Hz)"
+what = "Comma-separated frequencies, from 0 Hz to half the sampling rate, at which the desired magnitude is given."
+keywords = ["frequencies (hz)"]
+
+[[entry]]
+id = "filter.design_more.magnitudes"
+name = "Magnitudes"
+what = "Desired gain at each listed frequency (1 = pass, 0 = stop)."
+keywords = ["magnitudes"]
+
+[[entry]]
+id = "filter.design_more.bt"
+name = "Bandwidth–symbol time product"
+what = "BT of the Gaussian pulse-shaping filter; smaller is smoother and longer."
+keywords = ["bandwidth–symbol time product"]
+
+[[entry]]
+id = "filter.design_more.rolloff"
+name = "Roll-off"
+what = "Excess bandwidth of the raised-cosine pulse (0 = brick wall, 1 = full cosine)."
+keywords = ["roll-off"]
+
+[[entry]]
+id = "filter.design_more.span"
+name = "Span (symbols)"
+what = "How many symbol periods the pulse-shaping filter covers."
+keywords = ["span (symbols)"]
+
+[[entry]]
+id = "filter.design_more.samples_per_symbol"
+name = "Samples per symbol"
+what = "Oversampling of the pulse shape."
+keywords = ["samples per symbol"]
+
+[[entry]]
+id = "filter.design_more.interpolation_factor"
+name = "Interpolation factor"
+what = "The upsampling factor the interpolation filter is designed for."
+keywords = ["interpolation factor"]
+
+[[entry]]
+id = "filter.design_more.beta"
+name = "Kaiser beta"
+what = "Shape of the Kaiser window used by the half-band design."
+keywords = ["kaiser beta"]
+
+[[entry]]
+id = "filter.design_more.centre_hz"
+name = "Centre frequency (Hz)"
+what = "Resonant frequency of the peak filter."
+keywords = ["centre frequency (hz)"]
+
+[[entry]]
+id = "filter.order_estimate.passband_hz"
+name = "Passband edges (Hz)"
+what = "Edge frequency of the passband (two values for band-pass and band-stop)."
+keywords = ["passband edges (hz)"]
+
+[[entry]]
+id = "filter.order_estimate.stopband_hz"
+name = "Stopband edges (Hz)"
+what = "Edge frequency of the stopband (two values for band-pass and band-stop)."
+keywords = ["stopband edges (hz)"]
+
+[[entry]]
+id = "filter.order_estimate.passband_ripple_db"
+name = "Passband ripple (dB)"
+what = "Largest allowed loss inside the passband."
+keywords = ["passband ripple (db)"]
+
+[[entry]]
+id = "filter.order_estimate.stopband_attenuation_db"
+name = "Stopband attenuation (dB)"
+what = "Smallest required attenuation in the stopband."
+keywords = ["stopband attenuation (db)"]
+
+[[entry]]
+id = "filter.analyze.n_freqs"
+name = "Response points"
+what = "Number of frequencies in the magnitude, phase and delay curves."
+keywords = ["response points"]
+
+[[entry]]
+id = "filter.apply_more.b"
+name = "Numerator b"
+what = "Comma-separated numerator coefficients (used when no filter is connected)."
+keywords = ["numerator b"]
+
+[[entry]]
+id = "filter.apply_more.a"
+name = "Denominator a"
+what = "Comma-separated denominator coefficients (1 for an FIR filter)."
+keywords = ["denominator a"]
+
+[[entry]]
+id = "filter.apply_more.length"
+name = "Circular length"
+what = "Length of the circular convolution (0 = the signal length)."
+keywords = ["circular length"]
+
+[[entry]]
+id = "transform.more.f_low_hz"
+name = "Lowest frequency (Hz)"
+what = "Start of the zoomed band."
+keywords = ["lowest frequency (hz)"]
+
+[[entry]]
+id = "transform.more.f_high_hz"
+name = "Highest frequency (Hz)"
+what = "End of the zoomed band."
+keywords = ["highest frequency (hz)"]
+
+[[entry]]
+id = "transform.more.n_points"
+name = "Points"
+what = "Number of frequencies in the zoom (or the size of the DFT matrix)."
+keywords = ["points"]
+
+[[entry]]
+id = "transform.more.frequencies_hz"
+name = "Frequencies (Hz)"
+what = "Comma-separated frequencies at which the Goertzel algorithm evaluates the DFT."
+keywords = ["frequencies (hz)"]
+
+[[entry]]
+id = "timefreq.advanced.n_fft"
+name = "Frequency bins"
+what = "Number of frequency bins of the distribution or spectrum."
+keywords = ["frequency bins"]
+
+[[entry]]
+id = "timefreq.advanced.f_low_hz"
+name = "Band low (Hz)"
+what = "Lower edge of the band kept by the inverse synchrosqueezing."
+keywords = ["band low (hz)"]
+
+[[entry]]
+id = "timefreq.advanced.f_high_hz"
+name = "Band high (Hz)"
+what = "Upper edge of the band kept by the inverse synchrosqueezing, or the top of the Hilbert–Huang frequency axis."
+keywords = ["band high (hz)"]
+
+[[entry]]
+id = "timefreq.advanced.n_sinusoids"
+name = "Sinusoids"
+what = "How many sinusoids the signal is assumed to contain (the signal-subspace dimension)."
+watch_out = "Too few merges tones; too many creates false peaks."
+keywords = ["sinusoids"]
+
+[[entry]]
+id = "timefreq.advanced.subspace_order"
+name = "Subspace order"
+what = "Size of the correlation matrix used by MUSIC and the eigenvector method; must exceed twice the number of sinusoids."
+keywords = ["subspace order"]
+
+[[entry]]
+id = "generator.waveforms.centre_hz"
+name = "Centre frequency (Hz)"
+what = "Carrier frequency of the pulse or Dirichlet function."
+keywords = ["centre frequency (hz)"]
+
+[[entry]]
+id = "generator.waveforms.bandwidth"
+name = "Fractional bandwidth"
+what = "Bandwidth of the Gaussian pulse as a fraction of its centre frequency."
+keywords = ["fractional bandwidth"]
+
+[[entry]]
+id = "generator.waveforms.width_s"
+name = "Width (s)"
+what = "Width of the rectangular or triangular pulse."
+keywords = ["width (s)"]
+
+[[entry]]
+id = "generator.waveforms.skew"
+name = "Skew"
+what = "Asymmetry of the triangular pulse, from −1 to 1."
+keywords = ["skew"]
+
+[[entry]]
+id = "generator.waveforms.period_s"
+name = "Period (s)"
+what = "Spacing of the pulses in the pulse train."
+keywords = ["period (s)"]
+
+[[entry]]
+id = "generator.waveforms.n"
+name = "Dirichlet order"
+what = "Order N of the Dirichlet (periodic sinc) function."
+keywords = ["dirichlet order"]
+
+[[entry]]
+id = "generator.waveforms.f_low_hz"
+name = "VCO low (Hz)"
+what = "Frequency of the oscillator at the lowest control value."
+keywords = ["vco low (hz)"]
+
+[[entry]]
+id = "generator.waveforms.f_high_hz"
+name = "VCO high (Hz)"
+what = "Frequency of the oscillator at the highest control value."
+keywords = ["vco high (hz)"]
+
+[[entry]]
+id = "transform.modulate.carrier_hz"
+name = "Carrier (Hz)"
+what = "Frequency of the carrier."
+watch_out = "Must be below half the sampling rate."
+keywords = ["carrier (hz)"]
+
+[[entry]]
+id = "transform.modulate.deviation"
+name = "Deviation"
+what = "Frequency deviation (FM, as a fraction of the carrier) or phase deviation (PM, radians per unit)."
+keywords = ["deviation"]
+
+[[entry]]
+id = "transform.modulate.demodulate"
+name = "Demodulate"
+what = "On: recover the message from a modulated input instead of modulating."
+keywords = ["demodulate"]
+
+[[entry]]
+id = "preprocess.rate.factor"
+name = "Factor"
+what = "Integer factor by which the rate is divided (decimate, downsample) or multiplied (interp, upsample, upfirdn)."
+keywords = ["factor"]
+
+[[entry]]
+id = "preprocess.rate.down"
+name = "Downsample factor"
+what = "Second factor of upfirdn: the rate becomes fs × factor ÷ down."
+keywords = ["downsample factor"]
+
+[[entry]]
+id = "preprocess.rate.phase"
+name = "Phase"
+what = "Offset of the first kept or inserted sample."
+keywords = ["phase"]
+
+[[entry]]
+id = "preprocess.rate.fir"
+name = "FIR anti-alias"
+what = "Use a 30-tap FIR instead of the Chebyshev IIR before decimating (linear phase, more attenuation ripple)."
+keywords = ["fir anti-alias"]
+
+[[entry]]
+id = "wavelet.decompose.show_coefficients"
+name = "Show coefficients"
+what = "Print the first raw coefficients in the text output."
+keywords = ["show coefficients"]
+
+[[entry]]
+id = "wavelet.denoise.rule"
+name = "Threshold rule"
+what = "sqtwolog: universal √(2 ln n); rigrsure: Stein's unbiased risk; heursure: mixes the two; minimaxi: minimax; bayes: BayesShrink, which sets each level's threshold from its own signal-to-noise ratio."
+watch_out = "Universal over-smooths small signals; SURE adapts but is weaker on very sparse signals. BayesShrink removes a whole level that looks like pure noise."
+keywords = ["threshold rule"]
+
+[[entry]]
+id = "wavelet.denoise.thresholding"
+name = "Hard or soft"
+what = "Hard keeps coefficients above the threshold unchanged; soft shrinks them towards zero."
+keywords = ["hard or soft"]
+
+[[entry]]
+id = "wavelet.denoise.noise_scaling"
+name = "Noise scaling"
+what = "one: unit noise; sln: one estimate from the finest level; mln: an estimate per level."
+keywords = ["noise scaling"]
+
+[[entry]]
+id = "wavelet.packets.depth"
+name = "Depth"
+what = "Number of levels of the packet tree (2^depth leaves)."
+keywords = ["depth"]
+
+[[entry]]
+id = "wavelet.packets.entropy"
+name = "Entropy"
+what = "Cost used by the best-basis search: Shannon, log energy, threshold count, SURE or an ℓp norm."
+keywords = ["entropy"]
+
+[[entry]]
+id = "wavelet.packets.entropy_parameter"
+name = "Entropy parameter"
+what = "Threshold for the threshold and SURE entropies, or p for the norm."
+keywords = ["entropy parameter"]
+
+[[entry]]
+id = "wavelet.cwt.voices_per_octave"
+name = "Voices per octave"
+what = "Number of frequencies per octave on the log grid; more is finer and slower."
+watch_out = "The inverse transform needs at least about 8 voices per octave to be accurate."
+keywords = ["voices per octave"]
+
+[[entry]]
+id = "wavelet.cwt.band_low_hz"
+name = "Band low (Hz)"
+what = "Lower edge of the band reconstructed by the inverse transform."
+keywords = ["band low (hz)"]
+
+[[entry]]
+id = "wavelet.cwt.band_high_hz"
+name = "Band high (Hz)"
+what = "Upper edge of the band reconstructed by the inverse transform."
+keywords = ["band high (hz)"]
+
+[[entry]]
+id = "wavelet.cwt.add_mean"
+name = "Add the mean back"
+what = "Restore the mean that the forward transform removed."
+keywords = ["add the mean back"]
+
+[[entry]]
+id = "wavelet.cwt.max_columns"
+name = "Maximum columns"
+what = "The scalogram is decimated in time to at most this many columns for display; the transform itself uses every sample."
+keywords = ["maximum columns"]
+
+[[entry]]
+id = "wavelet.coherence.voices_per_octave"
+name = "Voices per octave"
+what = "Number of frequencies per octave on the log grid."
+keywords = ["voices per octave"]
+
+[[entry]]
+id = "wavelet.coherence.max_columns"
+name = "Maximum columns"
+what = "Display decimation in time."
+keywords = ["maximum columns"]
+
+[[entry]]
+id = "wavelet.synchrosqueeze.voices_per_octave"
+name = "Voices per octave"
+what = "Number of frequencies per octave; synchrosqueezing benefits from 16 or more."
+keywords = ["voices per octave"]
+
+[[entry]]
+id = "wavelet.synchrosqueeze.max_columns"
+name = "Maximum columns"
+what = "Display decimation in time."
+keywords = ["maximum columns"]
+
+[[entry]]
+id = "stats.describe_more.moment_order"
+name = "Moment order"
+what = "Order k of the central moment reported as moment_k."
+keywords = ["moment order"]
+
+[[entry]]
+id = "stats.describe_more.trim_percent"
+name = "Trim (%)"
+what = "Percentage of the data discarded before averaging, half from each end."
+keywords = ["trim (%)"]
+
+[[entry]]
+id = "stats.describe_more.bin_method"
+name = "Bin rule"
+what = "How the number of histogram bins is chosen: Scott (auto), Freedman–Diaconis, Sturges, square root, or manual."
+keywords = ["bin rule"]
+
+[[entry]]
+id = "stats.normality_more.mu"
+name = "Reference mean"
+what = "Mean of the reference normal distribution when 'given' is selected."
+keywords = ["reference mean"]
+
+[[entry]]
+id = "stats.normality_more.sigma"
+name = "Reference standard deviation"
+what = "Standard deviation of the reference normal distribution when 'given' is selected."
+keywords = ["reference standard deviation"]
+
+[[entry]]
+id = "stats.normality_more.chi2_family"
+name = "χ² family"
+what = "Distribution family fitted and tested by the chi-square goodness-of-fit test."
+keywords = ["χ² family"]
+
+[[entry]]
+id = "stats.compare_more.mu"
+name = "Hypothesised mean / median"
+what = "Reference value for the z-test and the one-sample sign test."
+keywords = ["hypothesised mean / median"]
+
+[[entry]]
+id = "stats.compare_more.sigma"
+name = "Known standard deviation"
+what = "Population standard deviation assumed by the z-test."
+keywords = ["known standard deviation"]
+
+[[entry]]
+id = "stats.compare_more.variance"
+name = "Hypothesised variance"
+what = "Variance tested by the one-sample chi-square variance test."
+keywords = ["hypothesised variance"]
+
+[[entry]]
+id = "stats.distribution.family"
+name = "Family"
+what = "Distribution to fit, or 'best' to fit every continuous family and rank them by AIC."
+keywords = ["family"]
+
+[[entry]]
+id = "stats.distribution.curve"
+name = "Curve"
+what = "Which curve to output: pdf, cdf, kernel density, Q–Q points, or random draws from the fitted distribution (points = how many, seed = which sequence)."
+keywords = ["curve"]
+
+[[entry]]
+id = "stats.distribution.probabilities"
+name = "Quantile probabilities"
+what = "Comma-separated probabilities whose quantiles (icdf) are reported."
+keywords = ["quantile probabilities"]
+
+[[entry]]
+id = "stats.distribution.bandwidth"
+name = "Kernel bandwidth"
+what = "Bandwidth of the kernel density (0 = Silverman's rule)."
+keywords = ["kernel bandwidth"]
+
+[[entry]]
+id = "stats.resample.statistic"
+name = "Statistic"
+what = "The statistic that is resampled."
+keywords = ["statistic"]
+
+[[entry]]
+id = "stats.resample.n_boot"
+name = "Bootstrap resamples"
+what = "How many resampled data sets are drawn."
+keywords = ["bootstrap resamples"]
+
+[[entry]]
+id = "stats.resample.confidence"
+name = "Confidence"
+what = "Level of the percentile interval (0.95 = 95%)."
+keywords = ["confidence"]
+
+[[entry]]
+id = "stats.correlation_more.control_channels"
+name = "Control channels"
+what = "Comma-separated names of the channels whose linear effect is removed before correlating."
+keywords = ["control channels"]
+
+[[entry]]
+id = "stats.regression.predictors"
+name = "Predictors"
+what = "What may explain the signal, with commas between: 'time', 'second' (the second input), or names of columns or channels."
+keywords = ["predictors"]
+
+[[entry]]
+id = "stats.regression.lambda"
+name = "Penalty λ"
+what = "Strength of the ridge or lasso penalty (0 = ordinary least squares)."
+keywords = ["penalty λ"]
+
+[[entry]]
+id = "stats.regression.tuning"
+name = "Bisquare tuning"
+what = "Tuning constant of the bisquare weights (4.685 gives 95% efficiency for normal errors)."
+keywords = ["bisquare tuning"]
+
+[[entry]]
+id = "stats.regression.p_enter"
+name = "p to enter"
+what = "A predictor enters the stepwise model when its p-value is below this."
+keywords = ["p to enter"]
+
+[[entry]]
+id = "stats.regression.p_remove"
+name = "p to remove"
+what = "A predictor leaves the stepwise model when its p-value rises above this."
+keywords = ["p to remove"]
+
+[[entry]]
+id = "stats.mixed_model.predictors"
+name = "Predictors"
+what = "What may explain the values, with commas between: 'time', 'second' (the second input), or names of columns or channels."
+keywords = ["predictors"]
+
+[[entry]]
+id = "stats.mixed_model.group_channel"
+name = "Group channel"
+what = "The column or channel that holds the number of the subject (the group) for every value."
+keywords = ["group channel"]
+
+[[entry]]
+id = "stats.cluster.k"
+name = "Clusters k"
+what = "Number of clusters (or mixture components)."
+keywords = ["clusters k"]
+
+[[entry]]
+id = "stats.cluster.linkage"
+name = "Linkage"
+what = "How the distance between clusters is defined when merging: single, complete, average, Ward or centroid."
+keywords = ["linkage"]
+
+[[entry]]
+id = "stats.cluster.cutoff"
+name = "Cut height"
+what = "Cut the dendrogram at this distance instead of into k clusters (0 = use k)."
+keywords = ["cut height"]
+
+[[entry]]
+id = "stats.cluster.epsilon"
+name = "DBSCAN ε"
+what = "Neighbourhood radius of DBSCAN."
+keywords = ["dbscan ε"]
+
+[[entry]]
+id = "stats.cluster.min_points"
+name = "DBSCAN minimum points"
+what = "Minimum neighbours for a core point."
+keywords = ["dbscan minimum points"]
+
+[[entry]]
+id = "stats.cluster.dimensions"
+name = "MDS dimensions"
+what = "Number of coordinates kept by multidimensional scaling."
+keywords = ["mds dimensions"]
+
+[[entry]]
+id = "stats.cluster.k_min"
+name = "Smallest k"
+what = "First number of clusters tried by the evaluation."
+keywords = ["smallest k"]
+
+[[entry]]
+id = "stats.cluster.k_max"
+name = "Largest k"
+what = "Last number of clusters tried by the evaluation."
+keywords = ["largest k"]
+
+[[entry]]
+id = "stats.classify.classifier"
+name = "Classifier"
+what = "Which model is trained: LDA, QDA, k-nearest neighbours, decision tree, naive Bayes or a linear SVM."
+keywords = ["classifier"]
+
+[[entry]]
+id = "stats.classify.label_column"
+name = "Label column"
+what = "Which column of the feature matrix holds the class labels (0 = the last column)."
+keywords = ["label column"]
+
+[[entry]]
+id = "stats.classify.folds"
+name = "Folds"
+what = "Number of cross-validation folds."
+keywords = ["folds"]
+
+[[entry]]
+id = "stats.classify.k"
+name = "Neighbours k"
+what = "Number of neighbours for k-NN."
+keywords = ["neighbours k"]
+
+[[entry]]
+id = "stats.classify.max_depth"
+name = "Tree depth"
+what = "Maximum depth of the decision tree."
+keywords = ["tree depth"]
+
+[[entry]]
+id = "stats.classify.box_constraint"
+name = "SVM box constraint"
+what = "Penalty C of the linear SVM; larger fits the training data more tightly."
+keywords = ["svm box constraint"]
+
+[[entry]]
+id = "stats.classify.group_channel"
+name = "Group channel"
+what = "Channel with the subject id of every row; rows of one subject stay in the same fold."
+watch_out = "Without it, the same person can be in training and test folds and the accuracy is optimistic."
+keywords = ["group channel"]
+
+[[entry]]
+id = "math.smoothing_spline.smoothing"
+name = "Smoothing p"
+what = "Between 0 (least-squares line) and 1 (interpolating spline). -1 chooses the value that predicts left-out samples best."
+keywords = ["smoothing p"]
+
+[[entry]]
+id = "math.optimize.start"
+name = "Start point"
+what = "Comma-separated starting values x1, x2, …"
+keywords = ["start point"]
+
+[[entry]]
+id = "math.optimize.lower"
+name = "Lower bounds"
+what = "Comma-separated lower limits (also the bracket start for fminbnd and fzero)."
+keywords = ["lower bounds"]
+
+[[entry]]
+id = "math.optimize.upper"
+name = "Upper bounds"
+what = "Comma-separated upper limits (also the bracket end for fminbnd and fzero)."
+keywords = ["upper bounds"]
+
+[[entry]]
+id = "math.optimize.constraint"
+name = "Inequality constraint"
+what = "An expression g(x) that must stay ≤ 0 (fmincon only)."
+keywords = ["inequality constraint"]
+
+[[entry]]
+id = "math.optimize.tolerance"
+name = "Tolerance"
+what = "Stopping tolerance on the variables and the function value."
+keywords = ["tolerance"]
+
+[[entry]]
+id = "math.optimize.swarm"
+name = "Swarm size"
+what = "Number of particles of the particle swarm."
+keywords = ["swarm size"]
+
+[[entry]]
+id = "math.linprog.cost"
+name = "Cost vector c"
+what = "Comma-separated coefficients of the objective cᵀx (negate to maximise)."
+keywords = ["cost vector c"]
+
+[[entry]]
+id = "math.linprog.a"
+name = "Constraint matrix A"
+what = "Coefficients of A row by row, m × n numbers."
+keywords = ["constraint matrix a"]
+
+[[entry]]
+id = "math.linprog.b"
+name = "Right-hand side b"
+what = "Comma-separated limits of the m constraints A x ≤ b."
+keywords = ["right-hand side b"]
+
+[[entry]]
+id = "math.ode.equations"
+name = "Equations"
+what = "One expression per state separated by ';', using t and y1, y2, … (e.g. 'y2; -y1')."
+keywords = ["equations"]
+
+[[entry]]
+id = "math.ode.t_start"
+name = "Start time"
+what = "Time of the initial state."
+keywords = ["start time"]
+
+[[entry]]
+id = "math.ode.t_end"
+name = "End time"
+what = "Time until which the solution is integrated."
+keywords = ["end time"]
+
+[[entry]]
+id = "math.ode.rel_tol"
+name = "Relative tolerance"
+what = "Relative error allowed per step."
+keywords = ["relative tolerance"]
+
+[[entry]]
+id = "math.ode.abs_tol"
+name = "Absolute tolerance"
+what = "Absolute error allowed per step."
+keywords = ["absolute tolerance"]
+
+[[entry]]
+id = "math.polynomial.coefficients"
+name = "Coefficients"
+what = "Comma-separated polynomial coefficients in descending powers (or the roots for 'poly')."
+keywords = ["coefficients"]
+
+[[entry]]
+id = "math.polynomial.other"
+name = "Second polynomial"
+what = "Coefficients of the second polynomial for conv, deconv and polyadd."
+keywords = ["second polynomial"]
+
+[[entry]]
+id = "math.moving.statistic"
+name = "Statistic"
+what = "Which moving statistic to compute."
+keywords = ["statistic"]
+
+[[entry]]
+id = "math.outliers.factor"
+name = "Threshold factor"
+what = "Multiplier of the scaled MAD, standard deviation or interquartile range beyond which a sample is an outlier."
+keywords = ["threshold factor"]
+
+[[entry]]
+id = "math.outliers.max_outliers"
+name = "Maximum outliers (GESD)"
+what = "Upper bound on the number of outliers the generalised ESD test may find."
+keywords = ["maximum outliers (gesd)"]
+
+[[entry]]
+id = "math.outliers.replace"
+name = "Replace"
+what = "Replace the flagged samples (on) or only mark them as events (off)."
+keywords = ["replace"]
+
+[[entry]]
+id = "math.outliers.fill"
+name = "Fill method"
+what = "How replaced samples are filled: linear, pchip, nearest, previous, next, centre value or clipping."
+keywords = ["fill method"]
+
+[[entry]]
+id = "math.normalize_more.low"
+name = "Range low"
+what = "Lower end of the target range for the range method."
+keywords = ["range low"]
+
+[[entry]]
+id = "math.normalize_more.high"
+name = "Range high"
+what = "Upper end of the target range for the range method."
+keywords = ["range high"]
+
+[[entry]]
+id = "math.matrix.factor"
+name = "Factor to output"
+what = "Which factor of QR or LU to output: r (R or U) or q (Q or L)."
+keywords = ["factor to output"]
+
+[[entry]]
+id = "math.interp2.factor"
+name = "Grid factor"
+what = "Multiplies the number of rows and columns (2 = twice as fine, 0.5 = half)."
+keywords = ["grid factor"]
+
+[[entry]]
+id = "math.symbolic.a"
+name = "a"
+what = "Lower integration limit, expansion point, or start of the root-search interval."
+keywords = ["a"]
+
+[[entry]]
+id = "math.symbolic.b"
+name = "b"
+what = "Upper integration limit or end of the root-search interval."
+keywords = ["b"]
+
+[[entry]]
+id = "math.symbolic.point"
+name = "Limit point"
+what = "Where the limit is taken: a number, inf or -inf."
+keywords = ["limit point"]
+
+[[entry]]
+id = "math.symbolic.numerator"
+name = "Numerator"
+what = "Comma-separated numerator coefficients (descending) for partial fractions."
+keywords = ["numerator"]
+
+[[entry]]
+id = "math.symbolic.denominator"
+name = "Denominator"
+what = "Comma-separated denominator coefficients (descending) for partial fractions."
+keywords = ["denominator"]
+
+[[entry]]
+id = "audio.gtcc.n_bands"
+name = "Gammatone bands"
+what = "Number of ERB-spaced gammatone filters."
+keywords = ["gammatone bands"]
+
+[[entry]]
+id = "audio.gtcc.n_coeffs"
+name = "Coefficients"
+what = "Number of cepstral coefficients kept per frame."
+keywords = ["coefficients"]
+
+[[entry]]
+id = "audio.gtcc.include_deltas"
+name = "Include deltas"
+what = "Append delta and delta-delta rows."
+keywords = ["include deltas"]
+
+[[entry]]
+id = "audio.gtcc.delta_width"
+name = "Delta width"
+what = "Half-width in frames of the regression used for the deltas."
+keywords = ["delta width"]
+
+[[entry]]
+id = "audio.pitch_methods.voiced_threshold"
+name = "Voiced threshold"
+what = "Frames with a harmonic ratio above this count as voiced."
+keywords = ["voiced threshold"]
+
+[[entry]]
+id = "audio.loudness_bs1770.target_lufs"
+name = "Target loudness (LUFS)"
+what = "The loudness you want to reach; the block reports the gain to apply."
+keywords = ["target loudness (lufs)"]
+
+[[entry]]
+id = "audio.weighting.weighting"
+name = "Weighting"
+what = "A or C (exact, zero phase), K (BS.1770), or the IIR versions of A and C."
+keywords = ["weighting"]
+
+[[entry]]
+id = "audio.filterbank.bank"
+name = "Bank"
+what = "Gammatone (time signals) or mel, bark, ERB (band energies per frame)."
+keywords = ["bank"]
+
+[[entry]]
+id = "audio.filterbank.n_bands"
+name = "Bands"
+what = "Number of filters in the bank."
+keywords = ["bands"]
+
+[[entry]]
+id = "audio.filterbank.f_low_hz"
+name = "Lowest centre (Hz)"
+what = "Centre frequency of the first band."
+keywords = ["lowest centre (hz)"]
+
+[[entry]]
+id = "audio.filterbank.f_high_hz"
+name = "Highest centre (Hz)"
+what = "Centre frequency of the last band."
+keywords = ["highest centre (hz)"]
+
+[[entry]]
+id = "audio.time_pitch.factor"
+name = "Stretch factor"
+what = "Output length relative to the input (2 = twice as long and slower)."
+keywords = ["stretch factor"]
+
+[[entry]]
+id = "audio.time_pitch.semitones"
+name = "Semitones"
+what = "Pitch shift in semitones (12 = one octave up)."
+keywords = ["semitones"]
+
+[[entry]]
+id = "control.analyze.method"
+name = "Analysis"
+what = "Which view or operation to produce: Bode, Nyquist, Nichols, step, impulse, simulation, root locus, discretisation, continuous equivalent, minimal realisation or an interconnection."
+keywords = ["analysis"]
+
+[[entry]]
+id = "control.analyze.numerator"
+name = "Numerator"
+what = "Comma-separated numerator coefficients in descending powers of s (or z)."
+keywords = ["numerator"]
+
+[[entry]]
+id = "control.analyze.denominator"
+name = "Denominator"
+what = "Comma-separated denominator coefficients in descending powers of s (or z)."
+keywords = ["denominator"]
+
+[[entry]]
+id = "control.analyze.ts"
+name = "Sampling time (s)"
+what = "0 for a continuous-time system; otherwise the sampling period of a discrete system (also the target period for c2d)."
+keywords = ["sampling time (s)"]
+
+[[entry]]
+id = "control.analyze.points"
+name = "Points"
+what = "Number of frequencies, time samples or gains computed."
+keywords = ["points"]
+
+[[entry]]
+id = "control.analyze.t_end"
+name = "End time (s)"
+what = "Duration of the step or impulse response."
+keywords = ["end time (s)"]
+
+[[entry]]
+id = "control.analyze.discretization"
+name = "Discretisation"
+what = "Zero-order hold (exact for piecewise-constant inputs) or Tustin (bilinear, preserves stability)."
+keywords = ["discretisation"]
+
+[[entry]]
+id = "control.analyze.tolerance"
+name = "Cancellation tolerance"
+what = "Pole–zero pairs closer than this are cancelled by minreal."
+keywords = ["cancellation tolerance"]
+
+[[entry]]
+id = "control.analyze.numerator_2"
+name = "Second numerator"
+what = "Numerator of the second system for series, parallel and feedback."
+keywords = ["second numerator"]
+
+[[entry]]
+id = "control.analyze.denominator_2"
+name = "Second denominator"
+what = "Denominator of the second system for series, parallel and feedback."
+keywords = ["second denominator"]
+
+[[entry]]
+id = "control.analyze.positive_feedback"
+name = "Positive feedback"
+what = "Use positive instead of negative feedback."
+keywords = ["positive feedback"]
+
+[[entry]]
+id = "image.filter.sigma"
+name = "Gaussian σ (pixels)"
+what = "Standard deviation of the Gaussian blur."
+keywords = ["gaussian σ (pixels)"]
+
+[[entry]]
+id = "image.contrast.low_in"
+name = "Low input level"
+what = "Intensity mapped to 0 (leave empty for the 1st percentile)."
+keywords = ["low input level"]
+
+[[entry]]
+id = "image.contrast.high_in"
+name = "High input level"
+what = "Intensity mapped to 1 (leave empty for the 99th percentile)."
+keywords = ["high input level"]
+
+[[entry]]
+id = "image.contrast.gamma"
+name = "Gamma"
+what = "Curve of the mapping: below 1 brightens dark regions, above 1 darkens them."
+keywords = ["gamma"]
+
+[[entry]]
+id = "image.contrast.tiles"
+name = "CLAHE tiles"
+what = "Number of tiles per side for adaptive equalisation."
+keywords = ["clahe tiles"]
+
+[[entry]]
+id = "image.contrast.clip_limit"
+name = "CLAHE clip limit"
+what = "Fraction of the tile histogram at which bins are clipped; higher means more contrast and more noise."
+keywords = ["clahe clip limit"]
+
+[[entry]]
+id = "image.threshold.sensitivity"
+name = "Adaptive sensitivity"
+what = "Higher values classify more pixels as foreground in the adaptive method."
+keywords = ["adaptive sensitivity"]
+
+[[entry]]
+id = "image.threshold.morphology"
+name = "Morphology"
+what = "Operation applied to the mask after thresholding."
+keywords = ["morphology"]
+
+[[entry]]
+id = "image.threshold.radius"
+name = "Structuring radius"
+what = "Radius in pixels of the structuring element."
+keywords = ["structuring radius"]
+
+[[entry]]
+id = "image.threshold.shape"
+name = "Structuring shape"
+what = "Disk or square structuring element."
+keywords = ["structuring shape"]
+
+[[entry]]
+id = "image.regions.already_binary"
+name = "Input is a mask"
+what = "On: treat the input as a 0/1 mask instead of thresholding it with Otsu first."
+keywords = ["input is a mask"]
+
+[[entry]]
+id = "image.regions.min_area"
+name = "Minimum area"
+what = "Regions smaller than this many pixels are dropped."
+keywords = ["minimum area"]
+
+[[entry]]
+id = "image.geometry.angle_deg"
+name = "Angle (degrees)"
+what = "Counter-clockwise rotation."
+keywords = ["angle (degrees)"]
+
+[[entry]]
+id = "image.geometry.shift_rows"
+name = "Shift rows"
+what = "Translation down in pixels (negative = up)."
+keywords = ["shift rows"]
+
+[[entry]]
+id = "image.geometry.shift_cols"
+name = "Shift columns"
+what = "Translation right in pixels (negative = left)."
+keywords = ["shift columns"]
+
+[[entry]]
+id = "image.edges.sigma"
+name = "Canny σ"
+what = "Gaussian smoothing before the Canny gradient."
+keywords = ["canny σ"]
+
+[[entry]]
+id = "image.edges.low"
+name = "Canny low threshold"
+what = "Weak-edge threshold as a fraction of the maximum gradient."
+keywords = ["canny low threshold"]
+
+[[entry]]
+id = "image.edges.high"
+name = "Canny high threshold"
+what = "Strong-edge threshold as a fraction of the maximum gradient."
+keywords = ["canny high threshold"]
+
+[[entry]]
+id = "image.distance.already_binary"
+name = "Input is a mask"
+what = "On: treat the input as a 0/1 mask instead of thresholding it with Otsu first."
+keywords = ["input is a mask"]
+
+[[entry]]
+id = "image.roi.shape"
+name = "ROI shape"
+what = "Ellipse or rectangle."
+keywords = ["roi shape"]
+
+[[entry]]
+id = "image.roi.centre_row"
+name = "Centre row"
+what = "Row of the region centre (0 = image centre)."
+keywords = ["centre row"]
+
+[[entry]]
+id = "image.roi.centre_col"
+name = "Centre column"
+what = "Column of the region centre (0 = image centre)."
+keywords = ["centre column"]
+
+[[entry]]
+id = "image.roi.half_height"
+name = "Half height"
+what = "Half the height of the region in pixels."
+keywords = ["half height"]
+
+[[entry]]
+id = "image.roi.half_width"
+name = "Half width"
+what = "Half the width of the region in pixels."
+keywords = ["half width"]
+
+[[entry]]
+id = "preprocess.rate.sections"
+name = "CIC sections"
+what = "Number of integrator–comb pairs in the CIC decimator (N). More sections give more alias rejection but more passband droop."
+watch_out = "Each section adds droop near the new Nyquist frequency; compensate with a short FIR afterwards if the band edge matters."
+keywords = ["cic sections", "cic"]
+
+[[entry]]
+id = "preprocess.rate.differential_delay"
+name = "Differential delay"
+what = "Comb delay M of the CIC decimator (1 or 2). The first null sits at fs ÷ (factor × M)."
+keywords = ["differential delay", "cic"]
+
+[[entry]]
+id = "filter.apply_more.delay_samples"
+name = "Delay (samples)"
+what = "Fractional delay applied by the Farrow structure, in samples; any non-negative real value such as 0.5 or 3.25."
+watch_out = "A third-order Lagrange interpolator is accurate below about a quarter of the sampling rate; delays of high-frequency content are approximate."
+keywords = ["delay samples", "fractional delay", "farrow"]
+
+[[entry]]
+id = "generator.waveforms.accumulator_bits"
+name = "Accumulator bits"
+what = "Width of the NCO phase accumulator. The frequency resolution is fs ÷ 2^bits."
+keywords = ["accumulator bits", "nco"]
+
+[[entry]]
+id = "generator.waveforms.phase_bits"
+name = "Phase bits"
+what = "Bits kept from the accumulator before the sine lookup. Fewer bits add phase-truncation spurs."
+keywords = ["phase bits", "nco"]
+
+[[entry]]
+id = "generator.waveforms.dither"
+name = "Dither"
+what = "Adds random phase dither below the kept bits to turn truncation spurs into broadband noise."
+keywords = ["dither", "nco"]
+
+[[entry]]
+id = "math.polynomial.constant"
+name = "Constant"
+what = "Integration constant for polyint, or the root scale factor alpha for polyscale (roots are multiplied by alpha)."
+keywords = ["constant", "integration constant", "alpha"]
+
+[[entry]]
+id = "measure.alignment.max_points"
+name = "Maximum points for warping"
+what = "Dynamic time warping costs time proportional to the product of the two lengths, so longer signals are averaged down to about this many points before warping."
+watch_out = "Raise it for finer warping of short signals; a 30 minute recording at the default takes about a second."
+keywords = ["maximum points", "dtw", "decimation"]
+
+[[entry]]
+id = "filter.allpass.method"
+name = "Allpass method"
+what = "sections: cascade of first and second order allpass sections from the pole list; coupled: coupled-allpass decomposition of the connected filter; equalizer: group-delay equaliser for the connected filter."
+keywords = ["allpass method"]
+
+[[entry]]
+id = "filter.allpass.poles"
+name = "Poles"
+what = "Pole list as radius@frequency_hz pairs separated by semicolons; radius below 1 keeps the section stable."
+keywords = ["poles", "radius", "allpass"]
+
+[[entry]]
+id = "filter.allpass.sections"
+name = "Sections"
+what = "Number of second-order allpass sections the equaliser may use; more sections flatten the delay further but take longer to optimise."
+keywords = ["sections", "equaliser"]
+
+[[entry]]
+id = "filter.allpass.band_low_hz"
+name = "Band low (Hz)"
+what = "Lower edge of the band over which the group delay is flattened."
+keywords = ["band low"]
+
+[[entry]]
+id = "filter.allpass.band_high_hz"
+name = "Band high (Hz)"
+what = "Upper edge of the band over which the group delay is flattened."
+keywords = ["band high"]
+
+[[entry]]
+id = "sysid.convert.values"
+name = "Values"
+what = "The coefficients to convert, comma-separated: a prediction polynomial starting with 1, reflection coefficients, an autocorrelation sequence, inverse sines or log area ratios depending on the method."
+keywords = ["values", "coefficients"]
+
+[[entry]]
+id = "sysid.convert.error_power"
+name = "Prediction error power"
+what = "Final prediction error (or lag-zero autocorrelation) needed when going back to an autocorrelation sequence."
+keywords = ["error power", "autocorrelation"]
+
+[[entry]]
+id = "stats.factor_analysis.n_factors"
+name = "Number of factors"
+what = "How many common factors to extract."
+keywords = ["number of factors"]
+
+[[entry]]
+id = "stats.anovan.factor_channels"
+name = "Factor channels"
+what = "The names of the columns or channels that hold the group number of every value, with commas between. Columns come from a table made by a script."
+keywords = ["factor channels", "groups"]
+
+[[entry]]
+id = "stats.anovan.interactions"
+name = "Interactions"
+what = "Also test every two-way interaction between the factors."
+keywords = ["interactions"]
+
+[[entry]]
+id = "generator.mvnrnd.mean"
+name = "Mean vector"
+what = "Mean of every channel, comma-separated; its length sets the number of channels."
+keywords = ["mean vector"]
+
+[[entry]]
+id = "generator.mvnrnd.covariance"
+name = "Covariance matrix"
+what = "Rows separated by semicolons, values by commas; must be symmetric and positive definite. Empty = identity."
+keywords = ["covariance matrix"]
+
+[[entry]]
+id = "generator.mvnrnd.n"
+name = "Samples"
+what = "Number of draws (samples per channel)."
+keywords = ["samples", "draws"]
+
+[[entry]]
+id = "filter.design_more.cutoff_hz"
+name = "Cutoff (Hz)"
+what = "Half-power cutoff of the maximally flat designs and band edge of the constrained lowpass (fircls1)."
+keywords = ["cutoff"]
+
+[[entry]]
+id = "filter.design_more.numerator_order"
+name = "Zeros (numerator order)"
+what = "Number of zeros at Nyquist of the generalized Butterworth design; the order setting gives the poles. Equal numbers give a classical Butterworth filter."
+keywords = ["numerator order", "zeros", "maxflat"]
+
+[[entry]]
+id = "filter.design_more.passband_ripple"
+name = "Passband ripple"
+what = "Largest allowed deviation from 1 in the passband of the constrained lowpass (fircls1)."
+keywords = ["passband ripple"]
+
+[[entry]]
+id = "filter.design_more.stopband_ripple"
+name = "Stopband ripple"
+what = "Largest allowed magnitude in the stopband of the constrained lowpass (fircls1)."
+keywords = ["stopband ripple"]
+
+[[entry]]
+id = "filter.design_more.cls_bands"
+name = "Constrained bands"
+what = "Bands for fircls as low-high:desired:upper:lower (Hz and amplitudes), separated by semicolons; touching bands with different levels get an automatic transition. Tight bounds need a high order."
+keywords = ["constrained bands", "fircls"]
+
+[[entry]]
+id = "filter.design_more.complex_bands"
+name = "Complex bands"
+what = "Bands for cfirpm as low..high:re,im:re,im:weight (Hz, negative frequencies allowed, desired complex response at both edges), separated by semicolons."
+keywords = ["complex bands", "cfirpm"]
+
+[[entry]]
+id = "plot.plot3.mode"
+name = "Mode"
+what = "time: x = time, y = the input, z = the second signal; trajectory: x = the input, y = the second signal, z = the channel named in z_channel."
+keywords = ["mode", "trajectory"]
+
+[[entry]]
+id = "plot.plot3.z_channel"
+name = "Z channel"
+what = "Channel of the recording that supplies the third coordinate in trajectory mode."
+keywords = ["z channel"]
+
+[[entry]]
+id = "plot.plot3.max_points"
+name = "Maximum points"
+what = "Long curves are thinned evenly to at most this many points before projection."
+keywords = ["maximum points"]
+
+[[entry]]
+id = "param.azimuth"
+name = "Azimuth"
+what = "Rotation of the 3-D view about the vertical axis, in degrees (MATLAB view azimuth; -37.5 is the MATLAB default)."
+keywords = ["azimuth", "view", "rotation"]
+
+[[entry]]
+id = "param.elevation"
+name = "Elevation"
+what = "Angle of the 3-D view above the x-y plane, in degrees (MATLAB view elevation; 30 is the MATLAB default)."
+keywords = ["elevation", "view", "tilt"]
+
+[[entry]]
+id = "plot.surface.kind"
+name = "Plot kind"
+what = "surf: shaded surface; mesh: wire frame; contour: iso-lines; contourf: iso-lines over the filled colour map."
+keywords = ["plot kind", "surf", "mesh", "contour"]
+
+[[entry]]
+id = "plot.surface.levels"
+name = "Contour levels"
+what = "Number of evenly spaced iso-line levels between the colour limits."
+keywords = ["contour levels"]
+
+[[entry]]
+id = "plot.surface.max_cells"
+name = "Maximum cells"
+what = "The surface grid is thinned to at most this many cells along each axis so that it stays quick to draw."
+keywords = ["maximum cells", "thinning"]
+
+[[entry]]
+id = "plot.surface.colormap"
+name = "Colour map"
+what = "Colour map for the surface shading, the contour line colours and the contourf fill."
+keywords = ["colour map", "colormap"]
+
+[[entry]]
+id = "plot.surface.colorbar"
+name = "Colour bar"
+what = "Show the colour scale beside a contourf plot."
+keywords = ["colour bar"]
+
+[[entry]]
+id = "plot.surface.clim"
+name = "Colour limits"
+what = "Two numbers (low, high) fixing the colour scale and the contour level range; empty = from the data (2nd to 98th percentile)."
+keywords = ["colour limits", "clim"]
+
+[[entry]]
+id = "decomp.emd.sd_threshold"
+name = "Sift tolerance"
+what = "Sifting of a mode stops when the energy of the change between two sifts falls below this fraction of the energy of the mode (MATLAB's SiftRelativeTolerance, default 0.2)."
+purpose = "Smaller values sift longer and give purer modes; larger values are faster."
+watch_out = "Below about 0.05 the modes tend to over-sift into near-constant amplitude ripples."
+keywords = ["sift tolerance", "sd threshold", "siftrelativetolerance", "emd stop"]
+
+[[entry]]
+id = "script.matlab.code"
+name = "Script"
+what = "The MATLAB-language code to run. Variables available at the start: x, fs, t, name, unit, rec (the recording with one struct per channel) and, for other inputs, rr, peaks, f, pxx or names."
+purpose = "Set y to the result (a vector keeps the sampling rate in fs; change fs in the script for a resampled result). Put result numbers in a struct called out, for example out.rmssd = 42."
+watch_out = "A runaway loop is stopped after two minutes. Use the command window to try code on the recording first; the Scripting menu copies the current script into a block."
+keywords = ["script", "code", "matlab", "program"]
+
+[[entry]]
+id = "script.matlab.on_error"
+name = "When the script fails"
+what = "fail stops the pipeline at this step with the error message; pass input lets the input through unchanged and reports the error as text."
+purpose = "Keeping a long batch running while a script is still being written."
+watch_out = "With pass input a broken script silently reproduces its input downstream: check the step text before trusting the results."
+keywords = ["error", "fail", "pass"]

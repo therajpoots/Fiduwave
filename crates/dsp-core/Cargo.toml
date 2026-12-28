@@ -1,0 +1,15 @@
+[package]
+name = "fiduwave-dsp"
+description = "Filters, transforms, resampling, smoothing and peak detection for Fiduwave (validated against SciPy)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rustfft = { workspace = true }
+serde = { workspace = true }
+rayon = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

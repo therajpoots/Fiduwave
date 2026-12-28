@@ -1,0 +1,60 @@
+# Steps, symmetry of the walk and the muscles over the gait cycle.
+[pipeline]
+name = "Walking: steps, symmetry and muscles"
+version = 1
+description = "Steps and regularity come from a sensor at the back; the envelopes of calf and shin are averaged from heel strike to heel strike."
+target = "walk.symmetry"
+
+[[step]]
+id = "steps"
+block = "motion.steps"
+input = "input"
+
+[[step]]
+id = "walk"
+block = "motion.gait"
+input = "input"
+[step.params]
+event_label = "walking"
+
+[[step]]
+id = "calf"
+block = "source.channel"
+input = "input"
+[step.params]
+other_channel = "Calf (gastrocnemius)"
+
+[[step]]
+id = "calf_env"
+block = "emg.envelope"
+input = "calf"
+[step.params]
+cutoff_hz = 8.0
+
+[[step]]
+id = "calf_cycle"
+block = "emg.cycles"
+input = "calf_env"
+[step.params]
+event_label = "right heel strike"
+
+[[step]]
+id = "shin"
+block = "source.channel"
+input = "input"
+[step.params]
+other_channel = "Shin (tibialis anterior)"
+
+[[step]]
+id = "shin_env"
+block = "emg.envelope"
+input = "shin"
+[step.params]
+cutoff_hz = 8.0
+
+[[step]]
+id = "shin_cycle"
+block = "emg.cycles"
+input = "shin_env"
+[step.params]
+event_label = "right heel strike"

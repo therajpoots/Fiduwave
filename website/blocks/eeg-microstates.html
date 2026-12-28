@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microstates | Fiduwave</title>
+<meta name="description" content="Clusters the scalp maps at GFP peaks into a few templates and labels every sample.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#eeg">EEG</a></nav><h1>Microstates</h1><p class="lead">Clusters the scalp maps at GFP peaks into a few templates and labels every sample.</p><p class="meta"><code>eeg.microstates</code> · takes anything · gives a matrix, such as a map or a picture</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-eeg-microstates.webp" aria-label="The block Microstates at work"><source src="../media/block-eeg-microstates.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Microstate templates, durations and coverage.</p></section><section class="watch-out"><h2>Watch out</h2><p>Needs several channels (ideally many).</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Number of states</strong><br><code>n_states</code></td><td><code>4</code></td><td>2 to 12</td><td>How many microstate templates to fit. <span class="also">The robustness test also tries <code>3</code>, <code>5</code>.</span></td></tr><tr><td><strong>Random seed</strong> <span class="tag">expert</span><br><code>seed</code></td><td><code>1</code></td><td>0 to 1000000</td><td>The starting number of the pseudo-random generator.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Explained variance</strong><br><code>explained_variance</code></td><td>Fraction of the data variance explained by the templates.</td></tr><tr><td><strong>State duration (ms)</strong><br><code>state_duration_ms</code></td><td>Mean run length of this microstate.</td></tr><tr><td><strong>State coverage</strong><br><code>state_coverage</code></td><td>Share of time in this microstate.</td></tr></table></div><h2>In the methods text</h2><blockquote>Microstates, with n states = 4, seed = 1.</blockquote><h2>Source</h2><p>Pascual-Marqui, Michel &amp; Lehmann 1995</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/brain-rhythms.html">Rhythms of the brain</a></li></ul></section></div><h2>More from EEG</h2><p class="chips"><a class="chip" href="../blocks/eeg-band-powers.html">EEG band powers &amp; Hjorth</a><a class="chip" href="../blocks/eeg-erp.html">Event-related potential</a><a class="chip" href="../blocks/eeg-bad-channels.html">Bad channel detection</a><a class="chip" href="../blocks/eeg-sleep-events.html">Sleep spindles &amp; slow waves</a><a class="chip" href="../blocks/eeg-asymmetry.html">Frontal asymmetry</a><a class="chip" href="../blocks/eeg-epoch-reject.html">Epoch rejection by amplitude</a><a class="chip" href="../blocks/eeg-topography.html">Map of the scalp</a><a class="chip" href="../blocks/eeg-rhythms.html">Rhythms after an event</a><a class="chip" href="../blocks/eeg-components.html">Peaks of a response</a><a class="chip" href="../blocks/eeg-suppression.html">Burst suppression</a><a class="chip" href="../blocks/bci-motor-imagery.html">Imagined movement</a><a class="chip" href="../blocks/bci-flicker.html">Flicker recognition</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

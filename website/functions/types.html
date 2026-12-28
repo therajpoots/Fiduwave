@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: types | Fiduwave</title>
+<meta name="description" content="Kinds of values and how to change them.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html" aria-current="page">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../functions/index.html">Functions</a></nav><h1>Types</h1><p class="lead">Kinds of values and how to change them.</p><nav class="names" aria-label="Functions"><a href="#class">class</a><a href="#double">double</a><a href="#int16">int16</a><a href="#int32">int32</a><a href="#int64">int64</a><a href="#int8">int8</a><a href="#isa">isa</a><a href="#iscell">iscell</a><a href="#ischar">ischar</a><a href="#isequal">isequal</a><a href="#isequaln">isequaln</a><a href="#isfinite">isfinite</a><a href="#isfloat">isfloat</a><a href="#isinf">isinf</a><a href="#isinteger">isinteger</a><a href="#islogical">islogical</a><a href="#isnan">isnan</a><a href="#isnumeric">isnumeric</a><a href="#isreal">isreal</a><a href="#isstring">isstring</a><a href="#isstruct">isstruct</a><a href="#logical">logical</a><a href="#single">single</a><a href="#uint16">uint16</a><a href="#uint32">uint32</a><a href="#uint64">uint64</a><a href="#uint8">uint8</a><a href="#validateattributes">validateattributes</a></nav><article class="function" id="class"><h2><code>class</code></h2><p>The class name of a value.</p><p class="calls"><code>class(x)</code></p><pre data-language="matlab"><code>class('text')</code></pre>
+<pre class="answer"><samp>ans =
+
+    'char'</samp></pre></article><article class="function" id="double"><h2><code>double</code></h2><p>Convert to double (characters become codes).</p><p class="calls"><code>double(x)</code></p><pre data-language="matlab"><code>double('A')</code></pre>
+<pre class="answer"><samp>ans =
+
+    65</samp></pre></article><article class="function" id="int16"><h2><code>int16</code></h2><p>Round and saturate to the int16 range.</p><p class="calls"><code>int16(x)</code></p><pre data-language="matlab"><code>int16(40000)</code></pre>
+<pre class="answer"><samp>ans =
+
+  int16
+
+   32767</samp></pre></article><article class="function" id="int32"><h2><code>int32</code></h2><p>Round and saturate to the int32 range.</p><p class="calls"><code>int32(x)</code></p><pre data-language="matlab"><code>int32(7.5)</code></pre>
+<pre class="answer"><samp>ans =
+
+  int32
+
+   8</samp></pre></article><article class="function" id="int64"><h2><code>int64</code></h2><p>Round to an integer (int64 range).</p><p class="calls"><code>int64(x)</code></p><pre data-language="matlab"><code>int64(7.5)</code></pre>
+<pre class="answer"><samp>ans =
+
+  int64
+
+   8</samp></pre></article><article class="function" id="int8"><h2><code>int8</code></h2><p>Round and saturate to the int8 range.</p><p class="calls"><code>int8(x)</code></p><pre data-language="matlab"><code>int8([200 -200 5.6])</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×3 int8 row vector
+
+    127   -128      6</samp></pre></article><article class="function" id="isa"><h2><code>isa</code></h2><p>True when x is of the class (double, char, logical, cell, struct, function_handle, numeric, float).</p><p class="calls"><code>isa(x, 'double')</code></p><pre data-language="matlab"><code>isa(5, 'double')</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="iscell"><h2><code>iscell</code></h2><p>True for cell arrays.</p><p class="calls"><code>iscell(x)</code></p><pre data-language="matlab"><code>iscell({1, 2})</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="ischar"><h2><code>ischar</code></h2><p>True for character arrays.</p><p class="calls"><code>ischar(x)</code></p><pre data-language="matlab"><code>ischar('text')</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="isequal"><h2><code>isequal</code></h2><p>True when all inputs have the same size and values (NaN is never equal).</p><p class="calls"><code>isequal(a, b, ...)</code></p><pre data-language="matlab"><code>isequal([1 2 3], [1 2 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="isequaln"><h2><code>isequaln</code></h2><p>Like isequal, treating NaN as equal to NaN.</p><p class="calls"><code>isequaln(a, b)</code></p><pre data-language="matlab"><code>isequaln([1 NaN], [1 NaN])</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="isfinite"><h2><code>isfinite</code></h2><p>True where x is finite.</p><p class="calls"><code>isfinite(x)</code></p><pre data-language="matlab"><code>isfinite([1 NaN Inf])</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×3 logical array
+
+   1   0   0</samp></pre></article><article class="function" id="isfloat"><h2><code>isfloat</code></h2><p>True for floating-point values.</p><p class="calls"><code>isfloat(x)</code></p><pre data-language="matlab"><code>isfloat(5)</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="isinf"><h2><code>isinf</code></h2><p>True where x is infinite.</p><p class="calls"><code>isinf(x)</code></p><pre data-language="matlab"><code>isinf([1 Inf])</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×2 logical array
+
+   0   1</samp></pre></article><article class="function" id="isinteger"><h2><code>isinteger</code></h2><p>True for integer classes (int8 to uint64).</p><p class="calls"><code>isinteger(x)</code></p><pre data-language="matlab"><code>isinteger(int8(5))</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="islogical"><h2><code>islogical</code></h2><p>True for logical arrays.</p><p class="calls"><code>islogical(x)</code></p><pre data-language="matlab"><code>islogical(true)</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="isnan"><h2><code>isnan</code></h2><p>True where x is NaN.</p><p class="calls"><code>isnan(x)</code></p><pre data-language="matlab"><code>isnan([1 NaN 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×3 logical array
+
+   0   1   0</samp></pre></article><article class="function" id="isnumeric"><h2><code>isnumeric</code></h2><p>True for numeric (double) values.</p><p class="calls"><code>isnumeric(x)</code></p><pre data-language="matlab"><code>isnumeric(5)</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="isreal"><h2><code>isreal</code></h2><p>True when x has no imaginary part.</p><p class="calls"><code>isreal(x)</code></p><pre data-language="matlab"><code>isreal(1 + 2i)</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   0</samp></pre></article><article class="function" id="isstring"><h2><code>isstring</code></h2><p>True for string values (text).</p><p class="calls"><code>isstring(x)</code></p><pre data-language="matlab"><code>isstring(&quot;text&quot;)</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="isstruct"><h2><code>isstruct</code></h2><p>True for structs.</p><p class="calls"><code>isstruct(x)</code></p><pre data-language="matlab"><code>isstruct(struct('a', 1))</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="logical"><h2><code>logical</code></h2><p>Convert to logical (non-zero is true).</p><p class="calls"><code>logical(x)</code></p><pre data-language="matlab"><code>logical([2 0 1])</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×3 logical array
+
+   1   0   1</samp></pre></article><article class="function" id="single"><h2><code>single</code></h2><p>Convert to single precision (stored as double here).</p><p class="calls"><code>single(x)</code></p><pre data-language="matlab"><code>single(3.14159)</code></pre>
+<pre class="answer"><samp>ans =
+
+    3.1416</samp></pre></article><article class="function" id="uint16"><h2><code>uint16</code></h2><p>Round and saturate to the uint16 range.</p><p class="calls"><code>uint16(x)</code></p><pre data-language="matlab"><code>uint16(-1)</code></pre>
+<pre class="answer"><samp>ans =
+
+  uint16
+
+   0</samp></pre></article><article class="function" id="uint32"><h2><code>uint32</code></h2><p>Round and saturate to the uint32 range.</p><p class="calls"><code>uint32(x)</code></p><pre data-language="matlab"><code>uint32(7.5)</code></pre>
+<pre class="answer"><samp>ans =
+
+  uint32
+
+   8</samp></pre></article><article class="function" id="uint64"><h2><code>uint64</code></h2><p>Round to a non-negative integer.</p><p class="calls"><code>uint64(x)</code></p><pre data-language="matlab"><code>uint64(7.5)</code></pre>
+<pre class="answer"><samp>ans =
+
+  uint64
+
+   8</samp></pre></article><article class="function" id="uint8"><h2><code>uint8</code></h2><p>Round and saturate to the uint8 range.</p><p class="calls"><code>uint8(x)</code></p><pre data-language="matlab"><code>uint8([300 -5 5.6])</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×3 uint8 row vector
+
+   255     0     6</samp></pre></article><article class="function" id="validateattributes"><h2><code>validateattributes</code></h2><p>Accepted for compatibility; no checks are performed.</p><p class="calls"><code>validateattributes(x, classes, attributes)</code></p><pre data-language="matlab"><code>validateattributes(5, {'numeric'}, {'positive'});
+disp('ok')</code></pre>
+<pre class="answer"><samp>ok</samp></pre></article>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

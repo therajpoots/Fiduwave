@@ -1,0 +1,32 @@
+# Fast jumps of the eyes, the pauses between them, and blinks.
+[pipeline]
+name = "Eyes: saccades and blinks"
+version = 1
+description = "The gaze of an eye tracker is searched for saccades and fixations; the electrode above the eye gives the blinks."
+target = "jumps.mean_peak_speed"
+
+[[step]]
+id = "gaze"
+block = "source.channel"
+input = "input"
+[step.params]
+other_channel = "Gaze x"
+
+[[step]]
+id = "jumps"
+block = "eye.saccades"
+input = "gaze"
+[step.params]
+min_degrees = 1.0
+
+[[step]]
+id = "vertical"
+block = "source.channel"
+input = "input"
+[step.params]
+other_channel = "EOG vertical"
+
+[[step]]
+id = "blinks"
+block = "eye.blinks"
+input = "vertical"

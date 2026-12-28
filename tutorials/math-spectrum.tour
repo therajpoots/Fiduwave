@@ -1,0 +1,54 @@
+title: Which frequencies are inside?
+group: Mathematics
+order: 700
+level: Beginner
+summary: Fourier transform, Welch, multitaper and autoregressive spectra of the same brain signal, and when to use which.
+learn: compute a spectrum | average it with Welch | use multitaper and AR spectra | find the strongest rhythm
+blocks: fft.spectrum, spectrum.periodogram, spectrum.welch, spectrum.welch_full, spectrum.multitaper, spectrum.ar, spectrum.lomb_scargle, spectrum.peak, spectrum.shape, spectrum.band_powers, spectrum.aperiodic, measure.spectral
+setup: open sample-data/synthetic/eeg.csv
+setup: channel O1
+setup: tab analyse
+setup: clear
+setup: add math.crop as part after input start_s=0 end_s=60
+setup: add spectrum.periodogram as whole after part
+setup: add spectrum.welch_full as welch after part segment_s=2
+setup: add spectrum.multitaper as tapers after part
+setup: add spectrum.ar as model after part order=20
+setup: add spectrum.peak as strongest after welch low_hz=5 high_hz=40
+setup: run
+setup: fit
+---
+## One long transform
+say A minute of EEG with closed eyes. The Fourier transform of the whole minute is very detailed, but restless.
+click node:whole
+wait 0.4
+zoom pane:spectrum
+wait 1.2
+## Averages
+say Welch cuts the signal into pieces and averages their spectra. The noise calms down, and the peak at 10 Hz stands out.
+zoom out
+click node:welch
+wait 0.4
+zoom pane:spectrum
+wait 1.2
+say Multitaper looks at the same data through several windows. Good when the recording is short.
+zoom out
+click node:tapers
+wait 0.4
+zoom pane:spectrum
+wait 1
+say The autoregressive spectrum fits a model and gives a smooth curve.
+zoom out
+click node:model
+wait 0.4
+zoom pane:spectrum
+wait 1
+note Lomb-Scargle works on samples with uneven spacing, such as heartbeat intervals. No resampling is needed.
+## The number
+say One step finds the strongest rhythm, and how far it stands above its surroundings.
+zoom out
+click node:strongest
+wait 0.4
+zoom pane:values
+wait 1.2
+note A rule compares the length of the segments with the band you measure: a resolution coarser than the band is refused.

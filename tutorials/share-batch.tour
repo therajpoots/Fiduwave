@@ -1,0 +1,43 @@
+title: One pipeline, many recordings
+group: Share
+order: 1330
+level: Researcher
+summary: Run the same analysis on every file of a folder. Every recording gets its own report, and one table holds all results.
+learn: start a batch run | read the table of results | see which recordings were refused, and why | open one that stands out
+setup: open sample-data/mitdb/100.hea
+setup: template hrv_short_term
+setup: tab analyse
+setup: run
+setup: fit
+---
+## One recording first
+say First try the pipeline on one recording, until it does what you want.
+zoom canvas 1.8
+wait 1.6
+## The whole folder
+say Then run it on all of them. Choose the folder with the recordings, and a folder for the reports.
+zoom out
+answer sample-data/mitdb
+answer saved/batch
+click "File"
+wait 0.6
+click "Batch run on a folder"
+wait run
+wait 1
+## The results
+say Every recording has its line: the main result, how much of it could be used, and the number of warnings.
+zoom batch
+wait 2
+say Two recordings have no value. Their hearts beat irregularly, and HRV would describe the arrhythmia. They are refused, not silently left out.
+wait 2.4
+## Look at one
+say The dots show at a glance which recording stands out. A click on its name opens it.
+zoom out
+click "105.hea"
+wait 0.8
+key Esc
+wait 0.4
+click "Run"
+wait run
+wait 1.4
+note The output folder holds one report for every recording, and the table as a CSV file for your statistics program. The command line does the same on a server.

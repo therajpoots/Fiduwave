@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artifact events | Fiduwave</title>
+<meta name="description" content="Marks flat stretches, clipping, baseline jumps and spikes as events, and measures the mains level.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#quality-artifacts">Quality &amp; artifacts</a></nav><h1>Artifact events</h1><p class="lead">Marks flat stretches, clipping, baseline jumps and spikes as events, and measures the mains level.</p><p class="meta"><code>quality.artifacts</code> · takes a signal · gives a signal</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-quality-artifacts.webp" aria-label="The block Artifact events at work"><source src="../media/block-quality-artifacts.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Documenting what is wrong with a recording before deciding how to clean it.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Flat minimum (s)</strong><br><code>flat_min_s</code></td><td><code>0.5</code></td><td>0.010 to 600</td><td>Shortest stretch of identical samples reported as flat.</td></tr><tr><td><strong>Clip fraction</strong> <span class="tag">expert</span><br><code>clip_fraction</code></td><td><code>0.99</code></td><td>0.500 to 1</td><td>Fraction of the maximum that counts as clipping.</td></tr><tr><td><strong>Jump (SD)</strong> <span class="tag">expert</span><br><code>jump_sd</code></td><td><code>5</code></td><td>0.500 to 100</td><td>Step size in SDs that counts as a baseline jump.</td></tr><tr><td><strong>Spike (SD)</strong> <span class="tag">expert</span><br><code>spike_sd</code></td><td><code>8</code></td><td>1 to 100</td><td>Robust z-score beyond which a sample is a spike.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Artifact events</strong><br><code>artifact_events</code></td><td>Number of artifact events found.</td></tr><tr><td><strong>Artifact time (%)</strong><br><code>artifact_time_pct</code></td><td>Share of the recording covered by artifact events.</td></tr><tr><td><strong>Mains level (dB)</strong><br><code>mains_level_db</code></td><td>Power at the mains frequency relative to its neighbourhood.</td></tr><tr><td><strong>Count by kind</strong><br><code>n_kind</code></td><td>Number of artifact events of this kind.</td></tr></table></div><h2>In the methods text</h2><blockquote>Artifact events, with clip fraction = 0.99, flat min s = 0.5, jump sd = 5, spike sd = 8.</blockquote><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/clean-quality.html">How good is this signal?</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#quality_mains">Quality, artifacts, mains hum</a></li></ul></section></div><h2>More from Quality &amp; artifacts</h2><p class="chips"><a class="chip" href="../blocks/quality-index.html">Quality index</a><a class="chip" href="../blocks/quality-noise-stress.html">Noise stress test</a><a class="chip" href="../blocks/quality-missing-map.html">Missing-data map</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

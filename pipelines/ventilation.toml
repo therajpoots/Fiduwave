@@ -1,0 +1,25 @@
+# End-tidal CO2, tidal volume and minute ventilation.
+[pipeline]
+name = "Breathing: CO2 and volumes"
+version = 1
+description = "The CO2 signal gives the end of every breath, the flow its volume."
+target = "co2.end_tidal"
+
+[[step]]
+id = "co2"
+block = "resp.capnogram"
+input = "input"
+
+[[step]]
+id = "flow"
+block = "source.channel"
+input = "input"
+[step.params]
+other_channel = "Flow"
+
+[[step]]
+id = "volume"
+block = "resp.volumes"
+input = "flow"
+[step.params]
+positive_is = "in"

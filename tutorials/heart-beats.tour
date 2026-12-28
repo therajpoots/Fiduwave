@@ -1,0 +1,44 @@
+title: Find the heartbeats in an ECG
+group: Heart and blood
+order: 540
+level: Beginner
+summary: Detect R peaks with the classic methods, look at the average beat, and follow the heart rate over time.
+learn: detect beats | check the marks | average all beats | plot the heart rate
+blocks: ecg.rpeaks, ecg.detect, ecg.template_beat, ecg.heart_rate, ecg.resting_hr
+setup: open sample-data/mitdb/100.hea
+setup: tab analyse
+setup: clear
+setup: add filter.bandpass as filter
+setup: add ecg.rpeaks as beats
+setup: add ecg.template_beat as average after beats
+setup: add ecg.heart_rate as rate after beats
+setup: run
+setup: fit
+---
+## Detect
+say The Pan-Tompkins method finds the steep peak of every heartbeat. It is from 1985 and still a standard.
+click node:beats
+wait 0.4
+zoom pane:timeline
+say Always look at the marks. The letters above come from cardiologists: N is a normal beat.
+wait 1.2
+say In half an hour it marks 2273 beats. The database counts 2273 as well.
+zoom out
+zoom pane:values
+note The number of beats is equal, and all but one lie within 50 milliseconds of the reference. See the validation page for the other records.
+## The average beat
+say All beats laid on top of each other give the average heartbeat, free of noise.
+zoom out
+click node:average
+wait 0.4
+zoom pane:curve
+wait 1
+## Heart rate
+say From beat to beat comes the heart rate over the whole recording.
+zoom out
+click node:rate
+wait 0.4
+click "All"
+zoom pane:timeline
+wait 1.2
+zoom out

@@ -1,0 +1,47 @@
+title: How much blood does the heart move?
+group: Heart and blood
+order: 547
+level: Researcher
+summary: The electrical impedance of the chest falls with every beat. Its slope tells when the valve opens and closes, and gives an estimate of the stroke volume.
+learn: find points B, C and X | read the ejection times | estimate the stroke volume | measure pressure with a cuff
+blocks: icg.beats, ecg.rpeaks, bp.cuff
+setup: synth impedance
+setup: tab analyse
+setup: run
+setup: fit
+---
+## The slope
+say A weak current through the chest meets less resistance when blood leaves the heart. This is its slope, with the ECG.
+zoom pane:timeline
+wait 1.6
+say The average beat. At B the valve opens, at C the blood is fastest, at X the valve closes.
+zoom out
+click node:heart
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 2.2
+say 120 milliseconds before the valve opens, 280 milliseconds of flow, and 79 millilitres for each beat.
+zoom out
+click node:heart
+click tab:values
+wait 0.4
+zoom pane:values
+wait 2.0
+note The stroke volume rests on a simple model of the chest. Changes within one person are useful, the absolute value can be wrong by a third.
+## A cuff on the arm
+say And the usual way: a cuff that empties slowly. The pulses in it are largest at the mean pressure.
+zoom out
+do synth cuff
+do pane timeline
+do run
+wait run
+do fit
+say 122 over 82, from a model of 120 over 80.
+zoom out
+click node:cuff
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 2.0
+zoom out

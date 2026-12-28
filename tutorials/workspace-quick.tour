@@ -1,0 +1,74 @@
+title: Work faster
+group: Workspace
+order: 250
+level: Researcher
+summary: Add steps by typing, let the program supply what they need, copy them, let every change run by itself, and know the keys.
+learn: add a step by its name | get the missing step with a click | compare two settings with a copy | watch a result change | stop a job | find every shortcut
+blocks: ecg.heart_rate, math.moving, spectrum.shape, spectrum.welch_full
+setup: synth ecg
+setup: tab analyse
+setup: clear
+setup: add filter.bandpass as filter
+setup: add ecg.rpeaks as beats
+setup: add ecg.heart_rate as rate
+setup: fit
+setup: run
+---
+## Type instead of searching
+say Double-click the empty canvas where the new step should stand, and type what you need. Enter takes the first line.
+double canvas@0.78,0.8
+wait 0.5
+type "moving"
+wait 1.2
+key Enter
+wait 1
+say It is connected to the nearest step that fits. Questions work as well.
+click "Fit"
+double canvas@0.3,0.85
+wait 0.5
+type "remove mains hum"
+wait 1.6
+key Esc
+wait 0.4
+say A step that misses something says so, and offers what it needs. One click puts it in between.
+double canvas@0.1,0.8
+wait 0.5
+type "spectral shape"
+wait 0.6
+key Enter
+wait 0.8
+zoom pane:inspector
+wait 1.4
+zoom out
+click "Welch PSD (all windows)"
+wait 1.2
+## Compare with a copy
+say Ctrl and D makes a copy of the chosen step, with the same input and the same settings. Change one of them, and compare.
+click node:filter
+key Ctrl+D
+wait 1.6
+key Ctrl+Z
+wait 0.6
+## Live
+say Switch Live on, and every change runs by itself.
+click "Live"
+do view 0.6 3.2
+click node:filter
+wait run
+say Pull at the upper limit and watch the heartbeats: the lower it is, the rounder they get.
+drag param:high_hz -> param:high_hz@-0.75,0.5
+wait run
+wait 1.2
+say The whole pull is one step for undo.
+key Ctrl+Z
+wait run
+wait 1
+click "Live"
+note A long job shows a Stop button in the place of Run. The last result stays on the screen.
+## Every key
+say The Help menu has a list of all keys and mouse gestures.
+click "Help"
+wait 0.4
+click "Keyboard and mouse"
+wait 2.4
+key Esc

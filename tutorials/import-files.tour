@@ -1,0 +1,37 @@
+title: Open any file
+group: Import
+order: 300
+level: Beginner
+summary: CSV, Excel, EDF, BDF, WFDB, MATLAB, EEGLAB, NumPy, WAV, NIfTI and BrainVision open directly. Names, units and rates are read, and you confirm them.
+learn: open a file | check channels, units and rate | correct a wrong type | know what happens to your original
+setup: start
+---
+## Open
+say Open a file with the toolbar, drop it on the window, or choose a sample.
+note Supported formats: CSV and TXT, Excel, EDF, EDF+ and BDF, WFDB, MATLAB, EEGLAB, NumPy, WAV, NIfTI, BrainVision, raw binary and the program's own JSON. When a file does not say its sampling rate, a window asks for it.
+answer sample-data/synthetic/wearable.csv
+click "Open"
+wait run
+do tab import
+wait 0.4
+say This CSV file from a wearable holds five signals. Nothing was asked, but much was read.
+zoom pane:timeline
+## Check
+say Look here first: the names, the type, the sampling rate and the length of every channel.
+zoom out
+zoom pane:signals
+say The type decides which checks and pipelines fit. Was the guess wrong? Correct it.
+click "Acc"
+wait 0.4
+click signal-type
+wait 0.7
+key Esc
+say The timestamps of the file are compared with the sampling rate, so lost samples come to light.
+mark timestamps
+wait 1
+mark off
+## Your original is safe
+say The original file is never changed. Its fingerprint goes into every report.
+zoom out
+click "ECG"
+wait 0.8

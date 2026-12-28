@@ -1,0 +1,49 @@
+title: Signal processing with commands
+group: MATLAB language
+order: 1020
+level: Researcher
+summary: Design a filter, clean the ECG, find the heartbeats and compute the heart rate, in five lines.
+learn: use butter and filtfilt | find peaks | compute a spectrum | plot the result
+setup: open sample-data/mitdb/100.hea
+setup: tab script
+setup: focus
+---
+## Clean
+say A Butterworth band-pass, applied forwards and backwards. The names are the ones you know from MATLAB.
+click console-input
+type "[b, a] = butter(2, [0.5 40] / (fs / 2));"
+key Enter
+wait 0.2
+type "y = filtfilt(b, a, x);"
+key Enter
+wait 0.4
+zoom pane:console
+wait 0.8
+## Find the beats
+say Findpeaks marks the heartbeats. The median interval gives the heart rate.
+type "[pks, locs] = findpeaks(y, fs, 'MinPeakHeight', 0.5, 'MinPeakDistance', 0.4);"
+key Enter
+wait 0.4
+type "bpm = 60 / median(diff(locs))"
+key Enter
+wait 1.2
+## Draw
+say Plot the first ten seconds with the marks on top.
+zoom out
+type "k = t < 10; plot(t(k), y(k)); hold on"
+key Enter
+wait 0.6
+type "plot(locs(locs < 10), pks(locs < 10), 'ro'); xlabel('time (s)'); title('Heartbeats')"
+key Enter
+wait 0.6
+zoom pane:figures
+wait 1.6
+## The spectrum
+say Welch's spectrum is one command as well.
+zoom out
+type "figure; pwelch(y, 4 * fs, [], [], fs)"
+key Enter
+wait 0.6
+zoom pane:figures
+wait 1.6
+zoom out

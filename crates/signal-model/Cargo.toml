@@ -1,0 +1,10 @@
+[package]
+name = "fiduwave-signal-model"
+description = "Recordings, channels, units, sampling rates, events, gaps and signal facts for Fiduwave"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde = { workspace = true }

@@ -1,0 +1,52 @@
+title: Networks and tasks in fMRI
+group: Brain
+order: 507
+level: Researcher
+summary: Region signals from fMRI: clean them, find the picture in which the head moved, see which regions answer a task, and which ones work together.
+learn: preprocess BOLD signals | find movement of the head | fit the response to a task | see networks in a correlation matrix
+blocks: fmri.preprocess, fmri.motion, fmri.glm, fmri.alff, fmri.seed_connectivity, fmri.scrub, mri.relaxometry
+setup: open sample-data/synthetic/fmri.csv
+setup: channel Left motor
+setup: tab analyse
+setup: clear
+setup: add fmri.motion as motion after input
+setup: add fmri.preprocess as clean after input high_hz=0.15
+setup: add fmri.glm as task after clean conditions=task duration_s=20
+setup: add source.all_channels as regions after input signal_type=bold
+setup: add coupling.connectivity as network after regions
+setup: run
+setup: fit
+---
+## Region signals
+say The motor area of the left half of the brain, one picture every two seconds. In every minute the right hand works for 20 seconds.
+click node:clean
+click "All"
+wait 0.4
+zoom pane:timeline
+wait 1
+say The step removes slow drift and fast noise. The answer to the task stands out: the blood follows a few seconds after the hand.
+wait 1.4
+## Did the head move?
+say Displacement tells how far the head moved from one picture to the next. One picture is far above the limit of half a millimetre.
+zoom out
+click node:motion
+wait 0.4
+zoom pane:timeline
+wait 1.6
+note The step "Scrub high-motion volumes" marks such pictures as missing, so that later steps do not use them.
+## Who answers the task?
+say The model of the blood response is fitted to the signal. A large t value means: this region follows the task.
+zoom out
+click node:task
+wait 0.4
+zoom pane:values
+wait 1.6
+## Who works together?
+say The correlation of every region with every other one shows two networks as two blocks.
+zoom out
+click node:network
+wait 0.5
+zoom pane:heatmap
+wait 1.6
+note Open a NIfTI file to get region signals from the pictures themselves. The next tutorial shows images.
+zoom out

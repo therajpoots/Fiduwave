@@ -1,0 +1,45 @@
+title: Figures with subplots
+group: Figures
+order: 900
+level: Beginner
+summary: Plot steps build a figure with several panels: signal, spectrum, histogram and error bars, all from the pipeline.
+learn: add a plot step | place it in a grid of panels | put two curves into one panel | see the figure in full size
+blocks: plot.signal, plot.spectrum, plot.histogram, plot.errorbar, plot.reference, plot.figure, plot.xy, plot.boxplot, plot.pie, plot.polar, plot.quiver
+setup: open sample-data/mitdb/100.hea
+setup: template figure_ecg_overview
+setup: tab analyse
+setup: run
+setup: fit
+---
+## One figure, four panels
+say This figure was drawn by the pipeline. A double click on the tab gives it the whole window.
+click tab:figures
+wait 0.5
+double tab:figures
+wait 1.8
+say Run the pipeline on another recording, and the same figure appears with the new data.
+wait 1.4
+## Where a panel comes from
+say Every plot step says which figure, how many rows and columns, and which panel it draws.
+click "Back to the workspace"
+click node:p_filt
+wait 0.4
+zoom pane:inspector
+wait 1.6
+say Plot steps with the same panel number share it: raw in grey, filtered in blue, beats in red.
+zoom out
+double tab:figures
+wait 1.8
+## Change something
+say Change the kind of a plot and run again: the raw signal becomes a filled area.
+click "Back to the workspace"
+click node:p_raw
+wait 0.3
+click param:kind
+wait 0.4
+click "area"
+click "Run"
+wait run
+double tab:figures
+wait 2
+note A histogram can show counts or probabilities, error bars can show the spread or the error of the mean, and every panel can have its own limits.

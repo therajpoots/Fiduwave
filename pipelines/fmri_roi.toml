@@ -1,0 +1,36 @@
+# fMRI ROI signals (from a NIfTI import): preprocessing, motion metrics, ALFF and seed connectivity.
+[pipeline]
+name = "fMRI: ROI preprocessing, ALFF, connectivity"
+version = 1
+description = "Band-pass and global-signal regression of the ROI time series, framewise displacement / DVARS from the motion channels, ALFF of the selected ROI, and the seed-based connectivity matrix across all ROIs."
+target = "alff.alff"
+
+[[step]]
+id = "pre"
+block = "fmri.preprocess"
+input = "input"
+[step.params]
+tr_s = 2.0
+bandpass = true
+low_hz = 0.01
+high_hz = 0.1
+global_signal_regression = false
+
+[[step]]
+id = "motion"
+block = "fmri.motion"
+input = "input"
+
+[[step]]
+id = "alff"
+block = "fmri.alff"
+input = "pre"
+[step.params]
+tr_s = 2.0
+low_hz = 0.01
+high_hz = 0.1
+
+[[step]]
+id = "conn"
+block = "fmri.seed_connectivity"
+input = "pre"

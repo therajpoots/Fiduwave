@@ -1,0 +1,62 @@
+title: Write your own formula
+group: Mathematics
+order: 840
+level: Beginner
+summary: Make a signal from a formula, change every sample with an expression, and turn a muscle signal into power.
+learn: make a signal from a formula | apply an expression to every sample | smooth with a moving mean | use conditions
+blocks: gen.expression, math.expression, math.arithmetic, math.pointwise, math.moving, math.normalize, math.normalize_more, multi.combine, generator.waveforms, transform.modulate
+setup: open sample-data/synthetic/emg.csv
+setup: tab analyse
+setup: clear
+setup: add math.expression as power after input expression=x^2
+setup: add math.moving as mean_power after power window_s=0.2
+setup: add gen.expression as made after input expression=sin(2*pi*3*t)*exp(-0.3*t) fs=200 duration_s=10
+setup: run
+setup: fit
+---
+## A signal from nothing
+say Type a formula in t, the time in seconds, and you have a signal: here a wave that fades away.
+click node:made
+click "All" in pane:timeline
+wait 0.3
+zoom pane:timeline
+wait 1.6
+say Change the formula: a second, faster wave that starts after four seconds.
+zoom out
+double param:expression
+key Ctrl+A
+type "sin(2*pi*3*t)*exp(-0.3*t) + (t > 4)*0.4*sin(2*pi*20*t)"
+key Enter
+click "Run"
+wait run
+zoom pane:timeline
+wait 1.8
+note Conditions such as t > 4 are 1 where they hold and 0 elsewhere. The usual functions are known: sin, exp, log, sqrt, abs, mod, round, min, max, square, sawtooth, sinc and more.
+## Every sample
+say The expression step works on data. x is the sample, so x squared turns a muscle signal into its power.
+zoom out
+click node:power
+do view 0 10
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say A moving mean makes the power readable: every contraction becomes a hill.
+zoom out
+click node:mean_power
+wait 0.4
+zoom pane:timeline
+wait 1.8
+## Try it
+say Any other formula works the same way. The magnitude instead of the square, for example.
+zoom out
+click node:power
+wait 0.2
+double param:expression
+key Ctrl+A
+type "abs(x)"
+key Enter
+click "Run"
+wait run
+zoom pane:timeline
+wait 1.6
+zoom out

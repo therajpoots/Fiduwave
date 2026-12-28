@@ -1,0 +1,28 @@
+title: Scripts and test signals from the command line
+group: Command line
+order: 1420
+level: Expert
+kind: terminal
+summary: Run MATLAB scripts without MATLAB, make test signals with a known truth, and align two devices.
+learn: run an m-file | make a test signal | sync two files | search the help
+---
+## Run an m-file
+say This script filters an ECG and finds the heartbeats, in the language of MATLAB.
+run type examples/ecg_demo.m
+wait 2
+run fiduwave script examples/ecg_demo.m sample-data/mitdb/100.hea
+wait 1.5
+## Test signals
+say Make a signal with a known truth to test your own pipeline.
+run fiduwave synth ecg --out test.csv
+wait 1
+run fiduwave import test.csv
+wait 1.5
+## Two devices
+say Line up two devices through their heartbeats.
+run fiduwave sync sample-data/synthetic/device-a-ecg.csv sample-data/synthetic/device-b-ppg.csv
+wait 2
+## Help
+say The help of the window can be searched here as well.
+run fiduwave help-search mains hum
+wait 1.5

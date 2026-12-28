@@ -1,0 +1,61 @@
+title: Remove eye blinks from EEG
+group: Brain
+order: 502
+level: Researcher
+summary: Blinks are far stronger than brain waves. ICA finds them as one source and takes it out of all channels, and you check what was removed.
+learn: see an artifact in all channels | separate sources with ICA | remove one source | check that the brain rhythm stays
+blocks: decomp.ica, decomp.ica_clean, eeg.bad_channels, eeg.epoch_reject, eeg.erp
+setup: open sample-data/synthetic/eeg.csv
+setup: channel Fp1
+setup: tab analyse
+setup: clear
+setup: add source.all_channels as all after input signal_type=eeg
+setup: add eeg.bad_channels as check after all
+setup: add decomp.ica as sources after check
+setup: add decomp.ica_clean as clean after check
+setup: run
+setup: fit
+---
+## The problem
+say Eight electrodes. From second 60 on the eyes are open, and every blink makes a huge wave at the front of the head.
+click node:all
+do view 60 76
+wait 0.3
+double tab:timeline
+wait 2
+say The two front channels Fp1 and Fp2 show it best, but a little of every blink reaches the other electrodes too.
+mark lane:Fp1
+wait 1.8
+mark off
+## Separate
+say Independent component analysis splits the eight channels into eight sources. One of them holds the blinks, and is marked as an artifact.
+click "Back to the workspace"
+click node:sources
+wait 0.3
+double tab:timeline
+wait 2.2
+## Clean
+say The cleaning step takes this source out, and puts the channels together again without it.
+click "Back to the workspace"
+click node:clean
+wait 0.3
+double tab:timeline
+wait 2.2
+note Compare with the first picture: the blinks are gone from all channels, and nothing else has changed.
+wait 1.4
+## Check it
+say The result names the source that was removed, so your report can say exactly what was done.
+click "Back to the workspace"
+click tab:values
+wait 0.3
+zoom pane:values
+wait 1.6
+say And the alpha rhythm at the back of the head, with the eyes closed, is as strong as before.
+zoom out
+click tab:timeline
+do view 20 28
+wait 0.3
+double tab:timeline
+wait 2
+note ICA needs enough data. A rule warns when the recording is too short for the number of channels, or when an average reference has reduced what the channels can tell.
+click "Back to the workspace"

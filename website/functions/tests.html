@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: tests | Fiduwave</title>
+<meta name="description" content="Is a difference real?">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html" aria-current="page">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../functions/index.html">Functions</a></nav><h1>Tests</h1><p class="lead">Is a difference real?</p><nav class="names" aria-label="Functions"><a href="#adtest">adtest</a><a href="#anova1">anova1</a><a href="#bonferroni">bonferroni</a><a href="#chi2gof">chi2gof</a><a href="#crosstab">crosstab</a><a href="#fishertest">fishertest</a><a href="#friedman">friedman</a><a href="#jbtest">jbtest</a><a href="#kruskalwallis">kruskalwallis</a><a href="#kstest">kstest</a><a href="#kstest2">kstest2</a><a href="#lillietest">lillietest</a><a href="#mafdr">mafdr</a><a href="#meaneffectsize-2">meanEffectSize</a><a href="#multcompare">multcompare</a><a href="#ranksum">ranksum</a><a href="#sampsizepwr">sampsizepwr</a><a href="#signrank">signrank</a><a href="#signtest">signtest</a><a href="#swtest">swtest</a><a href="#ttest">ttest</a><a href="#ttest2">ttest2</a><a href="#vartest2">vartest2</a><a href="#ztest">ztest</a></nav><article class="function" id="adtest"><h2><code>adtest</code></h2><p>Anderson-Darling normality test.</p><p class="calls"><code>[h, p] = adtest(x)</code></p><pre data-language="matlab"><code>rng(1);
+[h, p] = adtest(randn(200, 1).^2)</code></pre>
+<pre class="answer"><samp>h =
+
+  logical
+
+   1
+
+p =
+
+   3.7000e-24</samp></pre></article><article class="function" id="anova1"><h2><code>anova1</code></h2><p>One-way analysis of variance (groups as columns or by label).</p><p class="calls"><code>[p, tbl, stats] = anova1(y), anova1(y, group)</code></p><pre data-language="matlab"><code>p = anova1([5 6 9; 6 7 8; 5 7 9; 6 6 10])</code></pre>
+<pre class="answer"><samp>p =
+
+   1.1540e-04</samp></pre></article><article class="function" id="bonferroni"><h2><code>bonferroni</code></h2><p>Bonferroni adjusted p-values.</p><p class="calls"><code>bonferroni(p)</code></p><pre data-language="matlab"><code>bonferroni([0.01 0.02 0.3])</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0300    0.0600    0.9000</samp></pre></article><article class="function" id="chi2gof"><h2><code>chi2gof</code></h2><p>Chi-square goodness of fit to a fitted normal.</p><p class="calls"><code>[h, p] = chi2gof(x)</code></p><pre data-language="matlab"><code>rng(1);
+[h, p] = chi2gof(randn(300, 1))</code></pre>
+<pre class="answer"><samp>h =
+
+  logical
+
+   0
+
+p =
+
+    0.8857</samp></pre></article><article class="function" id="crosstab"><h2><code>crosstab</code></h2><p>Contingency table and chi-square test.</p><p class="calls"><code>[tbl, chi2, p] = crosstab(a, b)</code></p><pre data-language="matlab"><code>[tbl, chi2, p] = crosstab([1 1 2 2 1 2], [1 1 2 2 2 2])</code></pre>
+<pre class="answer"><samp>tbl =
+
+     2     1
+     0     3
+
+chi2 =
+
+     3
+
+p =
+
+    0.0833</samp></pre></article><article class="function" id="fishertest"><h2><code>fishertest</code></h2><p>Fisher's exact test on a 2x2 table.</p><p class="calls"><code>[h, p] = fishertest([a b; c d])</code></p><pre data-language="matlab"><code>[h, p] = fishertest([8 2; 1 9])</code></pre>
+<pre class="answer"><samp>h =
+
+  logical
+
+   1
+
+p =
+
+    0.0055</samp></pre></article><article class="function" id="friedman"><h2><code>friedman</code></h2><p>Friedman test (rows are blocks).</p><p class="calls"><code>[p, tbl, stats] = friedman(X)</code></p><pre data-language="matlab"><code>p = friedman([1 2 3; 2 3 4; 1 3 5; 2 4 6])</code></pre>
+<pre class="answer"><samp>p =
+
+    0.0183</samp></pre></article><article class="function" id="jbtest"><h2><code>jbtest</code></h2><p>Jarque-Bera normality test.</p><p class="calls"><code>[h, p] = jbtest(x)</code></p><pre data-language="matlab"><code>rng(1);
+[h, p] = jbtest(randn(200, 1))</code></pre>
+<pre class="answer"><samp>h =
+
+  logical
+
+   0
+
+p =
+
+    0.1826</samp></pre></article><article class="function" id="kruskalwallis"><h2><code>kruskalwallis</code></h2><p>Kruskal-Wallis test.</p><p class="calls"><code>[p, tbl, stats] = kruskalwallis(y), kruskalwallis(y, group)</code></p><pre data-language="matlab"><code>p = kruskalwallis([5 6 9; 6 7 8; 5 7 9; 6 6 10])</code></pre>
+<pre class="answer"><samp>p =
+
+    0.0101</samp></pre></article><article class="function" id="kstest"><h2><code>kstest</code></h2><p>One-sample Kolmogorov-Smirnov test against the standard normal.</p><p class="calls"><code>[h, p] = kstest(x)</code></p><pre data-language="matlab"><code>rng(1);
+[h, p] = kstest(randn(200, 1))</code></pre>
+<pre class="answer"><samp>h =
+
+  logical
+
+   0
+
+p =
+
+    0.7674</samp></pre></article><article class="function" id="kstest2"><h2><code>kstest2</code></h2><p>Two-sample Kolmogorov-Smirnov test.</p><p class="calls"><code>[h, p] = kstest2(x, y)</code></p><pre data-language="matlab"><code>rng(1);
+[h, p] = kstest2(randn(100, 1), randn(100, 1) + 1)</code></pre>
+<pre class="answer"><samp>h =
+
+  logical
+
+   1
+
+p =
+
+   6.1245e-07</samp></pre></article><article class="function" id="lillietest"><h2><code>lillietest</code></h2><p>Lilliefors normality test.</p><p class="calls"><code>[h, p] = lillietest(x)</code></p><pre data-language="matlab"><code>rng(1);
+[h, p] = lillietest(rand(200, 1))</code></pre>
+<pre class="answer"><samp>h =
+
+  logical
+
+   1
+
+p =
+
+   2.9941e-06</samp></pre></article><article class="function" id="mafdr"><h2><code>mafdr</code></h2><p>Benjamini-Hochberg adjusted p-values.</p><p class="calls"><code>mafdr(p, 'BHFDR', true)</code></p><pre data-language="matlab"><code>mafdr([0.01 0.02 0.04 0.3], 'BHFDR', true)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0400    0.0400    0.0533    0.3000</samp></pre></article><article class="function" id="meaneffectsize-2"><h2><code>meanEffectSize</code></h2><p>Cohen's d between two samples.</p><p class="calls"><code>meanEffectSize(x, y)</code></p><pre data-language="matlab"><code>meanEffectSize([7 8 9 8], [5 6 7 6])</code></pre>
+<pre class="answer"><samp>ans =
+
+    2.4495</samp></pre></article><article class="function" id="multcompare"><h2><code>multcompare</code></h2><p>Tukey-Kramer pairwise comparisons (rows: group a, group b, difference, lower, upper, p).</p><p class="calls"><code>multcompare(groups)</code></p><pre data-language="matlab"><code>multcompare([5 6 9; 6 7 8; 5 7 9; 6 6 10])</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.0000    2.0000   -1.0000   -2.3162    0.3162    0.1402
+    1.0000    3.0000   -3.5000   -4.8162   -2.1838    0.0001
+    2.0000    3.0000   -2.5000   -3.8162   -1.1838    0.0013</samp></pre></article><article class="function" id="ranksum"><h2><code>ranksum</code></h2><p>Wilcoxon rank-sum (Mann-Whitney) test.</p><p class="calls"><code>[p, h, stats] = ranksum(x, y)</code></p><pre data-language="matlab"><code>p = ranksum([5 6 7 6 5], [7 8 9 8 8])</code></pre>
+<pre class="answer"><samp>p =
+
+    0.0141</samp></pre></article><article class="function" id="sampsizepwr"><h2><code>sampsizepwr</code></h2><p>Sample size for a t-test.</p><p class="calls"><code>n = sampsizepwr('t', [mu0 sigma], mu1, power)</code></p><pre data-language="matlab"><code>n = sampsizepwr('t', [0 1], 0.5, 0.8)</code></pre>
+<pre class="answer"><samp>n =
+
+    34</samp></pre></article><article class="function" id="signrank"><h2><code>signrank</code></h2><p>Wilcoxon signed-rank test.</p><p class="calls"><code>[p, h, stats] = signrank(x), signrank(x, y)</code></p><pre data-language="matlab"><code>p = signrank([5 6 7 6 5 8], [6 8 8 7 7 9])</code></pre>
+<pre class="answer"><samp>p =
+
+    0.0231</samp></pre></article><article class="function" id="signtest"><h2><code>signtest</code></h2><p>Sign test.</p><p class="calls"><code>[p, h] = signtest(x, y)</code></p><pre data-language="matlab"><code>p = signtest([5 6 7 6 5 8], [6 8 8 7 7 9])</code></pre>
+<pre class="answer"><samp>p =
+
+    0.0313</samp></pre></article><article class="function" id="swtest"><h2><code>swtest</code></h2><p>Shapiro-Wilk style normality test (D'Agostino omnibus).</p><p class="calls"><code>[h, p] = swtest(x)</code></p><pre data-language="matlab"><code>rng(1);
+[h, p] = swtest(randn(100, 1))</code></pre>
+<pre class="answer"><samp>h =
+
+  logical
+
+   1
+
+p =
+
+    0.0053</samp></pre></article><article class="function" id="ttest"><h2><code>ttest</code></h2><p>One-sample or paired t-test.</p><p class="calls"><code>[h, p, ci, stats] = ttest(x), ttest(x, m), ttest(x, y)</code></p><pre data-language="matlab"><code>[h, p] = ttest([0.4 0.1 0.6 0.3 0.5])</code></pre>
+<pre class="answer"><samp>h =
+
+  logical
+
+   1
+
+p =
+
+    0.0115</samp></pre></article><article class="function" id="ttest2"><h2><code>ttest2</code></h2><p>Two-sample t-test.</p><p class="calls"><code>[h, p, ci, stats] = ttest2(x, y, 'Vartype', 'unequal')</code></p><pre data-language="matlab"><code>[h, p, ci] = ttest2([5 6 7 6 5], [7 8 9 8 8])</code></pre>
+<pre class="answer"><samp>h =
+
+  logical
+
+   1
+
+p =
+
+    0.0020
+
+ci =
+
+     []</samp></pre></article><article class="function" id="vartest2"><h2><code>vartest2</code></h2><p>Two-sample F-test for equal variances.</p><p class="calls"><code>[h, p] = vartest2(x, y)</code></p><pre data-language="matlab"><code>rng(1);
+[h, p] = vartest2(randn(60, 1), 2 * randn(60, 1))</code></pre>
+<pre class="answer"><samp>h =
+
+  logical
+
+   1
+
+p =
+
+   1.6184e-10</samp></pre></article><article class="function" id="ztest"><h2><code>ztest</code></h2><p>z-test.</p><p class="calls"><code>[h, p] = ztest(x, m, sigma)</code></p><pre data-language="matlab"><code>[h, p] = ztest([5.1 5.3 4.9 5.6], 5, 0.2)</code></pre>
+<pre class="answer"><samp>h =
+
+  logical
+
+   1
+
+p =
+
+    0.0244</samp></pre></article>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

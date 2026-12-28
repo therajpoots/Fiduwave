@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer to an event (raster, PSTH) | Fiduwave</title>
+<meta name="description" content="Shows the spikes around every event and the mean firing rate before and after it.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#nerve-cells">Nerve cells</a></nav><h1>Answer to an event (raster, PSTH)</h1><p class="lead">Shows the spikes around every event and the mean firing rate before and after it.</p><p class="meta"><code>spikes.psth</code> · takes marked beats or peaks · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-spikes-psth.webp" aria-label="The block Answer to an event (raster, PSTH) at work"><source src="../media/block-spikes-psth.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Finding out whether a cell answers to a light, a tone or a touch, and how fast.</p></section><section class="watch-out"><h2>Watch out</h2><p>Name the event, or every marker of the recording is used.</p></section></div><section class="text"><p>The raster has one row for each event. The histogram below counts the spikes in small bins and divides by the number of events and the width of the bin. The latency is the start of the first two bins in a row above the usual rate plus three standard deviations. Reference: Gerstein &amp; Kiang 1960.</p>
+</section><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Event</strong><br><code>event_label</code></td><td><em>empty</em></td><td>text</td><td>The label of the stimulus. Empty means every marker of the recording.</td></tr><tr><td><strong>Unit</strong><br><code>unit</code></td><td><em>empty</em></td><td>text</td><td>The label of a sorted unit, such as unit 1. Empty means all spikes together.</td></tr><tr><td><strong>Before (s)</strong><br><code>before_s</code></td><td><code>0.3</code></td><td>0.010 to 60</td><td>How much time to include before each event.</td></tr><tr><td><strong>After (s)</strong><br><code>after_s</code></td><td><code>0.5</code></td><td>0.010 to 60</td><td>How much time to include after each event.</td></tr><tr><td><strong>Width of a bar (ms)</strong><br><code>bin_ms</code></td><td><code>10</code></td><td>0.100 to 5000</td><td>The spikes are counted in steps of this length. <span class="also">The robustness test also tries <code>5</code>, <code>20</code>.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Peak rate</strong><br><code>peak_rate_hz</code></td><td>Highest firing rate after the event.</td></tr><tr><td><strong>Latency</strong><br><code>latency_ms</code></td><td>Time from the event to the first clear rise of the rate. Empty when there is none.</td></tr><tr><td><strong>Time of the peak</strong><br><code>peak_time_ms</code></td><td>Milliseconds from the event to the highest rate.</td></tr><tr><td><strong>Rate before</strong><br><code>rate_before_hz</code></td><td>Usual firing rate before the event.</td></tr><tr><td><strong>Trials</strong><br><code>n_trials</code></td><td>Number of events.</td></tr></table></div><h2>In the methods text</h2><blockquote>Answer to an event, with after s = 0.5, before s = 0.3, bin ms = 10.</blockquote><h2>Source</h2><p>Gerstein &amp; Kiang 1960</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/brain-cells.html">Two cells behind one electrode</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#nerve_cells">Spikes: detection, sorting, answer</a></li></ul></section></div><h2>More from Nerve cells</h2><p class="chips"><a class="chip" href="../blocks/spikes-detect.html">Spike detection</a><a class="chip" href="../blocks/spikes-sort.html">Spike sorting into units</a><a class="chip" href="../blocks/spikes-train.html">Spike train statistics</a><a class="chip" href="../blocks/ieeg-ripples.html">Fast oscillations</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

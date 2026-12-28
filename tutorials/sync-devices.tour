@@ -1,0 +1,66 @@
+title: Two devices, one clock
+group: Synchronise
+order: 1200
+level: Researcher
+summary: A chest strap and a watch recorded the same heart. Line them up through the heartbeats, see how exact that is, and compare them.
+learn: load a second recording | read offset, drift and timing error | see if the error is small enough | analyse both together
+blocks: source.channel, ecg.heart_rate, stats.bland_altman
+setup: open sample-data/synthetic/device-a-ecg.csv
+setup: tab sync
+---
+## Two recordings
+say Device A, a chest strap, recorded an ECG. Device B, a watch, started later, and its clock runs a little fast.
+zoom pane:timeline
+wait 1.2
+zoom out
+answer sample-data/synthetic/device-b-ppg.csv
+click "Choose second recording"
+wait 1
+## The result
+say From the heartbeats follow the start of device B, the drift of its clock, and the timing error that is left.
+zoom pane:sync 1.7
+wait 2
+say Is that exact enough? That depends on the question. The list answers it for four kinds of analysis.
+wait 1.8
+say How does it work? The time from beat to beat is like a fingerprint. Both devices show the same pattern, one line on the other.
+zoom out
+scroll pane:sync -330
+wait 0.4
+zoom pattern 1.8
+wait 2
+## Use it
+say One click moves the pulse wave onto the clock of the ECG, as a new channel.
+zoom out
+scroll pane:sync 600
+wait 0.3
+click "Add the aligned channel"
+wait 0.6
+zoom pane:signals
+wait 1.4
+say Now one pipeline can use both. Here it computes the heart rate of the chest strap and of the watch.
+zoom out
+do tab analyse
+do clear
+do add math.crop as chest after input start_s=5 end_s=285
+do add ecg.rpeaks as beats after chest
+do add ecg.heart_rate as rate_a after beats
+do add source.channel as watch after input other_channel=PPG~(aligned)
+do add math.crop as wrist after watch start_s=5 end_s=285
+do add ppg.pulses as pulses after wrist
+do add ecg.heart_rate as rate_b after pulses
+do add stats.bland_altman as agreement after rate_a second_input=rate_b
+do fit
+wait 0.3
+click "Run"
+wait run
+zoom canvas 1.8
+wait 1.6
+say Do the two devices agree? The Bland-Altman plot shows the difference of every pair, and the limits within which 95 percent of them lie.
+zoom out
+click node:agreement
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 2
+note The heart and the wrist do not beat at the same moment. The mean travel time of the pulse cannot be told apart from the offset of the clocks, but its changes can be measured.
+zoom out

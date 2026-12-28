@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crackles &amp; wheezes | Fiduwave</title>
+<meta name="description" content="Detects short explosive crackles and sustained narrow-band wheezes in lung sounds.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#lung-sounds">Lung sounds</a></nav><h1>Crackles &amp; wheezes</h1><p class="lead">Detects short explosive crackles and sustained narrow-band wheezes in lung sounds.</p><p class="meta"><code>lung.adventitious</code> · takes a signal · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-lung-adventitious.webp" aria-label="The block Crackles &amp; wheezes at work"><source src="../media/block-lung-adventitious.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Counting adventitious sounds per minute (research).</p></section><section class="watch-out"><h2>Watch out</h2><p>Needs at least 4 kHz sampling; not a diagnosis.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Crackle threshold</strong><br><code>crackle_threshold</code></td><td><code>4</code></td><td>1 to 50</td><td>Envelope ratio over the local median that marks a crackle. <span class="also">The robustness test also tries <code>3</code>, <code>6</code>.</span></td></tr><tr><td><strong>Wheeze peak ratio</strong><br><code>wheeze_peak_ratio</code></td><td><code>20</code></td><td>2 to 500</td><td>Spectral peak-to-median ratio that marks a wheeze frame. <span class="also">The robustness test also tries <code>10</code>, <code>40</code>.</span></td></tr><tr><td><strong>Wheeze minimum duration (s)</strong><br><code>wheeze_min_duration_s</code></td><td><code>0.08</code></td><td>0.020 to 2</td><td>Shortest tone that counts as a wheeze. <span class="also">The robustness test also tries <code>0.1</code>.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Crackle count</strong><br><code>crackle_count</code></td><td>Number of crackles detected.</td></tr><tr><td><strong>Crackles per minute</strong><br><code>crackles_per_min</code></td><td>Crackle count divided by the duration in minutes.</td></tr><tr><td><strong>Fine crackles (%)</strong><br><code>fine_crackles_pct</code></td><td>Share of crackles shorter than 10 ms.</td></tr><tr><td><strong>Wheezes</strong><br><code>wheeze_count</code></td><td>Number of wheezes.</td></tr><tr><td><strong>Wheeze time (%)</strong><br><code>wheeze_time_pct</code></td><td>Share of the recording covered by wheezes.</td></tr><tr><td><strong>Wheeze frequency (mean)</strong><br><code>wheeze_mean_frequency_hz</code></td><td>Average wheeze pitch.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#AUD-001">AUD-001</a> Lung sounds need at least 4 kHz, heart sounds 1 kHz and speech 2 kHz of sampling to contain the analysed frequencies.</li></ul><h2>In the methods text</h2><blockquote>Crackles &amp; wheezes, with crackle threshold = 4, wheeze min duration s = 0.08, wheeze peak ratio = 20.</blockquote><h2>Source</h2><p>Sovijärvi et al. 2000 (CORSA)</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/breath-lung-sounds.html">Lung sounds</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#lung_sounds">Lung sounds: crackles, wheezes</a></li></ul></section></div><h2>More from Lung sounds</h2><p class="chips"><a class="chip" href="../blocks/lung-breath-cycles.html">Breath cycles from sound</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

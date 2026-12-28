@@ -1,0 +1,64 @@
+title: Measure pulses, edges and changes
+group: Mathematics
+order: 810
+level: Beginner
+summary: Rise time and duty cycle, the distortion of a tone, and the moment when something changed, like on an oscilloscope.
+learn: measure edges and pulses | get distortion and bandwidth | find the moment of a change
+blocks: measure.levels, measure.transitions, measure.spectral, measure.change_points, measure.envelope, measure.event_table, measure.window_metrics, peaks.general
+setup: open sample-data/synthetic/wearable.csv
+setup: channel Acc
+setup: tab analyse
+setup: clear
+setup: add gen.waveform as square after input waveform=square frequency_hz=2 duty=0.3 fs=1000 duration_s=4
+setup: add filter.lowpass as soft after square cutoff_hz=40 order=2
+setup: add measure.transitions as edges after soft
+setup: add gen.expression as tone after input expression=sin(2*pi*100*t)~+~0.05*sin(2*pi*200*t)~+~0.02*sin(2*pi*300*t) fs=4000 duration_s=2
+setup: add measure.spectral as purity after tone
+setup: add measure.change_points as changes after input statistic=std max_changes=2 min_distance_s=5
+setup: run
+setup: fit
+---
+## Edges
+say A square wave, softened by a filter. The step finds every edge by itself.
+click node:edges
+click tab:timeline
+click "All" in pane:timeline
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say Rise time, pulse width, period, duty cycle and overshoot, as on an oscilloscope. The pulse is on for 30 percent of the time.
+zoom out
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.8
+## Distortion
+say A tone of 100 hertz with two weak overtones, as from a poor amplifier.
+zoom out
+click node:tone
+do view 0 0.1
+wait 0.4
+zoom pane:timeline
+wait 1.4
+say The eye sees a clean wave. The measurement finds the overtones: together they lie 25 decibels below the tone.
+zoom out
+click node:purity
+wait 0.4
+zoom pane:values
+wait 1.8
+## When did it change?
+say The movement sensor of a watch. Change point detection finds when the walk starts and when it ends.
+zoom out
+click node:changes
+click "All" in pane:timeline
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say Seconds 99 and 135. That is correct: this test recording was made with a walk between these two moments.
+zoom out
+click tab:values
+wait 0.3
+zoom pane:values
+wait 1.6
+note A change can be one of the mean, of the spread, or of the slope. Say how many changes you expect at most, and how far apart they must be.
+zoom out

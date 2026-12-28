@@ -1,0 +1,73 @@
+title: Standing still and jumping
+group: Muscles and movement
+order: 534
+level: Beginner
+summary: A force plate shows how still somebody stands, and how high somebody jumps.
+learn: measure sway | compare an easy and a hard task | measure the height of a jump in two ways
+blocks: motion.balance, motion.jump
+setup: open sample-data/real/balance-open-firm.hea
+setup: template balance
+setup: tab analyse
+setup: run
+setup: fit
+---
+## Easy
+say A person stands on firm ground with open eyes. The line is the path of the centre of pressure in one minute.
+zoom out
+click node:open
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 1.8
+say The path is 30 centimetres long, and the ellipse around it covers half a square centimetre.
+zoom out
+click node:open
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.6
+## Hard
+say Now the eyes are closed, and the feet stand on foam.
+zoom out
+do open sample-data/real/balance-closed-foam.hea
+do pane timeline
+do run
+wait run
+say The body sways far more. Look at the numbers on the axes.
+zoom out
+click node:open
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 1.8
+say Five times the speed, and twenty times the area.
+zoom out
+click node:open
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.6
+## Jump
+say The same kind of plate measures a jump.
+zoom out
+do synth jump
+do pane timeline
+do run
+wait run
+do fit
+say The force drops while the body sinks, grows with the push, and is zero in the air.
+zoom out
+click node:jump
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 2.0
+say 30 centimetres, once from the push and once from the time in the air. When both agree, the jump was measured well.
+zoom out
+click node:jump
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.8
+note The standing person is from the Human Balance Evaluation Database on PhysioNet; the jump is a model of exactly 30 centimetres.
+zoom out

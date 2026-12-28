@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breath detection &amp; rate | Fiduwave</title>
+<meta name="description" content="Finds breaths in a respiration signal and reports rate, depth and timing variability.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#respiration">Respiration</a></nav><h1>Breath detection &amp; rate</h1><p class="lead">Finds breaths in a respiration signal and reports rate, depth and timing variability.</p><p class="meta"><code>resp.breaths</code> · takes a signal · gives marked beats or peaks</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-resp-breaths.webp" aria-label="The block Breath detection &amp; rate at work"><source src="../media/block-resp-breaths.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Respiratory rate and breath-by-breath features.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Minimum breath interval (s)</strong><br><code>min_breath_s</code></td><td><code>1</code></td><td>0.200 to 30</td><td>The shortest allowed time between breaths. <span class="also">The robustness test also tries <code>0.8</code>, <code>1.5</code>.</span></td></tr><tr><td><strong>Prominence (fraction of SD)</strong><br><code>prominence_fraction</code></td><td><code>0.3</code></td><td>0.010 to 5</td><td>Minimum peak prominence as a fraction of the signal SD. <span class="also">The robustness test also tries <code>0.2</code>, <code>0.5</code>.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Breaths</strong><br><code>n_breaths</code></td><td>Number of breaths detected.</td></tr><tr><td><strong>Rate (per minute)</strong><br><code>rate_bpm</code></td><td>Events per minute.</td></tr><tr><td><strong>Rate from spectrum (per minute)</strong><br><code>rate_spectral_bpm</code></td><td>Breathing rate from the dominant spectral peak.</td></tr><tr><td><strong>Mean amplitude</strong><br><code>mean_amplitude</code></td><td>Average peak-to-trough size.</td></tr><tr><td><strong>Amplitude variability (CV)</strong><br><code>amplitude_cv</code></td><td>Standard deviation of the amplitudes divided by their mean.</td></tr><tr><td><strong>Breath interval SD (s)</strong><br><code>interval_sd_s</code></td><td>Variability of the time between breaths.</td></tr><tr><td><strong>Mean inspiration (s)</strong><br><code>mean_ti_s</code></td><td>Average inspiration time.</td></tr><tr><td><strong>Mean expiration (s)</strong><br><code>mean_te_s</code></td><td>Average expiration time.</td></tr><tr><td><strong>Ti/Te ratio</strong><br><code>ti_te_ratio</code></td><td>Inspiration over expiration time.</td></tr><tr><td><strong>Duration (s)</strong><br><code>duration_s</code></td><td>Length of the analysed signal in seconds.</td></tr></table></div><h2>In the methods text</h2><blockquote>Breath detection &amp; rate, with min breath s = 1, prominence fraction = 0.3.</blockquote><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/breath-breathing.html">Breathing</a></li><li><a href="../tutorials/body-wearable.html">Many sensors at once</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#respiration">Breaths, rate, pauses</a></li><li><a href="../templates.html#night_oxygen">Oxygen falls in the night</a></li><li><a href="../templates.html#wearable">Heart, breath, skin, movement</a></li></ul></section></div><h2>More from Respiration</h2><p class="chips"><a class="chip" href="../blocks/resp-rate-signal.html">Respiratory rate signal</a><a class="chip" href="../blocks/resp-apnoea.html">Apnoea-like events</a><a class="chip" href="../blocks/resp-volumes.html">Tidal volume and ventilation</a><a class="chip" href="../blocks/resp-spirometry.html">Lung function test</a><a class="chip" href="../blocks/resp-capnogram.html">CO2 of every breath</a><a class="chip" href="../blocks/resp-desaturation.html">Oxygen falls</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

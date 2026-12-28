@@ -1,0 +1,79 @@
+title: Heart sounds
+group: Heart and blood
+order: 548
+level: Researcher
+summary: Find the first and the second heart sound in a phonocardiogram, measure systole and diastole, and put a number on a murmur.
+learn: see the envelope | mark S1 and S2 | see a murmur in the spectrogram | compare two parts of a recording
+blocks: pcg.envelope, pcg.s1s2, timefreq.spectrogram, math.crop
+setup: open sample-data/synthetic/heart.csv
+setup: tab analyse
+setup: clear
+setup: add filter.bandpass as band after input low_hz=25 high_hz=400
+setup: add pcg.envelope as envelope after band window_s=0.06
+setup: add pcg.s1s2 as sounds after band
+setup: add timefreq.spectrogram as spectrogram after band window_s=0.08 max_hz=400
+setup: add math.crop as first_half after band start_s=0 end_s=10
+setup: add pcg.s1s2 as healthy after first_half
+setup: add math.crop as second_half after band start_s=10 end_s=20
+setup: add pcg.s1s2 as murmur after second_half
+setup: run
+setup: fit
+---
+## Lub, dub
+say The heart makes two sounds when its valves close: a low S1, then a shorter and higher S2.
+click node:band
+do view 2 6
+wait 0.4
+zoom pane:timeline
+wait 1.4
+say The Shannon envelope turns every sound into one clear hill.
+zoom out
+click node:envelope
+wait 0.4
+zoom pane:timeline
+wait 1.6
+## Mark them
+say This step marks both sounds. The rhythm tells which is which: after S2 comes the longer pause.
+zoom out
+click node:sounds
+wait 0.4
+zoom pane:timeline
+wait 1.8
+say From the marks follow the heart rate and the length of both pauses. Here S2 comes 0.31 seconds after S1.
+zoom out
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.8
+## The murmur
+say After ten seconds this model heart gets a murmur: a hiss between S1 and S2.
+zoom out
+click node:band
+click tab:timeline
+do view 8.4 12.4
+wait 0.4
+zoom pane:timeline
+wait 1.8
+say In the spectrogram the hiss is a cloud between the two sounds, from about 110 to 260 hertz.
+zoom out
+click node:spectrogram
+wait 0.5
+zoom pane:heatmap
+wait 1.8
+## Before and after
+say Two crops, each measured by the same step. In the first ten seconds the pause after S1 is almost silent.
+zoom out
+click node:healthy
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.8
+say With the murmur the energy in that pause is twenty times higher, and its average frequency has more than doubled.
+zoom out
+click node:murmur
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.8
+note These numbers describe a sound. They are not a diagnosis.
+zoom out

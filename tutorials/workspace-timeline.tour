@@ -1,0 +1,42 @@
+title: Read a signal on the timeline
+group: Workspace
+order: 200
+level: Beginner
+summary: Move through a recording, compare before and after, and read values at any point.
+learn: zoom and move | jump through a long recording | compare raw and cleaned | read the quality strip
+setup: open sample-data/mitdb/105.hea
+setup: template hrv_short_term
+setup: tab project
+setup: run
+setup: select filt
+---
+## Move around
+say The timeline opens on the first ten seconds. The buttons choose how much time you see.
+zoom pane:timeline
+click "1 min"
+wait 0.7
+click "10 s"
+say The wheel zooms around the pointer, and dragging moves the signal.
+scroll timeline 160
+wait 0.4
+drag timeline@0.7,0.4 -> timeline@0.35,0.4
+say The strip below is the whole recording. Click on it to jump anywhere.
+click overview@0.62,0.5
+wait 0.5
+click overview@0.86,0.5
+## Compare
+say "Before" is the raw signal, "after" the result of the chosen step, "removed" the difference.
+note Looking at what a filter removed is the quickest way to see whether it took away part of the real signal.
+mark lane:removed
+wait 1.2
+mark off
+say In the lane "after", the faint red line repeats the raw signal for comparison.
+mark lane:after
+wait 1
+mark off
+## Read
+say Point at a lane to read the time and the value.
+hover lane:before@0.6,0.5 1.4
+say The coloured strip is the signal quality: green is good, yellow fair, red poor.
+wait 1.4
+zoom out

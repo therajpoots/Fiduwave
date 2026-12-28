@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOWESS smoothing | Fiduwave</title>
+<meta name="description" content="Locally weighted regression: a smooth curve through the data that ignores outliers.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#preprocessing">Preprocessing</a></nav><h1>LOWESS smoothing</h1><p class="lead">Locally weighted regression: a smooth curve through the data that ignores outliers.</p><p class="meta"><code>preprocess.lowess</code> · takes a signal · gives a signal</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-preprocess-lowess.webp" aria-label="The block LOWESS smoothing at work"><source src="../media/block-preprocess-lowess.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Estimating a trend or baseline robustly; subtract it to detrend.</p></section><section class="watch-out"><h2>Watch out</h2><p>Slow (O(n²)); use on short or downsampled signals.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Fraction</strong><br><code>fraction</code></td><td><code>0.1</code></td><td>0.010 to 1</td><td>Fraction of points in each local fit (LOWESS span). <span class="also">The robustness test also tries <code>0.05</code>, <code>0.2</code>.</span></td></tr><tr><td><strong>Iterations</strong><br><code>iterations</code></td><td><code>2</code></td><td>1 to 10</td><td>Robustness iterations of LOWESS.</td></tr><tr><td><strong>Subtract</strong><br><code>subtract</code></td><td>off</td><td>on, off</td><td>Output the residual (signal minus smooth) instead of the smooth curve.</td></tr></table></div><h2>In the methods text</h2><blockquote>LOWESS smoothing, with fraction = 0.1, iterations = 2, subtract = off.</blockquote><h2>Source</h2><p>Cleveland 1979</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/clean-baseline-smooth.html">Straighten and smooth</a></li><li><a href="../tutorials/math-curve-fit.html">Fit a curve, fill the gaps between points</a></li></ul></section></div><h2>More from Preprocessing</h2><p class="chips"><a class="chip" href="../blocks/baseline-remove.html">Baseline removal</a><a class="chip" href="../blocks/smooth.html">Smoothing</a><a class="chip" href="../blocks/resample.html">Resample</a><a class="chip" href="../blocks/preprocess-detrend.html">Detrend</a><a class="chip" href="../blocks/preprocess-outliers.html">Outlier repair</a><a class="chip" href="../blocks/preprocess-ewma.html">Exponential smoothing</a><a class="chip" href="../blocks/preprocess-units.html">Convert units / apply gain</a><a class="chip" href="../blocks/preprocess-rereference.html">Re-reference channels</a><a class="chip" href="../blocks/preprocess-rectify.html">Rectify</a><a class="chip" href="../blocks/timefreq-wavelet-denoise.html">Wavelet denoise</a><a class="chip" href="../blocks/timefreq-wavelet-baseline.html">Wavelet baseline removal</a><a class="chip" href="../blocks/preprocess-rate.html">Rate conversion</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

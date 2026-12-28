@@ -1,0 +1,15 @@
+# The answer of the pupil to a light.
+[pipeline]
+name = "Pupil: answer to light"
+version = 1
+description = "Blinks are taken out, short gaps are bridged, and the change after every light is averaged."
+target = "answer.largest_change"
+
+[[step]]
+id = "answer"
+block = "eye.pupil"
+input = "input"
+[step.params]
+event_label = "light"
+before_s = 0.5
+after_s = 6.0

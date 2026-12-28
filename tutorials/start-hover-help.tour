@@ -1,0 +1,35 @@
+title: Let the program explain itself
+group: Start here
+order: 130
+level: Beginner
+summary: Every button, block, setting and result explains itself in plain words. Learn to use that help.
+learn: read the hover help | use the Help pane | choose your level | search the help
+setup: open sample-data/synthetic/emg.csv
+setup: template emg_full
+setup: tab analyse
+setup: run
+---
+## Point at anything
+say Rest the pointer on any control. A box tells you what it is and what it is for.
+hover "Robustness" 2.2
+say That also works for blocks, for steps and for results.
+hover block:filter.highpass 2.0
+hover node:fatigue 2.2
+say The part "Right now" describes your own settings and your own signal.
+click node:filt
+zoom pane:help
+## Choose how much
+say Choose your level at the bottom right: Student, Researcher, Expert, or no help at all.
+zoom out
+click "Help: Researcher"
+hover "Student" 0.8
+click "Student"
+hover node:filt 2.0
+## Search
+say You know what you want, but not its name? Type it here.
+click search
+type "hum"
+wait 0.6
+zoom pane:help
+say The matching tools appear with a short explanation. No internet and no AI is involved.
+wait 1

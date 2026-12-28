@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Fiduwave in your research, please cite it."
+title: "Fiduwave: biomedical signal processing you can trust"
+abstract: "An offline desktop program to import, synchronise, clean, analyse and report biomedical signals, with validity rules and a robustness test that tell when a result should not be trusted."
+type: software
+version: 0.1.0
+license: MIT
+authors:
+  - name: "The Fiduwave authors"
+keywords:
+  - biomedical signal processing
+  - ECG
+  - heart rate variability
+  - EEG
+  - EMG
+  - robustness
+  - reproducibility

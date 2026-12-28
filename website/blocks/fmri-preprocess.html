@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOLD preprocessing | Fiduwave</title>
+<meta name="description" content="Detrends, optionally regresses out nuisance series and band-passes a BOLD time series.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#fmri-mri">fMRI / MRI</a></nav><h1>BOLD preprocessing</h1><p class="lead">Detrends, optionally regresses out nuisance series and band-passes a BOLD time series.</p><p class="meta"><code>fmri.preprocess</code> · takes a signal · gives a signal</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-fmri-preprocess.webp" aria-label="The block BOLD preprocessing at work"><source src="../media/block-fmri-preprocess.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Standard resting-state preprocessing of region series.</p></section><section class="watch-out"><h2>Watch out</h2><p>The band must stay below half the volume rate (1/TR).</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Repetition time TR (s)</strong><br><code>tr_s</code></td><td><code>0</code></td><td>0 to 30</td><td>Time between fMRI volumes; 0 takes it from the channel's sampling rate.</td></tr><tr><td><strong>Band-pass</strong><br><code>bandpass</code></td><td>on</td><td>on, off</td><td>Apply the band-pass filter.</td></tr><tr><td><strong>Lower frequency (Hz)</strong><br><code>low_hz</code></td><td><code>0.01</code></td><td>0 to 1</td><td>The lower edge of the band in hertz. <span class="careful">Must be below the upper edge and below half the sampling rate.</span> <span class="also">The robustness test also tries <code>0.008</code>.</span></td></tr><tr><td><strong>Upper frequency (Hz)</strong><br><code>high_hz</code></td><td><code>0.1</code></td><td>0.00100 to 2</td><td>The upper edge of the band in hertz. <span class="careful">Must be below half the sampling rate.</span> <span class="also">The robustness test also tries <code>0.08</code>, <code>0.15</code>.</span></td></tr><tr><td><strong>Global signal regression</strong><br><code>global_signal_regression</code></td><td>off</td><td>on, off</td><td>Regress out the global mean series. <span class="also">The robustness test also tries on.</span></td></tr><tr><td><strong>Nuisance channels</strong><br><code>nuisance_channels</code></td><td><em>empty</em></td><td>text</td><td>Channel names to regress out, comma separated.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Nuisance regressors</strong><br><code>nuisance_regressors</code></td><td>Number of series regressed out.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#MRI-001">MRI-001</a> With one volume every TR seconds, nothing above 1/(2·TR) Hz exists in the series.</li></ul><h2>In the methods text</h2><blockquote>BOLD preprocessing, with bandpass = on, global signal regression = off, high hz = 0.1, low hz = 0.01, tr s = 0.</blockquote><h2>Source</h2><p>Power et al. 2014; Murphy &amp; Fox 2017</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/brain-fmri.html">Networks and tasks in fMRI</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#fmri_roi">Regions: time series, ALFF, connectivity</a></li></ul></section></div><h2>More from fMRI / MRI</h2><p class="chips"><a class="chip" href="../blocks/fmri-motion.html">Motion metrics</a><a class="chip" href="../blocks/fmri-scrub.html">Scrub high-motion volumes</a><a class="chip" href="../blocks/fmri-alff.html">ALFF / fALFF</a><a class="chip" href="../blocks/fmri-glm.html">Task GLM</a><a class="chip" href="../blocks/fmri-seed-connectivity.html">Seed-based connectivity</a><a class="chip" href="../blocks/mri-relaxometry.html">T2* / T1 relaxometry fit</a><a class="chip" href="../blocks/mri-slice.html">MRI slice viewer</a><a class="chip" href="../blocks/mri-kspace.html">k-space reconstruction</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

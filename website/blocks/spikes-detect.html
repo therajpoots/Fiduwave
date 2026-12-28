@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spike detection | Fiduwave</title>
+<meta name="description" content="Finds the short electrical pulses of nerve cells near an electrode.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#nerve-cells">Nerve cells</a></nav><h1>Spike detection</h1><p class="lead">Finds the short electrical pulses of nerve cells near an electrode.</p><p class="meta"><code>spikes.detect</code> · takes a signal · gives marked beats or peaks</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-spikes-detect.webp" aria-label="The block Spike detection at work"><source src="../media/block-spikes-detect.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>The first step for firing rates, sorting and answers to a stimulus.</p></section><section class="watch-out"><h2>Watch out</h2><p>A limit set too low takes noise for spikes; look at the bundle of shapes in the figure.</p></section></div><section class="text"><p>The signal is band-passed (300 to 3000 Hz) and compared with a multiple of its noise level. The noise comes from the median, <code>sigma = median(|x|) / 0.6745</code>, so that many spikes do not raise it as they would raise a standard deviation. Within the dead time only the highest point counts. Reference: Quiroga, Nadasdy &amp; Ben-Shaul 2004.</p>
+</section><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Lower frequency (Hz)</strong><br><code>low_hz</code></td><td><code>300</code></td><td>0 to 20000</td><td>Everything slower is taken out first: the field of the brain is much slower than a spike. <span class="also">The robustness test also tries <code>250</code>, <code>500</code>.</span></td></tr><tr><td><strong>Upper frequency (Hz)</strong><br><code>high_hz</code></td><td><code>3000</code></td><td>10 to 50000</td><td>Everything faster is taken out as noise.</td></tr><tr><td><strong>Limit (times the noise)</strong><br><code>threshold_sd</code></td><td><code>4.5</code></td><td>1 to 50</td><td>How many times the noise level a spike must be. <span class="careful">Lower limits find more spikes and more noise.</span> <span class="also">The robustness test also tries <code>4</code>, <code>5</code>.</span></td></tr><tr><td><strong>Direction of the spikes</strong><br><code>side</code></td><td><code>negative</code></td><td><code>negative</code> <code>positive</code> <code>both</code></td><td>Whether the pulses go down, up, or either way.</td></tr><tr><td><strong>Dead time (ms)</strong> <span class="tag">expert</span><br><code>dead_time_ms</code></td><td><code>1</code></td><td>0.100 to 50</td><td>After a spike nothing is counted for so long.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Spikes</strong><br><code>n_spikes</code></td><td>Number of spikes.</td></tr><tr><td><strong>Rate</strong><br><code>rate_hz</code></td><td>Spikes in a second.</td></tr><tr><td><strong>Noise level</strong><br><code>noise_level</code></td><td>The usual size of the noise after the band-pass, from the median.</td></tr><tr><td><strong>Limit</strong><br><code>threshold_level</code></td><td>The height a spike had to reach.</td></tr><tr><td><strong>Mean height</strong><br><code>mean_amplitude</code></td><td>Average height of the spikes after the band-pass.</td></tr><tr><td><strong>Height over noise</strong><br><code>snr</code></td><td>Mean height of the spikes over the noise level. Above about 5 the shapes can be sorted well.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#SPK-001">SPK-001</a> A spike lasts about a millisecond. Slow recordings, such as field potentials, do not contain it.</li></ul><h2>In the methods text</h2><blockquote>Spike detection, with dead time ms = 1, high hz = 3000, low hz = 300, side = negative, threshold sd = 4.5.</blockquote><h2>Source</h2><p>Quiroga, Nadasdy &amp; Ben-Shaul 2004</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/start-test-signal.html">Make a test signal</a></li><li><a href="../tutorials/brain-cells.html">Two cells behind one electrode</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#nerve_cells">Spikes: detection, sorting, answer</a></li></ul></section></div><h2>More from Nerve cells</h2><p class="chips"><a class="chip" href="../blocks/spikes-sort.html">Spike sorting into units</a><a class="chip" href="../blocks/spikes-train.html">Spike train statistics</a><a class="chip" href="../blocks/spikes-psth.html">Answer to an event</a><a class="chip" href="../blocks/ieeg-ripples.html">Fast oscillations</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

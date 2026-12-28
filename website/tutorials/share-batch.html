@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One pipeline, many recordings | Fiduwave</title>
+<meta name="description" content="Run the same analysis on every file of a folder. Every recording gets its own report, and one table holds all results.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#share">Share</a></nav><h1>One pipeline, many recordings</h1><p class="lead">Run the same analysis on every file of a folder. Every recording gets its own report, and one table holds all results.</p><p class="meta">Researcher · 0:21</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/share-batch.webp" aria-label="One pipeline, many recordings"><source src="../media/share-batch.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.30"><time>0:02</time>One recording first</button></li><li><button type="button" data-at="4.85"><time>0:05</time>The whole folder</button></li><li><button type="button" data-at="8.27"><time>0:08</time>The results</button></li><li><button type="button" data-at="16.28"><time>0:16</time>Look at one</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/share-batch.mp4" download>Film (MP4, 1.9 MB)</a> <a class="button small" href="../media/share-batch.gif" download>Animated picture (GIF, 1.5 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>start a batch run</li><li>read the table of results</li><li>see which recordings were refused, and why</li><li>open one that stands out</li></ul></section><section><h2>Try it yourself</h2><p>Open <code>sample-data/mitdb/100.hea</code>, which comes with the program, or let the program show the tutorial: <em>Tutorials</em>, then <em>One pipeline, many recordings</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>One recording first</h3><p data-from="2.30">First try the pipeline on one recording, until it does what you want.</p><h3>The whole folder</h3><p data-from="4.85">Then run it on all of them. Choose the folder with the recordings, and a folder for the reports.</p><h3>The results</h3><p data-from="8.27">Every recording has its line: the main result, how much of it could be used, and the number of warnings.</p><p data-from="11.78">Two recordings have no value. Their hearts beat irregularly, and HRV would describe the arrhythmia. They are refused, not silently left out.</p><h3>Look at one</h3><p data-from="16.28">The dots show at a glance which recording stands out. A click on its name opens it.</p><p class="note">The output folder holds one report for every recording, and the table as a CSV file for your statistics program. The command line does the same on a server.</p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/share-pipelines.html"><small>Before</small>Save and share a pipeline</a><a class="next" href="../tutorials/cli-first.html"><small>Next</small>The command line</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

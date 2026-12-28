@@ -1,0 +1,19 @@
+[package]
+name = "fiduwave-provenance"
+description = "Trust cards, reports and reproducibility output written from run records (E1, E5, E7, F3)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fiduwave-signal-model = { workspace = true }
+fiduwave-pipeline = { workspace = true }
+fiduwave-robustness = { workspace = true }
+fiduwave-rules = { workspace = true }
+fiduwave-help = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+fiduwave-biosignal = { workspace = true }

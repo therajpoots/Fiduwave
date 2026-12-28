@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Average beat | Fiduwave</title>
+<meta name="description" content="Lines up every beat on its R peak and averages them.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#ecg">ECG</a></nav><h1>Average beat</h1><p class="lead">Lines up every beat on its R peak and averages them.</p><p class="meta"><code>ecg.template_beat</code> · takes marked beats or peaks · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-ecg-template-beat.webp" aria-label="The block Average beat at work"><source src="../media/block-ecg-template-beat.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Seeing the typical P-QRS-T shape and measuring amplitudes.</p></section><section class="watch-out"><h2>Watch out</h2><p>Needs a wide-band ECG; a 5–15 Hz detection filter destroys the shape (rule ECG-001).</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Time before R</strong><br><code>before_s</code></td><td><code>0.25</code></td><td>0.050 to 1</td><td>How much of the beat before the R peak is included. <span class="also">The robustness test also tries <code>0.2</code>, <code>0.3</code>.</span></td></tr><tr><td><strong>Time after R</strong><br><code>after_s</code></td><td><code>0.45</code></td><td>0.050 to 1.50</td><td>How much after the R peak is included. <span class="also">The robustness test also tries <code>0.4</code>, <code>0.5</code>.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Beats averaged</strong><br><code>n_beats_averaged</code></td><td>How many beats went into the average beat. More beats give a cleaner template.</td></tr><tr><td><strong>R amplitude</strong><br><code>r_amplitude</code></td><td>Height of the R peak in the average beat, in the channel's unit. A simple amplitude measure.</td></tr><tr><td><strong>T amplitude</strong><br><code>t_amplitude</code></td><td>Height of the largest deflection 150–400 ms after the R peak. A rough T-wave size.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#ECG-001">ECG-001</a> A narrow 5–15 Hz detection filter destroys P, ST and T shapes.</li><li><a href="../rules.html#ECG-019">ECG-019</a> Amplitude outputs in arbitrary units cannot be compared between recordings.</li></ul><h2>The same in Python</h2><p>This is what the export writes for the default settings, with NumPy as <code>np</code> and SciPy.</p><pre data-language="python"><code>y = fw_template_beat(ecg_for_peaks, x, fs, before_s=0.25, after_s=0.45)</code></pre>
+<h2>In the methods text</h2><blockquote>Average beat, An average beat was formed from 0.25 s before to 0.45 s after each R peak.</blockquote><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/heart-beats.html">Find the heartbeats in an ECG</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#ecg_clean">Clean ECG</a></li></ul></section></div><h2>More from ECG</h2><p class="chips"><a class="chip" href="../blocks/ecg-rpeaks.html">R-peak detection</a><a class="chip" href="../blocks/ecg-quality.html">ECG signal quality</a><a class="chip" href="../blocks/ecg-respiration.html">Breathing from the ECG</a><a class="chip" href="../blocks/ecg-detect.html">R-peaks</a><a class="chip" href="../blocks/ecg-heart-rate.html">Heart rate signal</a><a class="chip" href="../blocks/ecg-resting-hr.html">Resting heart rate</a><a class="chip" href="../blocks/ecg-hr-recovery.html">Heart-rate recovery</a><a class="chip" href="../blocks/ecg-intervals.html">Intervals: QRS, QT/QTc, PR, ST</a><a class="chip" href="../blocks/ecg-classify-beats.html">Beat classification</a><a class="chip" href="../blocks/ecg-arrhythmia-screen.html">Arrhythmia screen</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

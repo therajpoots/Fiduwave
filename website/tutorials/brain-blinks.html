@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove eye blinks from EEG | Fiduwave</title>
+<meta name="description" content="Blinks are far stronger than brain waves. ICA finds them as one source and takes it out of all channels, and you check what was removed.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#brain">Brain</a></nav><h1>Remove eye blinks from EEG</h1><p class="lead">Blinks are far stronger than brain waves. ICA finds them as one source and takes it out of all channels, and you check what was removed.</p><p class="meta">Researcher · 0:26</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/brain-blinks.webp" aria-label="Remove eye blinks from EEG"><source src="../media/brain-blinks.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.30"><time>0:02</time>The problem</button></li><li><button type="button" data-at="9.78"><time>0:10</time>Separate</button></li><li><button type="button" data-at="14.18"><time>0:14</time>Clean</button></li><li><button type="button" data-at="18.78"><time>0:19</time>Check it</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/brain-blinks.mp4" download>Film (MP4, 3.5 MB)</a> <a class="button small" href="../media/brain-blinks.gif" download>Animated picture (GIF, 2.7 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>see an artifact in all channels</li><li>separate sources with ICA</li><li>remove one source</li><li>check that the brain rhythm stays</li></ul></section><section><h2>Try it yourself</h2><p>Open <code>sample-data/synthetic/eeg.csv</code>, which comes with the program, or let the program show the tutorial: <em>Tutorials</em>, then <em>Remove eye blinks from EEG</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>The problem</h3><p data-from="2.30">Eight electrodes. From second 60 on the eyes are open, and every blink makes a huge wave at the front of the head.</p><p data-from="6.10">The two front channels Fp1 and Fp2 show it best, but a little of every blink reaches the other electrodes too.</p><h3>Separate</h3><p data-from="9.78">Independent component analysis splits the eight channels into eight sources. One of them holds the blinks, and is marked as an artifact.</p><h3>Clean</h3><p data-from="14.18">The cleaning step takes this source out, and puts the channels together again without it.</p><p class="note">Compare with the first picture: the blinks are gone from all channels, and nothing else has changed.</p><h3>Check it</h3><p data-from="18.78">The result names the source that was removed, so your report can say exactly what was done.</p><p data-from="21.95">And the alpha rhythm at the back of the head, with the eyes closed, is as strong as before.</p><p class="note">ICA needs enough data. A rule warns when the recording is too short for the number of channels, or when an average reference has reduced what the channels can tell.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/decomp-ica.html">ICA</a><a class="chip" href="../blocks/decomp-ica-clean.html">ICA artifact removal</a><a class="chip" href="../blocks/eeg-bad-channels.html">Bad channel detection</a><a class="chip" href="../blocks/eeg-epoch-reject.html">Epoch rejection by amplitude</a><a class="chip" href="../blocks/eeg-erp.html">Event-related potential</a></p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/brain-map.html"><small>Before</small>A map of the alpha rhythm</a><a class="next" href="../tutorials/brain-p300.html"><small>Next</small>The answer to a rare tone (P300)</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

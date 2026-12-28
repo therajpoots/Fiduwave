@@ -1,0 +1,32 @@
+# Sleep, rest and activity, and the daily wave, from one week of movement counts.
+[pipeline]
+name = "A week on the wrist"
+version = 1
+description = "Every minute is asleep or awake by the formula of Cole and Kripke; the days are compared and a wave of 24 hours is fitted."
+target = "nights.sleep_h_per_night"
+
+[[step]]
+id = "nights"
+block = "sleep.wrist"
+input = "input"
+[step.params]
+method = "cole_kripke"
+
+[[step]]
+id = "days"
+block = "rhythm.rest_activity"
+input = "input"
+
+[[step]]
+id = "skin"
+block = "source.channel"
+input = "input"
+[step.params]
+other_channel = "Skin temperature"
+
+[[step]]
+id = "wave"
+block = "rhythm.cosinor"
+input = "skin"
+[step.params]
+period_h = 24.0

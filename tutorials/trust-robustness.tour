@@ -1,0 +1,47 @@
+title: Would other settings change the answer?
+group: Trust
+order: 1120
+level: Researcher
+summary: The robustness test repeats the analysis with every other defensible setting and shows how far the result moves.
+learn: run the robustness test | read the range of results | find the setting that matters most | see every variant
+blocks: eda.scr, eda.decompose
+setup: open sample-data/real/wrist-stress.hea
+setup: channel EDA
+setup: template eda_scr
+setup: tab trust
+setup: run
+---
+## One click
+say How often did the skin of this person respond? 1.6 times a minute, says the pipeline. Every block knows other settings that a careful person could have chosen. One click tries them all.
+click "Test the robustness"
+wait run
+wait 0.4
+zoom variants 1.8
+wait 1.6
+say Every dot is one complete analysis with one setting changed. Most lie on your own result, but a few lie far away.
+wait 1.8
+## The range
+say So the honest answer is not one number but a range: from 1.1 to 2 responses a minute.
+zoom out
+zoom pane:trust 1.6
+mark tile:range
+wait 1.8
+mark off
+## What matters
+say The bars show which setting moves the result most: the smallest response that still counts. That choice needs a reason in your methods section.
+zoom out
+scroll pane:trust -260
+wait 0.4
+zoom sensitivity 1.8
+wait 2
+## Every variant
+say The list shows every single variant with its value, so nothing stays hidden.
+zoom out
+click "All variants"
+wait 0.4
+scroll pane:trust -320
+wait 0.4
+zoom pane:trust 1.5
+wait 2
+note The test runs on all processor cores. A pipeline with very many alternatives is tested with a representative selection. The recording is subject 1 of the Non-EEG Dataset on PhysioNet.
+zoom out

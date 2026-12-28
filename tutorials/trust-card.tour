@@ -1,0 +1,49 @@
+title: The trust card
+group: Trust
+order: 1110
+level: Beginner
+summary: One card holds everything you need to judge a result: the value, the data kept, the corrected beats, the rules and the range.
+learn: read the trust card | see the reasons behind a verdict | choose the main result
+setup: open sample-data/mitdb/105.hea
+setup: template hrv_short_term
+setup: tab trust
+setup: run
+---
+## The value
+say RMSSD from half an hour of a noisy ECG. A number alone says little, so the card shows what stands behind it.
+zoom trust-value 2
+wait 1.8
+## The facts
+say How much of the recording was usable? The quality check kept 94 percent of the windows.
+zoom out
+zoom pane:trust 1.6
+mark tile:data
+wait 1.6
+say How many beats were wrong and had to be corrected? Close to five percent, the usual limit.
+mark tile:beats
+wait 1.6
+say What did the rules find? One warning: some intervals were impossible before the cleaning.
+mark tile:validity
+wait 1.6
+mark off
+note Every finding below the tiles says what it saw, and what you can do about it.
+wait 1
+## Not tested yet
+say One thing is missing: how much does the number depend on the settings? The next tutorial tests it.
+mark tile:range
+wait 1.6
+mark off
+## Another main result
+say Any number of the pipeline can be the main result. Choose it in the inspector, and run again.
+zoom out
+click "Main result"
+wait 0.6
+click "td.sdnn"
+wait 0.5
+click "Run"
+wait run
+wait 0.3
+zoom pane:trust 1.6
+wait 1.8
+note The bar at the bottom of the window always shows the short form of this card.
+zoom out

@@ -1,0 +1,64 @@
+# Wavelet Toolbox workflow: decomposition, denoising, MODWT multiresolution analysis, packets and a Morse CWT.
+[pipeline]
+name = "Wavelet toolbox tour"
+version = 1
+description = "A sym8 decomposition with symmetric extension, SURE denoising, MODWT multiresolution analysis, a best-basis packet split, the Morse continuous wavelet transform and its synchrosqueezed version."
+target = "den.noise_sigma"
+
+[[step]]
+id = "dec"
+block = "wavelet.decompose"
+input = "input"
+[step.params]
+wavelet = "sym8"
+mode = "sym"
+levels = 5
+
+[[step]]
+id = "den"
+block = "wavelet.denoise"
+input = "input"
+[step.params]
+wavelet = "sym8"
+rule = "rigrsure"
+thresholding = "soft"
+noise_scaling = "sln"
+levels = 5
+
+[[step]]
+id = "mra"
+block = "wavelet.modwt"
+input = "den"
+[step.params]
+method = "modwtmra"
+wavelet = "sym4"
+levels = 5
+
+[[step]]
+id = "packets"
+block = "wavelet.packets"
+input = "den"
+[step.params]
+wavelet = "db4"
+depth = 3
+entropy = "shannon"
+output = "best_basis"
+
+[[step]]
+id = "cwt"
+block = "wavelet.cwt"
+input = "den"
+[step.params]
+wavelet = "morse"
+f_min_hz = 0.5
+f_max_hz = 40.0
+voices_per_octave = 12
+
+[[step]]
+id = "wsst"
+block = "wavelet.synchrosqueeze"
+input = "den"
+[step.params]
+f_min_hz = 0.5
+f_max_hz = 40.0
+voices_per_octave = 16

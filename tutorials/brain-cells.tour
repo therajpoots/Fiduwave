@@ -1,0 +1,52 @@
+title: Two cells behind one electrode
+group: Brain
+order: 505
+level: Researcher
+summary: A thin electrode hears two nerve cells at once. Find their spikes, sort them by shape, and ask which cell answers to a light.
+learn: find spikes | sort them by their shape | check the sorting | count spikes after a stimulus
+blocks: spikes.detect, spikes.sort, spikes.train, spikes.psth
+setup: synth spikes
+setup: tab analyse
+setup: run
+setup: fit
+---
+## Spikes
+say An electrode close to two cells. Every thin line is one spike, a thousandth of a second long.
+zoom out
+click node:spikes
+click tab:timeline
+do view 0 1.5
+wait 0.4
+zoom pane:timeline
+wait 1.6
+## Sort them
+say The two cells differ in the shape of their spikes. The step finds two groups by itself.
+zoom out
+click node:units
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 2.2
+say 257 spikes come from the first cell and 168 from the second. None follow each other too soon, so each group can be one cell.
+zoom out
+click node:units
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.8
+## Which one sees the light?
+say Count the spikes around every flash. The first cell answers after 30 milliseconds, twenty times faster than before.
+zoom out
+click node:answer
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 2.2
+say The intervals between its spikes: in bursts they are short, otherwise long.
+zoom out
+click node:train
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 1.8
+zoom out

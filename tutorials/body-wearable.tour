@@ -1,0 +1,49 @@
+title: Many sensors at once
+group: Sleep, skin and metabolism
+order: 583
+level: Beginner
+summary: Five sensors of one person in one pipeline. Every sensor has its own branch, and missing ones are left out.
+learn: give every sensor its branch | see all results in one figure | use the pipeline with another device
+blocks: source.channel, ecg.heart_rate, resp.breaths, eda.scr, motion.strength
+setup: open sample-data/synthetic/wearable.csv
+setup: tab analyse
+setup: run
+setup: fit
+---
+## One recording, five branches
+say ECG, pulse, breathing, skin and movement of one person. The program saw several sensors and chose this pipeline by itself.
+zoom canvas 1.4
+wait 2.0
+say All of them in one figure, on the same time axis. From minute one to minute two the person moves.
+zoom out
+click node:p_heart
+wait 0.3
+double tab:figures
+wait 2.6
+click "Back to the workspace"
+say Each branch has its own numbers: 70 heartbeats, 15 breaths and 2.7 answers of the skin a minute.
+zoom out
+click node:breath
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.8
+## Another device
+say A real wristband without ECG and belt. The same pipeline fits itself: what has no sensor is left out.
+zoom out
+do open sample-data/real/wrist-stress.hea
+do run
+wait run
+do fit
+zoom canvas 1.6
+wait 1.8
+say Half an hour of rest, exercise and stress. The marks show the phases.
+zoom out
+click node:skin
+click tab:timeline
+do view 0 2292
+wait 0.4
+zoom pane:timeline
+wait 2.2
+note Subject 1 of the Non-EEG Dataset for Assessment of Neurological Status on PhysioNet.
+zoom out

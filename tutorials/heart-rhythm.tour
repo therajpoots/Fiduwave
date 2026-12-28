@@ -1,0 +1,44 @@
+title: Intervals and rhythm
+group: Heart and blood
+order: 541
+level: Researcher
+summary: Measure QRS, QT and PR times, sort beats by their shape, and screen the rhythm of a real recording with atrial fibrillation.
+learn: measure intervals | classify beats | read the rhythm screen | see why HRV is refused here
+blocks: ecg.intervals, ecg.classify_beats, ecg.arrhythmia_screen, ecg.hr_recovery
+setup: open sample-data/mitdb/201.hea
+setup: template ecg_full
+setup: tab analyse
+setup: run
+setup: fit
+---
+## Intervals
+say This ECG is from a person with atrial fibrillation. The pipeline measures beats, intervals and rhythm.
+zoom canvas 1.8
+wait 0.8
+zoom out
+click node:intervals
+wait 0.4
+zoom pane:values
+say Each interval comes with its unit. The corrected QT time takes the heart rate into account.
+wait 1.2
+## Beats
+say The next step sorts the beats by timing and shape into normal, early and unusual ones.
+zoom out
+click node:classes
+wait 0.4
+zoom pane:values
+wait 1
+## Rhythm
+say The rhythm screen looks for irregularity. It is a research tool and never a diagnosis.
+zoom out
+click node:screen
+wait 0.4
+zoom pane:values
+wait 1.2
+say In the Poincaré plot a regular rhythm is a narrow cloud. Here it is scattered.
+zoom out
+click tab:poincare
+wait 0.4
+zoom pane:poincare
+wait 1.2
+zoom out

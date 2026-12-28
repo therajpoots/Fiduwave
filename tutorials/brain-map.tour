@@ -1,0 +1,64 @@
+title: A map of the alpha rhythm
+group: Brain
+order: 501
+level: Beginner
+summary: Two real recordings of one person with 64 electrodes, eyes open and eyes closed. The map of the head shows where the alpha rhythm lives.
+learn: open an EEG with 64 electrodes | draw a map of the head | read a spectrum | compare two recordings
+blocks: eeg.topography, spectrum.welch_full, timefreq.spectrogram, source.all_channels
+setup: open sample-data/real/eeg-eyes-closed.edf
+setup: channel Oz
+setup: template eeg_alpha_map
+setup: tab analyse
+setup: run
+setup: fit
+---
+## Closed eyes
+say One minute of a real EEG with 64 electrodes. The person sits still with closed eyes.
+zoom canvas 1.7
+wait 0.8
+say At the back of the head, electrode Oz makes about ten waves a second: the alpha rhythm.
+zoom out
+click node:input
+click tab:timeline
+do view 20 26
+wait 0.4
+zoom pane:timeline
+wait 1.5
+say In the spectrum the rhythm is a sharp hill at 10 hertz.
+zoom out
+click node:spectrum
+click tab:spectrum
+wait 0.4
+zoom pane:spectrum
+wait 1.5
+## On the head
+say The map shows the power of these waves at all electrodes, seen from above with the nose on top. The rhythm lives at the back.
+zoom out
+click node:closed
+wait 0.3
+double tab:figures
+wait 2.4
+click "Back to the workspace"
+## Open eyes
+say Now the same person with open eyes. The pipeline stays, and fits itself to the new recording.
+zoom out
+do open sample-data/real/eeg-eyes-open.edf
+do channel Oz
+do run
+wait run
+say The hill is almost gone: the brain is busy with seeing.
+zoom out
+click node:spectrum
+click tab:spectrum
+wait 0.4
+zoom pane:spectrum
+wait 1.5
+say And the map has changed. The strongest power is ten times smaller than before.
+zoom out
+click node:closed
+wait 0.3
+double tab:figures
+wait 2.4
+click "Back to the workspace"
+note The recordings are runs 1 and 2 of subject 1 of the EEG Motor Movement/Imagery Dataset on PhysioNet.
+zoom out

@@ -1,0 +1,21 @@
+# Systolic and diastolic pressure of every beat, the shape of the wave and the reflex that steadies it.
+[pipeline]
+name = "Blood pressure: beats, wave and reflex"
+version = 1
+description = "Every pulse wave is measured, the average wave is analysed, and the intervals of the heart are compared with the pressure."
+target = "beats.systolic"
+
+[[step]]
+id = "beats"
+block = "bp.beats"
+input = "input"
+
+[[step]]
+id = "wave"
+block = "bp.waveform"
+input = "input"
+
+[[step]]
+id = "reflex"
+block = "bp.baroreflex"
+input = "input"

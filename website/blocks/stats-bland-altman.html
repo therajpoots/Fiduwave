@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bland–Altman &amp; concordance | Fiduwave</title>
+<meta name="description" content="Agreement between two methods: bias, limits of agreement, proportional bias, Lin's concordance.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#statistics-agreement">Statistics &amp; agreement</a></nav><h1>Bland–Altman &amp; concordance</h1><p class="lead">Agreement between two methods: bias, limits of agreement, proportional bias, Lin's concordance.</p><p class="meta"><code>stats.bland_altman</code> · takes anything · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-stats-bland-altman.webp" aria-label="The block Bland–Altman &amp; concordance at work"><source src="../media/block-stats-bland-altman.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Comparing a new device or algorithm with a reference.</p></section><section class="watch-out"><h2>Watch out</h2><p>Correlation is not agreement; report the bias and limits.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Second input</strong><br><code>second_input</code></td><td><em>empty</em></td><td>another step</td><td>The id of another step whose output is this block's second input. <span class="careful">The step must come before this one and be enabled.</span></td></tr><tr><td><strong>Other channel</strong><br><code>other_channel</code></td><td><em>empty</em></td><td>a channel or column</td><td>The name of another channel of the recording.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Bias</strong><br><code>bias</code></td><td>Mean difference between the two methods (first minus second).</td></tr><tr><td><strong>SD of differences</strong><br><code>sd_of_differences</code></td><td>Spread of the method differences.</td></tr><tr><td><strong>Lower limit of agreement</strong><br><code>loa_lower</code></td><td>Bias − 1.96 SD of the differences.</td></tr><tr><td><strong>Upper limit of agreement</strong><br><code>loa_upper</code></td><td>Bias + 1.96 SD of the differences.</td></tr><tr><td><strong>Bias CI lower</strong><br><code>bias_ci_low</code></td><td>Lower 95% confidence limit of the bias.</td></tr><tr><td><strong>Bias CI upper</strong><br><code>bias_ci_high</code></td><td>Upper 95% confidence limit of the bias.</td></tr><tr><td><strong>Proportional bias slope</strong><br><code>proportional_bias_slope</code></td><td>Slope of the difference against the mean; non-zero means the bias changes with level.</td></tr><tr><td><strong>Proportional bias p</strong><br><code>proportional_bias_p</code></td><td>P-value of the slope of difference against mean.</td></tr><tr><td><strong>Concordance (CCC)</strong><br><code>concordance_ccc</code></td><td>Lin's concordance correlation: agreement including bias and scale, 1 = perfect.</td></tr><tr><td><strong>Pearson r</strong><br><code>pearson_r</code></td><td>Linear correlation, −1 to 1.</td></tr><tr><td><strong>n</strong><br><code>n</code></td><td>Number of values.</td></tr></table></div><h2>In the methods text</h2><blockquote>Bland–Altman &amp; concordance, with default settings.</blockquote><h2>Source</h2><p>Bland &amp; Altman 1986; Lin 1989</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/math-statistics.html">Is the difference real?</a></li><li><a href="../tutorials/sync-devices.html">Two devices, one clock</a></li></ul></section></div><h2>More from Statistics &amp; agreement</h2><p class="chips"><a class="chip" href="../blocks/stats-compare.html">Compare two sets</a><a class="chip" href="../blocks/stats-correlation.html">Correlation</a><a class="chip" href="../blocks/stats-trend.html">Trend over time</a><a class="chip" href="../blocks/stats-normality.html">Normality check</a><a class="chip" href="../blocks/stats-correct-pvalues.html">Multiple-comparison correction</a><a class="chip" href="../blocks/stats-anova.html">One-way ANOVA &amp; Kruskal–Wallis</a><a class="chip" href="../blocks/stats-describe-more.html">More descriptive statistics</a><a class="chip" href="../blocks/stats-normality-more.html">Normality and goodness-of-fit tests</a><a class="chip" href="../blocks/stats-compare-more.html">More group tests</a><a class="chip" href="../blocks/stats-posthoc.html">Post-hoc pairwise comparisons</a><a class="chip" href="../blocks/stats-distribution.html">Fit a probability distribution</a><a class="chip" href="../blocks/stats-factor-analysis.html">Factor analysis</a><a class="chip" href="../blocks/stats-anovan.html">N-way ANOVA</a><a class="chip" href="../blocks/stats-resample.html">Bootstrap and jackknife of a statistic</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

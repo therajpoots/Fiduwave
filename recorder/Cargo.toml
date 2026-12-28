@@ -1,0 +1,22 @@
+[package]
+name = "fiduwave-recorder"
+description = "Development tool: plays the tutorials in the real interface without a window and writes GIF and MP4 files"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+fiduwave-app = { path = "../app" }
+fiduwave-tour = { workspace = true }
+fiduwave-pipeline = { workspace = true }
+fiduwave-biosignal = { workspace = true }
+fiduwave-help = { workspace = true }
+egui = { workspace = true }
+flate2 = { workspace = true }
+serde_json = { workspace = true }
+clap = { workspace = true }
+anyhow = { workspace = true }
+png = "0.18"
+gif = "0.14"

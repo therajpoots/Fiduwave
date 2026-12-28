@@ -1,0 +1,12 @@
+[package]
+name = "fiduwave-rules"
+description = "Scientific validity rules (F1): rule library, findings, overrides and the evaluation engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fiduwave-signal-model = { workspace = true }
+fiduwave-dsp = { workspace = true }
+serde = { workspace = true }

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperiodic (1/f) fit &amp; peaks | Fiduwave</title>
+<meta name="description" content="Fits the 1/f background of a spectrum and reports the peaks above it.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#spectra">Spectra</a></nav><h1>Aperiodic (1/f) fit &amp; peaks</h1><p class="lead">Fits the 1/f background of a spectrum and reports the peaks above it.</p><p class="meta"><code>spectrum.aperiodic</code> · takes a spectrum · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-spectrum-aperiodic.webp" aria-label="The block Aperiodic (1/f) fit &amp; peaks at work"><source src="../media/block-spectrum-aperiodic.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Separating the aperiodic exponent from oscillations (FOOOF-style).</p></section><section class="watch-out"><h2>Watch out</h2><p>Fixed mode only (no knee); check R² before using the exponent.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Lower frequency (Hz)</strong><br><code>low_hz</code></td><td><code>1</code></td><td>0.010 to 100000</td><td>The lower edge of the band in hertz. <span class="careful">Must be below the upper edge and below half the sampling rate.</span> <span class="also">The robustness test also tries <code>2</code>.</span></td></tr><tr><td><strong>Upper frequency (Hz)</strong><br><code>high_hz</code></td><td><code>40</code></td><td>0.100 to 1000000</td><td>The upper edge of the band in hertz. <span class="careful">Must be below half the sampling rate.</span> <span class="also">The robustness test also tries <code>30</code>.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Aperiodic offset</strong><br><code>offset_log10</code></td><td>Intercept of the 1/f fit in log10 power.</td></tr><tr><td><strong>Aperiodic exponent</strong><br><code>exponent</code></td><td>Slope of the 1/f background in log–log; steeper is larger.</td></tr><tr><td><strong>R²</strong><br><code>r_squared</code></td><td>Share of variance explained by the fit.</td></tr><tr><td><strong>Peaks</strong><br><code>n_peaks</code></td><td>Number of peaks above the aperiodic fit.</td></tr><tr><td><strong>Peak frequency (Hz)</strong><br><code>peak_hz</code></td><td>Centre of a rhythm that stands above the falling background of the spectrum.</td></tr><tr><td><strong>Peak height (log10)</strong><br><code>peak_height_log10</code></td><td>How far the rhythm stands above the background, in powers of ten.</td></tr><tr><td><strong>Peak width (Hz)</strong><br><code>peak_bandwidth_hz</code></td><td>Width of the rhythm: narrow for a steady rhythm, wide for a changing one.</td></tr></table></div><h2>In the methods text</h2><blockquote>Aperiodic, with high hz = 40, low hz = 1.</blockquote><h2>Source</h2><p>Donoghue et al. 2020 (FOOOF), fixed mode</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/math-spectrum.html">Which frequencies are inside?</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#eeg_bands">Band powers and connectivity</a></li></ul></section></div><h2>More from Spectra</h2><p class="chips"><a class="chip" href="../blocks/spectrum-periodogram.html">Periodogram</a><a class="chip" href="../blocks/spectrum-welch-full.html">Welch PSD</a><a class="chip" href="../blocks/spectrum-multitaper.html">Multitaper PSD</a><a class="chip" href="../blocks/spectrum-ar.html">Autoregressive PSD</a><a class="chip" href="../blocks/spectrum-lomb-scargle.html">Lomb–Scargle</a><a class="chip" href="../blocks/spectrum-band-powers.html">Band powers</a><a class="chip" href="../blocks/spectrum-peak.html">Spectral peak &amp; SNR</a><a class="chip" href="../blocks/spectrum-shape.html">Spectral shape</a><a class="chip" href="../blocks/spectrum-welch.html">Power spectrum</a><a class="chip" href="../blocks/sysid-ar-model.html">AR model</a><a class="chip" href="../blocks/sysid-convert.html">Linear prediction conversions</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

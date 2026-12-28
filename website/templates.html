@@ -1,0 +1,5213 @@
+<!doctype html>
+<html lang="en" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Templates | Fiduwave</title>
+<meta name="description" content="Ready pipelines for EEG, nerve cells, eyes, EMG, movement, ECG, blood pressure, breathing, sleep, skin, glucose, sound, fNIRS, fMRI, figures and mathematics.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="tutorials/index.html">Tutorials</a><a href="blocks/index.html">Blocks</a><a href="functions/index.html">Functions</a><a href="rules.html">Rules</a><a href="guide.html">Guide</a><a href="get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<h1>Templates</h1><p class="lead">59 ready pipelines. Open a recording, press <em>Templates</em> in the toolbar, choose one and press <em>Run</em>. Each is a small text file, so it can be changed, saved and shared.</p><p>The same names work on the command line, for example <code>fiduwave run eeg_bands recording.edf</code>. The tutorial <a href="tutorials/start-templates.html">Fifty-nine ready pipelines</a> shows them in the program.</p><p class="filter"><input type="search" data-filter aria-label="Find a template: HRV, figure, lungs ..." placeholder="Find a template: HRV, figure, lungs ..." autocomplete="off"><span data-count data-what="templates"></span></p><nav class="jump" aria-label="Signals"><a href="#for-eeg">EEG</a><a href="#for-neural">Nerve cells</a><a href="#for-fnirs">fNIRS</a><a href="#for-bold">fMRI</a><a href="#for-eyes">Eyes</a><a href="#for-emg">EMG</a><a href="#for-movement">Movement and gait</a><a href="#for-ecg">ECG and heart rate variability</a><a href="#for-ppg">PPG</a><a href="#for-pressure">Blood pressure and flow</a><a href="#for-audio">Heart, lungs and voice</a><a href="#for-respiration">Breathing</a><a href="#for-sleep">Sleep and daily rhythm</a><a href="#for-eda">Skin conductance</a><a href="#for-metabolism">Glucose and stomach</a><a href="#for-many">Several sensors at once</a><a href="#for-any">Any signal</a></nav><section class="group"></section><section class="group" id="for-eeg"><h2>EEG</h2><article class="template" id="eeg_bands" data-find="eeg_bands band powers and connectivity all eeg channels are checked for bad channels and re-referenced to the average; the selected channel is band-pass filtered for band powers and the aperiodic (1/f) fit; an alpha-band connectivity matrix is computed across channels. # multi-channel eeg: bad-channel check, average reference, band powers of the selected channel, aperiodic fit, alpha connectivity matrix.
+[pipeline]
+name = &quot;eeg: band powers and connectivity&quot;
+version = 1
+description = &quot;all eeg channels are checked for bad channels and re-referenced to the average; the selected channel is band-pass filtered for band powers and the aperiodic (1/f) fit; an alpha-band connectivity matrix is computed across channels.&quot;
+target = &quot;bands.alpha_rel&quot;
+
+[[step]]
+id = &quot;all&quot;
+block = &quot;source.all_channels&quot;
+input = &quot;input&quot;
+[step.params]
+signal_type = &quot;eeg&quot;
+
+[[step]]
+id = &quot;bad&quot;
+block = &quot;eeg.bad_channels&quot;
+input = &quot;all&quot;
+[step.params]
+z_threshold = 3.0
+drop_bad = false
+
+[[step]]
+id = &quot;reref&quot;
+block = &quot;preprocess.rereference&quot;
+input = &quot;bad&quot;
+[step.params]
+reference = &quot;average&quot;
+
+[[step]]
+id = &quot;conn&quot;
+block = &quot;coupling.connectivity&quot;
+input = &quot;reref&quot;
+[step.params]
+measure = &quot;plv&quot;
+low_hz = 8.0
+high_hz = 13.0
+
+[[step]]
+id = &quot;filt&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 1.0
+high_hz = 45.0
+order = 4
+
+[[step]]
+id = &quot;bands&quot;
+block = &quot;eeg.band_powers&quot;
+input = &quot;filt&quot;
+[step.params]
+segment_s = 2.0
+low_hz = 1.0
+high_hz = 45.0
+
+[[step]]
+id = &quot;welch&quot;
+block = &quot;spectrum.welch_full&quot;
+input = &quot;filt&quot;
+[step.params]
+segment_s = 2.0
+
+[[step]]
+id = &quot;aperiodic&quot;
+block = &quot;spectrum.aperiodic&quot;
+input = &quot;welch&quot;
+[step.params]
+low_hz = 2.0
+high_hz = 40.0
+"><h3>Band powers and connectivity</h3><p>All EEG channels are checked for bad channels and re-referenced to the average; the selected channel is band-pass filtered for band powers and the aperiodic (1/f) fit; an alpha-band connectivity matrix is computed across channels.</p><p class="chips"><a class="chip" href="blocks/source-all-channels.html">All channels</a><a class="chip" href="blocks/eeg-bad-channels.html">Bad channel detection</a><a class="chip" href="blocks/preprocess-rereference.html">Re-reference channels</a><a class="chip" href="blocks/coupling-connectivity.html">Connectivity matrix</a><a class="chip" href="blocks/filter-bandpass.html">Band-pass filter</a><a class="chip" href="blocks/eeg-band-powers.html">EEG band powers &amp; Hjorth</a><a class="chip" href="blocks/spectrum-welch-full.html">Welch PSD</a><a class="chip" href="blocks/spectrum-aperiodic.html">Aperiodic</a></p><p class="source">Shown in: <a href="tutorials/start-window.html">A tour of the window</a>, <a href="tutorials/workspace-options.html">Every option of a step</a></p><details><summary>The file <code>eeg_bands</code></summary><pre data-language="toml"><code># Multi-channel EEG: bad-channel check, average reference, band powers of the selected channel, aperiodic fit, alpha connectivity matrix.
+[pipeline]
+name = &quot;EEG: band powers and connectivity&quot;
+version = 1
+description = &quot;All EEG channels are checked for bad channels and re-referenced to the average; the selected channel is band-pass filtered for band powers and the aperiodic (1/f) fit; an alpha-band connectivity matrix is computed across channels.&quot;
+target = &quot;bands.alpha_rel&quot;
+
+[[step]]
+id = &quot;all&quot;
+block = &quot;source.all_channels&quot;
+input = &quot;input&quot;
+[step.params]
+signal_type = &quot;eeg&quot;
+
+[[step]]
+id = &quot;bad&quot;
+block = &quot;eeg.bad_channels&quot;
+input = &quot;all&quot;
+[step.params]
+z_threshold = 3.0
+drop_bad = false
+
+[[step]]
+id = &quot;reref&quot;
+block = &quot;preprocess.rereference&quot;
+input = &quot;bad&quot;
+[step.params]
+reference = &quot;average&quot;
+
+[[step]]
+id = &quot;conn&quot;
+block = &quot;coupling.connectivity&quot;
+input = &quot;reref&quot;
+[step.params]
+measure = &quot;plv&quot;
+low_hz = 8.0
+high_hz = 13.0
+
+[[step]]
+id = &quot;filt&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 1.0
+high_hz = 45.0
+order = 4
+
+[[step]]
+id = &quot;bands&quot;
+block = &quot;eeg.band_powers&quot;
+input = &quot;filt&quot;
+[step.params]
+segment_s = 2.0
+low_hz = 1.0
+high_hz = 45.0
+
+[[step]]
+id = &quot;welch&quot;
+block = &quot;spectrum.welch_full&quot;
+input = &quot;filt&quot;
+[step.params]
+segment_s = 2.0
+
+[[step]]
+id = &quot;aperiodic&quot;
+block = &quot;spectrum.aperiodic&quot;
+input = &quot;welch&quot;
+[step.params]
+low_hz = 2.0
+high_hz = 40.0</code></pre>
+</details></article><article class="template" id="eeg_alpha_map" data-find="eeg_alpha_map map of the alpha rhythm power from 8 to 13 hz at every electrode while the eyes are closed and while they are open, with the spectrum of the chosen channel. # where on the head is the alpha rhythm? one map with closed eyes, one with open eyes.
+[pipeline]
+name = &quot;eeg: map of the alpha rhythm&quot;
+version = 1
+description = &quot;power from 8 to 13 hz at every electrode while the eyes are closed and while they are open, with the spectrum of the chosen channel.&quot;
+target = &quot;closed.strongest_value&quot;
+
+[[step]]
+id = &quot;all&quot;
+block = &quot;source.all_channels&quot;
+input = &quot;input&quot;
+[step.params]
+signal_type = &quot;eeg&quot;
+
+[[step]]
+id = &quot;closed&quot;
+block = &quot;eeg.topography&quot;
+input = &quot;all&quot;
+[step.params]
+measure = &quot;band_power&quot;
+low_hz = 8.0
+high_hz = 13.0
+event_label = &quot;eyes closed&quot;
+
+[[step]]
+id = &quot;open&quot;
+block = &quot;eeg.topography&quot;
+input = &quot;all&quot;
+[step.params]
+measure = &quot;band_power&quot;
+low_hz = 8.0
+high_hz = 13.0
+event_label = &quot;eyes open&quot;
+
+[[step]]
+id = &quot;spectrum&quot;
+block = &quot;spectrum.welch_full&quot;
+input = &quot;input&quot;
+[step.params]
+segment_s = 4.0
+
+[[step]]
+id = &quot;map&quot;
+block = &quot;timefreq.spectrogram&quot;
+input = &quot;input&quot;
+[step.params]
+window_s = 2.0
+"><h3>Map of the alpha rhythm</h3><p>Power from 8 to 13 Hz at every electrode while the eyes are closed and while they are open, with the spectrum of the chosen channel.</p><p class="chips"><a class="chip" href="blocks/source-all-channels.html">All channels</a><a class="chip" href="blocks/eeg-topography.html">Map of the scalp</a><a class="chip" href="blocks/eeg-topography.html">Map of the scalp</a><a class="chip" href="blocks/spectrum-welch-full.html">Welch PSD</a><a class="chip" href="blocks/timefreq-spectrogram.html">Spectrogram</a></p><p class="source">Shown in: <a href="tutorials/brain-map.html">A map of the alpha rhythm</a></p><details><summary>The file <code>eeg_alpha_map</code></summary><pre data-language="toml"><code># Where on the head is the alpha rhythm? One map with closed eyes, one with open eyes.
+[pipeline]
+name = &quot;EEG: map of the alpha rhythm&quot;
+version = 1
+description = &quot;Power from 8 to 13 Hz at every electrode while the eyes are closed and while they are open, with the spectrum of the chosen channel.&quot;
+target = &quot;closed.strongest_value&quot;
+
+[[step]]
+id = &quot;all&quot;
+block = &quot;source.all_channels&quot;
+input = &quot;input&quot;
+[step.params]
+signal_type = &quot;eeg&quot;
+
+[[step]]
+id = &quot;closed&quot;
+block = &quot;eeg.topography&quot;
+input = &quot;all&quot;
+[step.params]
+measure = &quot;band_power&quot;
+low_hz = 8.0
+high_hz = 13.0
+event_label = &quot;eyes closed&quot;
+
+[[step]]
+id = &quot;open&quot;
+block = &quot;eeg.topography&quot;
+input = &quot;all&quot;
+[step.params]
+measure = &quot;band_power&quot;
+low_hz = 8.0
+high_hz = 13.0
+event_label = &quot;eyes open&quot;
+
+[[step]]
+id = &quot;spectrum&quot;
+block = &quot;spectrum.welch_full&quot;
+input = &quot;input&quot;
+[step.params]
+segment_s = 4.0
+
+[[step]]
+id = &quot;map&quot;
+block = &quot;timefreq.spectrogram&quot;
+input = &quot;input&quot;
+[step.params]
+window_s = 2.0</code></pre>
+</details></article><article class="template" id="eeg_p300" data-find="eeg_p300 answer to rare tones (p300) the electrode pz is filtered from 0.1 to 30 hz and averaged around the rare and the usual tones. the peaks n1, p2 and p3 are measured, the p3 is drawn on the head, and the rhythms after a rare tone are shown. # an oddball experiment: the averaged answer to rare and to usual tones, their peaks, a map and the rhythms.
+[pipeline]
+name = &quot;eeg: answer to rare tones (p300)&quot;
+version = 1
+description = &quot;the electrode pz is filtered from 0.1 to 30 hz and averaged around the rare and the usual tones. the peaks n1, p2 and p3 are measured, the p3 is drawn on the head, and the rhythms after a rare tone are shown.&quot;
+target = &quot;peaks.p3_mean&quot;
+
+[[step]]
+id = &quot;pz&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;pz&quot;
+
+[[step]]
+id = &quot;clean&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;pz&quot;
+[step.params]
+low_hz = 0.1
+high_hz = 30.0
+order = 2
+
+[[step]]
+id = &quot;rare&quot;
+block = &quot;eeg.erp&quot;
+input = &quot;clean&quot;
+[step.params]
+event_label = &quot;target&quot;
+before_s = 0.2
+after_s = 0.8
+baseline_s = 0.2
+
+[[step]]
+id = &quot;usual&quot;
+block = &quot;eeg.erp&quot;
+input = &quot;clean&quot;
+[step.params]
+event_label = &quot;standard&quot;
+before_s = 0.2
+after_s = 0.8
+baseline_s = 0.2
+
+[[step]]
+id = &quot;peaks&quot;
+block = &quot;eeg.components&quot;
+input = &quot;rare&quot;
+[step.params]
+windows = &quot;n1 0.07-0.14 -, p2 0.14-0.24 +, p3 0.25-0.50 +&quot;
+
+[[step]]
+id = &quot;peaks_usual&quot;
+block = &quot;eeg.components&quot;
+input = &quot;usual&quot;
+[step.params]
+windows = &quot;n1 0.07-0.14 -, p2 0.14-0.24 +, p3 0.25-0.50 +&quot;
+
+[[step]]
+id = &quot;all&quot;
+block = &quot;source.all_channels&quot;
+input = &quot;input&quot;
+[step.params]
+signal_type = &quot;eeg&quot;
+
+[[step]]
+id = &quot;head&quot;
+block = &quot;eeg.topography&quot;
+input = &quot;all&quot;
+[step.params]
+measure = &quot;response&quot;
+event_label = &quot;target&quot;
+time_s = 0.36
+width_s = 0.08
+
+[[step]]
+id = &quot;rhythms&quot;
+block = &quot;eeg.rhythms&quot;
+input = &quot;pz&quot;
+[step.params]
+event_label = &quot;target&quot;
+before_s = 0.9
+after_s = 1.0
+low_hz = 4.0
+high_hz = 30.0
+"><h3>Answer to rare tones (P300)</h3><p>The electrode Pz is filtered from 0.1 to 30 Hz and averaged around the rare and the usual tones. The peaks N1, P2 and P3 are measured, the P3 is drawn on the head, and the rhythms after a rare tone are shown.</p><p class="chips"><a class="chip" href="blocks/source-channel.html">Pick a channel</a><a class="chip" href="blocks/filter-bandpass.html">Band-pass filter</a><a class="chip" href="blocks/eeg-erp.html">Event-related potential</a><a class="chip" href="blocks/eeg-erp.html">Event-related potential</a><a class="chip" href="blocks/eeg-components.html">Peaks of a response</a><a class="chip" href="blocks/eeg-components.html">Peaks of a response</a><a class="chip" href="blocks/source-all-channels.html">All channels</a><a class="chip" href="blocks/eeg-topography.html">Map of the scalp</a><a class="chip" href="blocks/eeg-rhythms.html">Rhythms after an event</a></p><details><summary>The file <code>eeg_p300</code></summary><pre data-language="toml"><code># An oddball experiment: the averaged answer to rare and to usual tones, their peaks, a map and the rhythms.
+[pipeline]
+name = &quot;EEG: answer to rare tones (P300)&quot;
+version = 1
+description = &quot;The electrode Pz is filtered from 0.1 to 30 Hz and averaged around the rare and the usual tones. The peaks N1, P2 and P3 are measured, the P3 is drawn on the head, and the rhythms after a rare tone are shown.&quot;
+target = &quot;peaks.p3_mean&quot;
+
+[[step]]
+id = &quot;pz&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;Pz&quot;
+
+[[step]]
+id = &quot;clean&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;pz&quot;
+[step.params]
+low_hz = 0.1
+high_hz = 30.0
+order = 2
+
+[[step]]
+id = &quot;rare&quot;
+block = &quot;eeg.erp&quot;
+input = &quot;clean&quot;
+[step.params]
+event_label = &quot;target&quot;
+before_s = 0.2
+after_s = 0.8
+baseline_s = 0.2
+
+[[step]]
+id = &quot;usual&quot;
+block = &quot;eeg.erp&quot;
+input = &quot;clean&quot;
+[step.params]
+event_label = &quot;standard&quot;
+before_s = 0.2
+after_s = 0.8
+baseline_s = 0.2
+
+[[step]]
+id = &quot;peaks&quot;
+block = &quot;eeg.components&quot;
+input = &quot;rare&quot;
+[step.params]
+windows = &quot;N1 0.07-0.14 -, P2 0.14-0.24 +, P3 0.25-0.50 +&quot;
+
+[[step]]
+id = &quot;peaks_usual&quot;
+block = &quot;eeg.components&quot;
+input = &quot;usual&quot;
+[step.params]
+windows = &quot;N1 0.07-0.14 -, P2 0.14-0.24 +, P3 0.25-0.50 +&quot;
+
+[[step]]
+id = &quot;all&quot;
+block = &quot;source.all_channels&quot;
+input = &quot;input&quot;
+[step.params]
+signal_type = &quot;eeg&quot;
+
+[[step]]
+id = &quot;head&quot;
+block = &quot;eeg.topography&quot;
+input = &quot;all&quot;
+[step.params]
+measure = &quot;response&quot;
+event_label = &quot;target&quot;
+time_s = 0.36
+width_s = 0.08
+
+[[step]]
+id = &quot;rhythms&quot;
+block = &quot;eeg.rhythms&quot;
+input = &quot;pz&quot;
+[step.params]
+event_label = &quot;target&quot;
+before_s = 0.9
+after_s = 1.0
+low_hz = 4.0
+high_hz = 30.0</code></pre>
+</details></article><article class="template" id="eeg_motor_imagery" data-find="eeg_motor_imagery imagined movement (bci) common spatial patterns learn which electrodes differ between both hands and are tested on trials they have not seen. the rhythms over one hand area show how the 11 hz wave fades. # a brain-computer interface: tells imagined movements of the left and the right hand apart.
+[pipeline]
+name = &quot;eeg: imagined movement of the hands&quot;
+version = 1
+description = &quot;common spatial patterns learn which electrodes differ between both hands and are tested on trials they have not seen. the rhythms over one hand area show how the 11 hz wave fades.&quot;
+target = &quot;patterns.accuracy_pct&quot;
+
+[[step]]
+id = &quot;all&quot;
+block = &quot;source.all_channels&quot;
+input = &quot;input&quot;
+[step.params]
+signal_type = &quot;eeg&quot;
+
+[[step]]
+id = &quot;patterns&quot;
+block = &quot;bci.motor_imagery&quot;
+input = &quot;all&quot;
+[step.params]
+class_a = &quot;left&quot;
+class_b = &quot;right&quot;
+low_hz = 8.0
+high_hz = 30.0
+pairs = 2
+
+[[step]]
+id = &quot;hand&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;c3&quot;
+
+[[step]]
+id = &quot;fading&quot;
+block = &quot;eeg.rhythms&quot;
+input = &quot;hand&quot;
+[step.params]
+event_label = &quot;right&quot;
+before_s = 1.5
+after_s = 4.0
+rest_until_s = 0.3
+low_hz = 6.0
+high_hz = 35.0
+"><h3>Imagined movement (BCI)</h3><p>Common spatial patterns learn which electrodes differ between both hands and are tested on trials they have not seen. The rhythms over one hand area show how the 11 Hz wave fades.</p><p class="chips"><a class="chip" href="blocks/source-all-channels.html">All channels</a><a class="chip" href="blocks/bci-motor-imagery.html">Imagined movement</a><a class="chip" href="blocks/source-channel.html">Pick a channel</a><a class="chip" href="blocks/eeg-rhythms.html">Rhythms after an event</a></p><details><summary>The file <code>eeg_motor_imagery</code></summary><pre data-language="toml"><code># A brain-computer interface: tells imagined movements of the left and the right hand apart.
+[pipeline]
+name = &quot;EEG: imagined movement of the hands&quot;
+version = 1
+description = &quot;Common spatial patterns learn which electrodes differ between both hands and are tested on trials they have not seen. The rhythms over one hand area show how the 11 Hz wave fades.&quot;
+target = &quot;patterns.accuracy_pct&quot;
+
+[[step]]
+id = &quot;all&quot;
+block = &quot;source.all_channels&quot;
+input = &quot;input&quot;
+[step.params]
+signal_type = &quot;eeg&quot;
+
+[[step]]
+id = &quot;patterns&quot;
+block = &quot;bci.motor_imagery&quot;
+input = &quot;all&quot;
+[step.params]
+class_a = &quot;left&quot;
+class_b = &quot;right&quot;
+low_hz = 8.0
+high_hz = 30.0
+pairs = 2
+
+[[step]]
+id = &quot;hand&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;C3&quot;
+
+[[step]]
+id = &quot;fading&quot;
+block = &quot;eeg.rhythms&quot;
+input = &quot;hand&quot;
+[step.params]
+event_label = &quot;right&quot;
+before_s = 1.5
+after_s = 4.0
+rest_until_s = 0.3
+low_hz = 6.0
+high_hz = 35.0</code></pre>
+</details></article><article class="template" id="eeg_flicker" data-find="eeg_flicker flickering lights (ssvep) canonical correlation compares the back of the head with sine waves of every candidate frequency and picks the best one for each trial. # which of four flickering lights did the person look at?
+[pipeline]
+name = &quot;eeg: which light was it?&quot;
+version = 1
+description = &quot;canonical correlation compares the back of the head with sine waves of every candidate frequency and picks the best one for each trial.&quot;
+target = &quot;recognise.accuracy_pct&quot;
+
+[[step]]
+id = &quot;all&quot;
+block = &quot;source.all_channels&quot;
+input = &quot;input&quot;
+[step.params]
+signal_type = &quot;eeg&quot;
+
+[[step]]
+id = &quot;recognise&quot;
+block = &quot;bci.flicker&quot;
+input = &quot;all&quot;
+[step.params]
+frequencies = &quot;8, 10, 12, 15&quot;
+event_label = &quot;hz&quot;
+window_s = 4.0
+
+[[step]]
+id = &quot;back&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;o1&quot;
+
+[[step]]
+id = &quot;map&quot;
+block = &quot;timefreq.spectrogram&quot;
+input = &quot;back&quot;
+[step.params]
+window_s = 4.0
+"><h3>Flickering lights (SSVEP)</h3><p>Canonical correlation compares the back of the head with sine waves of every candidate frequency and picks the best one for each trial.</p><p class="chips"><a class="chip" href="blocks/source-all-channels.html">All channels</a><a class="chip" href="blocks/bci-flicker.html">Flicker recognition</a><a class="chip" href="blocks/source-channel.html">Pick a channel</a><a class="chip" href="blocks/timefreq-spectrogram.html">Spectrogram</a></p><details><summary>The file <code>eeg_flicker</code></summary><pre data-language="toml"><code># Which of four flickering lights did the person look at?
+[pipeline]
+name = &quot;EEG: which light was it?&quot;
+version = 1
+description = &quot;Canonical correlation compares the back of the head with sine waves of every candidate frequency and picks the best one for each trial.&quot;
+target = &quot;recognise.accuracy_pct&quot;
+
+[[step]]
+id = &quot;all&quot;
+block = &quot;source.all_channels&quot;
+input = &quot;input&quot;
+[step.params]
+signal_type = &quot;eeg&quot;
+
+[[step]]
+id = &quot;recognise&quot;
+block = &quot;bci.flicker&quot;
+input = &quot;all&quot;
+[step.params]
+frequencies = &quot;8, 10, 12, 15&quot;
+event_label = &quot;Hz&quot;
+window_s = 4.0
+
+[[step]]
+id = &quot;back&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;O1&quot;
+
+[[step]]
+id = &quot;map&quot;
+block = &quot;timefreq.spectrogram&quot;
+input = &quot;back&quot;
+[step.params]
+window_s = 4.0</code></pre>
+</details></article><article class="template" id="eeg_suppression" data-find="eeg_suppression burst suppression in anaesthesia flat stretches within 5 microvolts are found and their share is given for every half minute, beside the spectrogram. # how much of an eeg in deep anaesthesia is flat?
+[pipeline]
+name = &quot;eeg: burst suppression&quot;
+version = 1
+description = &quot;flat stretches within 5 microvolts are found and their share is given for every half minute, beside the spectrogram.&quot;
+target = &quot;flat.suppression_ratio_pct&quot;
+
+[[step]]
+id = &quot;flat&quot;
+block = &quot;eeg.suppression&quot;
+input = &quot;input&quot;
+[step.params]
+limit_uv = 5.0
+min_s = 0.5
+window_s = 30.0
+
+[[step]]
+id = &quot;map&quot;
+block = &quot;timefreq.spectrogram&quot;
+input = &quot;input&quot;
+[step.params]
+window_s = 2.0
+"><h3>Burst suppression in anaesthesia</h3><p>Flat stretches within 5 microvolts are found and their share is given for every half minute, beside the spectrogram.</p><p class="chips"><a class="chip" href="blocks/eeg-suppression.html">Burst suppression</a><a class="chip" href="blocks/timefreq-spectrogram.html">Spectrogram</a></p><details><summary>The file <code>eeg_suppression</code></summary><pre data-language="toml"><code># How much of an EEG in deep anaesthesia is flat?
+[pipeline]
+name = &quot;EEG: burst suppression&quot;
+version = 1
+description = &quot;Flat stretches within 5 microvolts are found and their share is given for every half minute, beside the spectrogram.&quot;
+target = &quot;flat.suppression_ratio_pct&quot;
+
+[[step]]
+id = &quot;flat&quot;
+block = &quot;eeg.suppression&quot;
+input = &quot;input&quot;
+[step.params]
+limit_uv = 5.0
+min_s = 0.5
+window_s = 30.0
+
+[[step]]
+id = &quot;map&quot;
+block = &quot;timefreq.spectrogram&quot;
+input = &quot;input&quot;
+[step.params]
+window_s = 2.0</code></pre>
+</details></article></section><section class="group" id="for-neural"><h2>Nerve cells</h2><article class="template" id="nerve_cells" data-find="nerve_cells spikes: detection, sorting, answer spikes are found, sorted into units by their shape, checked as a train and lined up with a stimulus. # from the raw signal of an electrode to single cells and their answer to a stimulus.
+[pipeline]
+name = &quot;nerve cells: spikes, units and answers&quot;
+version = 1
+description = &quot;spikes are found, sorted into units by their shape, checked as a train and lined up with a stimulus.&quot;
+target = &quot;answer.latency_ms&quot;
+
+[[step]]
+id = &quot;spikes&quot;
+block = &quot;spikes.detect&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 300.0
+high_hz = 3000.0
+threshold_sd = 4.5
+
+[[step]]
+id = &quot;units&quot;
+block = &quot;spikes.sort&quot;
+input = &quot;spikes&quot;
+
+[[step]]
+id = &quot;train&quot;
+block = &quot;spikes.train&quot;
+input = &quot;spikes&quot;
+[step.params]
+unit = &quot;unit 1&quot;
+
+[[step]]
+id = &quot;answer&quot;
+block = &quot;spikes.psth&quot;
+input = &quot;spikes&quot;
+[step.params]
+event_label = &quot;light&quot;
+unit = &quot;unit 1&quot;
+before_s = 0.3
+after_s = 0.5
+"><h3>Spikes: detection, sorting, answer</h3><p>Spikes are found, sorted into units by their shape, checked as a train and lined up with a stimulus.</p><p class="chips"><a class="chip" href="blocks/spikes-detect.html">Spike detection</a><a class="chip" href="blocks/spikes-sort.html">Spike sorting into units</a><a class="chip" href="blocks/spikes-train.html">Spike train statistics</a><a class="chip" href="blocks/spikes-psth.html">Answer to an event</a></p><details><summary>The file <code>nerve_cells</code></summary><pre data-language="toml"><code># From the raw signal of an electrode to single cells and their answer to a stimulus.
+[pipeline]
+name = &quot;Nerve cells: spikes, units and answers&quot;
+version = 1
+description = &quot;Spikes are found, sorted into units by their shape, checked as a train and lined up with a stimulus.&quot;
+target = &quot;answer.latency_ms&quot;
+
+[[step]]
+id = &quot;spikes&quot;
+block = &quot;spikes.detect&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 300.0
+high_hz = 3000.0
+threshold_sd = 4.5
+
+[[step]]
+id = &quot;units&quot;
+block = &quot;spikes.sort&quot;
+input = &quot;spikes&quot;
+
+[[step]]
+id = &quot;train&quot;
+block = &quot;spikes.train&quot;
+input = &quot;spikes&quot;
+[step.params]
+unit = &quot;unit 1&quot;
+
+[[step]]
+id = &quot;answer&quot;
+block = &quot;spikes.psth&quot;
+input = &quot;spikes&quot;
+[step.params]
+event_label = &quot;light&quot;
+unit = &quot;unit 1&quot;
+before_s = 0.3
+after_s = 0.5</code></pre>
+</details></article><article class="template" id="brain_ripples" data-find="brain_ripples fast oscillations (ripples) the method of staba finds events between 80 and 500 hz; a wavelet map of the first seconds shows their frequency. # short bursts of fast waves in an electrode of the hippocampus.
+[pipeline]
+name = &quot;ripples of the hippocampus&quot;
+version = 1
+description = &quot;the method of staba finds events between 80 and 500 hz; a wavelet map of the first seconds shows their frequency.&quot;
+target = &quot;ripples.events_per_min&quot;
+
+[[step]]
+id = &quot;ripples&quot;
+block = &quot;ieeg.ripples&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 80.0
+high_hz = 500.0
+threshold_sd = 5.0
+
+[[step]]
+id = &quot;part&quot;
+block = &quot;math.crop&quot;
+input = &quot;input&quot;
+[step.params]
+start_s = 0.0
+end_s = 8.0
+
+[[step]]
+id = &quot;map&quot;
+block = &quot;timefreq.cwt&quot;
+input = &quot;part&quot;
+[step.params]
+f_min_hz = 40.0
+f_max_hz = 400.0
+time_step = 4
+"><h3>Fast oscillations (ripples)</h3><p>The method of Staba finds events between 80 and 500 Hz; a wavelet map of the first seconds shows their frequency.</p><p class="chips"><a class="chip" href="blocks/ieeg-ripples.html">Fast oscillations</a><a class="chip" href="blocks/math-crop.html">Crop in time</a><a class="chip" href="blocks/timefreq-cwt.html">Scalogram</a></p><details><summary>The file <code>brain_ripples</code></summary><pre data-language="toml"><code># Short bursts of fast waves in an electrode of the hippocampus.
+[pipeline]
+name = &quot;Ripples of the hippocampus&quot;
+version = 1
+description = &quot;The method of Staba finds events between 80 and 500 Hz; a wavelet map of the first seconds shows their frequency.&quot;
+target = &quot;ripples.events_per_min&quot;
+
+[[step]]
+id = &quot;ripples&quot;
+block = &quot;ieeg.ripples&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 80.0
+high_hz = 500.0
+threshold_sd = 5.0
+
+[[step]]
+id = &quot;part&quot;
+block = &quot;math.crop&quot;
+input = &quot;input&quot;
+[step.params]
+start_s = 0.0
+end_s = 8.0
+
+[[step]]
+id = &quot;map&quot;
+block = &quot;timefreq.cwt&quot;
+input = &quot;part&quot;
+[step.params]
+f_min_hz = 40.0
+f_max_hz = 400.0
+time_step = 4</code></pre>
+</details></article></section><section class="group" id="for-fnirs"><h2>fNIRS</h2><article class="template" id="fnirs_hb" data-find="fnirs_hb hbo and hbr with quality converts raw intensity to optical density, checks scalp coupling against the paired wavelength, corrects motion, converts the two wavelengths to hbo/hbr with the modified beer–lambert law, band-passes and block-averages around events. # fnirs: optical density, scalp-coupling quality, motion correction, modified beer–lambert to hbo/hbr, block average.
+[pipeline]
+name = &quot;fnirs: hbo and hbr&quot;
+version = 1
+description = &quot;converts raw intensity to optical density, checks scalp coupling against the paired wavelength, corrects motion, converts the two wavelengths to hbo/hbr with the modified beer–lambert law, band-passes and block-averages around events.&quot;
+target = &quot;sci.sci&quot;
+
+[[step]]
+id = &quot;od&quot;
+block = &quot;fnirs.optical_density&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;sci&quot;
+block = &quot;fnirs.sci&quot;
+input = &quot;od&quot;
+[step.params]
+threshold = 0.75
+
+[[step]]
+id = &quot;motion&quot;
+block = &quot;fnirs.motion_correct&quot;
+input = &quot;od&quot;
+[step.params]
+window_s = 2.0
+sd_threshold = 5.0
+
+[[step]]
+id = &quot;hb&quot;
+block = &quot;fnirs.mbll&quot;
+input = &quot;motion&quot;
+[step.params]
+wavelength1_nm = 760.0
+wavelength2_nm = 850.0
+distance_cm = 3.0
+
+[[step]]
+id = &quot;hbo&quot;
+block = &quot;multi.select&quot;
+input = &quot;hb&quot;
+[step.params]
+index = 1
+
+[[step]]
+id = &quot;band&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;hbo&quot;
+[step.params]
+low_hz = 0.01
+high_hz = 0.5
+order = 2
+
+[[step]]
+id = &quot;block&quot;
+block = &quot;fnirs.block_average&quot;
+input = &quot;band&quot;
+[step.params]
+before_s = 5.0
+after_s = 20.0
+"><h3>HbO and HbR with quality</h3><p>Converts raw intensity to optical density, checks scalp coupling against the paired wavelength, corrects motion, converts the two wavelengths to HbO/HbR with the modified Beer–Lambert law, band-passes and block-averages around events.</p><p class="chips"><a class="chip" href="blocks/fnirs-optical-density.html">Optical density</a><a class="chip" href="blocks/fnirs-sci.html">Scalp coupling index</a><a class="chip" href="blocks/fnirs-motion-correct.html">Motion artifact correction</a><a class="chip" href="blocks/fnirs-mbll.html">Modified Beer–Lambert</a><a class="chip" href="blocks/multi-select.html">Select one channel</a><a class="chip" href="blocks/filter-bandpass.html">Band-pass filter</a><a class="chip" href="blocks/fnirs-block-average.html">Block average</a></p><details><summary>The file <code>fnirs_hb</code></summary><pre data-language="toml"><code># fNIRS: optical density, scalp-coupling quality, motion correction, modified Beer–Lambert to HbO/HbR, block average.
+[pipeline]
+name = &quot;fNIRS: HbO and HbR&quot;
+version = 1
+description = &quot;Converts raw intensity to optical density, checks scalp coupling against the paired wavelength, corrects motion, converts the two wavelengths to HbO/HbR with the modified Beer–Lambert law, band-passes and block-averages around events.&quot;
+target = &quot;sci.sci&quot;
+
+[[step]]
+id = &quot;od&quot;
+block = &quot;fnirs.optical_density&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;sci&quot;
+block = &quot;fnirs.sci&quot;
+input = &quot;od&quot;
+[step.params]
+threshold = 0.75
+
+[[step]]
+id = &quot;motion&quot;
+block = &quot;fnirs.motion_correct&quot;
+input = &quot;od&quot;
+[step.params]
+window_s = 2.0
+sd_threshold = 5.0
+
+[[step]]
+id = &quot;hb&quot;
+block = &quot;fnirs.mbll&quot;
+input = &quot;motion&quot;
+[step.params]
+wavelength1_nm = 760.0
+wavelength2_nm = 850.0
+distance_cm = 3.0
+
+[[step]]
+id = &quot;hbo&quot;
+block = &quot;multi.select&quot;
+input = &quot;hb&quot;
+[step.params]
+index = 1
+
+[[step]]
+id = &quot;band&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;hbo&quot;
+[step.params]
+low_hz = 0.01
+high_hz = 0.5
+order = 2
+
+[[step]]
+id = &quot;block&quot;
+block = &quot;fnirs.block_average&quot;
+input = &quot;band&quot;
+[step.params]
+before_s = 5.0
+after_s = 20.0</code></pre>
+</details></article></section><section class="group" id="for-bold"><h2>fMRI</h2><article class="template" id="fmri_roi" data-find="fmri_roi regions: time series, alff, connectivity band-pass and global-signal regression of the roi time series, framewise displacement / dvars from the motion channels, alff of the selected roi, and the seed-based connectivity matrix across all rois. # fmri roi signals (from a nifti import): preprocessing, motion metrics, alff and seed connectivity.
+[pipeline]
+name = &quot;fmri: roi preprocessing, alff, connectivity&quot;
+version = 1
+description = &quot;band-pass and global-signal regression of the roi time series, framewise displacement / dvars from the motion channels, alff of the selected roi, and the seed-based connectivity matrix across all rois.&quot;
+target = &quot;alff.alff&quot;
+
+[[step]]
+id = &quot;pre&quot;
+block = &quot;fmri.preprocess&quot;
+input = &quot;input&quot;
+[step.params]
+tr_s = 2.0
+bandpass = true
+low_hz = 0.01
+high_hz = 0.1
+global_signal_regression = false
+
+[[step]]
+id = &quot;motion&quot;
+block = &quot;fmri.motion&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;alff&quot;
+block = &quot;fmri.alff&quot;
+input = &quot;pre&quot;
+[step.params]
+tr_s = 2.0
+low_hz = 0.01
+high_hz = 0.1
+
+[[step]]
+id = &quot;conn&quot;
+block = &quot;fmri.seed_connectivity&quot;
+input = &quot;pre&quot;
+"><h3>Regions: time series, ALFF, connectivity</h3><p>Band-pass and global-signal regression of the ROI time series, framewise displacement / DVARS from the motion channels, ALFF of the selected ROI, and the seed-based connectivity matrix across all ROIs.</p><p class="chips"><a class="chip" href="blocks/fmri-preprocess.html">BOLD preprocessing</a><a class="chip" href="blocks/fmri-motion.html">Motion metrics</a><a class="chip" href="blocks/fmri-alff.html">ALFF / fALFF</a><a class="chip" href="blocks/fmri-seed-connectivity.html">Seed-based connectivity</a></p><details><summary>The file <code>fmri_roi</code></summary><pre data-language="toml"><code># fMRI ROI signals (from a NIfTI import): preprocessing, motion metrics, ALFF and seed connectivity.
+[pipeline]
+name = &quot;fMRI: ROI preprocessing, ALFF, connectivity&quot;
+version = 1
+description = &quot;Band-pass and global-signal regression of the ROI time series, framewise displacement / DVARS from the motion channels, ALFF of the selected ROI, and the seed-based connectivity matrix across all ROIs.&quot;
+target = &quot;alff.alff&quot;
+
+[[step]]
+id = &quot;pre&quot;
+block = &quot;fmri.preprocess&quot;
+input = &quot;input&quot;
+[step.params]
+tr_s = 2.0
+bandpass = true
+low_hz = 0.01
+high_hz = 0.1
+global_signal_regression = false
+
+[[step]]
+id = &quot;motion&quot;
+block = &quot;fmri.motion&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;alff&quot;
+block = &quot;fmri.alff&quot;
+input = &quot;pre&quot;
+[step.params]
+tr_s = 2.0
+low_hz = 0.01
+high_hz = 0.1
+
+[[step]]
+id = &quot;conn&quot;
+block = &quot;fmri.seed_connectivity&quot;
+input = &quot;pre&quot;</code></pre>
+</details></article></section><section class="group" id="for-eyes"><h2>Eyes</h2><article class="template" id="eye_movements" data-find="eye_movements saccades, fixations and blinks the gaze of an eye tracker is searched for saccades and fixations; the electrode above the eye gives the blinks. # fast jumps of the eyes, the pauses between them, and blinks.
+[pipeline]
+name = &quot;eyes: saccades and blinks&quot;
+version = 1
+description = &quot;the gaze of an eye tracker is searched for saccades and fixations; the electrode above the eye gives the blinks.&quot;
+target = &quot;jumps.mean_peak_speed&quot;
+
+[[step]]
+id = &quot;gaze&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;gaze x&quot;
+
+[[step]]
+id = &quot;jumps&quot;
+block = &quot;eye.saccades&quot;
+input = &quot;gaze&quot;
+[step.params]
+min_degrees = 1.0
+
+[[step]]
+id = &quot;vertical&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;eog vertical&quot;
+
+[[step]]
+id = &quot;blinks&quot;
+block = &quot;eye.blinks&quot;
+input = &quot;vertical&quot;
+"><h3>Saccades, fixations and blinks</h3><p>The gaze of an eye tracker is searched for saccades and fixations; the electrode above the eye gives the blinks.</p><p class="chips"><a class="chip" href="blocks/source-channel.html">Pick a channel</a><a class="chip" href="blocks/eye-saccades.html">Saccades and fixations</a><a class="chip" href="blocks/source-channel.html">Pick a channel</a><a class="chip" href="blocks/eye-blinks.html">Blinks</a></p><details><summary>The file <code>eye_movements</code></summary><pre data-language="toml"><code># Fast jumps of the eyes, the pauses between them, and blinks.
+[pipeline]
+name = &quot;Eyes: saccades and blinks&quot;
+version = 1
+description = &quot;The gaze of an eye tracker is searched for saccades and fixations; the electrode above the eye gives the blinks.&quot;
+target = &quot;jumps.mean_peak_speed&quot;
+
+[[step]]
+id = &quot;gaze&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;Gaze x&quot;
+
+[[step]]
+id = &quot;jumps&quot;
+block = &quot;eye.saccades&quot;
+input = &quot;gaze&quot;
+[step.params]
+min_degrees = 1.0
+
+[[step]]
+id = &quot;vertical&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;EOG vertical&quot;
+
+[[step]]
+id = &quot;blinks&quot;
+block = &quot;eye.blinks&quot;
+input = &quot;vertical&quot;</code></pre>
+</details></article><article class="template" id="pupil_light" data-find="pupil_light pupil and light blinks are taken out, short gaps are bridged, and the change after every light is averaged. # the answer of the pupil to a light.
+[pipeline]
+name = &quot;pupil: answer to light&quot;
+version = 1
+description = &quot;blinks are taken out, short gaps are bridged, and the change after every light is averaged.&quot;
+target = &quot;answer.largest_change&quot;
+
+[[step]]
+id = &quot;answer&quot;
+block = &quot;eye.pupil&quot;
+input = &quot;input&quot;
+[step.params]
+event_label = &quot;light&quot;
+before_s = 0.5
+after_s = 6.0
+"><h3>Pupil and light</h3><p>Blinks are taken out, short gaps are bridged, and the change after every light is averaged.</p><p class="chips"><a class="chip" href="blocks/eye-pupil.html">Pupil: blinks out, answer to events</a></p><details><summary>The file <code>pupil_light</code></summary><pre data-language="toml"><code># The answer of the pupil to a light.
+[pipeline]
+name = &quot;Pupil: answer to light&quot;
+version = 1
+description = &quot;Blinks are taken out, short gaps are bridged, and the change after every light is averaged.&quot;
+target = &quot;answer.largest_change&quot;
+
+[[step]]
+id = &quot;answer&quot;
+block = &quot;eye.pupil&quot;
+input = &quot;input&quot;
+[step.params]
+event_label = &quot;light&quot;
+before_s = 0.5
+after_s = 6.0</code></pre>
+</details></article></section><section class="group" id="for-emg"><h2>EMG</h2><article class="template" id="emg_full" data-find="emg_full features, fatigue, envelope band-pass 20–450 hz and 50 hz notch, rectified envelope, windowed time/frequency features, and the median-frequency fatigue slope. # surface emg: band-pass, mains notch, time/frequency features over windows, fatigue (median-frequency slope), envelope.
+[pipeline]
+name = &quot;emg: features and fatigue&quot;
+version = 1
+description = &quot;band-pass 20–450 hz and 50 hz notch, rectified envelope, windowed time/frequency features, and the median-frequency fatigue slope.&quot;
+target = &quot;fatigue.mdf_slope_hz_per_min&quot;
+
+[[step]]
+id = &quot;filt&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 20.0
+high_hz = 450.0
+order = 4
+
+[[step]]
+id = &quot;notch&quot;
+block = &quot;filter.notch&quot;
+input = &quot;filt&quot;
+[step.params]
+mains_hz = 50.0
+q = 30.0
+
+[[step]]
+id = &quot;env&quot;
+block = &quot;emg.envelope&quot;
+input = &quot;notch&quot;
+[step.params]
+cutoff_hz = 6.0
+order = 2
+
+[[step]]
+id = &quot;features&quot;
+block = &quot;emg.features&quot;
+input = &quot;notch&quot;
+[step.params]
+window_s = 1.0
+step_s = 0.5
+
+[[step]]
+id = &quot;fatigue&quot;
+block = &quot;emg.fatigue&quot;
+input = &quot;notch&quot;
+[step.params]
+window_s = 1.0
+"><h3>Features, fatigue, envelope</h3><p>Band-pass 20–450 Hz and 50 Hz notch, rectified envelope, windowed time/frequency features, and the median-frequency fatigue slope.</p><p class="chips"><a class="chip" href="blocks/filter-bandpass.html">Band-pass filter</a><a class="chip" href="blocks/filter-notch.html">Notch filter</a><a class="chip" href="blocks/emg-envelope.html">EMG envelope</a><a class="chip" href="blocks/emg-features.html">EMG feature set</a><a class="chip" href="blocks/emg-fatigue.html">Fatigue</a></p><p class="source">Shown in: <a href="tutorials/start-hover-help.html">Let the program explain itself</a>, <a href="tutorials/workspace-panes.html">Arrange the panes</a>, <a href="tutorials/share-report.html">A report with one click</a></p><details><summary>The file <code>emg_full</code></summary><pre data-language="toml"><code># Surface EMG: band-pass, mains notch, time/frequency features over windows, fatigue (median-frequency slope), envelope.
+[pipeline]
+name = &quot;EMG: features and fatigue&quot;
+version = 1
+description = &quot;Band-pass 20–450 Hz and 50 Hz notch, rectified envelope, windowed time/frequency features, and the median-frequency fatigue slope.&quot;
+target = &quot;fatigue.mdf_slope_hz_per_min&quot;
+
+[[step]]
+id = &quot;filt&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 20.0
+high_hz = 450.0
+order = 4
+
+[[step]]
+id = &quot;notch&quot;
+block = &quot;filter.notch&quot;
+input = &quot;filt&quot;
+[step.params]
+mains_hz = 50.0
+q = 30.0
+
+[[step]]
+id = &quot;env&quot;
+block = &quot;emg.envelope&quot;
+input = &quot;notch&quot;
+[step.params]
+cutoff_hz = 6.0
+order = 2
+
+[[step]]
+id = &quot;features&quot;
+block = &quot;emg.features&quot;
+input = &quot;notch&quot;
+[step.params]
+window_s = 1.0
+step_s = 0.5
+
+[[step]]
+id = &quot;fatigue&quot;
+block = &quot;emg.fatigue&quot;
+input = &quot;notch&quot;
+[step.params]
+window_s = 1.0</code></pre>
+</details></article><article class="template" id="emg_envelope" data-find="emg_envelope envelope and onsets 20-450 hz band-pass, mains notch, linear envelope, onset detection, rms and median frequency. # surface emg: band-pass, notch, envelope, onsets and median frequency.
+[pipeline]
+name = &quot;emg envelope and onsets&quot;
+version = 1
+description = &quot;20-450 hz band-pass, mains notch, linear envelope, onset detection, rms and median frequency.&quot;
+target = &quot;onsets.n_bursts&quot;
+
+[[step]]
+id = &quot;band&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 20.0
+high_hz = 450.0
+order = 4
+
+[[step]]
+id = &quot;notch&quot;
+block = &quot;filter.notch&quot;
+input = &quot;band&quot;
+[step.params]
+mains_hz = 50.0
+
+[[step]]
+id = &quot;env&quot;
+block = &quot;emg.envelope&quot;
+input = &quot;notch&quot;
+[step.params]
+cutoff_hz = 6.0
+
+[[step]]
+id = &quot;onsets&quot;
+block = &quot;emg.onsets&quot;
+input = &quot;env&quot;
+
+[[step]]
+id = &quot;rms&quot;
+block = &quot;emg.rms&quot;
+input = &quot;notch&quot;
+
+[[step]]
+id = &quot;mdf&quot;
+block = &quot;emg.median_frequency&quot;
+input = &quot;notch&quot;
+"><h3>Envelope and onsets</h3><p>20-450 Hz band-pass, mains notch, linear envelope, onset detection, RMS and median frequency.</p><p class="chips"><a class="chip" href="blocks/filter-bandpass.html">Band-pass filter</a><a class="chip" href="blocks/filter-notch.html">Notch filter</a><a class="chip" href="blocks/emg-envelope.html">EMG envelope</a><a class="chip" href="blocks/emg-onsets.html">EMG onset detection</a><a class="chip" href="blocks/emg-rms.html">EMG RMS</a><a class="chip" href="blocks/emg-median-frequency.html">EMG median frequency</a></p><p class="source">Shown in: <a href="tutorials/share-python.html">Repeat it in Python</a></p><details><summary>The file <code>emg_envelope</code></summary><pre data-language="toml"><code># Surface EMG: band-pass, notch, envelope, onsets and median frequency.
+[pipeline]
+name = &quot;EMG envelope and onsets&quot;
+version = 1
+description = &quot;20-450 Hz band-pass, mains notch, linear envelope, onset detection, RMS and median frequency.&quot;
+target = &quot;onsets.n_bursts&quot;
+
+[[step]]
+id = &quot;band&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 20.0
+high_hz = 450.0
+order = 4
+
+[[step]]
+id = &quot;notch&quot;
+block = &quot;filter.notch&quot;
+input = &quot;band&quot;
+[step.params]
+mains_hz = 50.0
+
+[[step]]
+id = &quot;env&quot;
+block = &quot;emg.envelope&quot;
+input = &quot;notch&quot;
+[step.params]
+cutoff_hz = 6.0
+
+[[step]]
+id = &quot;onsets&quot;
+block = &quot;emg.onsets&quot;
+input = &quot;env&quot;
+
+[[step]]
+id = &quot;rms&quot;
+block = &quot;emg.rms&quot;
+input = &quot;notch&quot;
+
+[[step]]
+id = &quot;mdf&quot;
+block = &quot;emg.median_frequency&quot;
+input = &quot;notch&quot;</code></pre>
+</details></article><article class="template" id="emg_fibres" data-find="emg_fibres speed along the muscle fibres the delay between two electrodes 20 mm apart, after a band-pass filter on both. # conduction velocity between two electrodes of an array.
+[pipeline]
+name = &quot;emg: speed along the fibres&quot;
+version = 1
+description = &quot;the delay between two electrodes 20 mm apart, after a band-pass filter on both.&quot;
+target = &quot;speed.speed&quot;
+
+[[step]]
+id = &quot;a&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 20.0
+high_hz = 450.0
+
+[[step]]
+id = &quot;second&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;biceps 3&quot;
+
+[[step]]
+id = &quot;b&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;second&quot;
+[step.params]
+low_hz = 20.0
+high_hz = 450.0
+
+[[step]]
+id = &quot;speed&quot;
+block = &quot;emg.conduction&quot;
+input = &quot;a&quot;
+[step.params]
+second_input = &quot;b&quot;
+distance_mm = 20.0
+"><h3>Speed along the muscle fibres</h3><p>The delay between two electrodes 20 mm apart, after a band-pass filter on both.</p><p class="chips"><a class="chip" href="blocks/filter-bandpass.html">Band-pass filter</a><a class="chip" href="blocks/source-channel.html">Pick a channel</a><a class="chip" href="blocks/filter-bandpass.html">Band-pass filter</a><a class="chip" href="blocks/emg-conduction.html">Speed along the muscle fibres</a></p><details><summary>The file <code>emg_fibres</code></summary><pre data-language="toml"><code># Conduction velocity between two electrodes of an array.
+[pipeline]
+name = &quot;EMG: speed along the fibres&quot;
+version = 1
+description = &quot;The delay between two electrodes 20 mm apart, after a band-pass filter on both.&quot;
+target = &quot;speed.speed&quot;
+
+[[step]]
+id = &quot;a&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 20.0
+high_hz = 450.0
+
+[[step]]
+id = &quot;second&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;Biceps 3&quot;
+
+[[step]]
+id = &quot;b&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;second&quot;
+[step.params]
+low_hz = 20.0
+high_hz = 450.0
+
+[[step]]
+id = &quot;speed&quot;
+block = &quot;emg.conduction&quot;
+input = &quot;a&quot;
+[step.params]
+second_input = &quot;b&quot;
+distance_mm = 20.0</code></pre>
+</details></article><article class="template" id="emg_needle" data-find="emg_needle needle emg: turns and amplitudes counts the changes of direction of at least 100 microvolts and their size, with the usual emg numbers beside them. # few and high changes, or many and small ones?
+[pipeline]
+name = &quot;needle emg: turns and amplitudes&quot;
+version = 1
+description = &quot;counts the changes of direction of at least 100 microvolts and their size, with the usual emg numbers beside them.&quot;
+target = &quot;turns.amplitude_per_turn&quot;
+
+[[step]]
+id = &quot;clean&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 10.0
+high_hz = 1500.0
+
+[[step]]
+id = &quot;turns&quot;
+block = &quot;emg.turns&quot;
+input = &quot;clean&quot;
+
+[[step]]
+id = &quot;numbers&quot;
+block = &quot;emg.features&quot;
+input = &quot;clean&quot;
+
+[[step]]
+id = &quot;spectrum&quot;
+block = &quot;spectrum.welch_full&quot;
+input = &quot;clean&quot;
+[step.params]
+segment_s = 0.5
+"><h3>Needle EMG: turns and amplitudes</h3><p>Counts the changes of direction of at least 100 microvolts and their size, with the usual EMG numbers beside them.</p><p class="chips"><a class="chip" href="blocks/filter-bandpass.html">Band-pass filter</a><a class="chip" href="blocks/emg-turns.html">Turns and amplitudes</a><a class="chip" href="blocks/emg-features.html">EMG feature set</a><a class="chip" href="blocks/spectrum-welch-full.html">Welch PSD</a></p><p class="source">Shown in: <a href="tutorials/move-needle.html">A needle in three muscles</a></p><details><summary>The file <code>emg_needle</code></summary><pre data-language="toml"><code># Few and high changes, or many and small ones?
+[pipeline]
+name = &quot;Needle EMG: turns and amplitudes&quot;
+version = 1
+description = &quot;Counts the changes of direction of at least 100 microvolts and their size, with the usual EMG numbers beside them.&quot;
+target = &quot;turns.amplitude_per_turn&quot;
+
+[[step]]
+id = &quot;clean&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 10.0
+high_hz = 1500.0
+
+[[step]]
+id = &quot;turns&quot;
+block = &quot;emg.turns&quot;
+input = &quot;clean&quot;
+
+[[step]]
+id = &quot;numbers&quot;
+block = &quot;emg.features&quot;
+input = &quot;clean&quot;
+
+[[step]]
+id = &quot;spectrum&quot;
+block = &quot;spectrum.welch_full&quot;
+input = &quot;clean&quot;
+[step.params]
+segment_s = 0.5</code></pre>
+</details></article><article class="template" id="nerve_reflex" data-find="nerve_reflex stimulated nerve: m and h wave all answers are averaged; latency and height of both waves and their ratio are measured. # the direct answer and the reflex of a muscle after a stimulus of its nerve.
+[pipeline]
+name = &quot;nerve: direct wave and reflex&quot;
+version = 1
+description = &quot;all answers are averaged; latency and height of both waves and their ratio are measured.&quot;
+target = &quot;waves.h_m_ratio_pct&quot;
+
+[[step]]
+id = &quot;waves&quot;
+block = &quot;emg.evoked&quot;
+input = &quot;input&quot;
+[step.params]
+event_label = &quot;stimulus&quot;
+"><h3>Stimulated nerve: M and H wave</h3><p>All answers are averaged; latency and height of both waves and their ratio are measured.</p><p class="chips"><a class="chip" href="blocks/emg-evoked.html">Stimulated nerve</a></p><details><summary>The file <code>nerve_reflex</code></summary><pre data-language="toml"><code># The direct answer and the reflex of a muscle after a stimulus of its nerve.
+[pipeline]
+name = &quot;Nerve: direct wave and reflex&quot;
+version = 1
+description = &quot;All answers are averaged; latency and height of both waves and their ratio are measured.&quot;
+target = &quot;waves.h_m_ratio_pct&quot;
+
+[[step]]
+id = &quot;waves&quot;
+block = &quot;emg.evoked&quot;
+input = &quot;input&quot;
+[step.params]
+event_label = &quot;stimulus&quot;</code></pre>
+</details></article></section><section class="group" id="for-movement"><h2>Movement and gait</h2><article class="template" id="gait_emg" data-find="gait_emg walking with emg of the leg steps and regularity come from a sensor at the back; the envelopes of calf and shin are averaged from heel strike to heel strike. # steps, symmetry of the walk and the muscles over the gait cycle.
+[pipeline]
+name = &quot;walking: steps, symmetry and muscles&quot;
+version = 1
+description = &quot;steps and regularity come from a sensor at the back; the envelopes of calf and shin are averaged from heel strike to heel strike.&quot;
+target = &quot;walk.symmetry&quot;
+
+[[step]]
+id = &quot;steps&quot;
+block = &quot;motion.steps&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;walk&quot;
+block = &quot;motion.gait&quot;
+input = &quot;input&quot;
+[step.params]
+event_label = &quot;walking&quot;
+
+[[step]]
+id = &quot;calf&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;calf (gastrocnemius)&quot;
+
+[[step]]
+id = &quot;calf_env&quot;
+block = &quot;emg.envelope&quot;
+input = &quot;calf&quot;
+[step.params]
+cutoff_hz = 8.0
+
+[[step]]
+id = &quot;calf_cycle&quot;
+block = &quot;emg.cycles&quot;
+input = &quot;calf_env&quot;
+[step.params]
+event_label = &quot;right heel strike&quot;
+
+[[step]]
+id = &quot;shin&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;shin (tibialis anterior)&quot;
+
+[[step]]
+id = &quot;shin_env&quot;
+block = &quot;emg.envelope&quot;
+input = &quot;shin&quot;
+[step.params]
+cutoff_hz = 8.0
+
+[[step]]
+id = &quot;shin_cycle&quot;
+block = &quot;emg.cycles&quot;
+input = &quot;shin_env&quot;
+[step.params]
+event_label = &quot;right heel strike&quot;
+"><h3>Walking with EMG of the leg</h3><p>Steps and regularity come from a sensor at the back; the envelopes of calf and shin are averaged from heel strike to heel strike.</p><p class="chips"><a class="chip" href="blocks/motion-steps.html">Steps and cadence</a><a class="chip" href="blocks/motion-gait.html">Regularity and symmetry of walking</a><a class="chip" href="blocks/source-channel.html">Pick a channel</a><a class="chip" href="blocks/emg-envelope.html">EMG envelope</a><a class="chip" href="blocks/emg-cycles.html">Activity over the movement cycle</a><a class="chip" href="blocks/source-channel.html">Pick a channel</a><a class="chip" href="blocks/emg-envelope.html">EMG envelope</a><a class="chip" href="blocks/emg-cycles.html">Activity over the movement cycle</a></p><details><summary>The file <code>gait_emg</code></summary><pre data-language="toml"><code># Steps, symmetry of the walk and the muscles over the gait cycle.
+[pipeline]
+name = &quot;Walking: steps, symmetry and muscles&quot;
+version = 1
+description = &quot;Steps and regularity come from a sensor at the back; the envelopes of calf and shin are averaged from heel strike to heel strike.&quot;
+target = &quot;walk.symmetry&quot;
+
+[[step]]
+id = &quot;steps&quot;
+block = &quot;motion.steps&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;walk&quot;
+block = &quot;motion.gait&quot;
+input = &quot;input&quot;
+[step.params]
+event_label = &quot;walking&quot;
+
+[[step]]
+id = &quot;calf&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;Calf (gastrocnemius)&quot;
+
+[[step]]
+id = &quot;calf_env&quot;
+block = &quot;emg.envelope&quot;
+input = &quot;calf&quot;
+[step.params]
+cutoff_hz = 8.0
+
+[[step]]
+id = &quot;calf_cycle&quot;
+block = &quot;emg.cycles&quot;
+input = &quot;calf_env&quot;
+[step.params]
+event_label = &quot;right heel strike&quot;
+
+[[step]]
+id = &quot;shin&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;Shin (tibialis anterior)&quot;
+
+[[step]]
+id = &quot;shin_env&quot;
+block = &quot;emg.envelope&quot;
+input = &quot;shin&quot;
+[step.params]
+cutoff_hz = 8.0
+
+[[step]]
+id = &quot;shin_cycle&quot;
+block = &quot;emg.cycles&quot;
+input = &quot;shin_env&quot;
+[step.params]
+event_label = &quot;right heel strike&quot;</code></pre>
+</details></article><article class="template" id="daily_movement" data-find="daily_movement activity levels and steps the three axes become one signal; its level gives the minutes of every activity, its rhythm the steps. # from a three-axis sensor to minutes of activity and a count of steps.
+[pipeline]
+name = &quot;movement: activity and steps&quot;
+version = 1
+description = &quot;the three axes become one signal; its level gives the minutes of every activity, its rhythm the steps.&quot;
+target = &quot;steps.n_steps&quot;
+
+[[step]]
+id = &quot;size&quot;
+block = &quot;motion.strength&quot;
+input = &quot;input&quot;
+[step.params]
+measure = &quot;magnitude&quot;
+
+[[step]]
+id = &quot;steps&quot;
+block = &quot;motion.steps&quot;
+input = &quot;size&quot;
+
+[[step]]
+id = &quot;levels&quot;
+block = &quot;motion.activity&quot;
+input = &quot;input&quot;
+[step.params]
+epoch_s = 5.0
+
+[[step]]
+id = &quot;posture&quot;
+block = &quot;motion.posture&quot;
+input = &quot;input&quot;
+"><h3>Activity levels and steps</h3><p>The three axes become one signal; its level gives the minutes of every activity, its rhythm the steps.</p><p class="chips"><a class="chip" href="blocks/motion-strength.html">Movement strength</a><a class="chip" href="blocks/motion-steps.html">Steps and cadence</a><a class="chip" href="blocks/motion-activity.html">Activity levels</a><a class="chip" href="blocks/motion-posture.html">Posture</a></p><details><summary>The file <code>daily_movement</code></summary><pre data-language="toml"><code># From a three-axis sensor to minutes of activity and a count of steps.
+[pipeline]
+name = &quot;Movement: activity and steps&quot;
+version = 1
+description = &quot;The three axes become one signal; its level gives the minutes of every activity, its rhythm the steps.&quot;
+target = &quot;steps.n_steps&quot;
+
+[[step]]
+id = &quot;size&quot;
+block = &quot;motion.strength&quot;
+input = &quot;input&quot;
+[step.params]
+measure = &quot;magnitude&quot;
+
+[[step]]
+id = &quot;steps&quot;
+block = &quot;motion.steps&quot;
+input = &quot;size&quot;
+
+[[step]]
+id = &quot;levels&quot;
+block = &quot;motion.activity&quot;
+input = &quot;input&quot;
+[step.params]
+epoch_s = 5.0
+
+[[step]]
+id = &quot;posture&quot;
+block = &quot;motion.posture&quot;
+input = &quot;input&quot;</code></pre>
+</details></article><article class="template" id="tremor" data-find="tremor tremor of the hand the strongest rhythm between 3 and 12 hz in all axes, for both parts of the recording, with a spectrogram. # frequency and size of a tremor, at rest and while holding something.
+[pipeline]
+name = &quot;tremor at rest and in action&quot;
+version = 1
+description = &quot;the strongest rhythm between 3 and 12 hz in all axes, for both parts of the recording, with a spectrogram.&quot;
+target = &quot;rest.tremor_hz&quot;
+
+[[step]]
+id = &quot;rest&quot;
+block = &quot;motion.tremor&quot;
+input = &quot;input&quot;
+[step.params]
+event_label = &quot;hand at rest&quot;
+
+[[step]]
+id = &quot;action&quot;
+block = &quot;motion.tremor&quot;
+input = &quot;input&quot;
+[step.params]
+event_label = &quot;holds a cup&quot;
+
+[[step]]
+id = &quot;map&quot;
+block = &quot;timefreq.spectrogram&quot;
+input = &quot;input&quot;
+[step.params]
+window_s = 4.0
+"><h3>Tremor of the hand</h3><p>The strongest rhythm between 3 and 12 Hz in all axes, for both parts of the recording, with a spectrogram.</p><p class="chips"><a class="chip" href="blocks/motion-tremor.html">Tremor</a><a class="chip" href="blocks/motion-tremor.html">Tremor</a><a class="chip" href="blocks/timefreq-spectrogram.html">Spectrogram</a></p><p class="source">Shown in: <a href="tutorials/move-tremor.html">Tremor with the stimulator off and on</a></p><details><summary>The file <code>tremor</code></summary><pre data-language="toml"><code># Frequency and size of a tremor, at rest and while holding something.
+[pipeline]
+name = &quot;Tremor at rest and in action&quot;
+version = 1
+description = &quot;The strongest rhythm between 3 and 12 Hz in all axes, for both parts of the recording, with a spectrogram.&quot;
+target = &quot;rest.tremor_hz&quot;
+
+[[step]]
+id = &quot;rest&quot;
+block = &quot;motion.tremor&quot;
+input = &quot;input&quot;
+[step.params]
+event_label = &quot;hand at rest&quot;
+
+[[step]]
+id = &quot;action&quot;
+block = &quot;motion.tremor&quot;
+input = &quot;input&quot;
+[step.params]
+event_label = &quot;holds a cup&quot;
+
+[[step]]
+id = &quot;map&quot;
+block = &quot;timefreq.spectrogram&quot;
+input = &quot;input&quot;
+[step.params]
+window_s = 4.0</code></pre>
+</details></article><article class="template" id="balance" data-find="balance balance with open and closed eyes speed, area and range of the sway for both halves of the recording. # the path of the centre of pressure with open and with closed eyes.
+[pipeline]
+name = &quot;balance: eyes open and closed&quot;
+version = 1
+description = &quot;speed, area and range of the sway for both halves of the recording.&quot;
+target = &quot;closed.speed_mm_per_s&quot;
+
+[[step]]
+id = &quot;open&quot;
+block = &quot;motion.balance&quot;
+input = &quot;input&quot;
+[step.params]
+event_label = &quot;eyes open&quot;
+
+[[step]]
+id = &quot;closed&quot;
+block = &quot;motion.balance&quot;
+input = &quot;input&quot;
+[step.params]
+event_label = &quot;eyes closed&quot;
+"><h3>Balance with open and closed eyes</h3><p>Speed, area and range of the sway for both halves of the recording.</p><p class="chips"><a class="chip" href="blocks/motion-balance.html">Balance</a><a class="chip" href="blocks/motion-balance.html">Balance</a></p><p class="source">Shown in: <a href="tutorials/move-balance.html">Standing still and jumping</a></p><details><summary>The file <code>balance</code></summary><pre data-language="toml"><code># The path of the centre of pressure with open and with closed eyes.
+[pipeline]
+name = &quot;Balance: eyes open and closed&quot;
+version = 1
+description = &quot;Speed, area and range of the sway for both halves of the recording.&quot;
+target = &quot;closed.speed_mm_per_s&quot;
+
+[[step]]
+id = &quot;open&quot;
+block = &quot;motion.balance&quot;
+input = &quot;input&quot;
+[step.params]
+event_label = &quot;eyes open&quot;
+
+[[step]]
+id = &quot;closed&quot;
+block = &quot;motion.balance&quot;
+input = &quot;input&quot;
+[step.params]
+event_label = &quot;eyes closed&quot;</code></pre>
+</details></article><article class="template" id="jump" data-find="jump jump on a force plate the push gives the height, and the time in the air gives it a second time. # height and power of a jump from the force on the ground.
+[pipeline]
+name = &quot;jump: height and power&quot;
+version = 1
+description = &quot;the push gives the height, and the time in the air gives it a second time.&quot;
+target = &quot;jump.height_impulse_cm&quot;
+
+[[step]]
+id = &quot;jump&quot;
+block = &quot;motion.jump&quot;
+input = &quot;input&quot;
+[step.params]
+still_s = 1.0
+"><h3>Jump on a force plate</h3><p>The push gives the height, and the time in the air gives it a second time.</p><p class="chips"><a class="chip" href="blocks/motion-jump.html">Jump height and power</a></p><details><summary>The file <code>jump</code></summary><pre data-language="toml"><code># Height and power of a jump from the force on the ground.
+[pipeline]
+name = &quot;Jump: height and power&quot;
+version = 1
+description = &quot;The push gives the height, and the time in the air gives it a second time.&quot;
+target = &quot;jump.height_impulse_cm&quot;
+
+[[step]]
+id = &quot;jump&quot;
+block = &quot;motion.jump&quot;
+input = &quot;input&quot;
+[step.params]
+still_s = 1.0</code></pre>
+</details></article></section><section class="group" id="for-ecg"><h2>ECG and heart rate variability</h2><article class="template" id="hrv_short_term" data-find="hrv_short_term heart rate variability, five minutes band-pass 0.5-40 hz, quality screen, pan-tompkins r peaks, artifact correction, time/frequency/nonlinear hrv with breathing check. # short-term hrv from a single-lead ecg (5-minute standard).
+[pipeline]
+name = &quot;short-term hrv from ecg&quot;
+version = 1
+description = &quot;band-pass 0.5-40 hz, quality screen, pan-tompkins r peaks, artifact correction, time/frequency/nonlinear hrv with breathing check.&quot;
+target = &quot;td.rmssd&quot;
+
+[[step]]
+id = &quot;filt&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+design = &quot;butterworth&quot;
+zero_phase = true
+
+[[step]]
+id = &quot;quality&quot;
+block = &quot;ecg.quality&quot;
+input = &quot;filt&quot;
+[step.params]
+window_s = 5.0
+
+[[step]]
+id = &quot;peaks&quot;
+block = &quot;ecg.rpeaks&quot;
+input = &quot;quality&quot;
+
+[[step]]
+id = &quot;resp&quot;
+block = &quot;ecg.respiration&quot;
+input = &quot;peaks&quot;
+
+[[step]]
+id = &quot;clean&quot;
+block = &quot;hrv.clean&quot;
+input = &quot;peaks&quot;
+[step.params]
+detection = &quot;local_median&quot;
+threshold = 0.25
+correction = &quot;interpolate&quot;
+
+[[step]]
+id = &quot;td&quot;
+block = &quot;hrv.time_domain&quot;
+input = &quot;clean&quot;
+
+[[step]]
+id = &quot;fd&quot;
+block = &quot;hrv.frequency_domain&quot;
+input = &quot;clean&quot;
+[step.params]
+interpolation_hz = 4.0
+welch_window_s = 120.0
+
+[[step]]
+id = &quot;nl&quot;
+block = &quot;hrv.nonlinear&quot;
+input = &quot;clean&quot;
+
+[conclusion]
+output = &quot;td.rmssd&quot;
+op = &quot;&gt;&quot;
+value = 20.0
+"><h3>Heart rate variability, five minutes</h3><p>Band-pass 0.5-40 Hz, quality screen, Pan-Tompkins R peaks, artifact correction, time/frequency/nonlinear HRV with breathing check.</p><p class="chips"><a class="chip" href="blocks/filter-bandpass.html">Band-pass filter</a><a class="chip" href="blocks/ecg-quality.html">ECG signal quality</a><a class="chip" href="blocks/ecg-rpeaks.html">R-peak detection</a><a class="chip" href="blocks/ecg-respiration.html">Breathing from the ECG</a><a class="chip" href="blocks/hrv-clean.html">RR artifact correction</a><a class="chip" href="blocks/hrv-time-domain.html">Time-domain HRV</a><a class="chip" href="blocks/hrv-frequency-domain.html">Frequency-domain HRV</a><a class="chip" href="blocks/hrv-nonlinear.html">Nonlinear HRV</a></p><p class="source">Shown in: <a href="tutorials/workspace-timeline.html">Read a signal on the timeline</a>, <a href="tutorials/import-gaps.html">Missing samples do not go unnoticed</a>, <a href="tutorials/heart-hrv.html">Heart rate variability</a>, <a href="tutorials/trust-rules.html">When the program says no</a>, <a href="tutorials/trust-card.html">The trust card</a>, <a href="tutorials/trust-conclusion.html">Does your conclusion survive?</a>, <a href="tutorials/share-batch.html">One pipeline, many recordings</a></p><details><summary>The file <code>hrv_short_term</code></summary><pre data-language="toml"><code># Short-term HRV from a single-lead ECG (5-minute standard).
+[pipeline]
+name = &quot;Short-term HRV from ECG&quot;
+version = 1
+description = &quot;Band-pass 0.5-40 Hz, quality screen, Pan-Tompkins R peaks, artifact correction, time/frequency/nonlinear HRV with breathing check.&quot;
+target = &quot;td.rmssd&quot;
+
+[[step]]
+id = &quot;filt&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+design = &quot;butterworth&quot;
+zero_phase = true
+
+[[step]]
+id = &quot;quality&quot;
+block = &quot;ecg.quality&quot;
+input = &quot;filt&quot;
+[step.params]
+window_s = 5.0
+
+[[step]]
+id = &quot;peaks&quot;
+block = &quot;ecg.rpeaks&quot;
+input = &quot;quality&quot;
+
+[[step]]
+id = &quot;resp&quot;
+block = &quot;ecg.respiration&quot;
+input = &quot;peaks&quot;
+
+[[step]]
+id = &quot;clean&quot;
+block = &quot;hrv.clean&quot;
+input = &quot;peaks&quot;
+[step.params]
+detection = &quot;local_median&quot;
+threshold = 0.25
+correction = &quot;interpolate&quot;
+
+[[step]]
+id = &quot;td&quot;
+block = &quot;hrv.time_domain&quot;
+input = &quot;clean&quot;
+
+[[step]]
+id = &quot;fd&quot;
+block = &quot;hrv.frequency_domain&quot;
+input = &quot;clean&quot;
+[step.params]
+interpolation_hz = 4.0
+welch_window_s = 120.0
+
+[[step]]
+id = &quot;nl&quot;
+block = &quot;hrv.nonlinear&quot;
+input = &quot;clean&quot;
+
+[conclusion]
+output = &quot;td.rmssd&quot;
+op = &quot;&gt;&quot;
+value = 20.0</code></pre>
+</details></article><article class="template" id="ecg_clean" data-find="ecg_clean clean ecg baseline removal, mains notch, 40 hz low-pass, quality screen and r peaks. # clean an ecg for viewing: baseline, mains notch, low-pass, quality strip and beats.
+[pipeline]
+name = &quot;clean ecg&quot;
+version = 1
+description = &quot;baseline removal, mains notch, 40 hz low-pass, quality screen and r peaks.&quot;
+target = &quot;peaks.mean_hr&quot;
+
+[[step]]
+id = &quot;baseline&quot;
+block = &quot;baseline.remove&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;highpass&quot;
+cutoff_hz = 0.5
+
+[[step]]
+id = &quot;notch&quot;
+block = &quot;filter.notch&quot;
+input = &quot;baseline&quot;
+[step.params]
+mains_hz = 50.0
+q = 30.0
+
+[[step]]
+id = &quot;lowpass&quot;
+block = &quot;filter.lowpass&quot;
+input = &quot;notch&quot;
+[step.params]
+cutoff_hz = 40.0
+order = 4
+
+[[step]]
+id = &quot;quality&quot;
+block = &quot;ecg.quality&quot;
+input = &quot;lowpass&quot;
+
+[[step]]
+id = &quot;peaks&quot;
+block = &quot;ecg.rpeaks&quot;
+input = &quot;quality&quot;
+
+[[step]]
+id = &quot;beat&quot;
+block = &quot;ecg.template_beat&quot;
+input = &quot;peaks&quot;
+"><h3>Clean ECG</h3><p>Baseline removal, mains notch, 40 Hz low-pass, quality screen and R peaks.</p><p class="chips"><a class="chip" href="blocks/baseline-remove.html">Baseline removal</a><a class="chip" href="blocks/filter-notch.html">Notch filter</a><a class="chip" href="blocks/filter-lowpass.html">Low-pass filter</a><a class="chip" href="blocks/ecg-quality.html">ECG signal quality</a><a class="chip" href="blocks/ecg-rpeaks.html">R-peak detection</a><a class="chip" href="blocks/ecg-template-beat.html">Average beat</a></p><p class="source">Shown in: <a href="tutorials/share-pipelines.html">Save and share a pipeline</a></p><details><summary>The file <code>ecg_clean</code></summary><pre data-language="toml"><code># Clean an ECG for viewing: baseline, mains notch, low-pass, quality strip and beats.
+[pipeline]
+name = &quot;Clean ECG&quot;
+version = 1
+description = &quot;Baseline removal, mains notch, 40 Hz low-pass, quality screen and R peaks.&quot;
+target = &quot;peaks.mean_hr&quot;
+
+[[step]]
+id = &quot;baseline&quot;
+block = &quot;baseline.remove&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;highpass&quot;
+cutoff_hz = 0.5
+
+[[step]]
+id = &quot;notch&quot;
+block = &quot;filter.notch&quot;
+input = &quot;baseline&quot;
+[step.params]
+mains_hz = 50.0
+q = 30.0
+
+[[step]]
+id = &quot;lowpass&quot;
+block = &quot;filter.lowpass&quot;
+input = &quot;notch&quot;
+[step.params]
+cutoff_hz = 40.0
+order = 4
+
+[[step]]
+id = &quot;quality&quot;
+block = &quot;ecg.quality&quot;
+input = &quot;lowpass&quot;
+
+[[step]]
+id = &quot;peaks&quot;
+block = &quot;ecg.rpeaks&quot;
+input = &quot;quality&quot;
+
+[[step]]
+id = &quot;beat&quot;
+block = &quot;ecg.template_beat&quot;
+input = &quot;peaks&quot;</code></pre>
+</details></article><article class="template" id="ecg_full" data-find="ecg_full beats, intervals, arrhythmia screen band-pass 0.5–40 hz, quality screen, hamilton beat detection, heart-rate signal, resting heart rate, qrs/qt/pr/st intervals, beat classification and a research arrhythmia screen. # full single-lead ecg analysis: detection, heart-rate signal, resting heart rate, intervals, beat classes, arrhythmia screen.
+[pipeline]
+name = &quot;ecg: beats, intervals, rhr, arrhythmia screen&quot;
+version = 1
+description = &quot;band-pass 0.5–40 hz, quality screen, hamilton beat detection, heart-rate signal, resting heart rate, qrs/qt/pr/st intervals, beat classification and a research arrhythmia screen.&quot;
+target = &quot;rhr.rhr_lowest_window_bpm&quot;
+
+[[step]]
+id = &quot;filt&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+
+[[step]]
+id = &quot;quality&quot;
+block = &quot;ecg.quality&quot;
+input = &quot;filt&quot;
+[step.params]
+window_s = 5.0
+
+[[step]]
+id = &quot;beats&quot;
+block = &quot;ecg.detect&quot;
+input = &quot;quality&quot;
+[step.params]
+method = &quot;hamilton&quot;
+
+[[step]]
+id = &quot;hr&quot;
+block = &quot;ecg.heart_rate&quot;
+input = &quot;beats&quot;
+[step.params]
+smooth_s = 10.0
+
+[[step]]
+id = &quot;rhr&quot;
+block = &quot;ecg.resting_hr&quot;
+input = &quot;beats&quot;
+[step.params]
+window_s = 300.0
+
+[[step]]
+id = &quot;intervals&quot;
+block = &quot;ecg.intervals&quot;
+input = &quot;beats&quot;
+
+[[step]]
+id = &quot;classes&quot;
+block = &quot;ecg.classify_beats&quot;
+input = &quot;beats&quot;
+
+[[step]]
+id = &quot;screen&quot;
+block = &quot;ecg.arrhythmia_screen&quot;
+input = &quot;beats&quot;
+"><h3>Beats, intervals, arrhythmia screen</h3><p>Band-pass 0.5–40 Hz, quality screen, Hamilton beat detection, heart-rate signal, resting heart rate, QRS/QT/PR/ST intervals, beat classification and a research arrhythmia screen.</p><p class="chips"><a class="chip" href="blocks/filter-bandpass.html">Band-pass filter</a><a class="chip" href="blocks/ecg-quality.html">ECG signal quality</a><a class="chip" href="blocks/ecg-detect.html">R-peaks</a><a class="chip" href="blocks/ecg-heart-rate.html">Heart rate signal</a><a class="chip" href="blocks/ecg-resting-hr.html">Resting heart rate</a><a class="chip" href="blocks/ecg-intervals.html">Intervals: QRS, QT/QTc, PR, ST</a><a class="chip" href="blocks/ecg-classify-beats.html">Beat classification</a><a class="chip" href="blocks/ecg-arrhythmia-screen.html">Arrhythmia screen</a></p><p class="source">Shown in: <a href="tutorials/heart-rhythm.html">Intervals and rhythm</a></p><details><summary>The file <code>ecg_full</code></summary><pre data-language="toml"><code># Full single-lead ECG analysis: detection, heart-rate signal, resting heart rate, intervals, beat classes, arrhythmia screen.
+[pipeline]
+name = &quot;ECG: beats, intervals, RHR, arrhythmia screen&quot;
+version = 1
+description = &quot;Band-pass 0.5–40 Hz, quality screen, Hamilton beat detection, heart-rate signal, resting heart rate, QRS/QT/PR/ST intervals, beat classification and a research arrhythmia screen.&quot;
+target = &quot;rhr.rhr_lowest_window_bpm&quot;
+
+[[step]]
+id = &quot;filt&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+
+[[step]]
+id = &quot;quality&quot;
+block = &quot;ecg.quality&quot;
+input = &quot;filt&quot;
+[step.params]
+window_s = 5.0
+
+[[step]]
+id = &quot;beats&quot;
+block = &quot;ecg.detect&quot;
+input = &quot;quality&quot;
+[step.params]
+method = &quot;hamilton&quot;
+
+[[step]]
+id = &quot;hr&quot;
+block = &quot;ecg.heart_rate&quot;
+input = &quot;beats&quot;
+[step.params]
+smooth_s = 10.0
+
+[[step]]
+id = &quot;rhr&quot;
+block = &quot;ecg.resting_hr&quot;
+input = &quot;beats&quot;
+[step.params]
+window_s = 300.0
+
+[[step]]
+id = &quot;intervals&quot;
+block = &quot;ecg.intervals&quot;
+input = &quot;beats&quot;
+
+[[step]]
+id = &quot;classes&quot;
+block = &quot;ecg.classify_beats&quot;
+input = &quot;beats&quot;
+
+[[step]]
+id = &quot;screen&quot;
+block = &quot;ecg.arrhythmia_screen&quot;
+input = &quot;beats&quot;</code></pre>
+</details></article><article class="template" id="hrv_extended" data-find="hrv_extended hrv: geometric, nonlinear, poincaré r peaks, artifact correction, then time-domain, frequency-domain, geometric (triangular index, tinn), extended nonlinear (dfa, entropies) and multiscale entropy. # extended hrv: time, frequency, geometric, extended nonlinear and multiscale entropy, with the poincaré and histogram windows.
+[pipeline]
+name = &quot;hrv: geometric, nonlinear, multiscale&quot;
+version = 1
+description = &quot;r peaks, artifact correction, then time-domain, frequency-domain, geometric (triangular index, tinn), extended nonlinear (dfa, entropies) and multiscale entropy.&quot;
+target = &quot;td.rmssd&quot;
+
+[[step]]
+id = &quot;filt&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+
+[[step]]
+id = &quot;peaks&quot;
+block = &quot;ecg.rpeaks&quot;
+input = &quot;filt&quot;
+
+[[step]]
+id = &quot;clean&quot;
+block = &quot;hrv.clean&quot;
+input = &quot;peaks&quot;
+[step.params]
+detection = &quot;local_median&quot;
+threshold = 0.25
+correction = &quot;interpolate&quot;
+
+[[step]]
+id = &quot;td&quot;
+block = &quot;hrv.time_domain&quot;
+input = &quot;clean&quot;
+
+[[step]]
+id = &quot;fd&quot;
+block = &quot;hrv.frequency_domain&quot;
+input = &quot;clean&quot;
+
+[[step]]
+id = &quot;geo&quot;
+block = &quot;hrv.geometric&quot;
+input = &quot;clean&quot;
+
+[[step]]
+id = &quot;nl&quot;
+block = &quot;hrv.nonlinear_extended&quot;
+input = &quot;clean&quot;
+
+[[step]]
+id = &quot;mse&quot;
+block = &quot;hrv.mse&quot;
+input = &quot;clean&quot;
+[step.params]
+max_scale = 10
+
+[conclusion]
+output = &quot;td.rmssd&quot;
+op = &quot;&gt;&quot;
+value = 20.0
+"><h3>HRV: geometric, nonlinear, Poincaré</h3><p>R peaks, artifact correction, then time-domain, frequency-domain, geometric (triangular index, TINN), extended nonlinear (DFA, entropies) and multiscale entropy.</p><p class="chips"><a class="chip" href="blocks/filter-bandpass.html">Band-pass filter</a><a class="chip" href="blocks/ecg-rpeaks.html">R-peak detection</a><a class="chip" href="blocks/hrv-clean.html">RR artifact correction</a><a class="chip" href="blocks/hrv-time-domain.html">Time-domain HRV</a><a class="chip" href="blocks/hrv-frequency-domain.html">Frequency-domain HRV</a><a class="chip" href="blocks/hrv-geometric.html">Geometric HRV</a><a class="chip" href="blocks/hrv-nonlinear-extended.html">Nonlinear HRV</a><a class="chip" href="blocks/hrv-mse.html">Multiscale entropy</a></p><p class="source">Shown in: <a href="tutorials/heart-hrv-advanced.html">HRV beyond RMSSD</a></p><details><summary>The file <code>hrv_extended</code></summary><pre data-language="toml"><code># Extended HRV: time, frequency, geometric, extended nonlinear and multiscale entropy, with the Poincaré and histogram windows.
+[pipeline]
+name = &quot;HRV: geometric, nonlinear, multiscale&quot;
+version = 1
+description = &quot;R peaks, artifact correction, then time-domain, frequency-domain, geometric (triangular index, TINN), extended nonlinear (DFA, entropies) and multiscale entropy.&quot;
+target = &quot;td.rmssd&quot;
+
+[[step]]
+id = &quot;filt&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+
+[[step]]
+id = &quot;peaks&quot;
+block = &quot;ecg.rpeaks&quot;
+input = &quot;filt&quot;
+
+[[step]]
+id = &quot;clean&quot;
+block = &quot;hrv.clean&quot;
+input = &quot;peaks&quot;
+[step.params]
+detection = &quot;local_median&quot;
+threshold = 0.25
+correction = &quot;interpolate&quot;
+
+[[step]]
+id = &quot;td&quot;
+block = &quot;hrv.time_domain&quot;
+input = &quot;clean&quot;
+
+[[step]]
+id = &quot;fd&quot;
+block = &quot;hrv.frequency_domain&quot;
+input = &quot;clean&quot;
+
+[[step]]
+id = &quot;geo&quot;
+block = &quot;hrv.geometric&quot;
+input = &quot;clean&quot;
+
+[[step]]
+id = &quot;nl&quot;
+block = &quot;hrv.nonlinear_extended&quot;
+input = &quot;clean&quot;
+
+[[step]]
+id = &quot;mse&quot;
+block = &quot;hrv.mse&quot;
+input = &quot;clean&quot;
+[step.params]
+max_scale = 10
+
+[conclusion]
+output = &quot;td.rmssd&quot;
+op = &quot;&gt;&quot;
+value = 20.0</code></pre>
+</details></article><article class="template" id="hrv_intervals" data-find="hrv_intervals hrv from heartbeat intervals repairs missed and doubled beats, then the variability in time, in frequency and by nonlinear measures. # hrv from a list of heartbeat intervals, as chest straps and watches save them.
+[pipeline]
+name = &quot;hrv from heartbeat intervals&quot;
+version = 1
+description = &quot;repairs missed and doubled beats, then the variability in time, in frequency and by nonlinear measures.&quot;
+target = &quot;td.rmssd&quot;
+
+[[step]]
+id = &quot;clean&quot;
+block = &quot;hrv.clean&quot;
+input = &quot;input&quot;
+[step.params]
+detection = &quot;local_median&quot;
+threshold = 0.25
+correction = &quot;interpolate&quot;
+
+[[step]]
+id = &quot;td&quot;
+block = &quot;hrv.time_domain&quot;
+input = &quot;clean&quot;
+
+[[step]]
+id = &quot;fd&quot;
+block = &quot;hrv.frequency_domain&quot;
+input = &quot;clean&quot;
+
+[[step]]
+id = &quot;nl&quot;
+block = &quot;hrv.nonlinear&quot;
+input = &quot;clean&quot;
+"><h3>HRV from heartbeat intervals</h3><p>Repairs missed and doubled beats, then the variability in time, in frequency and by nonlinear measures.</p><p class="chips"><a class="chip" href="blocks/hrv-clean.html">RR artifact correction</a><a class="chip" href="blocks/hrv-time-domain.html">Time-domain HRV</a><a class="chip" href="blocks/hrv-frequency-domain.html">Frequency-domain HRV</a><a class="chip" href="blocks/hrv-nonlinear.html">Nonlinear HRV</a></p><details><summary>The file <code>hrv_intervals</code></summary><pre data-language="toml"><code># HRV from a list of heartbeat intervals, as chest straps and watches save them.
+[pipeline]
+name = &quot;HRV from heartbeat intervals&quot;
+version = 1
+description = &quot;Repairs missed and doubled beats, then the variability in time, in frequency and by nonlinear measures.&quot;
+target = &quot;td.rmssd&quot;
+
+[[step]]
+id = &quot;clean&quot;
+block = &quot;hrv.clean&quot;
+input = &quot;input&quot;
+[step.params]
+detection = &quot;local_median&quot;
+threshold = 0.25
+correction = &quot;interpolate&quot;
+
+[[step]]
+id = &quot;td&quot;
+block = &quot;hrv.time_domain&quot;
+input = &quot;clean&quot;
+
+[[step]]
+id = &quot;fd&quot;
+block = &quot;hrv.frequency_domain&quot;
+input = &quot;clean&quot;
+
+[[step]]
+id = &quot;nl&quot;
+block = &quot;hrv.nonlinear&quot;
+input = &quot;clean&quot;</code></pre>
+</details></article><article class="template" id="figure_ecg_overview" data-find="figure_ecg_overview overview figure with subplots a 2 × 2 figure: raw and filtered ecg overlaid with beat markers, the welch spectrum on a log frequency axis, the rr-interval histogram, and the heart-rate signal with error bars and a resting-rate reference line. exported as svg at 170 × 110 mm with the okabe–ito palette. # publication figure from an ecg: four subplots in one double-column figure (matlab-style plotting).
+[pipeline]
+name = &quot;figure: ecg overview (subplots)&quot;
+version = 1
+description = &quot;a 2 × 2 figure: raw and filtered ecg overlaid with beat markers, the welch spectrum on a log frequency axis, the rr-interval histogram, and the heart-rate signal with error bars and a resting-rate reference line. exported as svg at 170 × 110 mm with the okabe–ito palette.&quot;
+target = &quot;td.rmssd&quot;
+
+[[step]]
+id = &quot;props&quot;
+block = &quot;plot.figure&quot;
+input = &quot;input&quot;
+[step.params]
+figure = &quot;ecg overview&quot;
+size = &quot;double_column&quot;
+font_pt = 9.0
+palette = &quot;okabe_ito&quot;
+suptitle = &quot;mit-bih record: ecg, spectrum, rr intervals, heart rate&quot;
+
+[[step]]
+id = &quot;p_raw&quot;
+block = &quot;plot.signal&quot;
+input = &quot;props&quot;
+[step.params]
+figure = &quot;ecg overview&quot;
+rows = 2
+cols = 2
+index = 1
+kind = &quot;line&quot;
+legend_label = &quot;raw&quot;
+color = &quot;grey&quot;
+line_width = 0.8
+title = &quot;ecg&quot;
+xlim = &quot;100, 106&quot;
+
+[[step]]
+id = &quot;filt&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;p_raw&quot;
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+
+[[step]]
+id = &quot;p_filt&quot;
+block = &quot;plot.signal&quot;
+input = &quot;filt&quot;
+[step.params]
+figure = &quot;ecg overview&quot;
+rows = 2
+cols = 2
+index = 1
+kind = &quot;line&quot;
+legend_label = &quot;0.5–40 hz&quot;
+line_width = 1.2
+
+[[step]]
+id = &quot;peaks&quot;
+block = &quot;ecg.rpeaks&quot;
+input = &quot;p_filt&quot;
+
+[[step]]
+id = &quot;p_peaks&quot;
+block = &quot;plot.signal&quot;
+input = &quot;peaks&quot;
+[step.params]
+figure = &quot;ecg overview&quot;
+rows = 2
+cols = 2
+index = 1
+kind = &quot;scatter&quot;
+marker = &quot;o&quot;
+color = &quot;r&quot;
+legend_label = &quot;r peaks&quot;
+
+[[step]]
+id = &quot;welch&quot;
+block = &quot;spectrum.welch_full&quot;
+input = &quot;filt&quot;
+[step.params]
+segment_s = 4.0
+
+[[step]]
+id = &quot;p_spec&quot;
+block = &quot;plot.spectrum&quot;
+input = &quot;welch&quot;
+[step.params]
+figure = &quot;ecg overview&quot;
+rows = 2
+cols = 2
+index = 2
+scale = &quot;semilogx&quot;
+title = &quot;welch spectrum&quot;
+legend = false
+
+[[step]]
+id = &quot;clean&quot;
+block = &quot;hrv.clean&quot;
+input = &quot;peaks&quot;
+
+[[step]]
+id = &quot;td&quot;
+block = &quot;hrv.time_domain&quot;
+input = &quot;clean&quot;
+
+[[step]]
+id = &quot;p_hist&quot;
+block = &quot;plot.histogram&quot;
+input = &quot;clean&quot;
+[step.params]
+figure = &quot;ecg overview&quot;
+rows = 2
+cols = 2
+index = 3
+bins = 40
+normalization = &quot;probability&quot;
+title = &quot;rr intervals&quot;
+x_label = &quot;rr (ms)&quot;
+legend = false
+
+[[step]]
+id = &quot;hr&quot;
+block = &quot;ecg.heart_rate&quot;
+input = &quot;peaks&quot;
+[step.params]
+smooth_s = 10.0
+
+[[step]]
+id = &quot;p_hr&quot;
+block = &quot;plot.errorbar&quot;
+input = &quot;hr&quot;
+[step.params]
+figure = &quot;ecg overview&quot;
+rows = 2
+cols = 2
+index = 4
+window_s = 120.0
+spread = &quot;std&quot;
+title = &quot;heart rate&quot;
+y_label = &quot;bpm&quot;
+legend_label = &quot;2-min mean ± sd&quot;
+
+[[step]]
+id = &quot;p_ref&quot;
+block = &quot;plot.reference&quot;
+input = &quot;p_hr&quot;
+[step.params]
+figure = &quot;ecg overview&quot;
+rows = 2
+cols = 2
+index = 4
+ylines = &quot;60 @ resting reference&quot;
+"><h3>Overview figure with subplots</h3><p>A 2 × 2 figure: raw and filtered ECG overlaid with beat markers, the Welch spectrum on a log frequency axis, the RR-interval histogram, and the heart-rate signal with error bars and a resting-rate reference line. Exported as SVG at 170 × 110 mm with the Okabe–Ito palette.</p><p class="chips"><a class="chip" href="blocks/plot-figure.html">Figure properties</a><a class="chip" href="blocks/plot-signal.html">Plot</a><a class="chip" href="blocks/filter-bandpass.html">Band-pass filter</a><a class="chip" href="blocks/plot-signal.html">Plot</a><a class="chip" href="blocks/ecg-rpeaks.html">R-peak detection</a><a class="chip" href="blocks/plot-signal.html">Plot</a><a class="chip" href="blocks/spectrum-welch-full.html">Welch PSD</a><a class="chip" href="blocks/plot-spectrum.html">Plot spectrum</a><a class="chip" href="blocks/hrv-clean.html">RR artifact correction</a><a class="chip" href="blocks/hrv-time-domain.html">Time-domain HRV</a><a class="chip" href="blocks/plot-histogram.html">Histogram plot</a><a class="chip" href="blocks/ecg-heart-rate.html">Heart rate signal</a><a class="chip" href="blocks/plot-errorbar.html">Error-bar plot</a><a class="chip" href="blocks/plot-reference.html">Reference lines and text</a></p><p class="source">Shown in: <a href="tutorials/figures-subplots.html">Figures with subplots</a></p><details><summary>The file <code>figure_ecg_overview</code></summary><pre data-language="toml"><code># Publication figure from an ECG: four subplots in one double-column figure (MATLAB-style plotting).
+[pipeline]
+name = &quot;Figure: ECG overview (subplots)&quot;
+version = 1
+description = &quot;A 2 × 2 figure: raw and filtered ECG overlaid with beat markers, the Welch spectrum on a log frequency axis, the RR-interval histogram, and the heart-rate signal with error bars and a resting-rate reference line. Exported as SVG at 170 × 110 mm with the Okabe–Ito palette.&quot;
+target = &quot;td.rmssd&quot;
+
+[[step]]
+id = &quot;props&quot;
+block = &quot;plot.figure&quot;
+input = &quot;input&quot;
+[step.params]
+figure = &quot;ECG overview&quot;
+size = &quot;double_column&quot;
+font_pt = 9.0
+palette = &quot;okabe_ito&quot;
+suptitle = &quot;MIT-BIH record: ECG, spectrum, RR intervals, heart rate&quot;
+
+[[step]]
+id = &quot;p_raw&quot;
+block = &quot;plot.signal&quot;
+input = &quot;props&quot;
+[step.params]
+figure = &quot;ECG overview&quot;
+rows = 2
+cols = 2
+index = 1
+kind = &quot;line&quot;
+legend_label = &quot;raw&quot;
+color = &quot;grey&quot;
+line_width = 0.8
+title = &quot;ECG&quot;
+xlim = &quot;100, 106&quot;
+
+[[step]]
+id = &quot;filt&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;p_raw&quot;
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+
+[[step]]
+id = &quot;p_filt&quot;
+block = &quot;plot.signal&quot;
+input = &quot;filt&quot;
+[step.params]
+figure = &quot;ECG overview&quot;
+rows = 2
+cols = 2
+index = 1
+kind = &quot;line&quot;
+legend_label = &quot;0.5–40 Hz&quot;
+line_width = 1.2
+
+[[step]]
+id = &quot;peaks&quot;
+block = &quot;ecg.rpeaks&quot;
+input = &quot;p_filt&quot;
+
+[[step]]
+id = &quot;p_peaks&quot;
+block = &quot;plot.signal&quot;
+input = &quot;peaks&quot;
+[step.params]
+figure = &quot;ECG overview&quot;
+rows = 2
+cols = 2
+index = 1
+kind = &quot;scatter&quot;
+marker = &quot;o&quot;
+color = &quot;r&quot;
+legend_label = &quot;R peaks&quot;
+
+[[step]]
+id = &quot;welch&quot;
+block = &quot;spectrum.welch_full&quot;
+input = &quot;filt&quot;
+[step.params]
+segment_s = 4.0
+
+[[step]]
+id = &quot;p_spec&quot;
+block = &quot;plot.spectrum&quot;
+input = &quot;welch&quot;
+[step.params]
+figure = &quot;ECG overview&quot;
+rows = 2
+cols = 2
+index = 2
+scale = &quot;semilogx&quot;
+title = &quot;Welch spectrum&quot;
+legend = false
+
+[[step]]
+id = &quot;clean&quot;
+block = &quot;hrv.clean&quot;
+input = &quot;peaks&quot;
+
+[[step]]
+id = &quot;td&quot;
+block = &quot;hrv.time_domain&quot;
+input = &quot;clean&quot;
+
+[[step]]
+id = &quot;p_hist&quot;
+block = &quot;plot.histogram&quot;
+input = &quot;clean&quot;
+[step.params]
+figure = &quot;ECG overview&quot;
+rows = 2
+cols = 2
+index = 3
+bins = 40
+normalization = &quot;probability&quot;
+title = &quot;RR intervals&quot;
+x_label = &quot;RR (ms)&quot;
+legend = false
+
+[[step]]
+id = &quot;hr&quot;
+block = &quot;ecg.heart_rate&quot;
+input = &quot;peaks&quot;
+[step.params]
+smooth_s = 10.0
+
+[[step]]
+id = &quot;p_hr&quot;
+block = &quot;plot.errorbar&quot;
+input = &quot;hr&quot;
+[step.params]
+figure = &quot;ECG overview&quot;
+rows = 2
+cols = 2
+index = 4
+window_s = 120.0
+spread = &quot;std&quot;
+title = &quot;Heart rate&quot;
+y_label = &quot;bpm&quot;
+legend_label = &quot;2-min mean ± SD&quot;
+
+[[step]]
+id = &quot;p_ref&quot;
+block = &quot;plot.reference&quot;
+input = &quot;p_hr&quot;
+[step.params]
+figure = &quot;ECG overview&quot;
+rows = 2
+cols = 2
+index = 4
+ylines = &quot;60 @ resting reference&quot;</code></pre>
+</details></article></section><section class="group" id="for-ppg"><h2>PPG</h2><article class="template" id="ppg_prv" data-find="ppg_prv pulse rate variability pulse detection (elgendi), artifact correction and time-domain prv. # pulse-rate variability from a ppg (labelled prv, never hrv).
+[pipeline]
+name = &quot;ppg pulse-rate variability&quot;
+version = 1
+description = &quot;pulse detection (elgendi), artifact correction and time-domain prv.&quot;
+target = &quot;td.rmssd&quot;
+
+[[step]]
+id = &quot;pulses&quot;
+block = &quot;ppg.pulses&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;clean&quot;
+block = &quot;hrv.clean&quot;
+input = &quot;pulses&quot;
+
+[[step]]
+id = &quot;td&quot;
+block = &quot;hrv.time_domain&quot;
+input = &quot;clean&quot;
+"><h3>Pulse rate variability</h3><p>Pulse detection (Elgendi), artifact correction and time-domain PRV.</p><p class="chips"><a class="chip" href="blocks/ppg-pulses.html">Pulse detection</a><a class="chip" href="blocks/hrv-clean.html">RR artifact correction</a><a class="chip" href="blocks/hrv-time-domain.html">Time-domain HRV</a></p><details><summary>The file <code>ppg_prv</code></summary><pre data-language="toml"><code># Pulse-rate variability from a PPG (labelled PRV, never HRV).
+[pipeline]
+name = &quot;PPG pulse-rate variability&quot;
+version = 1
+description = &quot;Pulse detection (Elgendi), artifact correction and time-domain PRV.&quot;
+target = &quot;td.rmssd&quot;
+
+[[step]]
+id = &quot;pulses&quot;
+block = &quot;ppg.pulses&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;clean&quot;
+block = &quot;hrv.clean&quot;
+input = &quot;pulses&quot;
+
+[[step]]
+id = &quot;td&quot;
+block = &quot;hrv.time_domain&quot;
+input = &quot;clean&quot;</code></pre>
+</details></article></section><section class="group" id="for-pressure"><h2>Blood pressure and flow</h2><article class="template" id="blood_pressure" data-find="blood_pressure beats, wave and baroreflex every pulse wave is measured, the average wave is analysed, and the intervals of the heart are compared with the pressure. # systolic and diastolic pressure of every beat, the shape of the wave and the reflex that steadies it.
+[pipeline]
+name = &quot;blood pressure: beats, wave and reflex&quot;
+version = 1
+description = &quot;every pulse wave is measured, the average wave is analysed, and the intervals of the heart are compared with the pressure.&quot;
+target = &quot;beats.systolic&quot;
+
+[[step]]
+id = &quot;beats&quot;
+block = &quot;bp.beats&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;wave&quot;
+block = &quot;bp.waveform&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;reflex&quot;
+block = &quot;bp.baroreflex&quot;
+input = &quot;input&quot;
+"><h3>Beats, wave and baroreflex</h3><p>Every pulse wave is measured, the average wave is analysed, and the intervals of the heart are compared with the pressure.</p><p class="chips"><a class="chip" href="blocks/bp-beats.html">Pressure of every beat</a><a class="chip" href="blocks/bp-waveform.html">Shape of the pressure wave</a><a class="chip" href="blocks/bp-baroreflex.html">Baroreflex sensitivity</a></p><details><summary>The file <code>blood_pressure</code></summary><pre data-language="toml"><code># Systolic and diastolic pressure of every beat, the shape of the wave and the reflex that steadies it.
+[pipeline]
+name = &quot;Blood pressure: beats, wave and reflex&quot;
+version = 1
+description = &quot;Every pulse wave is measured, the average wave is analysed, and the intervals of the heart are compared with the pressure.&quot;
+target = &quot;beats.systolic&quot;
+
+[[step]]
+id = &quot;beats&quot;
+block = &quot;bp.beats&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;wave&quot;
+block = &quot;bp.waveform&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;reflex&quot;
+block = &quot;bp.baroreflex&quot;
+input = &quot;input&quot;</code></pre>
+</details></article><article class="template" id="impedance_cardiography" data-find="impedance_cardiography impedance cardiography the slope of the chest impedance is averaged around the r peaks of the ecg and marked with b, c and x. # when does the heart start and stop pumping, and how much?
+[pipeline]
+name = &quot;impedance cardiography&quot;
+version = 1
+description = &quot;the slope of the chest impedance is averaged around the r peaks of the ecg and marked with b, c and x.&quot;
+target = &quot;heart.lvet_ms&quot;
+
+[[step]]
+id = &quot;ecg&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;ecg&quot;
+
+[[step]]
+id = &quot;r&quot;
+block = &quot;ecg.rpeaks&quot;
+input = &quot;ecg&quot;
+
+[[step]]
+id = &quot;heart&quot;
+block = &quot;icg.beats&quot;
+input = &quot;input&quot;
+[step.params]
+second_input = &quot;r&quot;
+"><h3>Impedance cardiography</h3><p>The slope of the chest impedance is averaged around the R peaks of the ECG and marked with B, C and X.</p><p class="chips"><a class="chip" href="blocks/source-channel.html">Pick a channel</a><a class="chip" href="blocks/ecg-rpeaks.html">R-peak detection</a><a class="chip" href="blocks/icg-beats.html">Impedance cardiography</a></p><details><summary>The file <code>impedance_cardiography</code></summary><pre data-language="toml"><code># When does the heart start and stop pumping, and how much?
+[pipeline]
+name = &quot;Impedance cardiography&quot;
+version = 1
+description = &quot;The slope of the chest impedance is averaged around the R peaks of the ECG and marked with B, C and X.&quot;
+target = &quot;heart.lvet_ms&quot;
+
+[[step]]
+id = &quot;ecg&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;ECG&quot;
+
+[[step]]
+id = &quot;r&quot;
+block = &quot;ecg.rpeaks&quot;
+input = &quot;ecg&quot;
+
+[[step]]
+id = &quot;heart&quot;
+block = &quot;icg.beats&quot;
+input = &quot;input&quot;
+[step.params]
+second_input = &quot;r&quot;</code></pre>
+</details></article><article class="template" id="cuff_pressure" data-find="cuff_pressure pressure from a cuff the pulses in the emptying cuff give the mean, systolic and diastolic pressure. # what an automatic device on the arm does.
+[pipeline]
+name = &quot;blood pressure from a cuff&quot;
+version = 1
+description = &quot;the pulses in the emptying cuff give the mean, systolic and diastolic pressure.&quot;
+target = &quot;cuff.mean_pressure&quot;
+
+[[step]]
+id = &quot;cuff&quot;
+block = &quot;bp.cuff&quot;
+input = &quot;input&quot;
+"><h3>Pressure from a cuff</h3><p>The pulses in the emptying cuff give the mean, systolic and diastolic pressure.</p><p class="chips"><a class="chip" href="blocks/bp-cuff.html">Pressure from a cuff</a></p><details><summary>The file <code>cuff_pressure</code></summary><pre data-language="toml"><code># What an automatic device on the arm does.
+[pipeline]
+name = &quot;Blood pressure from a cuff&quot;
+version = 1
+description = &quot;The pulses in the emptying cuff give the mean, systolic and diastolic pressure.&quot;
+target = &quot;cuff.mean_pressure&quot;
+
+[[step]]
+id = &quot;cuff&quot;
+block = &quot;bp.cuff&quot;
+input = &quot;input&quot;</code></pre>
+</details></article></section><section class="group" id="for-audio"><h2>Heart, lungs and voice</h2><article class="template" id="heart_sounds" data-find="heart_sounds heart sounds: s1, s2, murmur band-pass 25-400 hz, shannon energy envelope, first and second heart sound with the length of systole and diastole, energy between the sounds as a murmur measure, and a spectrogram. # heart sounds: envelope, s1 and s2 with systole and diastole, and the spectrogram.
+[pipeline]
+name = &quot;heart sounds&quot;
+version = 1
+description = &quot;band-pass 25-400 hz, shannon energy envelope, first and second heart sound with the length of systole and diastole, energy between the sounds as a murmur measure, and a spectrogram.&quot;
+target = &quot;sounds.heart_rate_bpm&quot;
+
+[[step]]
+id = &quot;band&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 25.0
+high_hz = 400.0
+order = 4
+
+[[step]]
+id = &quot;envelope&quot;
+block = &quot;pcg.envelope&quot;
+input = &quot;band&quot;
+[step.params]
+window_s = 0.06
+
+[[step]]
+id = &quot;sounds&quot;
+block = &quot;pcg.s1s2&quot;
+input = &quot;band&quot;
+
+[[step]]
+id = &quot;spectrogram&quot;
+block = &quot;timefreq.spectrogram&quot;
+input = &quot;band&quot;
+[step.params]
+window_s = 0.08
+max_hz = 400.0
+"><h3>Heart sounds: S1, S2, murmur</h3><p>Band-pass 25-400 Hz, Shannon energy envelope, first and second heart sound with the length of systole and diastole, energy between the sounds as a murmur measure, and a spectrogram.</p><p class="chips"><a class="chip" href="blocks/filter-bandpass.html">Band-pass filter</a><a class="chip" href="blocks/pcg-envelope.html">Shannon energy envelope</a><a class="chip" href="blocks/pcg-s1s2.html">S1/S2 segmentation &amp; murmur features</a><a class="chip" href="blocks/timefreq-spectrogram.html">Spectrogram</a></p><details><summary>The file <code>heart_sounds</code></summary><pre data-language="toml"><code># Heart sounds: envelope, S1 and S2 with systole and diastole, and the spectrogram.
+[pipeline]
+name = &quot;Heart sounds&quot;
+version = 1
+description = &quot;Band-pass 25-400 Hz, Shannon energy envelope, first and second heart sound with the length of systole and diastole, energy between the sounds as a murmur measure, and a spectrogram.&quot;
+target = &quot;sounds.heart_rate_bpm&quot;
+
+[[step]]
+id = &quot;band&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 25.0
+high_hz = 400.0
+order = 4
+
+[[step]]
+id = &quot;envelope&quot;
+block = &quot;pcg.envelope&quot;
+input = &quot;band&quot;
+[step.params]
+window_s = 0.06
+
+[[step]]
+id = &quot;sounds&quot;
+block = &quot;pcg.s1s2&quot;
+input = &quot;band&quot;
+
+[[step]]
+id = &quot;spectrogram&quot;
+block = &quot;timefreq.spectrogram&quot;
+input = &quot;band&quot;
+[step.params]
+window_s = 0.08
+max_hz = 400.0</code></pre>
+</details></article><article class="template" id="lung_sounds" data-find="lung_sounds lung sounds: crackles, wheezes band-pass 100-1500 hz, crackles and wheezes with their times and pitch, breath cycles from the loudness, and a spectrogram. # lung sounds: crackles and wheezes, breath cycles and the spectrogram.
+[pipeline]
+name = &quot;lung sounds&quot;
+version = 1
+description = &quot;band-pass 100-1500 hz, crackles and wheezes with their times and pitch, breath cycles from the loudness, and a spectrogram.&quot;
+target = &quot;adventitious.crackle_count&quot;
+
+[[step]]
+id = &quot;band&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 100.0
+high_hz = 1500.0
+order = 4
+
+[[step]]
+id = &quot;adventitious&quot;
+block = &quot;lung.adventitious&quot;
+input = &quot;band&quot;
+
+[[step]]
+id = &quot;breaths&quot;
+block = &quot;lung.breath_cycles&quot;
+input = &quot;band&quot;
+
+[[step]]
+id = &quot;spectrogram&quot;
+block = &quot;timefreq.spectrogram&quot;
+input = &quot;band&quot;
+[step.params]
+window_s = 0.1
+max_hz = 1500.0
+"><h3>Lung sounds: crackles, wheezes</h3><p>Band-pass 100-1500 Hz, crackles and wheezes with their times and pitch, breath cycles from the loudness, and a spectrogram.</p><p class="chips"><a class="chip" href="blocks/filter-bandpass.html">Band-pass filter</a><a class="chip" href="blocks/lung-adventitious.html">Crackles &amp; wheezes</a><a class="chip" href="blocks/lung-breath-cycles.html">Breath cycles from sound</a><a class="chip" href="blocks/timefreq-spectrogram.html">Spectrogram</a></p><details><summary>The file <code>lung_sounds</code></summary><pre data-language="toml"><code># Lung sounds: crackles and wheezes, breath cycles and the spectrogram.
+[pipeline]
+name = &quot;Lung sounds&quot;
+version = 1
+description = &quot;Band-pass 100-1500 Hz, crackles and wheezes with their times and pitch, breath cycles from the loudness, and a spectrogram.&quot;
+target = &quot;adventitious.crackle_count&quot;
+
+[[step]]
+id = &quot;band&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 100.0
+high_hz = 1500.0
+order = 4
+
+[[step]]
+id = &quot;adventitious&quot;
+block = &quot;lung.adventitious&quot;
+input = &quot;band&quot;
+
+[[step]]
+id = &quot;breaths&quot;
+block = &quot;lung.breath_cycles&quot;
+input = &quot;band&quot;
+
+[[step]]
+id = &quot;spectrogram&quot;
+block = &quot;timefreq.spectrogram&quot;
+input = &quot;band&quot;
+[step.params]
+window_s = 0.1
+max_hz = 1500.0</code></pre>
+</details></article><article class="template" id="audio_speech" data-find="audio_speech voice: pitch, formants, loudness high-pass, voice-activity gating, mel spectrogram and mfcc heat maps, yin pitch track, lpc formants, frame-wise spectral features and loudness. # speech / audio: voice activity, mel spectrogram, mfcc, pitch track, formants, spectral features and loudness.
+[pipeline]
+name = &quot;audio &amp; speech features&quot;
+version = 1
+description = &quot;high-pass, voice-activity gating, mel spectrogram and mfcc heat maps, yin pitch track, lpc formants, frame-wise spectral features and loudness.&quot;
+target = &quot;pitch.f0_mean_hz&quot;
+
+[[step]]
+id = &quot;hp&quot;
+block = &quot;filter.highpass&quot;
+input = &quot;input&quot;
+[step.params]
+cutoff_hz = 60.0
+order = 2
+
+[[step]]
+id = &quot;vad&quot;
+block = &quot;audio.activity&quot;
+input = &quot;hp&quot;
+[step.params]
+margin_db = 10.0
+min_duration_s = 0.1
+
+[[step]]
+id = &quot;mel&quot;
+block = &quot;timefreq.mel_spectrogram&quot;
+input = &quot;hp&quot;
+[step.params]
+frame_s = 0.025
+hop_s = 0.01
+n_mels = 64
+
+[[step]]
+id = &quot;mfcc&quot;
+block = &quot;audio.mfcc&quot;
+input = &quot;hp&quot;
+[step.params]
+frame_s = 0.025
+hop_s = 0.01
+n_mels = 40
+n_mfcc = 13
+
+[[step]]
+id = &quot;pitch&quot;
+block = &quot;audio.pitch&quot;
+input = &quot;hp&quot;
+[step.params]
+method = &quot;yin&quot;
+f_min_hz = 60.0
+f_max_hz = 500.0
+
+[[step]]
+id = &quot;formants&quot;
+block = &quot;audio.formants&quot;
+input = &quot;hp&quot;
+
+[[step]]
+id = &quot;features&quot;
+block = &quot;audio.features&quot;
+input = &quot;hp&quot;
+
+[[step]]
+id = &quot;loudness&quot;
+block = &quot;audio.loudness&quot;
+input = &quot;hp&quot;
+"><h3>Voice: pitch, formants, loudness</h3><p>High-pass, voice-activity gating, mel spectrogram and MFCC heat maps, YIN pitch track, LPC formants, frame-wise spectral features and loudness.</p><p class="chips"><a class="chip" href="blocks/filter-highpass.html">High-pass filter</a><a class="chip" href="blocks/audio-activity.html">Voice / sound activity</a><a class="chip" href="blocks/timefreq-mel-spectrogram.html">Mel spectrogram</a><a class="chip" href="blocks/audio-mfcc.html">MFCC</a><a class="chip" href="blocks/audio-pitch.html">Pitch</a><a class="chip" href="blocks/audio-formants.html">Formants</a><a class="chip" href="blocks/audio-features.html">Frame features</a><a class="chip" href="blocks/audio-loudness.html">Loudness &amp; clipping</a></p><details><summary>The file <code>audio_speech</code></summary><pre data-language="toml"><code># Speech / audio: voice activity, mel spectrogram, MFCC, pitch track, formants, spectral features and loudness.
+[pipeline]
+name = &quot;Audio &amp; speech features&quot;
+version = 1
+description = &quot;High-pass, voice-activity gating, mel spectrogram and MFCC heat maps, YIN pitch track, LPC formants, frame-wise spectral features and loudness.&quot;
+target = &quot;pitch.f0_mean_hz&quot;
+
+[[step]]
+id = &quot;hp&quot;
+block = &quot;filter.highpass&quot;
+input = &quot;input&quot;
+[step.params]
+cutoff_hz = 60.0
+order = 2
+
+[[step]]
+id = &quot;vad&quot;
+block = &quot;audio.activity&quot;
+input = &quot;hp&quot;
+[step.params]
+margin_db = 10.0
+min_duration_s = 0.1
+
+[[step]]
+id = &quot;mel&quot;
+block = &quot;timefreq.mel_spectrogram&quot;
+input = &quot;hp&quot;
+[step.params]
+frame_s = 0.025
+hop_s = 0.01
+n_mels = 64
+
+[[step]]
+id = &quot;mfcc&quot;
+block = &quot;audio.mfcc&quot;
+input = &quot;hp&quot;
+[step.params]
+frame_s = 0.025
+hop_s = 0.01
+n_mels = 40
+n_mfcc = 13
+
+[[step]]
+id = &quot;pitch&quot;
+block = &quot;audio.pitch&quot;
+input = &quot;hp&quot;
+[step.params]
+method = &quot;yin&quot;
+f_min_hz = 60.0
+f_max_hz = 500.0
+
+[[step]]
+id = &quot;formants&quot;
+block = &quot;audio.formants&quot;
+input = &quot;hp&quot;
+
+[[step]]
+id = &quot;features&quot;
+block = &quot;audio.features&quot;
+input = &quot;hp&quot;
+
+[[step]]
+id = &quot;loudness&quot;
+block = &quot;audio.loudness&quot;
+input = &quot;hp&quot;</code></pre>
+</details></article><article class="template" id="audio_toolbox" data-find="audio_toolbox audio toolbox spectral descriptors per frame, pitch by the pitch estimation filter with harmonic ratio, bs.1770 integrated loudness, a-weighted level and third-octave band levels, plus gammatone cepstral coefficients with deltas. # audio toolbox measurements on a sound recording.
+[pipeline]
+name = &quot;audio toolbox (descriptors, pitch methods, loudness, bands)&quot;
+version = 1
+description = &quot;spectral descriptors per frame, pitch by the pitch estimation filter with harmonic ratio, bs.1770 integrated loudness, a-weighted level and third-octave band levels, plus gammatone cepstral coefficients with deltas.&quot;
+target = &quot;loud.integrated_lufs&quot;
+
+[[step]]
+id = &quot;desc&quot;
+block = &quot;audio.descriptors&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;pitch&quot;
+block = &quot;audio.pitch_methods&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;pef&quot;
+
+[[step]]
+id = &quot;loud&quot;
+block = &quot;audio.loudness_bs1770&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;aweight&quot;
+block = &quot;audio.weighting&quot;
+input = &quot;input&quot;
+[step.params]
+weighting = &quot;a&quot;
+
+[[step]]
+id = &quot;bands&quot;
+block = &quot;audio.bands&quot;
+input = &quot;input&quot;
+[step.params]
+bands = &quot;third_octave&quot;
+
+[[step]]
+id = &quot;gtcc&quot;
+block = &quot;audio.gtcc&quot;
+input = &quot;input&quot;
+"><h3>Audio toolbox</h3><p>Spectral descriptors per frame, pitch by the pitch estimation filter with harmonic ratio, BS.1770 integrated loudness, A-weighted level and third-octave band levels, plus gammatone cepstral coefficients with deltas.</p><p class="chips"><a class="chip" href="blocks/audio-descriptors.html">Spectral descriptors per frame</a><a class="chip" href="blocks/audio-pitch-methods.html">Pitch by PEF, cepstrum, LHS or SRH with harmonic ratio</a><a class="chip" href="blocks/audio-loudness-bs1770.html">Integrated loudness</a><a class="chip" href="blocks/audio-weighting.html">Frequency weighting</a><a class="chip" href="blocks/audio-bands.html">Octave and third-octave band levels</a><a class="chip" href="blocks/audio-gtcc.html">Gammatone cepstral coefficients with deltas</a></p><details><summary>The file <code>audio_toolbox</code></summary><pre data-language="toml"><code># Audio Toolbox measurements on a sound recording.
+[pipeline]
+name = &quot;Audio toolbox (descriptors, pitch methods, loudness, bands)&quot;
+version = 1
+description = &quot;Spectral descriptors per frame, pitch by the pitch estimation filter with harmonic ratio, BS.1770 integrated loudness, A-weighted level and third-octave band levels, plus gammatone cepstral coefficients with deltas.&quot;
+target = &quot;loud.integrated_lufs&quot;
+
+[[step]]
+id = &quot;desc&quot;
+block = &quot;audio.descriptors&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;pitch&quot;
+block = &quot;audio.pitch_methods&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;pef&quot;
+
+[[step]]
+id = &quot;loud&quot;
+block = &quot;audio.loudness_bs1770&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;aweight&quot;
+block = &quot;audio.weighting&quot;
+input = &quot;input&quot;
+[step.params]
+weighting = &quot;A&quot;
+
+[[step]]
+id = &quot;bands&quot;
+block = &quot;audio.bands&quot;
+input = &quot;input&quot;
+[step.params]
+bands = &quot;third_octave&quot;
+
+[[step]]
+id = &quot;gtcc&quot;
+block = &quot;audio.gtcc&quot;
+input = &quot;input&quot;</code></pre>
+</details></article></section><section class="group" id="for-respiration"><h2>Breathing</h2><article class="template" id="respiration" data-find="respiration breaths, rate, pauses low-pass 1 hz, breath detection, breathing-rate signal and apnoea screening. # respiration belt or airflow: breath detection, rate signal and apnoea events.
+[pipeline]
+name = &quot;respiration: breaths, rate, apnoea&quot;
+version = 1
+description = &quot;low-pass 1 hz, breath detection, breathing-rate signal and apnoea screening.&quot;
+target = &quot;breaths.rate_bpm&quot;
+
+[[step]]
+id = &quot;lp&quot;
+block = &quot;filter.lowpass&quot;
+input = &quot;input&quot;
+[step.params]
+cutoff_hz = 1.0
+order = 2
+
+[[step]]
+id = &quot;breaths&quot;
+block = &quot;resp.breaths&quot;
+input = &quot;lp&quot;
+[step.params]
+min_breath_s = 1.0
+
+[[step]]
+id = &quot;rate&quot;
+block = &quot;resp.rate_signal&quot;
+input = &quot;breaths&quot;
+[step.params]
+smooth_s = 30.0
+
+[[step]]
+id = &quot;apnoea&quot;
+block = &quot;resp.apnoea&quot;
+input = &quot;breaths&quot;
+[step.params]
+max_gap_s = 10.0
+"><h3>Breaths, rate, pauses</h3><p>Low-pass 1 Hz, breath detection, breathing-rate signal and apnoea screening.</p><p class="chips"><a class="chip" href="blocks/filter-lowpass.html">Low-pass filter</a><a class="chip" href="blocks/resp-breaths.html">Breath detection &amp; rate</a><a class="chip" href="blocks/resp-rate-signal.html">Respiratory rate signal</a><a class="chip" href="blocks/resp-apnoea.html">Apnoea-like events</a></p><p class="source">Shown in: <a href="tutorials/breath-breathing.html">Breathing</a></p><details><summary>The file <code>respiration</code></summary><pre data-language="toml"><code># Respiration belt or airflow: breath detection, rate signal and apnoea events.
+[pipeline]
+name = &quot;Respiration: breaths, rate, apnoea&quot;
+version = 1
+description = &quot;Low-pass 1 Hz, breath detection, breathing-rate signal and apnoea screening.&quot;
+target = &quot;breaths.rate_bpm&quot;
+
+[[step]]
+id = &quot;lp&quot;
+block = &quot;filter.lowpass&quot;
+input = &quot;input&quot;
+[step.params]
+cutoff_hz = 1.0
+order = 2
+
+[[step]]
+id = &quot;breaths&quot;
+block = &quot;resp.breaths&quot;
+input = &quot;lp&quot;
+[step.params]
+min_breath_s = 1.0
+
+[[step]]
+id = &quot;rate&quot;
+block = &quot;resp.rate_signal&quot;
+input = &quot;breaths&quot;
+[step.params]
+smooth_s = 30.0
+
+[[step]]
+id = &quot;apnoea&quot;
+block = &quot;resp.apnoea&quot;
+input = &quot;breaths&quot;
+[step.params]
+max_gap_s = 10.0</code></pre>
+</details></article><article class="template" id="lung_function" data-find="lung_function lung function test the forced breath out is measured and checked against the rules of ats and ers. # fev1, fvc and the quality of a forced breath.
+[pipeline]
+name = &quot;lung function test&quot;
+version = 1
+description = &quot;the forced breath out is measured and checked against the rules of ats and ers.&quot;
+target = &quot;test.fev1_fvc_pct&quot;
+
+[[step]]
+id = &quot;test&quot;
+block = &quot;resp.spirometry&quot;
+input = &quot;input&quot;
+[step.params]
+positive_is = &quot;out&quot;
+
+[[step]]
+id = &quot;quiet&quot;
+block = &quot;math.crop&quot;
+input = &quot;input&quot;
+[step.params]
+start_s = 0.0
+end_s = 12.0
+
+[[step]]
+id = &quot;breaths&quot;
+block = &quot;resp.volumes&quot;
+input = &quot;quiet&quot;
+[step.params]
+positive_is = &quot;out&quot;
+"><h3>Lung function test</h3><p>The forced breath out is measured and checked against the rules of ATS and ERS.</p><p class="chips"><a class="chip" href="blocks/resp-spirometry.html">Lung function test</a><a class="chip" href="blocks/math-crop.html">Crop in time</a><a class="chip" href="blocks/resp-volumes.html">Tidal volume and ventilation</a></p><details><summary>The file <code>lung_function</code></summary><pre data-language="toml"><code># FEV1, FVC and the quality of a forced breath.
+[pipeline]
+name = &quot;Lung function test&quot;
+version = 1
+description = &quot;The forced breath out is measured and checked against the rules of ATS and ERS.&quot;
+target = &quot;test.fev1_fvc_pct&quot;
+
+[[step]]
+id = &quot;test&quot;
+block = &quot;resp.spirometry&quot;
+input = &quot;input&quot;
+[step.params]
+positive_is = &quot;out&quot;
+
+[[step]]
+id = &quot;quiet&quot;
+block = &quot;math.crop&quot;
+input = &quot;input&quot;
+[step.params]
+start_s = 0.0
+end_s = 12.0
+
+[[step]]
+id = &quot;breaths&quot;
+block = &quot;resp.volumes&quot;
+input = &quot;quiet&quot;
+[step.params]
+positive_is = &quot;out&quot;</code></pre>
+</details></article><article class="template" id="ventilation" data-find="ventilation co2 and volume of every breath the co2 signal gives the end of every breath, the flow its volume. # end-tidal co2, tidal volume and minute ventilation.
+[pipeline]
+name = &quot;breathing: co2 and volumes&quot;
+version = 1
+description = &quot;the co2 signal gives the end of every breath, the flow its volume.&quot;
+target = &quot;co2.end_tidal&quot;
+
+[[step]]
+id = &quot;co2&quot;
+block = &quot;resp.capnogram&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;flow&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;flow&quot;
+
+[[step]]
+id = &quot;volume&quot;
+block = &quot;resp.volumes&quot;
+input = &quot;flow&quot;
+[step.params]
+positive_is = &quot;in&quot;
+"><h3>CO2 and volume of every breath</h3><p>The CO2 signal gives the end of every breath, the flow its volume.</p><p class="chips"><a class="chip" href="blocks/resp-capnogram.html">CO2 of every breath</a><a class="chip" href="blocks/source-channel.html">Pick a channel</a><a class="chip" href="blocks/resp-volumes.html">Tidal volume and ventilation</a></p><details><summary>The file <code>ventilation</code></summary><pre data-language="toml"><code># End-tidal CO2, tidal volume and minute ventilation.
+[pipeline]
+name = &quot;Breathing: CO2 and volumes&quot;
+version = 1
+description = &quot;The CO2 signal gives the end of every breath, the flow its volume.&quot;
+target = &quot;co2.end_tidal&quot;
+
+[[step]]
+id = &quot;co2&quot;
+block = &quot;resp.capnogram&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;flow&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;Flow&quot;
+
+[[step]]
+id = &quot;volume&quot;
+block = &quot;resp.volumes&quot;
+input = &quot;flow&quot;
+[step.params]
+positive_is = &quot;in&quot;</code></pre>
+</details></article><article class="template" id="night_oxygen" data-find="night_oxygen oxygen falls in the night falls of at least 3 percent points are counted per hour; the nasal flow shows the pauses before them. # how often the oxygen falls, and whether the breath stops before it.
+[pipeline]
+name = &quot;night: oxygen and breathing&quot;
+version = 1
+description = &quot;falls of at least 3 percent points are counted per hour; the nasal flow shows the pauses before them.&quot;
+target = &quot;oxygen.events_per_hour&quot;
+
+[[step]]
+id = &quot;oxygen&quot;
+block = &quot;resp.desaturation&quot;
+input = &quot;input&quot;
+[step.params]
+drop_pct = 3.0
+
+[[step]]
+id = &quot;nose&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;nasal flow&quot;
+
+[[step]]
+id = &quot;breaths&quot;
+block = &quot;resp.breaths&quot;
+input = &quot;nose&quot;
+
+[[step]]
+id = &quot;pauses&quot;
+block = &quot;resp.apnoea&quot;
+input = &quot;breaths&quot;
+"><h3>Oxygen falls in the night</h3><p>Falls of at least 3 percent points are counted per hour; the nasal flow shows the pauses before them.</p><p class="chips"><a class="chip" href="blocks/resp-desaturation.html">Oxygen falls</a><a class="chip" href="blocks/source-channel.html">Pick a channel</a><a class="chip" href="blocks/resp-breaths.html">Breath detection &amp; rate</a><a class="chip" href="blocks/resp-apnoea.html">Apnoea-like events</a></p><details><summary>The file <code>night_oxygen</code></summary><pre data-language="toml"><code># How often the oxygen falls, and whether the breath stops before it.
+[pipeline]
+name = &quot;Night: oxygen and breathing&quot;
+version = 1
+description = &quot;Falls of at least 3 percent points are counted per hour; the nasal flow shows the pauses before them.&quot;
+target = &quot;oxygen.events_per_hour&quot;
+
+[[step]]
+id = &quot;oxygen&quot;
+block = &quot;resp.desaturation&quot;
+input = &quot;input&quot;
+[step.params]
+drop_pct = 3.0
+
+[[step]]
+id = &quot;nose&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;Nasal flow&quot;
+
+[[step]]
+id = &quot;breaths&quot;
+block = &quot;resp.breaths&quot;
+input = &quot;nose&quot;
+
+[[step]]
+id = &quot;pauses&quot;
+block = &quot;resp.apnoea&quot;
+input = &quot;breaths&quot;</code></pre>
+</details></article></section><section class="group" id="for-sleep"><h2>Sleep and daily rhythm</h2><article class="template" id="sleep_night" data-find="sleep_night a night of sleep the scored stages give the numbers of a sleep report; the spectrogram and the power of deep sleep and spindles show them in the eeg. # hypnogram, sleep report and the spectrogram of the night.
+[pipeline]
+name = &quot;sleep: summary of a night&quot;
+version = 1
+description = &quot;the scored stages give the numbers of a sleep report; the spectrogram and the power of deep sleep and spindles show them in the eeg.&quot;
+target = &quot;night.sleep_efficiency_pct&quot;
+
+[[step]]
+id = &quot;night&quot;
+block = &quot;sleep.night&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;map&quot;
+block = &quot;timefreq.spectrogram&quot;
+input = &quot;input&quot;
+[step.params]
+window_s = 30.0
+overlap = 0.0
+max_hz = 25.0
+
+[[step]]
+id = &quot;power&quot;
+block = &quot;timefreq.band_power_over_time&quot;
+input = &quot;input&quot;
+[step.params]
+window_s = 30.0
+step_s = 30.0
+bands = &quot;delta:0.5-4, sigma:12-15&quot;
+"><h3>A night of sleep</h3><p>The scored stages give the numbers of a sleep report; the spectrogram and the power of deep sleep and spindles show them in the EEG.</p><p class="chips"><a class="chip" href="blocks/sleep-night.html">Summary of a night</a><a class="chip" href="blocks/timefreq-spectrogram.html">Spectrogram</a><a class="chip" href="blocks/timefreq-band-power-over-time.html">Band power over time</a></p><details><summary>The file <code>sleep_night</code></summary><pre data-language="toml"><code># Hypnogram, sleep report and the spectrogram of the night.
+[pipeline]
+name = &quot;Sleep: summary of a night&quot;
+version = 1
+description = &quot;The scored stages give the numbers of a sleep report; the spectrogram and the power of deep sleep and spindles show them in the EEG.&quot;
+target = &quot;night.sleep_efficiency_pct&quot;
+
+[[step]]
+id = &quot;night&quot;
+block = &quot;sleep.night&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;map&quot;
+block = &quot;timefreq.spectrogram&quot;
+input = &quot;input&quot;
+[step.params]
+window_s = 30.0
+overlap = 0.0
+max_hz = 25.0
+
+[[step]]
+id = &quot;power&quot;
+block = &quot;timefreq.band_power_over_time&quot;
+input = &quot;input&quot;
+[step.params]
+window_s = 30.0
+step_s = 30.0
+bands = &quot;delta:0.5-4, sigma:12-15&quot;</code></pre>
+</details></article><article class="template" id="wrist_week" data-find="wrist_week a week on the wrist every minute is asleep or awake by the formula of cole and kripke; the days are compared and a wave of 24 hours is fitted. # sleep, rest and activity, and the daily wave, from one week of movement counts.
+[pipeline]
+name = &quot;a week on the wrist&quot;
+version = 1
+description = &quot;every minute is asleep or awake by the formula of cole and kripke; the days are compared and a wave of 24 hours is fitted.&quot;
+target = &quot;nights.sleep_h_per_night&quot;
+
+[[step]]
+id = &quot;nights&quot;
+block = &quot;sleep.wrist&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;cole_kripke&quot;
+
+[[step]]
+id = &quot;days&quot;
+block = &quot;rhythm.rest_activity&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;skin&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;skin temperature&quot;
+
+[[step]]
+id = &quot;wave&quot;
+block = &quot;rhythm.cosinor&quot;
+input = &quot;skin&quot;
+[step.params]
+period_h = 24.0
+"><h3>A week on the wrist</h3><p>Every minute is asleep or awake by the formula of Cole and Kripke; the days are compared and a wave of 24 hours is fitted.</p><p class="chips"><a class="chip" href="blocks/sleep-wrist.html">Sleep from wrist movement</a><a class="chip" href="blocks/rhythm-rest-activity.html">Rest and activity</a><a class="chip" href="blocks/source-channel.html">Pick a channel</a><a class="chip" href="blocks/rhythm-cosinor.html">Daily rhythm</a></p><details><summary>The file <code>wrist_week</code></summary><pre data-language="toml"><code># Sleep, rest and activity, and the daily wave, from one week of movement counts.
+[pipeline]
+name = &quot;A week on the wrist&quot;
+version = 1
+description = &quot;Every minute is asleep or awake by the formula of Cole and Kripke; the days are compared and a wave of 24 hours is fitted.&quot;
+target = &quot;nights.sleep_h_per_night&quot;
+
+[[step]]
+id = &quot;nights&quot;
+block = &quot;sleep.wrist&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;cole_kripke&quot;
+
+[[step]]
+id = &quot;days&quot;
+block = &quot;rhythm.rest_activity&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;skin&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;Skin temperature&quot;
+
+[[step]]
+id = &quot;wave&quot;
+block = &quot;rhythm.cosinor&quot;
+input = &quot;skin&quot;
+[step.params]
+period_h = 24.0</code></pre>
+</details></article></section><section class="group" id="for-eda"><h2>Skin conductance</h2><article class="template" id="eda_scr" data-find="eda_scr slow level and quick responses low-pass 1 hz, artifact screening, tonic/phasic decomposition (smoothed median), and scr detection. # electrodermal activity: artifact check, tonic/phasic decomposition and skin-conductance responses.
+[pipeline]
+name = &quot;eda: tonic/phasic and scrs&quot;
+version = 1
+description = &quot;low-pass 1 hz, artifact screening, tonic/phasic decomposition (smoothed median), and scr detection.&quot;
+target = &quot;scr.scr_per_min&quot;
+
+[[step]]
+id = &quot;lp&quot;
+block = &quot;filter.lowpass&quot;
+input = &quot;input&quot;
+[step.params]
+cutoff_hz = 1.0
+order = 2
+
+[[step]]
+id = &quot;artifacts&quot;
+block = &quot;eda.artifacts&quot;
+input = &quot;lp&quot;
+
+[[step]]
+id = &quot;decomp&quot;
+block = &quot;eda.decompose&quot;
+input = &quot;lp&quot;
+[step.params]
+method = &quot;smooth_median&quot;
+
+[[step]]
+id = &quot;scr&quot;
+block = &quot;eda.scr&quot;
+input = &quot;lp&quot;
+[step.params]
+method = &quot;smooth_median&quot;
+min_amplitude = 0.02
+"><h3>Slow level and quick responses</h3><p>Low-pass 1 Hz, artifact screening, tonic/phasic decomposition (smoothed median), and SCR detection.</p><p class="chips"><a class="chip" href="blocks/filter-lowpass.html">Low-pass filter</a><a class="chip" href="blocks/eda-artifacts.html">EDA artifact check</a><a class="chip" href="blocks/eda-decompose.html">Tonic / phasic decomposition</a><a class="chip" href="blocks/eda-scr.html">Skin conductance responses</a></p><p class="source">Shown in: <a href="tutorials/start-continue.html">Stop today, go on tomorrow</a>, <a href="tutorials/trust-robustness.html">Would other settings change the answer?</a></p><details><summary>The file <code>eda_scr</code></summary><pre data-language="toml"><code># Electrodermal activity: artifact check, tonic/phasic decomposition and skin-conductance responses.
+[pipeline]
+name = &quot;EDA: tonic/phasic and SCRs&quot;
+version = 1
+description = &quot;Low-pass 1 Hz, artifact screening, tonic/phasic decomposition (smoothed median), and SCR detection.&quot;
+target = &quot;scr.scr_per_min&quot;
+
+[[step]]
+id = &quot;lp&quot;
+block = &quot;filter.lowpass&quot;
+input = &quot;input&quot;
+[step.params]
+cutoff_hz = 1.0
+order = 2
+
+[[step]]
+id = &quot;artifacts&quot;
+block = &quot;eda.artifacts&quot;
+input = &quot;lp&quot;
+
+[[step]]
+id = &quot;decomp&quot;
+block = &quot;eda.decompose&quot;
+input = &quot;lp&quot;
+[step.params]
+method = &quot;smooth_median&quot;
+
+[[step]]
+id = &quot;scr&quot;
+block = &quot;eda.scr&quot;
+input = &quot;lp&quot;
+[step.params]
+method = &quot;smooth_median&quot;
+min_amplitude = 0.02</code></pre>
+</details></article></section><section class="group" id="for-metabolism"><h2>Glucose and stomach</h2><article class="template" id="glucose" data-find="glucose glucose: time in range time in range, variability, risk of low and high values and the average day. # the standard report of continuous glucose monitoring.
+[pipeline]
+name = &quot;glucose of two weeks&quot;
+version = 1
+description = &quot;time in range, variability, risk of low and high values and the average day.&quot;
+target = &quot;report.time_in_range_pct&quot;
+
+[[step]]
+id = &quot;report&quot;
+block = &quot;glucose.metrics&quot;
+input = &quot;input&quot;
+"><h3>Glucose: time in range</h3><p>Time in range, variability, risk of low and high values and the average day.</p><p class="chips"><a class="chip" href="blocks/glucose-metrics.html">Glucose: time in range, variability</a></p><details><summary>The file <code>glucose</code></summary><pre data-language="toml"><code># The standard report of continuous glucose monitoring.
+[pipeline]
+name = &quot;Glucose of two weeks&quot;
+version = 1
+description = &quot;Time in range, variability, risk of low and high values and the average day.&quot;
+target = &quot;report.time_in_range_pct&quot;
+
+[[step]]
+id = &quot;report&quot;
+block = &quot;glucose.metrics&quot;
+input = &quot;input&quot;</code></pre>
+</details></article><article class="template" id="stomach" data-find="stomach slow waves of the stomach the dominant rhythm of the whole recording and of windows of four minutes. # the rhythm of the stomach in an electrogastrogram.
+[pipeline]
+name = &quot;stomach: slow waves&quot;
+version = 1
+description = &quot;the dominant rhythm of the whole recording and of windows of four minutes.&quot;
+target = &quot;rhythm.normal_pct&quot;
+
+[[step]]
+id = &quot;rhythm&quot;
+block = &quot;stomach.rhythm&quot;
+input = &quot;input&quot;
+[step.params]
+window_min = 4.0
+"><h3>Slow waves of the stomach</h3><p>The dominant rhythm of the whole recording and of windows of four minutes.</p><p class="chips"><a class="chip" href="blocks/stomach-rhythm.html">Slow waves of the stomach</a></p><details><summary>The file <code>stomach</code></summary><pre data-language="toml"><code># The rhythm of the stomach in an electrogastrogram.
+[pipeline]
+name = &quot;Stomach: slow waves&quot;
+version = 1
+description = &quot;The dominant rhythm of the whole recording and of windows of four minutes.&quot;
+target = &quot;rhythm.normal_pct&quot;
+
+[[step]]
+id = &quot;rhythm&quot;
+block = &quot;stomach.rhythm&quot;
+input = &quot;input&quot;
+[step.params]
+window_min = 4.0</code></pre>
+</details></article></section><section class="group" id="for-many"><h2>Several sensors at once</h2><article class="template" id="wearable" data-find="wearable heart, breath, skin, movement every sensor has its branch: heart rate from the ecg, pulse from the wrist, breathing, answers of the skin and the strength of the movement. # five sensors of one person, each with its own branch.
+[pipeline]
+name = &quot;several sensors: heart, breath, skin and movement&quot;
+version = 1
+description = &quot;every sensor has its branch: heart rate from the ecg, pulse from the wrist, breathing, answers of the skin and the strength of the movement.&quot;
+target = &quot;breath.rate_bpm&quot;
+
+[[step]]
+id = &quot;ecg&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;ecg&quot;
+
+[[step]]
+id = &quot;beats&quot;
+block = &quot;ecg.rpeaks&quot;
+input = &quot;ecg&quot;
+
+[[step]]
+id = &quot;heart&quot;
+block = &quot;ecg.heart_rate&quot;
+input = &quot;beats&quot;
+
+[[step]]
+id = &quot;ppg&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;ppg&quot;
+
+[[step]]
+id = &quot;pulse&quot;
+block = &quot;ppg.pulses&quot;
+input = &quot;ppg&quot;
+
+[[step]]
+id = &quot;belt&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;respiration&quot;
+
+[[step]]
+id = &quot;breath&quot;
+block = &quot;resp.breaths&quot;
+input = &quot;belt&quot;
+
+[[step]]
+id = &quot;eda&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;eda&quot;
+
+[[step]]
+id = &quot;skin&quot;
+block = &quot;eda.scr&quot;
+input = &quot;eda&quot;
+
+[[step]]
+id = &quot;acc&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;acc&quot;
+
+[[step]]
+id = &quot;move&quot;
+block = &quot;motion.strength&quot;
+input = &quot;acc&quot;
+
+[[step]]
+id = &quot;p_heart&quot;
+block = &quot;plot.signal&quot;
+input = &quot;heart&quot;
+[step.params]
+figure = &quot;five sensors&quot;
+rows = 4
+cols = 1
+index = 1
+title = &quot;heart rate&quot;
+legend = false
+y_label = &quot;bpm&quot;
+
+[[step]]
+id = &quot;p_breath&quot;
+block = &quot;plot.signal&quot;
+input = &quot;belt&quot;
+[step.params]
+figure = &quot;five sensors&quot;
+rows = 4
+cols = 1
+index = 2
+title = &quot;breathing&quot;
+legend = false
+
+[[step]]
+id = &quot;p_skin&quot;
+block = &quot;plot.signal&quot;
+input = &quot;eda&quot;
+[step.params]
+figure = &quot;five sensors&quot;
+rows = 4
+cols = 1
+index = 3
+title = &quot;skin conductance&quot;
+legend = false
+y_label = &quot;µs&quot;
+
+[[step]]
+id = &quot;p_move&quot;
+block = &quot;plot.signal&quot;
+input = &quot;move&quot;
+[step.params]
+figure = &quot;five sensors&quot;
+rows = 4
+cols = 1
+index = 4
+title = &quot;movement&quot;
+legend = false
+"><h3>Heart, breath, skin, movement</h3><p>Every sensor has its branch: heart rate from the ECG, pulse from the wrist, breathing, answers of the skin and the strength of the movement.</p><p class="chips"><a class="chip" href="blocks/source-channel.html">Pick a channel</a><a class="chip" href="blocks/ecg-rpeaks.html">R-peak detection</a><a class="chip" href="blocks/ecg-heart-rate.html">Heart rate signal</a><a class="chip" href="blocks/source-channel.html">Pick a channel</a><a class="chip" href="blocks/ppg-pulses.html">Pulse detection</a><a class="chip" href="blocks/source-channel.html">Pick a channel</a><a class="chip" href="blocks/resp-breaths.html">Breath detection &amp; rate</a><a class="chip" href="blocks/source-channel.html">Pick a channel</a><a class="chip" href="blocks/eda-scr.html">Skin conductance responses</a><a class="chip" href="blocks/source-channel.html">Pick a channel</a><a class="chip" href="blocks/motion-strength.html">Movement strength</a><a class="chip" href="blocks/plot-signal.html">Plot</a><a class="chip" href="blocks/plot-signal.html">Plot</a><a class="chip" href="blocks/plot-signal.html">Plot</a><a class="chip" href="blocks/plot-signal.html">Plot</a></p><details><summary>The file <code>wearable</code></summary><pre data-language="toml"><code># Five sensors of one person, each with its own branch.
+[pipeline]
+name = &quot;Several sensors: heart, breath, skin and movement&quot;
+version = 1
+description = &quot;Every sensor has its branch: heart rate from the ECG, pulse from the wrist, breathing, answers of the skin and the strength of the movement.&quot;
+target = &quot;breath.rate_bpm&quot;
+
+[[step]]
+id = &quot;ecg&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;ECG&quot;
+
+[[step]]
+id = &quot;beats&quot;
+block = &quot;ecg.rpeaks&quot;
+input = &quot;ecg&quot;
+
+[[step]]
+id = &quot;heart&quot;
+block = &quot;ecg.heart_rate&quot;
+input = &quot;beats&quot;
+
+[[step]]
+id = &quot;ppg&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;PPG&quot;
+
+[[step]]
+id = &quot;pulse&quot;
+block = &quot;ppg.pulses&quot;
+input = &quot;ppg&quot;
+
+[[step]]
+id = &quot;belt&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;Respiration&quot;
+
+[[step]]
+id = &quot;breath&quot;
+block = &quot;resp.breaths&quot;
+input = &quot;belt&quot;
+
+[[step]]
+id = &quot;eda&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;EDA&quot;
+
+[[step]]
+id = &quot;skin&quot;
+block = &quot;eda.scr&quot;
+input = &quot;eda&quot;
+
+[[step]]
+id = &quot;acc&quot;
+block = &quot;source.channel&quot;
+input = &quot;input&quot;
+[step.params]
+other_channel = &quot;Acc&quot;
+
+[[step]]
+id = &quot;move&quot;
+block = &quot;motion.strength&quot;
+input = &quot;acc&quot;
+
+[[step]]
+id = &quot;p_heart&quot;
+block = &quot;plot.signal&quot;
+input = &quot;heart&quot;
+[step.params]
+figure = &quot;Five sensors&quot;
+rows = 4
+cols = 1
+index = 1
+title = &quot;Heart rate&quot;
+legend = false
+y_label = &quot;bpm&quot;
+
+[[step]]
+id = &quot;p_breath&quot;
+block = &quot;plot.signal&quot;
+input = &quot;belt&quot;
+[step.params]
+figure = &quot;Five sensors&quot;
+rows = 4
+cols = 1
+index = 2
+title = &quot;Breathing&quot;
+legend = false
+
+[[step]]
+id = &quot;p_skin&quot;
+block = &quot;plot.signal&quot;
+input = &quot;eda&quot;
+[step.params]
+figure = &quot;Five sensors&quot;
+rows = 4
+cols = 1
+index = 3
+title = &quot;Skin conductance&quot;
+legend = false
+y_label = &quot;µS&quot;
+
+[[step]]
+id = &quot;p_move&quot;
+block = &quot;plot.signal&quot;
+input = &quot;move&quot;
+[step.params]
+figure = &quot;Five sensors&quot;
+rows = 4
+cols = 1
+index = 4
+title = &quot;Movement&quot;
+legend = false</code></pre>
+</details></article></section><section class="group" id="for-any"><h2>Any signal</h2><article class="template" id="spectrum" data-find="spectrum power spectrum mean removal and welch spectrum. # power spectrum of any signal.
+[pipeline]
+name = &quot;power spectrum&quot;
+version = 1
+description = &quot;mean removal and welch spectrum.&quot;
+target = &quot;spec.peak_hz&quot;
+
+[[step]]
+id = &quot;spec&quot;
+block = &quot;spectrum.welch&quot;
+input = &quot;input&quot;
+[step.params]
+window_s = 4.0
+"><h3>Power spectrum</h3><p>Mean removal and Welch spectrum.</p><p class="chips"><a class="chip" href="blocks/spectrum-welch.html">Power spectrum</a></p><details><summary>The file <code>spectrum</code></summary><pre data-language="toml"><code># Power spectrum of any signal.
+[pipeline]
+name = &quot;Power spectrum&quot;
+version = 1
+description = &quot;Mean removal and Welch spectrum.&quot;
+target = &quot;spec.peak_hz&quot;
+
+[[step]]
+id = &quot;spec&quot;
+block = &quot;spectrum.welch&quot;
+input = &quot;input&quot;
+[step.params]
+window_s = 4.0</code></pre>
+</details></article><article class="template" id="spectrogram" data-find="spectrogram spectrogram and scalogram band-pass, then an stft spectrogram (heat map) and a morlet continuous-wavelet scalogram, plus a full welch spectrum. # time–frequency view of any signal: stft spectrogram and morlet scalogram side by side.
+[pipeline]
+name = &quot;spectrogram &amp; scalogram&quot;
+version = 1
+description = &quot;band-pass, then an stft spectrogram (heat map) and a morlet continuous-wavelet scalogram, plus a full welch spectrum.&quot;
+target = &quot;welch.peak_frequency_hz&quot;
+
+[[step]]
+id = &quot;filt&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+
+[[step]]
+id = &quot;spec&quot;
+block = &quot;timefreq.spectrogram&quot;
+input = &quot;filt&quot;
+[step.params]
+window_s = 2.0
+overlap = 0.75
+window = &quot;hann&quot;
+db = true
+
+[[step]]
+id = &quot;cwt&quot;
+block = &quot;timefreq.cwt&quot;
+input = &quot;filt&quot;
+[step.params]
+wavelet = &quot;morlet&quot;
+f_min_hz = 0.5
+f_max_hz = 40.0
+n_frequencies = 48
+time_step = 4
+
+[[step]]
+id = &quot;welch&quot;
+block = &quot;spectrum.welch_full&quot;
+input = &quot;filt&quot;
+[step.params]
+segment_s = 4.0
+overlap = 0.5
+window = &quot;hann&quot;
+"><h3>Spectrogram and scalogram</h3><p>Band-pass, then an STFT spectrogram (heat map) and a Morlet continuous-wavelet scalogram, plus a full Welch spectrum.</p><p class="chips"><a class="chip" href="blocks/filter-bandpass.html">Band-pass filter</a><a class="chip" href="blocks/timefreq-spectrogram.html">Spectrogram</a><a class="chip" href="blocks/timefreq-cwt.html">Scalogram</a><a class="chip" href="blocks/spectrum-welch-full.html">Welch PSD</a></p><details><summary>The file <code>spectrogram</code></summary><pre data-language="toml"><code># Time–frequency view of any signal: STFT spectrogram and Morlet scalogram side by side.
+[pipeline]
+name = &quot;Spectrogram &amp; scalogram&quot;
+version = 1
+description = &quot;Band-pass, then an STFT spectrogram (heat map) and a Morlet continuous-wavelet scalogram, plus a full Welch spectrum.&quot;
+target = &quot;welch.peak_frequency_hz&quot;
+
+[[step]]
+id = &quot;filt&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+
+[[step]]
+id = &quot;spec&quot;
+block = &quot;timefreq.spectrogram&quot;
+input = &quot;filt&quot;
+[step.params]
+window_s = 2.0
+overlap = 0.75
+window = &quot;hann&quot;
+db = true
+
+[[step]]
+id = &quot;cwt&quot;
+block = &quot;timefreq.cwt&quot;
+input = &quot;filt&quot;
+[step.params]
+wavelet = &quot;morlet&quot;
+f_min_hz = 0.5
+f_max_hz = 40.0
+n_frequencies = 48
+time_step = 4
+
+[[step]]
+id = &quot;welch&quot;
+block = &quot;spectrum.welch_full&quot;
+input = &quot;filt&quot;
+[step.params]
+segment_s = 4.0
+overlap = 0.5
+window = &quot;hann&quot;</code></pre>
+</details></article><article class="template" id="filter_designer" data-find="filter_designer filter designer (z-domain) elliptic band-pass designed in the z-domain and applied; the pole–zero plot, magnitude/phase/group delay and impulse/step responses come from the same design. # design a filter, apply it, and look at its poles/zeros, frequency response and impulse/step response.
+[pipeline]
+name = &quot;filter designer (z-domain)&quot;
+version = 1
+description = &quot;elliptic band-pass designed in the z-domain and applied; the pole–zero plot, magnitude/phase/group delay and impulse/step responses come from the same design.&quot;
+
+[[step]]
+id = &quot;design&quot;
+block = &quot;zdomain.filter_design&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;elliptic&quot;
+kind = &quot;bandpass&quot;
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+ripple_db = 0.5
+stop_db = 50.0
+zero_phase = true
+
+[[step]]
+id = &quot;impulse&quot;
+block = &quot;zdomain.impulse_step&quot;
+input = &quot;design&quot;
+[step.params]
+samples = 256
+
+[[step]]
+id = &quot;table&quot;
+block = &quot;zdomain.response_table&quot;
+input = &quot;design&quot;
+[step.params]
+points = 512
+
+[[step]]
+id = &quot;spectrum&quot;
+block = &quot;fft.spectrum&quot;
+input = &quot;design&quot;
+[step.params]
+window = &quot;hann&quot;
+db = true
+"><h3>Filter designer (z-domain)</h3><p>Elliptic band-pass designed in the z-domain and applied; the pole–zero plot, magnitude/phase/group delay and impulse/step responses come from the same design.</p><p class="chips"><a class="chip" href="blocks/zdomain-filter-design.html">Filter designer</a><a class="chip" href="blocks/zdomain-impulse-step.html">Impulse &amp; step response</a><a class="chip" href="blocks/zdomain-response-table.html">Frequency response table</a><a class="chip" href="blocks/fft-spectrum.html">FFT</a></p><details><summary>The file <code>filter_designer</code></summary><pre data-language="toml"><code># Design a filter, apply it, and look at its poles/zeros, frequency response and impulse/step response.
+[pipeline]
+name = &quot;Filter designer (z-domain)&quot;
+version = 1
+description = &quot;Elliptic band-pass designed in the z-domain and applied; the pole–zero plot, magnitude/phase/group delay and impulse/step responses come from the same design.&quot;
+
+[[step]]
+id = &quot;design&quot;
+block = &quot;zdomain.filter_design&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;elliptic&quot;
+kind = &quot;bandpass&quot;
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+ripple_db = 0.5
+stop_db = 50.0
+zero_phase = true
+
+[[step]]
+id = &quot;impulse&quot;
+block = &quot;zdomain.impulse_step&quot;
+input = &quot;design&quot;
+[step.params]
+samples = 256
+
+[[step]]
+id = &quot;table&quot;
+block = &quot;zdomain.response_table&quot;
+input = &quot;design&quot;
+[step.params]
+points = 512
+
+[[step]]
+id = &quot;spectrum&quot;
+block = &quot;fft.spectrum&quot;
+input = &quot;design&quot;
+[step.params]
+window = &quot;hann&quot;
+db = true</code></pre>
+</details></article><article class="template" id="filter_toolbox" data-find="filter_toolbox filter toolbox estimates the minimum order for a 40/60 hz low-pass specification in every family, designs a yule–walker iir from a drawn magnitude, analyses it (poles, sections, phase and group delay) and applies it by fft filtering. # filter design extras: order estimation, a yule–walker design that follows a drawn magnitude, and the full analysis.
+[pipeline]
+name = &quot;filter toolbox (order estimate, yule–walker, analysis)&quot;
+version = 1
+description = &quot;estimates the minimum order for a 40/60 hz low-pass specification in every family, designs a yule–walker iir from a drawn magnitude, analyses it (poles, sections, phase and group delay) and applies it by fft filtering.&quot;
+target = &quot;order.order_butterworth&quot;
+
+[[step]]
+id = &quot;order&quot;
+block = &quot;filter.order_estimate&quot;
+input = &quot;input&quot;
+[step.params]
+kind = &quot;lowpass&quot;
+passband_hz = &quot;40&quot;
+stopband_hz = &quot;60&quot;
+passband_ripple_db = 1.0
+stopband_attenuation_db = 40.0
+
+[[step]]
+id = &quot;design&quot;
+block = &quot;filter.design_more&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;yulewalk&quot;
+order = 8
+frequencies_hz = &quot;0, 30, 45, 125&quot;
+magnitudes = &quot;1, 1, 0, 0&quot;
+
+[[step]]
+id = &quot;analysis&quot;
+block = &quot;filter.analyze&quot;
+input = &quot;design&quot;
+
+[[step]]
+id = &quot;apply&quot;
+block = &quot;filter.apply_more&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;fftfilt&quot;
+second_input = &quot;design&quot;
+"><h3>Filter toolbox</h3><p>Estimates the minimum order for a 40/60 Hz low-pass specification in every family, designs a Yule–Walker IIR from a drawn magnitude, analyses it (poles, sections, phase and group delay) and applies it by FFT filtering.</p><p class="chips"><a class="chip" href="blocks/filter-order-estimate.html">Minimum filter order for a specification</a><a class="chip" href="blocks/filter-design-more.html">More filter designs</a><a class="chip" href="blocks/filter-analyze.html">Filter analysis and conversions</a><a class="chip" href="blocks/filter-apply-more.html">Apply a filter another way</a></p><details><summary>The file <code>filter_toolbox</code></summary><pre data-language="toml"><code># Filter design extras: order estimation, a Yule–Walker design that follows a drawn magnitude, and the full analysis.
+[pipeline]
+name = &quot;Filter toolbox (order estimate, Yule–Walker, analysis)&quot;
+version = 1
+description = &quot;Estimates the minimum order for a 40/60 Hz low-pass specification in every family, designs a Yule–Walker IIR from a drawn magnitude, analyses it (poles, sections, phase and group delay) and applies it by FFT filtering.&quot;
+target = &quot;order.order_butterworth&quot;
+
+[[step]]
+id = &quot;order&quot;
+block = &quot;filter.order_estimate&quot;
+input = &quot;input&quot;
+[step.params]
+kind = &quot;lowpass&quot;
+passband_hz = &quot;40&quot;
+stopband_hz = &quot;60&quot;
+passband_ripple_db = 1.0
+stopband_attenuation_db = 40.0
+
+[[step]]
+id = &quot;design&quot;
+block = &quot;filter.design_more&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;yulewalk&quot;
+order = 8
+frequencies_hz = &quot;0, 30, 45, 125&quot;
+magnitudes = &quot;1, 1, 0, 0&quot;
+
+[[step]]
+id = &quot;analysis&quot;
+block = &quot;filter.analyze&quot;
+input = &quot;design&quot;
+
+[[step]]
+id = &quot;apply&quot;
+block = &quot;filter.apply_more&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;fftfilt&quot;
+second_input = &quot;design&quot;</code></pre>
+</details></article><article class="template" id="quality_mains" data-find="quality_mains quality, artifacts, mains hum quality index per window, automatic artifact detection, missing-data map, widrow adaptive 50 hz cancellation and spectral interpolation of the mains line, compared on the spectrum. # signal quality and mains removal: quality index strip, artifact map, missing-data map, adaptive mains cancellation and spectral interpolation.
+[pipeline]
+name = &quot;quality &amp; mains removal&quot;
+version = 1
+description = &quot;quality index per window, automatic artifact detection, missing-data map, widrow adaptive 50 hz cancellation and spectral interpolation of the mains line, compared on the spectrum.&quot;
+target = &quot;quality.kept_pct&quot;
+
+[[step]]
+id = &quot;quality&quot;
+block = &quot;quality.index&quot;
+input = &quot;input&quot;
+[step.params]
+window_s = 5.0
+
+[[step]]
+id = &quot;artifacts&quot;
+block = &quot;quality.artifacts&quot;
+input = &quot;quality&quot;
+
+[[step]]
+id = &quot;missing&quot;
+block = &quot;quality.missing_map&quot;
+input = &quot;quality&quot;
+[step.params]
+window_s = 5.0
+
+[[step]]
+id = &quot;adaptive&quot;
+block = &quot;filter.adaptive_mains&quot;
+input = &quot;artifacts&quot;
+[step.params]
+mains_hz = 50.0
+harmonics = 2
+
+[[step]]
+id = &quot;spectral&quot;
+block = &quot;filter.spectral_interpolation&quot;
+input = &quot;artifacts&quot;
+[step.params]
+mains_hz = 50.0
+width_hz = 1.0
+harmonics = 2
+
+[[step]]
+id = &quot;welch&quot;
+block = &quot;spectrum.welch_full&quot;
+input = &quot;spectral&quot;
+[step.params]
+segment_s = 4.0
+"><h3>Quality, artifacts, mains hum</h3><p>Quality index per window, automatic artifact detection, missing-data map, Widrow adaptive 50 Hz cancellation and spectral interpolation of the mains line, compared on the spectrum.</p><p class="chips"><a class="chip" href="blocks/quality-index.html">Quality index</a><a class="chip" href="blocks/quality-artifacts.html">Artifact events</a><a class="chip" href="blocks/quality-missing-map.html">Missing-data map</a><a class="chip" href="blocks/filter-adaptive-mains.html">Adaptive mains canceller</a><a class="chip" href="blocks/filter-spectral-interpolation.html">Spectral interpolation</a><a class="chip" href="blocks/spectrum-welch-full.html">Welch PSD</a></p><details><summary>The file <code>quality_mains</code></summary><pre data-language="toml"><code># Signal quality and mains removal: quality index strip, artifact map, missing-data map, adaptive mains cancellation and spectral interpolation.
+[pipeline]
+name = &quot;Quality &amp; mains removal&quot;
+version = 1
+description = &quot;Quality index per window, automatic artifact detection, missing-data map, Widrow adaptive 50 Hz cancellation and spectral interpolation of the mains line, compared on the spectrum.&quot;
+target = &quot;quality.kept_pct&quot;
+
+[[step]]
+id = &quot;quality&quot;
+block = &quot;quality.index&quot;
+input = &quot;input&quot;
+[step.params]
+window_s = 5.0
+
+[[step]]
+id = &quot;artifacts&quot;
+block = &quot;quality.artifacts&quot;
+input = &quot;quality&quot;
+
+[[step]]
+id = &quot;missing&quot;
+block = &quot;quality.missing_map&quot;
+input = &quot;quality&quot;
+[step.params]
+window_s = 5.0
+
+[[step]]
+id = &quot;adaptive&quot;
+block = &quot;filter.adaptive_mains&quot;
+input = &quot;artifacts&quot;
+[step.params]
+mains_hz = 50.0
+harmonics = 2
+
+[[step]]
+id = &quot;spectral&quot;
+block = &quot;filter.spectral_interpolation&quot;
+input = &quot;artifacts&quot;
+[step.params]
+mains_hz = 50.0
+width_hz = 1.0
+harmonics = 2
+
+[[step]]
+id = &quot;welch&quot;
+block = &quot;spectrum.welch_full&quot;
+input = &quot;spectral&quot;
+[step.params]
+segment_s = 4.0</code></pre>
+</details></article><article class="template" id="signal_measurements" data-find="signal_measurements signal measurements band-pass the signal, then measure levels and crest factor, spectral measurements (mean/median frequency, bandwidths, thd/snr/sfdr), the analytic envelope with spectral entropy over time, and change points of the mean. # signal measurements the way the matlab signal processing toolbox reports them.
+[pipeline]
+name = &quot;signal measurements (levels, spectral, change points)&quot;
+version = 1
+description = &quot;band-pass the signal, then measure levels and crest factor, spectral measurements (mean/median frequency, bandwidths, thd/snr/sfdr), the analytic envelope with spectral entropy over time, and change points of the mean.&quot;
+target = &quot;spectral.medfreq_hz&quot;
+
+[[step]]
+id = &quot;filt&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+
+[[step]]
+id = &quot;levels&quot;
+block = &quot;measure.levels&quot;
+input = &quot;filt&quot;
+
+[[step]]
+id = &quot;spectral&quot;
+block = &quot;measure.spectral&quot;
+input = &quot;filt&quot;
+
+[[step]]
+id = &quot;envelope&quot;
+block = &quot;measure.envelope&quot;
+input = &quot;filt&quot;
+[step.params]
+method = &quot;analytic&quot;
+
+[[step]]
+id = &quot;entropy&quot;
+block = &quot;measure.envelope&quot;
+input = &quot;filt&quot;
+[step.params]
+method = &quot;pentropy&quot;
+window_s = 1.0
+
+[[step]]
+id = &quot;changes&quot;
+block = &quot;measure.change_points&quot;
+input = &quot;filt&quot;
+[step.params]
+statistic = &quot;rms&quot;
+max_changes = 4
+min_distance_s = 2.0
+"><h3>Signal measurements</h3><p>Band-pass the signal, then measure levels and crest factor, spectral measurements (mean/median frequency, bandwidths, THD/SNR/SFDR), the analytic envelope with spectral entropy over time, and change points of the mean.</p><p class="chips"><a class="chip" href="blocks/filter-bandpass.html">Band-pass filter</a><a class="chip" href="blocks/measure-levels.html">Signal levels</a><a class="chip" href="blocks/measure-spectral.html">Spectral measurements</a><a class="chip" href="blocks/measure-envelope.html">Envelopes and time-varying descriptors</a><a class="chip" href="blocks/measure-envelope.html">Envelopes and time-varying descriptors</a><a class="chip" href="blocks/measure-change-points.html">Change points and CUSUM</a></p><details><summary>The file <code>signal_measurements</code></summary><pre data-language="toml"><code># Signal measurements the way the MATLAB Signal Processing Toolbox reports them.
+[pipeline]
+name = &quot;Signal measurements (levels, spectral, change points)&quot;
+version = 1
+description = &quot;Band-pass the signal, then measure levels and crest factor, spectral measurements (mean/median frequency, bandwidths, THD/SNR/SFDR), the analytic envelope with spectral entropy over time, and change points of the mean.&quot;
+target = &quot;spectral.medfreq_hz&quot;
+
+[[step]]
+id = &quot;filt&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;input&quot;
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+
+[[step]]
+id = &quot;levels&quot;
+block = &quot;measure.levels&quot;
+input = &quot;filt&quot;
+
+[[step]]
+id = &quot;spectral&quot;
+block = &quot;measure.spectral&quot;
+input = &quot;filt&quot;
+
+[[step]]
+id = &quot;envelope&quot;
+block = &quot;measure.envelope&quot;
+input = &quot;filt&quot;
+[step.params]
+method = &quot;analytic&quot;
+
+[[step]]
+id = &quot;entropy&quot;
+block = &quot;measure.envelope&quot;
+input = &quot;filt&quot;
+[step.params]
+method = &quot;pentropy&quot;
+window_s = 1.0
+
+[[step]]
+id = &quot;changes&quot;
+block = &quot;measure.change_points&quot;
+input = &quot;filt&quot;
+[step.params]
+statistic = &quot;rms&quot;
+max_changes = 4
+min_distance_s = 2.0</code></pre>
+</details></article><article class="template" id="statistics_lab" data-find="statistics_lab statistics lab describes the sample distribution, tests normality four ways, fits the best distribution by aic with quantiles, bootstraps the median, and fits a robust regression against time with confidence intervals. # statistics on the samples of a signal: distribution fit, normality tests, bootstrap and a regression on time.
+[pipeline]
+name = &quot;statistics lab (distribution, normality, bootstrap, regression)&quot;
+version = 1
+description = &quot;describes the sample distribution, tests normality four ways, fits the best distribution by aic with quantiles, bootstraps the median, and fits a robust regression against time with confidence intervals.&quot;
+target = &quot;dist.aic&quot;
+
+[[step]]
+id = &quot;describe&quot;
+block = &quot;stats.describe_more&quot;
+input = &quot;input&quot;
+[step.params]
+bin_method = &quot;fd&quot;
+
+[[step]]
+id = &quot;normality&quot;
+block = &quot;stats.normality_more&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;dist&quot;
+block = &quot;stats.distribution&quot;
+input = &quot;input&quot;
+[step.params]
+family = &quot;best&quot;
+curve = &quot;pdf&quot;
+probabilities = &quot;0.025, 0.5, 0.975&quot;
+
+[[step]]
+id = &quot;boot&quot;
+block = &quot;stats.resample&quot;
+input = &quot;input&quot;
+[step.params]
+statistic = &quot;median&quot;
+n_boot = 1000
+
+[[step]]
+id = &quot;trend&quot;
+block = &quot;stats.regression&quot;
+input = &quot;input&quot;
+[step.params]
+model = &quot;robust&quot;
+predictors = &quot;time&quot;
+"><h3>Statistics lab</h3><p>Describes the sample distribution, tests normality four ways, fits the best distribution by AIC with quantiles, bootstraps the median, and fits a robust regression against time with confidence intervals.</p><p class="chips"><a class="chip" href="blocks/stats-describe-more.html">More descriptive statistics</a><a class="chip" href="blocks/stats-normality-more.html">Normality and goodness-of-fit tests</a><a class="chip" href="blocks/stats-distribution.html">Fit a probability distribution</a><a class="chip" href="blocks/stats-resample.html">Bootstrap and jackknife of a statistic</a><a class="chip" href="blocks/stats-regression.html">Regression</a></p><details><summary>The file <code>statistics_lab</code></summary><pre data-language="toml"><code># Statistics on the samples of a signal: distribution fit, normality tests, bootstrap and a regression on time.
+[pipeline]
+name = &quot;Statistics lab (distribution, normality, bootstrap, regression)&quot;
+version = 1
+description = &quot;Describes the sample distribution, tests normality four ways, fits the best distribution by AIC with quantiles, bootstraps the median, and fits a robust regression against time with confidence intervals.&quot;
+target = &quot;dist.aic&quot;
+
+[[step]]
+id = &quot;describe&quot;
+block = &quot;stats.describe_more&quot;
+input = &quot;input&quot;
+[step.params]
+bin_method = &quot;fd&quot;
+
+[[step]]
+id = &quot;normality&quot;
+block = &quot;stats.normality_more&quot;
+input = &quot;input&quot;
+
+[[step]]
+id = &quot;dist&quot;
+block = &quot;stats.distribution&quot;
+input = &quot;input&quot;
+[step.params]
+family = &quot;best&quot;
+curve = &quot;pdf&quot;
+probabilities = &quot;0.025, 0.5, 0.975&quot;
+
+[[step]]
+id = &quot;boot&quot;
+block = &quot;stats.resample&quot;
+input = &quot;input&quot;
+[step.params]
+statistic = &quot;median&quot;
+n_boot = 1000
+
+[[step]]
+id = &quot;trend&quot;
+block = &quot;stats.regression&quot;
+input = &quot;input&quot;
+[step.params]
+model = &quot;robust&quot;
+predictors = &quot;time&quot;</code></pre>
+</details></article><article class="template" id="maths_lab" data-find="maths_lab maths lab: taylor, curve fit, hilbert cubic-spline interpolation to 500 hz, a polynomial curve fit, the hilbert envelope, the autocorrelation, descriptive statistics and a histogram of the signal, plus a taylor polynomial of exp(x)·sin(x) for the curve window. # mathematics toolbox on any signal: interpolation to a new rate, polynomial fit, hilbert envelope, autocorrelation, histogram and a taylor series curve.
+[pipeline]
+name = &quot;maths lab&quot;
+version = 1
+description = &quot;cubic-spline interpolation to 500 hz, a polynomial curve fit, the hilbert envelope, the autocorrelation, descriptive statistics and a histogram of the signal, plus a taylor polynomial of exp(x)·sin(x) for the curve window.&quot;
+
+[[step]]
+id = &quot;interp&quot;
+block = &quot;math.interpolate&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;cubic_spline&quot;
+target_fs = 500.0
+
+[[step]]
+id = &quot;fit&quot;
+block = &quot;math.curve_fit&quot;
+input = &quot;interp&quot;
+[step.params]
+model = &quot;polynomial&quot;
+degree = 3
+
+[[step]]
+id = &quot;hilbert&quot;
+block = &quot;transform.hilbert&quot;
+input = &quot;interp&quot;
+[step.params]
+output = &quot;envelope&quot;
+
+[[step]]
+id = &quot;acf&quot;
+block = &quot;transform.autocorrelation&quot;
+input = &quot;interp&quot;
+[step.params]
+max_lag_s = 2.0
+
+[[step]]
+id = &quot;describe&quot;
+block = &quot;math.describe&quot;
+input = &quot;interp&quot;
+
+[[step]]
+id = &quot;hist&quot;
+block = &quot;math.histogram&quot;
+input = &quot;interp&quot;
+[step.params]
+bins = 40
+
+[[step]]
+id = &quot;taylor&quot;
+block = &quot;math.taylor&quot;
+input = &quot;input&quot;
+[step.params]
+expression = &quot;exp(x)*sin(x)&quot;
+variable = &quot;x&quot;
+center = 0.0
+order = 7
+range_start = -3.0
+range_end = 3.0
+points = 300
+"><h3>Maths lab: Taylor, curve fit, Hilbert</h3><p>Cubic-spline interpolation to 500 Hz, a polynomial curve fit, the Hilbert envelope, the autocorrelation, descriptive statistics and a histogram of the signal, plus a Taylor polynomial of exp(x)·sin(x) for the Curve window.</p><p class="chips"><a class="chip" href="blocks/math-interpolate.html">Interpolate / change rate</a><a class="chip" href="blocks/math-curve-fit.html">Curve fit</a><a class="chip" href="blocks/transform-hilbert.html">Hilbert: envelope / phase / frequency</a><a class="chip" href="blocks/transform-autocorrelation.html">Autocorrelation</a><a class="chip" href="blocks/math-describe.html">Descriptive statistics</a><a class="chip" href="blocks/math-histogram.html">Histogram</a><a class="chip" href="blocks/math-taylor.html">Taylor series</a></p><details><summary>The file <code>maths_lab</code></summary><pre data-language="toml"><code># Mathematics toolbox on any signal: interpolation to a new rate, polynomial fit, Hilbert envelope, autocorrelation, histogram and a Taylor series curve.
+[pipeline]
+name = &quot;Maths lab&quot;
+version = 1
+description = &quot;Cubic-spline interpolation to 500 Hz, a polynomial curve fit, the Hilbert envelope, the autocorrelation, descriptive statistics and a histogram of the signal, plus a Taylor polynomial of exp(x)·sin(x) for the Curve window.&quot;
+
+[[step]]
+id = &quot;interp&quot;
+block = &quot;math.interpolate&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;cubic_spline&quot;
+target_fs = 500.0
+
+[[step]]
+id = &quot;fit&quot;
+block = &quot;math.curve_fit&quot;
+input = &quot;interp&quot;
+[step.params]
+model = &quot;polynomial&quot;
+degree = 3
+
+[[step]]
+id = &quot;hilbert&quot;
+block = &quot;transform.hilbert&quot;
+input = &quot;interp&quot;
+[step.params]
+output = &quot;envelope&quot;
+
+[[step]]
+id = &quot;acf&quot;
+block = &quot;transform.autocorrelation&quot;
+input = &quot;interp&quot;
+[step.params]
+max_lag_s = 2.0
+
+[[step]]
+id = &quot;describe&quot;
+block = &quot;math.describe&quot;
+input = &quot;interp&quot;
+
+[[step]]
+id = &quot;hist&quot;
+block = &quot;math.histogram&quot;
+input = &quot;interp&quot;
+[step.params]
+bins = 40
+
+[[step]]
+id = &quot;taylor&quot;
+block = &quot;math.taylor&quot;
+input = &quot;input&quot;
+[step.params]
+expression = &quot;exp(x)*sin(x)&quot;
+variable = &quot;x&quot;
+center = 0.0
+order = 7
+range_start = -3.0
+range_end = 3.0
+points = 300</code></pre>
+</details></article><article class="template" id="decomposition" data-find="decomposition decomposition: emd, vmd, dwt wavelet denoising, emd intrinsic mode functions, vmd modes and dwt detail/approximation levels, all shown as stacked tracks on the timeline. # signal decomposition: empirical mode decomposition, variational mode decomposition, discrete wavelet levels and wavelet denoising.
+[pipeline]
+name = &quot;decomposition: emd, vmd, dwt&quot;
+version = 1
+description = &quot;wavelet denoising, emd intrinsic mode functions, vmd modes and dwt detail/approximation levels, all shown as stacked tracks on the timeline.&quot;
+
+[[step]]
+id = &quot;denoise&quot;
+block = &quot;timefreq.wavelet_denoise&quot;
+input = &quot;input&quot;
+[step.params]
+wavelet = &quot;db4&quot;
+levels = 5
+
+[[step]]
+id = &quot;emd&quot;
+block = &quot;decomp.emd&quot;
+input = &quot;denoise&quot;
+[step.params]
+max_imfs = 6
+
+[[step]]
+id = &quot;vmd&quot;
+block = &quot;decomp.vmd&quot;
+input = &quot;denoise&quot;
+[step.params]
+n_modes = 4
+
+[[step]]
+id = &quot;dwt&quot;
+block = &quot;timefreq.dwt&quot;
+input = &quot;denoise&quot;
+[step.params]
+wavelet = &quot;db4&quot;
+levels = 5
+"><h3>Decomposition: EMD, VMD, DWT</h3><p>Wavelet denoising, EMD intrinsic mode functions, VMD modes and DWT detail/approximation levels, all shown as stacked tracks on the timeline.</p><p class="chips"><a class="chip" href="blocks/timefreq-wavelet-denoise.html">Wavelet denoise</a><a class="chip" href="blocks/decomp-emd.html">Empirical mode decomposition</a><a class="chip" href="blocks/decomp-vmd.html">Variational mode decomposition</a><a class="chip" href="blocks/timefreq-dwt.html">Wavelet decomposition</a></p><details><summary>The file <code>decomposition</code></summary><pre data-language="toml"><code># Signal decomposition: empirical mode decomposition, variational mode decomposition, discrete wavelet levels and wavelet denoising.
+[pipeline]
+name = &quot;Decomposition: EMD, VMD, DWT&quot;
+version = 1
+description = &quot;Wavelet denoising, EMD intrinsic mode functions, VMD modes and DWT detail/approximation levels, all shown as stacked tracks on the timeline.&quot;
+
+[[step]]
+id = &quot;denoise&quot;
+block = &quot;timefreq.wavelet_denoise&quot;
+input = &quot;input&quot;
+[step.params]
+wavelet = &quot;db4&quot;
+levels = 5
+
+[[step]]
+id = &quot;emd&quot;
+block = &quot;decomp.emd&quot;
+input = &quot;denoise&quot;
+[step.params]
+max_imfs = 6
+
+[[step]]
+id = &quot;vmd&quot;
+block = &quot;decomp.vmd&quot;
+input = &quot;denoise&quot;
+[step.params]
+n_modes = 4
+
+[[step]]
+id = &quot;dwt&quot;
+block = &quot;timefreq.dwt&quot;
+input = &quot;denoise&quot;
+[step.params]
+wavelet = &quot;db4&quot;
+levels = 5</code></pre>
+</details></article><article class="template" id="wavelet_toolbox" data-find="wavelet_toolbox wavelet toolbox a sym8 decomposition with symmetric extension, sure denoising, modwt multiresolution analysis, a best-basis packet split, the morse continuous wavelet transform and its synchrosqueezed version. # wavelet toolbox workflow: decomposition, denoising, modwt multiresolution analysis, packets and a morse cwt.
+[pipeline]
+name = &quot;wavelet toolbox tour&quot;
+version = 1
+description = &quot;a sym8 decomposition with symmetric extension, sure denoising, modwt multiresolution analysis, a best-basis packet split, the morse continuous wavelet transform and its synchrosqueezed version.&quot;
+target = &quot;den.noise_sigma&quot;
+
+[[step]]
+id = &quot;dec&quot;
+block = &quot;wavelet.decompose&quot;
+input = &quot;input&quot;
+[step.params]
+wavelet = &quot;sym8&quot;
+mode = &quot;sym&quot;
+levels = 5
+
+[[step]]
+id = &quot;den&quot;
+block = &quot;wavelet.denoise&quot;
+input = &quot;input&quot;
+[step.params]
+wavelet = &quot;sym8&quot;
+rule = &quot;rigrsure&quot;
+thresholding = &quot;soft&quot;
+noise_scaling = &quot;sln&quot;
+levels = 5
+
+[[step]]
+id = &quot;mra&quot;
+block = &quot;wavelet.modwt&quot;
+input = &quot;den&quot;
+[step.params]
+method = &quot;modwtmra&quot;
+wavelet = &quot;sym4&quot;
+levels = 5
+
+[[step]]
+id = &quot;packets&quot;
+block = &quot;wavelet.packets&quot;
+input = &quot;den&quot;
+[step.params]
+wavelet = &quot;db4&quot;
+depth = 3
+entropy = &quot;shannon&quot;
+output = &quot;best_basis&quot;
+
+[[step]]
+id = &quot;cwt&quot;
+block = &quot;wavelet.cwt&quot;
+input = &quot;den&quot;
+[step.params]
+wavelet = &quot;morse&quot;
+f_min_hz = 0.5
+f_max_hz = 40.0
+voices_per_octave = 12
+
+[[step]]
+id = &quot;wsst&quot;
+block = &quot;wavelet.synchrosqueeze&quot;
+input = &quot;den&quot;
+[step.params]
+f_min_hz = 0.5
+f_max_hz = 40.0
+voices_per_octave = 16
+"><h3>Wavelet toolbox</h3><p>A sym8 decomposition with symmetric extension, SURE denoising, MODWT multiresolution analysis, a best-basis packet split, the Morse continuous wavelet transform and its synchrosqueezed version.</p><p class="chips"><a class="chip" href="blocks/wavelet-decompose.html">Wavelet decomposition</a><a class="chip" href="blocks/wavelet-denoise.html">Wavelet denoising</a><a class="chip" href="blocks/wavelet-modwt.html">MODWT / SWT and multiresolution analysis</a><a class="chip" href="blocks/wavelet-packets.html">Wavelet packets and best basis</a><a class="chip" href="blocks/wavelet-cwt.html">Continuous wavelet transform</a><a class="chip" href="blocks/wavelet-synchrosqueeze.html">Wavelet synchrosqueezed transform</a></p><details><summary>The file <code>wavelet_toolbox</code></summary><pre data-language="toml"><code># Wavelet Toolbox workflow: decomposition, denoising, MODWT multiresolution analysis, packets and a Morse CWT.
+[pipeline]
+name = &quot;Wavelet toolbox tour&quot;
+version = 1
+description = &quot;A sym8 decomposition with symmetric extension, SURE denoising, MODWT multiresolution analysis, a best-basis packet split, the Morse continuous wavelet transform and its synchrosqueezed version.&quot;
+target = &quot;den.noise_sigma&quot;
+
+[[step]]
+id = &quot;dec&quot;
+block = &quot;wavelet.decompose&quot;
+input = &quot;input&quot;
+[step.params]
+wavelet = &quot;sym8&quot;
+mode = &quot;sym&quot;
+levels = 5
+
+[[step]]
+id = &quot;den&quot;
+block = &quot;wavelet.denoise&quot;
+input = &quot;input&quot;
+[step.params]
+wavelet = &quot;sym8&quot;
+rule = &quot;rigrsure&quot;
+thresholding = &quot;soft&quot;
+noise_scaling = &quot;sln&quot;
+levels = 5
+
+[[step]]
+id = &quot;mra&quot;
+block = &quot;wavelet.modwt&quot;
+input = &quot;den&quot;
+[step.params]
+method = &quot;modwtmra&quot;
+wavelet = &quot;sym4&quot;
+levels = 5
+
+[[step]]
+id = &quot;packets&quot;
+block = &quot;wavelet.packets&quot;
+input = &quot;den&quot;
+[step.params]
+wavelet = &quot;db4&quot;
+depth = 3
+entropy = &quot;shannon&quot;
+output = &quot;best_basis&quot;
+
+[[step]]
+id = &quot;cwt&quot;
+block = &quot;wavelet.cwt&quot;
+input = &quot;den&quot;
+[step.params]
+wavelet = &quot;morse&quot;
+f_min_hz = 0.5
+f_max_hz = 40.0
+voices_per_octave = 12
+
+[[step]]
+id = &quot;wsst&quot;
+block = &quot;wavelet.synchrosqueeze&quot;
+input = &quot;den&quot;
+[step.params]
+f_min_hz = 0.5
+f_max_hz = 40.0
+voices_per_octave = 16</code></pre>
+</details></article><article class="template" id="control_systems" data-find="control_systems control systems analyses g(s) = 4 / (s² + 1.2 s + 4): bode data with margins, step response characteristics, root locus of the closed loop, and a zero-order-hold discretisation at 10 ms. # classic control analysis of a second-order system (no signal needed).
+[pipeline]
+name = &quot;control systems: bode, step, root locus, margins&quot;
+version = 1
+description = &quot;analyses g(s) = 4 / (s² + 1.2 s + 4): bode data with margins, step response characteristics, root locus of the closed loop, and a zero-order-hold discretisation at 10 ms.&quot;
+target = &quot;step.overshoot_pct&quot;
+
+[[step]]
+id = &quot;bode&quot;
+block = &quot;control.analyze&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;bode&quot;
+numerator = &quot;4&quot;
+denominator = &quot;1, 1.2, 4&quot;
+
+[[step]]
+id = &quot;step&quot;
+block = &quot;control.analyze&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;step&quot;
+numerator = &quot;4&quot;
+denominator = &quot;1, 1.2, 4&quot;
+t_end = 12.0
+
+[[step]]
+id = &quot;rlocus&quot;
+block = &quot;control.analyze&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;rlocus&quot;
+numerator = &quot;4&quot;
+denominator = &quot;1, 1.2, 4&quot;
+
+[[step]]
+id = &quot;c2d&quot;
+block = &quot;control.analyze&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;c2d&quot;
+numerator = &quot;4&quot;
+denominator = &quot;1, 1.2, 4&quot;
+ts = 0.01
+discretization = &quot;zoh&quot;
+"><h3>Control systems</h3><p>Analyses G(s) = 4 / (s² + 1.2 s + 4): Bode data with margins, step response characteristics, root locus of the closed loop, and a zero-order-hold discretisation at 10 ms.</p><p class="chips"><a class="chip" href="blocks/control-analyze.html">Transfer-function analysis</a><a class="chip" href="blocks/control-analyze.html">Transfer-function analysis</a><a class="chip" href="blocks/control-analyze.html">Transfer-function analysis</a><a class="chip" href="blocks/control-analyze.html">Transfer-function analysis</a></p><details><summary>The file <code>control_systems</code></summary><pre data-language="toml"><code># Classic control analysis of a second-order system (no signal needed).
+[pipeline]
+name = &quot;Control systems: Bode, step, root locus, margins&quot;
+version = 1
+description = &quot;Analyses G(s) = 4 / (s² + 1.2 s + 4): Bode data with margins, step response characteristics, root locus of the closed loop, and a zero-order-hold discretisation at 10 ms.&quot;
+target = &quot;step.overshoot_pct&quot;
+
+[[step]]
+id = &quot;bode&quot;
+block = &quot;control.analyze&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;bode&quot;
+numerator = &quot;4&quot;
+denominator = &quot;1, 1.2, 4&quot;
+
+[[step]]
+id = &quot;step&quot;
+block = &quot;control.analyze&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;step&quot;
+numerator = &quot;4&quot;
+denominator = &quot;1, 1.2, 4&quot;
+t_end = 12.0
+
+[[step]]
+id = &quot;rlocus&quot;
+block = &quot;control.analyze&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;rlocus&quot;
+numerator = &quot;4&quot;
+denominator = &quot;1, 1.2, 4&quot;
+
+[[step]]
+id = &quot;c2d&quot;
+block = &quot;control.analyze&quot;
+input = &quot;input&quot;
+[step.params]
+method = &quot;c2d&quot;
+numerator = &quot;4&quot;
+denominator = &quot;1, 1.2, 4&quot;
+ts = 0.01
+discretization = &quot;zoh&quot;</code></pre>
+</details></article><article class="template" id="figure_gallery" data-find="figure_gallery figure gallery: box, pie, two axes a 2 × 2 figure: a box plot of the wavelet detail bands (one box per band), a pie chart of the energy share of those bands, the filtered signal with its envelope on a second y axis (yyaxis right), and a compass plot of the analytic signal (signal against its hilbert transform). # figure gallery: the plot kinds added for matlab parity: box plot, pie chart, two y axes and arrows,
+# on any signal (ecg by default), in one 2 × 2 figure.
+[pipeline]
+name = &quot;figure: gallery (box, pie, yyaxis, quiver)&quot;
+version = 1
+description = &quot;a 2 × 2 figure: a box plot of the wavelet detail bands (one box per band), a pie chart of the energy share of those bands, the filtered signal with its envelope on a second y axis (yyaxis right), and a compass plot of the analytic signal (signal against its hilbert transform).&quot;
+target = &quot;levels.rms&quot;
+
+[[step]]
+id = &quot;props&quot;
+block = &quot;plot.figure&quot;
+input = &quot;input&quot;
+[step.params]
+figure = &quot;gallery&quot;
+size = &quot;double_column&quot;
+font_pt = 9.0
+palette = &quot;okabe_ito&quot;
+suptitle = &quot;box plot, pie chart, two y axes and arrows&quot;
+
+[[step]]
+id = &quot;filt&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;props&quot;
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+
+[[step]]
+id = &quot;bands&quot;
+block = &quot;wavelet.decompose&quot;
+input = &quot;filt&quot;
+[step.params]
+wavelet = &quot;sym4&quot;
+levels = 4
+
+[[step]]
+id = &quot;p_box&quot;
+block = &quot;plot.boxplot&quot;
+input = &quot;bands&quot;
+[step.params]
+figure = &quot;gallery&quot;
+rows = 2
+cols = 2
+index = 1
+title = &quot;wavelet bands (box plot)&quot;
+legend = false
+
+[[step]]
+id = &quot;p_pie&quot;
+block = &quot;plot.pie&quot;
+input = &quot;bands&quot;
+[step.params]
+figure = &quot;gallery&quot;
+rows = 2
+cols = 2
+index = 2
+title = &quot;energy share per band&quot;
+max_slices = 6
+
+[[step]]
+id = &quot;p_sig&quot;
+block = &quot;plot.signal&quot;
+input = &quot;filt&quot;
+[step.params]
+figure = &quot;gallery&quot;
+rows = 2
+cols = 2
+index = 3
+kind = &quot;line&quot;
+legend_label = &quot;filtered&quot;
+title = &quot;signal and envelope (yyaxis)&quot;
+xlim = &quot;10, 16&quot;
+
+[[step]]
+id = &quot;env&quot;
+block = &quot;measure.envelope&quot;
+input = &quot;filt&quot;
+[step.params]
+method = &quot;rms&quot;
+window_s = 0.2
+
+[[step]]
+id = &quot;upper&quot;
+block = &quot;multi.select&quot;
+input = &quot;env&quot;
+[step.params]
+index = 2
+
+[[step]]
+id = &quot;p_env&quot;
+block = &quot;plot.signal&quot;
+input = &quot;upper&quot;
+[step.params]
+figure = &quot;gallery&quot;
+rows = 2
+cols = 2
+index = 3
+kind = &quot;line&quot;
+color = &quot;auto&quot;
+legend_label = &quot;rms envelope&quot;
+right_axis = true
+y2_label = &quot;envelope&quot;
+
+[[step]]
+id = &quot;hilb&quot;
+block = &quot;transform.hilbert&quot;
+input = &quot;filt&quot;
+[step.params]
+output = &quot;analytic_imag&quot;
+
+[[step]]
+id = &quot;p_quiver&quot;
+block = &quot;plot.quiver&quot;
+input = &quot;filt&quot;
+[step.params]
+figure = &quot;gallery&quot;
+rows = 2
+cols = 2
+index = 4
+second_input = &quot;hilb&quot;
+mode = &quot;compass&quot;
+max_arrows = 60
+title = &quot;analytic signal phasors (compass)&quot;
+legend = false
+
+[[step]]
+id = &quot;levels&quot;
+block = &quot;measure.levels&quot;
+input = &quot;filt&quot;
+"><h3>Figure gallery: box, pie, two axes</h3><p>A 2 × 2 figure: a box plot of the wavelet detail bands (one box per band), a pie chart of the energy share of those bands, the filtered signal with its envelope on a second y axis (yyaxis right), and a compass plot of the analytic signal (signal against its Hilbert transform).</p><p class="chips"><a class="chip" href="blocks/plot-figure.html">Figure properties</a><a class="chip" href="blocks/filter-bandpass.html">Band-pass filter</a><a class="chip" href="blocks/wavelet-decompose.html">Wavelet decomposition</a><a class="chip" href="blocks/plot-boxplot.html">Box plot</a><a class="chip" href="blocks/plot-pie.html">Pie chart</a><a class="chip" href="blocks/plot-signal.html">Plot</a><a class="chip" href="blocks/measure-envelope.html">Envelopes and time-varying descriptors</a><a class="chip" href="blocks/multi-select.html">Select one channel</a><a class="chip" href="blocks/plot-signal.html">Plot</a><a class="chip" href="blocks/transform-hilbert.html">Hilbert: envelope / phase / frequency</a><a class="chip" href="blocks/plot-quiver.html">Arrow plot of two signals</a><a class="chip" href="blocks/measure-levels.html">Signal levels</a></p><p class="source">Shown in: <a href="tutorials/figures-export.html">Figures for a paper</a></p><details><summary>The file <code>figure_gallery</code></summary><pre data-language="toml"><code># Figure gallery: the plot kinds added for MATLAB parity: box plot, pie chart, two y axes and arrows,
+# on any signal (ECG by default), in one 2 × 2 figure.
+[pipeline]
+name = &quot;Figure: gallery (box, pie, yyaxis, quiver)&quot;
+version = 1
+description = &quot;A 2 × 2 figure: a box plot of the wavelet detail bands (one box per band), a pie chart of the energy share of those bands, the filtered signal with its envelope on a second y axis (yyaxis right), and a compass plot of the analytic signal (signal against its Hilbert transform).&quot;
+target = &quot;levels.rms&quot;
+
+[[step]]
+id = &quot;props&quot;
+block = &quot;plot.figure&quot;
+input = &quot;input&quot;
+[step.params]
+figure = &quot;Gallery&quot;
+size = &quot;double_column&quot;
+font_pt = 9.0
+palette = &quot;okabe_ito&quot;
+suptitle = &quot;Box plot, pie chart, two y axes and arrows&quot;
+
+[[step]]
+id = &quot;filt&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;props&quot;
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+
+[[step]]
+id = &quot;bands&quot;
+block = &quot;wavelet.decompose&quot;
+input = &quot;filt&quot;
+[step.params]
+wavelet = &quot;sym4&quot;
+levels = 4
+
+[[step]]
+id = &quot;p_box&quot;
+block = &quot;plot.boxplot&quot;
+input = &quot;bands&quot;
+[step.params]
+figure = &quot;Gallery&quot;
+rows = 2
+cols = 2
+index = 1
+title = &quot;Wavelet bands (box plot)&quot;
+legend = false
+
+[[step]]
+id = &quot;p_pie&quot;
+block = &quot;plot.pie&quot;
+input = &quot;bands&quot;
+[step.params]
+figure = &quot;Gallery&quot;
+rows = 2
+cols = 2
+index = 2
+title = &quot;Energy share per band&quot;
+max_slices = 6
+
+[[step]]
+id = &quot;p_sig&quot;
+block = &quot;plot.signal&quot;
+input = &quot;filt&quot;
+[step.params]
+figure = &quot;Gallery&quot;
+rows = 2
+cols = 2
+index = 3
+kind = &quot;line&quot;
+legend_label = &quot;filtered&quot;
+title = &quot;Signal and envelope (yyaxis)&quot;
+xlim = &quot;10, 16&quot;
+
+[[step]]
+id = &quot;env&quot;
+block = &quot;measure.envelope&quot;
+input = &quot;filt&quot;
+[step.params]
+method = &quot;rms&quot;
+window_s = 0.2
+
+[[step]]
+id = &quot;upper&quot;
+block = &quot;multi.select&quot;
+input = &quot;env&quot;
+[step.params]
+index = 2
+
+[[step]]
+id = &quot;p_env&quot;
+block = &quot;plot.signal&quot;
+input = &quot;upper&quot;
+[step.params]
+figure = &quot;Gallery&quot;
+rows = 2
+cols = 2
+index = 3
+kind = &quot;line&quot;
+color = &quot;auto&quot;
+legend_label = &quot;RMS envelope&quot;
+right_axis = true
+y2_label = &quot;envelope&quot;
+
+[[step]]
+id = &quot;hilb&quot;
+block = &quot;transform.hilbert&quot;
+input = &quot;filt&quot;
+[step.params]
+output = &quot;analytic_imag&quot;
+
+[[step]]
+id = &quot;p_quiver&quot;
+block = &quot;plot.quiver&quot;
+input = &quot;filt&quot;
+[step.params]
+figure = &quot;Gallery&quot;
+rows = 2
+cols = 2
+index = 4
+second_input = &quot;hilb&quot;
+mode = &quot;compass&quot;
+max_arrows = 60
+title = &quot;Analytic signal phasors (compass)&quot;
+legend = false
+
+[[step]]
+id = &quot;levels&quot;
+block = &quot;measure.levels&quot;
+input = &quot;filt&quot;</code></pre>
+</details></article><article class="template" id="figure_3d" data-find="figure_3d figures in 3-d a 2 x 2 figure on a 10 s crop: the stft spectrogram as a surface (surf) and as filled contours (contourf), the signal against its hilbert transform over time (plot3) and the trajectory of the two leads against the hilbert transform (plot3, trajectory mode). drag the azimuth and elevation sliders in the figures window to turn the 3-d axes. # three-dimensional figures: surface, contour, 3-d line and 3-d trajectory, on any signal (ecg by default).
+[pipeline]
+name = &quot;figure: 3-d (surf, contourf, plot3)&quot;
+version = 1
+description = &quot;a 2 x 2 figure on a 10 s crop: the stft spectrogram as a surface (surf) and as filled contours (contourf), the signal against its hilbert transform over time (plot3) and the trajectory of the two leads against the hilbert transform (plot3, trajectory mode). drag the azimuth and elevation sliders in the figures window to turn the 3-d axes.&quot;
+target = &quot;levels.rms&quot;
+
+[[step]]
+id = &quot;props&quot;
+block = &quot;plot.figure&quot;
+input = &quot;input&quot;
+[step.params]
+figure = &quot;3-d&quot;
+size = &quot;double_column&quot;
+font_pt = 9.0
+palette = &quot;okabe_ito&quot;
+suptitle = &quot;surface, contour and 3-d line plots&quot;
+
+[[step]]
+id = &quot;crop&quot;
+block = &quot;math.crop&quot;
+input = &quot;props&quot;
+[step.params]
+start_s = 10.0
+end_s = 20.0
+
+[[step]]
+id = &quot;filt&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;crop&quot;
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+
+[[step]]
+id = &quot;spec&quot;
+block = &quot;timefreq.spectrogram&quot;
+input = &quot;filt&quot;
+[step.params]
+window_s = 0.5
+overlap = 0.8
+window = &quot;hann&quot;
+max_hz = 40.0
+db = true
+
+[[step]]
+id = &quot;p_surf&quot;
+block = &quot;plot.surface&quot;
+input = &quot;spec&quot;
+[step.params]
+figure = &quot;3-d&quot;
+rows = 2
+cols = 2
+index = 1
+kind = &quot;surf&quot;
+colormap = &quot;viridis&quot;
+azimuth = -37.5
+elevation = 30.0
+title = &quot;spectrogram as a surface (surf)&quot;
+
+[[step]]
+id = &quot;p_contour&quot;
+block = &quot;plot.surface&quot;
+input = &quot;spec&quot;
+[step.params]
+figure = &quot;3-d&quot;
+rows = 2
+cols = 2
+index = 2
+kind = &quot;contourf&quot;
+levels = 8
+colormap = &quot;viridis&quot;
+title = &quot;spectrogram as filled contours (contourf)&quot;
+
+[[step]]
+id = &quot;hilb&quot;
+block = &quot;transform.hilbert&quot;
+input = &quot;filt&quot;
+[step.params]
+output = &quot;analytic_imag&quot;
+
+[[step]]
+id = &quot;p_line3&quot;
+block = &quot;plot.plot3&quot;
+input = &quot;filt&quot;
+[step.params]
+figure = &quot;3-d&quot;
+rows = 2
+cols = 2
+index = 3
+second_input = &quot;hilb&quot;
+mode = &quot;time&quot;
+azimuth = -50.0
+elevation = 25.0
+title = &quot;signal and hilbert transform over time (plot3)&quot;
+
+[[step]]
+id = &quot;p_traj&quot;
+block = &quot;plot.plot3&quot;
+input = &quot;filt&quot;
+[step.params]
+figure = &quot;3-d&quot;
+rows = 2
+cols = 2
+index = 4
+second_input = &quot;hilb&quot;
+mode = &quot;trajectory&quot;
+z_channel = &quot;v5&quot;
+azimuth = -37.5
+elevation = 30.0
+title = &quot;lead trajectory (plot3, trajectory)&quot;
+
+[[step]]
+id = &quot;levels&quot;
+block = &quot;measure.levels&quot;
+input = &quot;filt&quot;
+"><h3>Figures in 3-D</h3><p>A 2 x 2 figure on a 10 s crop: the STFT spectrogram as a surface (surf) and as filled contours (contourf), the signal against its Hilbert transform over time (plot3) and the trajectory of the two leads against the Hilbert transform (plot3, trajectory mode). Drag the azimuth and elevation sliders in the Figures window to turn the 3-D axes.</p><p class="chips"><a class="chip" href="blocks/plot-figure.html">Figure properties</a><a class="chip" href="blocks/math-crop.html">Crop in time</a><a class="chip" href="blocks/filter-bandpass.html">Band-pass filter</a><a class="chip" href="blocks/timefreq-spectrogram.html">Spectrogram</a><a class="chip" href="blocks/plot-surface.html">Surface, mesh and contour plots of a matrix</a><a class="chip" href="blocks/plot-surface.html">Surface, mesh and contour plots of a matrix</a><a class="chip" href="blocks/transform-hilbert.html">Hilbert: envelope / phase / frequency</a><a class="chip" href="blocks/plot-plot3.html">3-D line plot</a><a class="chip" href="blocks/plot-plot3.html">3-D line plot</a><a class="chip" href="blocks/measure-levels.html">Signal levels</a></p><p class="source">Shown in: <a href="tutorials/figures-3d.html">Surfaces and 3-D lines</a></p><details><summary>The file <code>figure_3d</code></summary><pre data-language="toml"><code># Three-dimensional figures: surface, contour, 3-D line and 3-D trajectory, on any signal (ECG by default).
+[pipeline]
+name = &quot;Figure: 3-D (surf, contourf, plot3)&quot;
+version = 1
+description = &quot;A 2 x 2 figure on a 10 s crop: the STFT spectrogram as a surface (surf) and as filled contours (contourf), the signal against its Hilbert transform over time (plot3) and the trajectory of the two leads against the Hilbert transform (plot3, trajectory mode). Drag the azimuth and elevation sliders in the Figures window to turn the 3-D axes.&quot;
+target = &quot;levels.rms&quot;
+
+[[step]]
+id = &quot;props&quot;
+block = &quot;plot.figure&quot;
+input = &quot;input&quot;
+[step.params]
+figure = &quot;3-D&quot;
+size = &quot;double_column&quot;
+font_pt = 9.0
+palette = &quot;okabe_ito&quot;
+suptitle = &quot;Surface, contour and 3-D line plots&quot;
+
+[[step]]
+id = &quot;crop&quot;
+block = &quot;math.crop&quot;
+input = &quot;props&quot;
+[step.params]
+start_s = 10.0
+end_s = 20.0
+
+[[step]]
+id = &quot;filt&quot;
+block = &quot;filter.bandpass&quot;
+input = &quot;crop&quot;
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+
+[[step]]
+id = &quot;spec&quot;
+block = &quot;timefreq.spectrogram&quot;
+input = &quot;filt&quot;
+[step.params]
+window_s = 0.5
+overlap = 0.8
+window = &quot;hann&quot;
+max_hz = 40.0
+db = true
+
+[[step]]
+id = &quot;p_surf&quot;
+block = &quot;plot.surface&quot;
+input = &quot;spec&quot;
+[step.params]
+figure = &quot;3-D&quot;
+rows = 2
+cols = 2
+index = 1
+kind = &quot;surf&quot;
+colormap = &quot;viridis&quot;
+azimuth = -37.5
+elevation = 30.0
+title = &quot;Spectrogram as a surface (surf)&quot;
+
+[[step]]
+id = &quot;p_contour&quot;
+block = &quot;plot.surface&quot;
+input = &quot;spec&quot;
+[step.params]
+figure = &quot;3-D&quot;
+rows = 2
+cols = 2
+index = 2
+kind = &quot;contourf&quot;
+levels = 8
+colormap = &quot;viridis&quot;
+title = &quot;Spectrogram as filled contours (contourf)&quot;
+
+[[step]]
+id = &quot;hilb&quot;
+block = &quot;transform.hilbert&quot;
+input = &quot;filt&quot;
+[step.params]
+output = &quot;analytic_imag&quot;
+
+[[step]]
+id = &quot;p_line3&quot;
+block = &quot;plot.plot3&quot;
+input = &quot;filt&quot;
+[step.params]
+figure = &quot;3-D&quot;
+rows = 2
+cols = 2
+index = 3
+second_input = &quot;hilb&quot;
+mode = &quot;time&quot;
+azimuth = -50.0
+elevation = 25.0
+title = &quot;Signal and Hilbert transform over time (plot3)&quot;
+
+[[step]]
+id = &quot;p_traj&quot;
+block = &quot;plot.plot3&quot;
+input = &quot;filt&quot;
+[step.params]
+figure = &quot;3-D&quot;
+rows = 2
+cols = 2
+index = 4
+second_input = &quot;hilb&quot;
+mode = &quot;trajectory&quot;
+z_channel = &quot;V5&quot;
+azimuth = -37.5
+elevation = 30.0
+title = &quot;Lead trajectory (plot3, trajectory)&quot;
+
+[[step]]
+id = &quot;levels&quot;
+block = &quot;measure.levels&quot;
+input = &quot;filt&quot;</code></pre>
+</details></article></section>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="get-started.html">Get started</a><a href="tutorials/index.html">Tutorials</a><a href="guide.html">User guide</a><a href="command-line.html">Command line</a></div>
+<div><a href="blocks/index.html">Blocks</a><a href="functions/index.html">Functions</a><a href="templates.html">Templates</a><a href="formats.html">File formats</a></div>
+<div><a href="validation.html">Validation</a><a href="limits.html">Limits</a><a href="rules.html">Rules</a><a href="licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

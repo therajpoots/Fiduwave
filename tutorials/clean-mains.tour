@@ -1,0 +1,49 @@
+title: Get rid of mains hum
+group: Clean the signal
+order: 410
+level: Beginner
+summary: The electric network hums at 50 or 60 Hz and at its multiples. Four ways to remove it, and how to check that it is gone.
+learn: find hum in a spectrum | use a notch, a comb or an adaptive filter | check the result
+blocks: filter.notch, filter.comb, filter.adaptive_mains, filter.spectral_interpolation
+setup: open sample-data/real/eeg-imagined-fists.edf
+setup: channel T7
+setup: tab clean
+setup: clear
+setup: add spectrum.welch_full as spec_before after input
+setup: add filter.notch as notch after input mains_hz=60
+setup: add spectrum.welch_full as spec_after after notch
+setup: run
+setup: fit
+---
+## Find it
+say Mains hum is hard to see in the signal, but easy to see in its spectrum.
+click node:spec_before
+wait 0.4
+zoom pane:spectrum
+say A real EEG from America. The sharp needle at 60 Hz is the electric network. In Europe and Asia it is mostly at 50 Hz.
+wait 1
+## Remove it
+say A notch filter cuts out this one frequency and leaves the rest alone.
+zoom out
+click node:notch
+wait 0.4
+do view 10 11
+zoom pane:timeline
+say The lane "removed" shows a clean 60 Hz wave. That is what a good filter takes away.
+mark lane:removed
+wait 1.2
+mark off
+## Check it
+say Now the spectrum after the filter: the needle is gone, and a narrow notch is left.
+zoom out
+click node:spec_after
+wait 0.4
+zoom pane:spectrum
+wait 1
+say For hum with harmonics take the comb filter. When the hum changes, the adaptive canceller follows it.
+zoom out
+click library-search
+type "mains"
+wait 0.4
+zoom pane:library
+wait 1.2

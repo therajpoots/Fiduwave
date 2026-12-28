@@ -1,0 +1,56 @@
+title: When a file does not say everything
+group: Import
+order: 330
+level: Beginner
+summary: Many devices write bare numbers. Say how fast they were sampled, name the channels, and choose types and units.
+learn: give a sampling rate | see whether it can be right | name channels and set units | use the settings for more files
+setup: start
+---
+## Bare numbers
+say This file holds two columns of numbers. It has no time and no sampling rate, so the program asks.
+answer sample-data/synthetic/no-rate.csv
+click "Open a recording"
+wait 0.6
+zoom import
+wait 1
+say With 250 values per second the heart would beat far too fast. That is a hint that the rate is wrong.
+mark import-pulse
+wait 1.8
+mark off
+## The right rate
+say The manual of the device says 125. Type it, and both the length and the heart rate make sense.
+click import-rate
+key Ctrl+A
+type "125"
+key Enter
+wait 0.4
+mark import-pulse
+wait 1.4
+mark off
+## Names, types and units
+say The type of a channel is guessed from its name, or from its shape. The reason stands beside it.
+hover import-kind:1 1.2
+say Give the channels names that you will understand in the report, and choose their unit.
+click import-name:1
+key Ctrl+A
+type "ECG chest"
+click import-unit:1
+wait 0.5
+click "mV"
+click import-name:2
+key Ctrl+A
+type "Breathing"
+wait 0.8
+## Open it
+say Now it is an ordinary recording.
+zoom out
+click "Open the recording"
+wait 1
+click "Run"
+wait run
+wait 0.8
+say Import settings in the Signals pane opens the window again, for every kind of file.
+mark "Import settings"
+wait 1.4
+mark off
+note A batch run uses the same settings for the other files of this device. Text files of AcqKnowledge, LabChart, OpenSignals, OpenBCI, Shimmer, Polar and Empatica name their rate; it is found by itself.

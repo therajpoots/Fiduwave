@@ -1,0 +1,454 @@
+# Hover help for results (L2): id = "<block>.out.<name>".
+
+[[entry]]
+id = "ecg.rpeaks.out.n_beats"
+name = "Beats found"
+what = "How many heartbeats the detector marked."
+purpose = "A quick check against the expected heart rate × duration."
+keywords = ["beats", "count"]
+
+[[entry]]
+id = "ecg.rpeaks.out.mean_hr"
+name = "Mean heart rate"
+what = "Average beats per minute over the detected beats."
+purpose = "A sanity check: 40–100 at rest for most adults."
+keywords = ["heart rate", "bpm"]
+
+[[entry]]
+id = "ecg.rpeaks.out.n_searchback"
+name = "Beats recovered by search-back"
+what = "Beats that were first missed and then found by lowering the threshold."
+purpose = "Many of these mean the signal is weak or variable."
+keywords = ["searchback", "missed"]
+
+[[entry]]
+id = "ecg.quality.out.kept_pct"
+name = "Data kept"
+what = "Percentage of windows that scored good or fair."
+purpose = "Always shown beside results, because results from little data are weak."
+watch_out = "Below 50% the result is warned; below 20% it is refused."
+keywords = ["kept", "acceptance", "usable"]
+
+[[entry]]
+id = "ecg.quality.out.mean_score"
+name = "Mean quality score"
+what = "Average of the per-window scores, 0 to 1."
+purpose = "One number to compare recordings."
+keywords = ["quality", "score"]
+
+[[entry]]
+id = "ecg.template_beat.out.n_beats_averaged"
+name = "Beats averaged"
+what = "How many beats went into the average beat."
+purpose = "More beats give a cleaner template."
+keywords = ["template", "count"]
+
+[[entry]]
+id = "ecg.template_beat.out.r_amplitude"
+name = "R amplitude"
+what = "Height of the R peak in the average beat, in the channel's unit."
+purpose = "A simple amplitude measure."
+watch_out = "Meaningless in arbitrary units (rule ECG-019)."
+keywords = ["amplitude", "r wave"]
+
+[[entry]]
+id = "ecg.template_beat.out.t_amplitude"
+name = "T amplitude"
+what = "Height of the largest deflection 150–400 ms after the R peak."
+purpose = "A rough T-wave size."
+keywords = ["t wave"]
+
+[[entry]]
+id = "ecg.respiration.out.breathing_hz"
+name = "Breathing frequency"
+what = "Dominant breathing rhythm estimated from the ECG, in Hz."
+purpose = "Checked against the HF band (0.15–0.40 Hz) by rule ECG-007."
+keywords = ["breathing", "respiration"]
+
+[[entry]]
+id = "ecg.respiration.out.breaths_per_min"
+name = "Breaths per minute"
+what = "The same estimate in breaths per minute."
+purpose = "Easier to read: 9–24 is the HF band."
+keywords = ["breathing", "respiration"]
+
+[[entry]]
+id = "hrv.clean.out.corrected_pct"
+name = "Beats corrected"
+what = "Percentage of intervals flagged as artifacts and corrected or removed."
+purpose = "Must be reported with every HRV value."
+watch_out = "Above 5% warns; above 20% blocks."
+keywords = ["corrected", "artifact", "percent"]
+
+[[entry]]
+id = "hrv.clean.out.n_intervals"
+name = "Intervals after cleaning"
+what = "Number of beat intervals used."
+purpose = "Short series give unstable HRV."
+keywords = ["count"]
+
+[[entry]]
+id = "hrv.time_domain.out.mean_rr"
+name = "Mean RR"
+what = "Average time between heartbeats, in ms."
+purpose = "60000 / mean RR is the mean heart rate."
+keywords = ["mean rr", "nn"]
+
+[[entry]]
+id = "hrv.time_domain.out.median_rr"
+name = "Median RR"
+what = "The middle value of the intervals."
+purpose = "Less affected by single wrong beats than the mean."
+keywords = ["median"]
+
+[[entry]]
+id = "hrv.time_domain.out.sdnn"
+name = "SDNN"
+what = "Standard deviation of all intervals, in ms."
+purpose = "Overall variability; it grows with recording length."
+watch_out = "Compare only recordings of equal length (rule ECG-006)."
+keywords = ["sdnn", "standard deviation"]
+
+[[entry]]
+id = "hrv.time_domain.out.rmssd"
+name = "RMSSD"
+what = "How much the time between heartbeats changes from one beat to the next."
+purpose = "A common short-term heart rate variability measure."
+watch_out = "One wrongly detected beat can change it a lot."
+learn_more = "RMSSD = sqrt(mean((RR[i+1] − RR[i])²)). It mainly reflects respiratory (vagal) modulation. Normal resting values roughly 20–50 ms; very short recordings (< 1 min) are less stable."
+keywords = ["rmssd", "vagal", "short term"]
+
+[[entry]]
+id = "hrv.time_domain.out.sdsd"
+name = "SDSD"
+what = "Standard deviation of successive differences, in ms."
+purpose = "Almost the same as RMSSD when the mean difference is near zero."
+keywords = ["sdsd"]
+
+[[entry]]
+id = "hrv.time_domain.out.pnn50"
+name = "pNN50"
+what = "Percentage of successive intervals that differ by more than 50 ms."
+purpose = "Another short-term variability measure."
+keywords = ["pnn50"]
+
+[[entry]]
+id = "hrv.time_domain.out.pnn20"
+name = "pNN20"
+what = "Percentage of successive intervals that differ by more than 20 ms."
+purpose = "More sensitive than pNN50 at low variability."
+keywords = ["pnn20"]
+
+[[entry]]
+id = "hrv.time_domain.out.cvnn"
+name = "CVNN"
+what = "SDNN divided by mean RR."
+purpose = "Variability relative to heart rate."
+keywords = ["cvnn", "coefficient of variation"]
+
+[[entry]]
+id = "hrv.time_domain.out.mean_hr"
+name = "Mean heart rate"
+what = "Average of the beat-by-beat heart rates, in beats per minute."
+purpose = "Context for the variability numbers."
+keywords = ["heart rate"]
+
+[[entry]]
+id = "hrv.time_domain.out.min_rr"
+name = "Shortest RR"
+what = "Smallest interval after cleaning."
+purpose = "Check for leftover false beats."
+keywords = ["min"]
+
+[[entry]]
+id = "hrv.time_domain.out.max_rr"
+name = "Longest RR"
+what = "Largest interval after cleaning."
+purpose = "Check for leftover missed beats."
+keywords = ["max"]
+
+[[entry]]
+id = "hrv.time_domain.out.n_intervals"
+name = "Number of intervals"
+what = "How many beat intervals were used."
+purpose = "Fewer than about 30 makes the numbers unstable."
+keywords = ["count"]
+
+[[entry]]
+id = "hrv.frequency_domain.out.ulf"
+name = "ULF power"
+what = "Power below 0.0033 Hz, in ms²."
+purpose = "Needs about 24 hours of data."
+keywords = ["ulf"]
+
+[[entry]]
+id = "hrv.frequency_domain.out.vlf"
+name = "VLF power"
+what = "Power between 0.0033 and 0.04 Hz, in ms²."
+purpose = "Slow rhythms; unreliable in short recordings."
+keywords = ["vlf"]
+
+[[entry]]
+id = "hrv.frequency_domain.out.lf"
+name = "LF power"
+what = "Power between 0.04 and 0.15 Hz, in ms²."
+purpose = "Mixed sympathetic and parasympathetic influence plus baroreflex rhythms."
+watch_out = "Needs at least 2 minutes; 5 minutes is standard."
+keywords = ["lf"]
+
+[[entry]]
+id = "hrv.frequency_domain.out.hf"
+name = "HF power"
+what = "Power between 0.15 and 0.40 Hz, in ms²."
+purpose = "Mostly respiratory (vagal) modulation."
+watch_out = "Only meaningful when breathing falls inside the band."
+keywords = ["hf"]
+
+[[entry]]
+id = "hrv.frequency_domain.out.lf_hf"
+name = "LF/HF ratio"
+what = "LF power divided by HF power."
+purpose = "Often reported; its meaning is disputed."
+watch_out = "Do not present it as a simple sympathetic-to-parasympathetic balance (rule ECG-008)."
+keywords = ["lf hf", "ratio", "balance"]
+
+[[entry]]
+id = "hrv.frequency_domain.out.lf_nu"
+name = "LF (normalised units)"
+what = "LF as a percentage of LF + HF."
+purpose = "Removes the effect of total power."
+keywords = ["lf nu", "normalised"]
+
+[[entry]]
+id = "hrv.frequency_domain.out.hf_nu"
+name = "HF (normalised units)"
+what = "HF as a percentage of LF + HF."
+purpose = "Removes the effect of total power."
+keywords = ["hf nu", "normalised"]
+
+[[entry]]
+id = "hrv.frequency_domain.out.total_power"
+name = "Total power"
+what = "Sum of the reported bands, in ms²."
+purpose = "Overall variability in the frequency domain."
+keywords = ["total power"]
+
+[[entry]]
+id = "hrv.frequency_domain.out.lf_peak_hz"
+name = "LF peak"
+what = "Frequency of the strongest LF component."
+purpose = "Often near 0.1 Hz (baroreflex)."
+keywords = ["peak"]
+
+[[entry]]
+id = "hrv.frequency_domain.out.hf_peak_hz"
+name = "HF peak"
+what = "Frequency of the strongest HF component."
+purpose = "Usually the breathing frequency."
+keywords = ["peak", "breathing"]
+
+[[entry]]
+id = "hrv.frequency_domain.out.frequency_resolution_hz"
+name = "Frequency step"
+what = "Distance between spectrum bins, in Hz."
+purpose = "Must be finer than the narrowest band (rule GEN-008)."
+keywords = ["resolution"]
+
+[[entry]]
+id = "hrv.nonlinear.out.sd1"
+name = "SD1"
+what = "Width of the Poincaré cloud across the identity line, in ms."
+purpose = "Short-term variability; equals RMSSD / √2 by definition."
+keywords = ["sd1", "poincare"]
+
+[[entry]]
+id = "hrv.nonlinear.out.sd2"
+name = "SD2"
+what = "Length of the Poincaré cloud along the identity line, in ms."
+purpose = "Long-term variability."
+keywords = ["sd2", "poincare"]
+
+[[entry]]
+id = "hrv.nonlinear.out.sd1_sd2"
+name = "SD1/SD2"
+what = "Ratio of short-term to long-term variability."
+purpose = "Shape of the Poincaré plot."
+keywords = ["ratio"]
+
+[[entry]]
+id = "hrv.nonlinear.out.ellipse_area"
+name = "Ellipse area"
+what = "π × SD1 × SD2, in ms²."
+purpose = "Overall variability from the Poincaré plot."
+keywords = ["area"]
+
+[[entry]]
+id = "hrv.nonlinear.out.sampen"
+name = "Sample entropy"
+what = "How unpredictable the interval sequence is; higher means less regular."
+purpose = "A regularity measure that works on short series."
+watch_out = "Comparable only with the same m, r and length (rule GEN-011)."
+keywords = ["entropy", "sampen"]
+
+[[entry]]
+id = "hrv.nonlinear.out.sampen_m"
+name = "Sample entropy m"
+what = "The embedding length that was used."
+purpose = "Recorded so the value can be compared."
+keywords = ["entropy"]
+
+[[entry]]
+id = "hrv.nonlinear.out.sampen_r_fraction"
+name = "Sample entropy r"
+what = "The tolerance fraction that was used."
+purpose = "Recorded so the value can be compared."
+keywords = ["entropy"]
+
+[[entry]]
+id = "ppg.pulses.out.n_pulses"
+name = "Pulses found"
+what = "How many pulse peaks were marked."
+purpose = "Sanity check against pulse rate × duration."
+keywords = ["pulses"]
+
+[[entry]]
+id = "ppg.pulses.out.mean_pulse_rate"
+name = "Mean pulse rate"
+what = "Average pulses per minute."
+purpose = "Context for PRV."
+keywords = ["pulse rate"]
+
+[[entry]]
+id = "emg.envelope.out.mean_envelope"
+name = "Mean envelope"
+what = "Average envelope amplitude over the recording."
+purpose = "Overall activation level."
+keywords = ["envelope"]
+
+[[entry]]
+id = "emg.envelope.out.max_envelope"
+name = "Peak envelope"
+what = "Largest envelope value."
+purpose = "Used for normalisation to a maximum contraction."
+keywords = ["envelope", "max"]
+
+[[entry]]
+id = "emg.rms.out.mean_rms"
+name = "Mean RMS"
+what = "Average RMS amplitude."
+purpose = "Overall activation level."
+keywords = ["rms"]
+
+[[entry]]
+id = "emg.rms.out.max_rms"
+name = "Peak RMS"
+what = "Largest RMS value."
+purpose = "Strongest contraction."
+keywords = ["rms", "max"]
+
+[[entry]]
+id = "emg.onsets.out.n_bursts"
+name = "Bursts found"
+what = "Number of activity periods."
+purpose = "Check against the number of contractions you expect."
+keywords = ["bursts"]
+
+[[entry]]
+id = "emg.onsets.out.mean_burst_s"
+name = "Mean burst length"
+what = "Average duration of a burst, in seconds."
+purpose = "Describes the contractions."
+keywords = ["duration"]
+
+[[entry]]
+id = "emg.onsets.out.active_fraction"
+name = "Active fraction"
+what = "Share of the recording spent above threshold."
+purpose = "A duty-cycle measure."
+keywords = ["active", "fraction"]
+
+[[entry]]
+id = "emg.median_frequency.out.median_frequency_hz"
+name = "Median frequency"
+what = "Average of the per-window median frequencies, in Hz."
+purpose = "Lower values during a sustained contraction indicate fatigue."
+keywords = ["median frequency"]
+
+[[entry]]
+id = "emg.median_frequency.out.slope_hz_per_s"
+name = "Median frequency slope"
+what = "Change of the median frequency per second (least squares)."
+purpose = "Negative slopes indicate fatigue."
+keywords = ["slope", "fatigue"]
+
+[[entry]]
+id = "spectrum.welch.out.peak_hz"
+name = "Spectral peak"
+what = "Frequency with the highest power."
+purpose = "The dominant rhythm or the loudest noise."
+keywords = ["peak"]
+
+[[entry]]
+id = "spectrum.welch.out.total_power"
+name = "Total power"
+what = "Integrated power over all frequencies."
+purpose = "Overall signal energy."
+keywords = ["power"]
+
+[[entry]]
+id = "peaks.general.out.n_peaks"
+name = "Peaks found"
+what = "Number of peaks."
+purpose = "Count of events."
+keywords = ["peaks"]
+
+[[entry]]
+id = "peaks.general.out.mean_interval_s"
+name = "Mean interval"
+what = "Average time between peaks, in seconds."
+purpose = "Event rate."
+keywords = ["interval"]
+
+[[entry]]
+id = "peaks.general.out.prominence_used"
+name = "Prominence used"
+what = "How much a peak had to rise above the dips next to it, in the unit of the signal."
+purpose = "Write it in the methods, and use it as your own number when several recordings must be treated alike."
+keywords = ["prominence", "threshold"]
+
+[[entry]]
+id = "audio.features.out.mean_rms_db"
+name = "Mean level (dB)"
+what = "Average loudness of the frames, as the root mean square in decibels."
+keywords = ["level", "loudness", "rms"]
+
+[[entry]]
+id = "audio.features.out.mean_zero_crossing_rate"
+name = "Mean zero-crossing rate"
+what = "How often the signal changes its sign, as a share of the samples."
+purpose = "High for hissing sounds, low for voiced ones."
+keywords = ["zero crossing", "zcr"]
+
+[[entry]]
+id = "audio.features.out.mean_spectral_centroid_hz"
+name = "Mean spectral centroid (Hz)"
+what = "The centre of mass of the spectrum: how bright the sound is."
+keywords = ["centroid", "brightness"]
+
+[[entry]]
+id = "audio.features.out.mean_spectral_flatness"
+name = "Mean spectral flatness"
+what = "0 for a pure tone, 1 for noise."
+keywords = ["flatness", "tonality", "noise"]
+
+[[entry]]
+id = "audio.features.out.mean_spectral_rolloff_hz"
+name = "Mean spectral roll-off (Hz)"
+what = "Most of the power of the sound (85%) lies below this frequency."
+keywords = ["rolloff", "roll-off"]
+
+[[entry]]
+id = "audio.features.out.mean_spectral_flux"
+name = "Mean spectral flux"
+what = "How much the spectrum changes from one frame to the next."
+keywords = ["flux", "change"]

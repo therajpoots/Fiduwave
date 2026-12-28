@@ -1,0 +1,20 @@
+[package]
+name = "fiduwave-pipeline"
+description = "Block definitions, pipeline files, executor with validity checks, run records, Python export and methods text"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fiduwave-signal-model = { workspace = true }
+fiduwave-dsp = { workspace = true }
+fiduwave-biosignal = { workspace = true }
+fiduwave-help = { workspace = true }
+fiduwave-rules = { workspace = true }
+fiduwave-io = { workspace = true }
+fiduwave-mlang = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+toml = { workspace = true }
+blake3 = { workspace = true }

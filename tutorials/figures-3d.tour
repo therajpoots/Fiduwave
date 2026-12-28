@@ -1,0 +1,58 @@
+title: Surfaces and 3-D lines
+group: Figures
+order: 910
+level: Researcher
+summary: Turn a spectrogram into a surface, draw contours and trajectories, rotate them, and change kind and colours.
+learn: draw a surface | draw filled contours | turn a 3-D view with the mouse | plot a trajectory | choose the kind and the colours
+blocks: plot.surface, plot.plot3, plot.image
+setup: open sample-data/mitdb/100.hea
+setup: template figure_3d
+setup: tab analyse
+setup: run
+setup: fit
+---
+## Four views
+say Ten seconds of an ECG in four pictures: a surface, contours, a line in space, and a trajectory of two leads.
+click tab:figures
+wait 0.5
+double tab:figures
+wait 2.2
+## Turn it
+say Drag a picture to turn it, or use the sliders above it.
+drag plot:1@0.35,0.6 -> plot:1@0.6,0.45
+wait 0.8
+drag plot:4@0.35,0.5 -> plot:4@0.7,0.6
+wait 0.8
+drag azimuth:3@0.36,0.5 -> azimuth:3@0.62,0.5
+wait 1.4
+## One surface
+say Every plot step has its own place. In a figure of its own the surface fills the window: each ridge is one heartbeat.
+click "Back to the workspace"
+do set p_surf.figure=Surface
+do set p_surf.rows=1
+do set p_surf.cols=1
+do run
+wait run
+click node:p_surf
+wait 0.3
+double tab:figures
+wait 0.6
+drag plot:1@0.4,0.55 -> plot:1@0.47,0.72
+wait 2
+## Kind and colours
+say The same step also draws a wire mesh or contour lines, in the colour maps known from MATLAB and Python.
+click "Back to the workspace"
+wait 0.3
+click param:colormap
+wait 0.5
+click "turbo"
+wait 0.3
+click param:kind
+wait 0.5
+click "mesh"
+wait 0.3
+click "Run"
+wait run
+double tab:figures
+wait 2.4
+note Scripts can do the same with surf, mesh, contourf and plot3. The picture can be saved as SVG or PNG.

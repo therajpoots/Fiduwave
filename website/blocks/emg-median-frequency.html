@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMG median frequency | Fiduwave</title>
+<meta name="description" content="The frequency that splits the EMG power spectrum in half, per window.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#emg">EMG</a></nav><h1>EMG median frequency</h1><p class="lead">The frequency that splits the EMG power spectrum in half, per window.</p><p class="meta"><code>emg.median_frequency</code> · takes a signal · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-emg-median-frequency.webp" aria-label="The block EMG median frequency at work"><source src="../media/block-emg-median-frequency.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Tracking muscle fatigue during a sustained contraction.</p></section><section class="watch-out"><h2>Watch out</h2><p>Unreliable in fast dynamic movement without special methods.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Window length</strong><br><code>window_s</code></td><td><code>1</code></td><td>0.100 to 60</td><td>Length of each window for the median frequency. <span class="also">The robustness test also tries <code>0.5</code>, <code>2</code>.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Median frequency</strong><br><code>median_frequency_hz</code></td><td>Average of the per-window median frequencies, in Hz. Lower values during a sustained contraction indicate fatigue.</td></tr><tr><td><strong>Median frequency slope</strong><br><code>slope_hz_per_s</code></td><td>Change of the median frequency per second (least squares). Negative slopes indicate fatigue.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#EMG-001">EMG-001</a> Surface EMG has energy up to about 450 Hz; sampling below 1000 Hz may lose content.</li><li><a href="../rules.html#EMG-005">EMG-005</a> Median frequency as a fatigue measure is unreliable in fast dynamic movement.</li><li><a href="../rules.html#EMG-006">EMG-006</a> Trunk and chest EMG should be checked for ECG contamination.</li></ul><h2>The same in Python</h2><p>This is what the export writes for the default settings, with NumPy as <code>np</code> and SciPy.</p><pre data-language="python"><code>y = fw_median_frequency_track(x, fs, window_s=1.0)</code></pre>
+<h2>In the methods text</h2><blockquote>EMG median frequency, The median frequency of the EMG power spectrum was tracked in 1 s windows and its slope over time estimated by least squares.</blockquote><h2>Source</h2><p>Merletti &amp; Parker, Electromyography</p><div class="two"><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#emg_envelope">Envelope and onsets</a></li></ul></section></div><h2>More from EMG</h2><p class="chips"><a class="chip" href="../blocks/emg-envelope.html">EMG envelope</a><a class="chip" href="../blocks/emg-rms.html">EMG RMS</a><a class="chip" href="../blocks/emg-onsets.html">EMG onset detection</a><a class="chip" href="../blocks/emg-features.html">EMG feature set</a><a class="chip" href="../blocks/emg-fatigue.html">Fatigue</a><a class="chip" href="../blocks/emg-normalise-mvc.html">Normalise to MVC</a><a class="chip" href="../blocks/emg-cocontraction.html">Co-contraction index</a><a class="chip" href="../blocks/emg-remove-ecg.html">Remove ECG from EMG</a><a class="chip" href="../blocks/emg-synergies.html">Muscle synergies</a><a class="chip" href="../blocks/emg-energy.html">Teager-Kaiser energy</a><a class="chip" href="../blocks/emg-cycles.html">Activity over the movement cycle</a><a class="chip" href="../blocks/emg-conduction.html">Speed along the muscle fibres</a><a class="chip" href="../blocks/emg-turns.html">Turns and amplitudes</a><a class="chip" href="../blocks/emg-evoked.html">Stimulated nerve</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

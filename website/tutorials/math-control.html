@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control systems | Fiduwave</title>
+<meta name="description" content="Analyse a transfer function: Bode diagram, step response, root locus, and its digital version.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#mathematics">Mathematics</a></nav><h1>Control systems</h1><p class="lead">Analyse a transfer function: Bode diagram, step response, root locus, and its digital version.</p><p class="meta">Expert · 0:27</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/math-control.webp" aria-label="Control systems"><source src="../media/math-control.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.53"><time>0:03</time>The system</button></li><li><button type="button" data-at="6.27"><time>0:06</time>Bode diagram</button></li><li><button type="button" data-at="12.53"><time>0:13</time>In time</button></li><li><button type="button" data-at="16.08"><time>0:16</time>Root locus</button></li><li><button type="button" data-at="20.35"><time>0:20</time>Make it digital</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/math-control.mp4" download>Film (MP4, 3.3 MB)</a> <a class="button small" href="../media/math-control.gif" download>Animated picture (GIF, 2.8 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>enter a system</li><li>read a Bode diagram</li><li>read a step response</li><li>follow the root locus</li><li>convert to a digital filter</li></ul></section><section><h2>Try it yourself</h2><p>Make a test signal of the kind <em>eeg</em>, or let the program show the tutorial: <em>Tutorials</em>, then <em>Control systems</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>The system</h3><p data-from="2.53">A transfer function tells how a system answers. Type the numerator and the denominator, the highest power first.</p><h3>Bode diagram</h3><p data-from="6.27">The Bode diagram: the gain above, the phase below. This system swings most at 2 radians per second.</p><p data-from="9.65">The same in numbers: stable, a natural frequency of 2 and a damping of 0.3.</p><p class="note">A gain margin of infinite means that no gain can make this loop unstable. The phase margin is 50 degrees.</p><h3>In time</h3><p data-from="12.53">The step response shows the same in time. It overshoots by 37 percent, and has settled after 5.6 seconds.</p><h3>Root locus</h3><p data-from="16.08">The root locus: the crosses are the poles. As the gain grows they move along the blue line, but never into the unstable right half.</p><h3>Make it digital</h3><p data-from="20.35">The last step converts the system for a sampling interval of 0.05 seconds. Now it is a digital filter for any pipeline.</p><p data-from="24.28">Both poles lie inside the unit circle, so it is stable as well.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/control-analyze.html">Transfer-function analysis</a><a class="chip" href="../blocks/sysid-identify.html">Fit a transfer function to a response</a><a class="chip" href="../blocks/sysid-ar-model.html">AR model</a></p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/math-measurements.html"><small>Before</small>Measure pulses, edges and changes</a><a class="next" href="../tutorials/math-optimise.html"><small>Next</small>Find the best value</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

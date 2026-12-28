@@ -1,0 +1,60 @@
+title: See a result from every side
+group: Workspace
+order: 240
+level: Beginner
+summary: After a run, click a step and the view that suits its result comes forward: signal, spectrum, heat map, scatter plot or numbers.
+learn: find the right view | read a heat map | read a Poincaré plot | look at a distribution
+blocks: timefreq.spectrogram, spectrum.welch_full, hrv.clean
+setup: synth ecg
+setup: tab analyse
+setup: clear
+setup: add filter.bandpass as filter
+setup: add timefreq.spectrogram as spectrogram after filter window_s=2 max_hz=45
+setup: add spectrum.welch_full as spectrum after filter segment_s=8
+setup: add ecg.rpeaks as beats after filter
+setup: add hrv.clean as intervals after beats
+setup: fit
+setup: run
+---
+## The view follows
+say Five steps, five kinds of results. Click a step, and the fitting view comes forward.
+zoom canvas 1.8
+wait 1
+say A filter gives a signal, and signals are shown on the timeline.
+zoom out
+click node:filter
+wait 0.4
+zoom pane:timeline
+wait 1.2
+say A spectrogram is a map: time runs to the right, frequency upwards, and colour shows the power.
+zoom out
+click node:spectrogram
+wait 0.5
+zoom pane:heatmap
+wait 1.4
+say A spectrum shows how much power sits at each frequency of the whole recording.
+zoom out
+click node:spectrum
+wait 0.5
+zoom pane:spectrum
+wait 1.4
+say Intervals between heartbeats become a Poincaré plot: each interval against the next one.
+zoom out
+click node:intervals
+wait 0.5
+zoom pane:poincare
+wait 1.4
+## Other views
+say The other tabs work the same way for the chosen step. The histogram shows how the values are spread.
+zoom out
+click tab:histogram
+wait 0.5
+zoom pane:histogram
+wait 1.4
+say And the Values pane lists every number with its meaning.
+zoom out
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.4
+zoom out

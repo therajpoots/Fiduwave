@@ -1,0 +1,14 @@
+[package]
+name = "fiduwave-robustness"
+description = "Robustness reruns with alternative settings, sensitivity ranking and conclusion stability (F2, F4, F5, F6)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fiduwave-signal-model = { workspace = true }
+fiduwave-pipeline = { workspace = true }
+fiduwave-biosignal = { workspace = true }
+serde = { workspace = true }
+rayon = { workspace = true }

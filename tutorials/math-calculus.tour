@@ -1,0 +1,78 @@
+title: Taylor series, integrals and equations
+group: Mathematics
+order: 760
+level: Beginner
+summary: See a Taylor polynomial grow, get integrals and transforms as formulas, and solve a differential equation.
+learn: compare a function with its Taylor polynomial | integrate and transform formulas | solve a differential equation
+blocks: math.taylor, math.symbolic, math.ode, math.calculus, math.polynomial, math.matrix
+setup: synth eeg
+setup: tab analyse
+setup: clear
+setup: add math.taylor as taylor after input expression=sin(x) order=3 range_start=-7 range_end=7
+setup: add math.symbolic as symbols after input expression=x^2*exp(-x)
+setup: add math.ode as swing after input equations=y2;~(1-y1^2)*y2-y1 initial=0.1,~0 t_end=40 fs=50
+setup: run
+setup: fit
+---
+## A function and its polynomial
+say A Taylor polynomial copies a function around one point. Here a polynomial of order 3 copies the sine around zero.
+click node:taylor
+wait 0.5
+zoom pane:figures
+wait 1.4
+say Near the centre you cannot tell them apart. Further out the polynomial runs away.
+wait 1.2
+## A higher order
+say Raise the order to 9 and run again.
+zoom out
+double param:order
+key Ctrl+A
+type "9"
+key Enter
+click "Run"
+wait run
+zoom pane:figures
+wait 0.6
+say Now it follows the sine for more than a whole period.
+wait 1.4
+note A Taylor series only holds inside its radius of convergence. For the logarithm around 1, for example, that radius is 1. A rule warns you when the range goes further.
+say The formula itself and the largest error are under Values.
+zoom out
+click tab:values
+wait 0.3
+zoom pane:values
+wait 1.6
+## Integrals as formulas
+say This step works with symbols. The integral of x squared times e to the minus x comes back as a formula, and as an area.
+zoom out
+click node:symbols
+wait 0.4
+zoom pane:values
+wait 1.8
+note The program checks every formula: its derivative must give the first function back. If no rule leads to a formula, the area is added up numerically, and the text says so.
+## One step, many methods
+say The same step differentiates, expands, factors, solves equations, and finds limits and transforms.
+zoom out
+click param:method
+wait 1
+click "laplace"
+wait 0.3
+click "Run"
+wait run
+zoom pane:values
+say The Laplace transform of the same function.
+wait 1.6
+## Differential equations
+say Two lines of text are enough for a differential equation. This is the Van der Pol oscillator, an early model of the heart.
+zoom out
+click node:swing
+wait 0.4
+zoom pane:inspector
+wait 1.4
+say It starts from almost nothing and settles into a rhythm of its own.
+zoom out
+click "All" in pane:timeline
+wait 0.4
+zoom pane:timeline
+wait 1.8
+zoom out

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: distributions | Fiduwave</title>
+<meta name="description" content="Densities, probabilities, quantiles and random numbers.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html" aria-current="page">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../functions/index.html">Functions</a></nav><h1>Distributions</h1><p class="lead">Densities, probabilities, quantiles and random numbers.</p><nav class="names" aria-label="Functions"><a href="#betacdf">betacdf</a><a href="#betainv">betainv</a><a href="#betapdf">betapdf</a><a href="#betarnd">betarnd</a><a href="#binocdf">binocdf</a><a href="#binoinv">binoinv</a><a href="#binopdf">binopdf</a><a href="#binornd">binornd</a><a href="#chi2cdf">chi2cdf</a><a href="#chi2inv">chi2inv</a><a href="#chi2pdf">chi2pdf</a><a href="#expcdf">expcdf</a><a href="#expfit">expfit</a><a href="#expinv">expinv</a><a href="#exppdf">exppdf</a><a href="#exprnd">exprnd</a><a href="#fcdf">fcdf</a><a href="#finv">finv</a><a href="#gamcdf">gamcdf</a><a href="#gaminv">gaminv</a><a href="#gampdf">gampdf</a><a href="#gamrnd">gamrnd</a><a href="#logncdf">logncdf</a><a href="#logninv">logninv</a><a href="#lognpdf">lognpdf</a><a href="#lognrnd">lognrnd</a><a href="#mle">mle</a><a href="#mvnrnd">mvnrnd</a><a href="#normcdf">normcdf</a><a href="#normfit">normfit</a><a href="#norminv">norminv</a><a href="#normpdf">normpdf</a><a href="#normrnd">normrnd</a><a href="#poisscdf">poisscdf</a><a href="#poissinv">poissinv</a><a href="#poisspdf">poisspdf</a><a href="#poissrnd">poissrnd</a><a href="#raylcdf">raylcdf</a><a href="#raylinv">raylinv</a><a href="#raylpdf">raylpdf</a><a href="#raylrnd">raylrnd</a><a href="#tcdf">tcdf</a><a href="#tinv">tinv</a><a href="#tpdf">tpdf</a><a href="#unifcdf">unifcdf</a><a href="#unifinv">unifinv</a><a href="#unifpdf">unifpdf</a><a href="#unifrnd">unifrnd</a><a href="#wblcdf">wblcdf</a><a href="#wblinv">wblinv</a><a href="#wblpdf">wblpdf</a><a href="#wblrnd">wblrnd</a></nav><article class="function" id="betacdf"><h2><code>betacdf</code></h2><p>Cumulative probability of the beta distribution.</p><p class="calls"><code>betacdf(x, params...)</code></p><pre data-language="matlab"><code>betacdf(0.3, 2, 5)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.5798</samp></pre></article><article class="function" id="betainv"><h2><code>betainv</code></h2><p>Inverse cumulative probability of the beta distribution.</p><p class="calls"><code>betainv(x, params...)</code></p><pre data-language="matlab"><code>betainv(0.5, 2, 5)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.2644</samp></pre></article><article class="function" id="betapdf"><h2><code>betapdf</code></h2><p>Density of the beta distribution.</p><p class="calls"><code>betapdf(x, params...)</code></p><pre data-language="matlab"><code>x = 0.01:0.01:0.99;
+plot(x, betapdf(x, 2, 5))</code></pre>
+<img class="figure" src="../assets/figures/betapdf.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="betarnd"><h2><code>betarnd</code></h2><p>Random numbers of the beta distribution.</p><p class="calls"><code>betarnd(x, params...)</code></p><pre data-language="matlab"><code>rng(1);
+betarnd(2, 5, 1, 4)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.9984    0.7033    0.9475    0.8119</samp></pre></article><article class="function" id="binocdf"><h2><code>binocdf</code></h2><p>Cumulative probability of the binomial distribution.</p><p class="calls"><code>binocdf(x, params...)</code></p><pre data-language="matlab"><code>binocdf(3, 10, 0.3)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.6496</samp></pre></article><article class="function" id="binoinv"><h2><code>binoinv</code></h2><p>Inverse cumulative probability of the binomial distribution.</p><p class="calls"><code>binoinv(x, params...)</code></p><pre data-language="matlab"><code>binoinv(0.95, 10, 0.3)</code></pre>
+<pre class="answer"><samp>ans =
+
+     5</samp></pre></article><article class="function" id="binopdf"><h2><code>binopdf</code></h2><p>Density of the binomial distribution.</p><p class="calls"><code>binopdf(x, params...)</code></p><pre data-language="matlab"><code>bar(0:10, binopdf(0:10, 10, 0.3))</code></pre>
+<img class="figure" src="../assets/figures/binopdf.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="binornd"><h2><code>binornd</code></h2><p>Random numbers of the binomial distribution.</p><p class="calls"><code>binornd(x, params...)</code></p><pre data-language="matlab"><code>rng(1);
+binornd(10, 0.3, 1, 6)</code></pre>
+<pre class="answer"><samp>ans =
+
+     0     0     0     0     0     0</samp></pre></article><article class="function" id="chi2cdf"><h2><code>chi2cdf</code></h2><p>Chi-square cumulative probability.</p><p class="calls"><code>chi2cdf(x, nu)</code></p><pre data-language="matlab"><code>chi2cdf(3.841, 1)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.9500</samp></pre></article><article class="function" id="chi2inv"><h2><code>chi2inv</code></h2><p>Chi-square inverse cumulative probability.</p><p class="calls"><code>chi2inv(p, nu)</code></p><pre data-language="matlab"><code>chi2inv(0.95, 1)</code></pre>
+<pre class="answer"><samp>ans =
+
+    3.8415</samp></pre></article><article class="function" id="chi2pdf"><h2><code>chi2pdf</code></h2><p>Chi-square density.</p><p class="calls"><code>chi2pdf(x, nu)</code></p><pre data-language="matlab"><code>x = 0:0.1:15;
+plot(x, chi2pdf(x, 4))</code></pre>
+<img class="figure" src="../assets/figures/chi2pdf.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="expcdf"><h2><code>expcdf</code></h2><p>Cumulative probability of the exponential distribution.</p><p class="calls"><code>expcdf(x, params...)</code></p><pre data-language="matlab"><code>expcdf(2, 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.6321</samp></pre></article><article class="function" id="expfit"><h2><code>expfit</code></h2><p>Exponential distribution fit.</p><p class="calls"><code>mu = expfit(x)</code></p><pre data-language="matlab"><code>rng(1);
+expfit(exprnd(3, 500, 1))</code></pre>
+<pre class="answer"><samp>ans =
+
+   496.8236</samp></pre></article><article class="function" id="expinv"><h2><code>expinv</code></h2><p>Inverse cumulative probability of the exponential distribution.</p><p class="calls"><code>expinv(x, params...)</code></p><pre data-language="matlab"><code>expinv(0.5, 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.3863</samp></pre></article><article class="function" id="exppdf"><h2><code>exppdf</code></h2><p>Density of the exponential distribution.</p><p class="calls"><code>exppdf(x, params...)</code></p><pre data-language="matlab"><code>x = 0:0.1:10;
+plot(x, exppdf(x, 2))</code></pre>
+<img class="figure" src="../assets/figures/exppdf.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="exprnd"><h2><code>exprnd</code></h2><p>Random numbers of the exponential distribution.</p><p class="calls"><code>exprnd(x, params...)</code></p><pre data-language="matlab"><code>rng(1);
+exprnd(2, 1, 4)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.3609    0.6318    1.6981    1.9416</samp></pre></article><article class="function" id="fcdf"><h2><code>fcdf</code></h2><p>F cumulative probability.</p><p class="calls"><code>fcdf(x, d1, d2)</code></p><pre data-language="matlab"><code>fcdf(3.49, 2, 20)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.9499</samp></pre></article><article class="function" id="finv"><h2><code>finv</code></h2><p>F inverse cumulative probability (by bisection).</p><p class="calls"><code>finv(p, d1, d2)</code></p><pre data-language="matlab"><code>finv(0.95, 2, 20)</code></pre>
+<pre class="answer"><samp>ans =
+
+    3.4928</samp></pre></article><article class="function" id="gamcdf"><h2><code>gamcdf</code></h2><p>Cumulative probability of the gamma distribution.</p><p class="calls"><code>gamcdf(x, params...)</code></p><pre data-language="matlab"><code>gamcdf(6, 3, 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.5768</samp></pre></article><article class="function" id="gaminv"><h2><code>gaminv</code></h2><p>Inverse cumulative probability of the gamma distribution.</p><p class="calls"><code>gaminv(x, params...)</code></p><pre data-language="matlab"><code>gaminv(0.5, 3, 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+    5.3481</samp></pre></article><article class="function" id="gampdf"><h2><code>gampdf</code></h2><p>Density of the gamma distribution.</p><p class="calls"><code>gampdf(x, params...)</code></p><pre data-language="matlab"><code>x = 0:0.1:20;
+plot(x, gampdf(x, 3, 2))</code></pre>
+<img class="figure" src="../assets/figures/gampdf.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="gamrnd"><h2><code>gamrnd</code></h2><p>Random numbers of the gamma distribution.</p><p class="calls"><code>gamrnd(x, params...)</code></p><pre data-language="matlab"><code>rng(1);
+gamrnd(3, 2, 1, 4)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.8062    0.1986    0.7451    2.5171</samp></pre></article><article class="function" id="logncdf"><h2><code>logncdf</code></h2><p>Cumulative probability of the lognormal distribution.</p><p class="calls"><code>logncdf(x, params...)</code></p><pre data-language="matlab"><code>logncdf(1, 0, 0.5)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.5000</samp></pre></article><article class="function" id="logninv"><h2><code>logninv</code></h2><p>Inverse cumulative probability of the lognormal distribution.</p><p class="calls"><code>logninv(x, params...)</code></p><pre data-language="matlab"><code>logninv(0.5, 1, 0.5)</code></pre>
+<pre class="answer"><samp>ans =
+
+    2.7183</samp></pre></article><article class="function" id="lognpdf"><h2><code>lognpdf</code></h2><p>Density of the lognormal distribution.</p><p class="calls"><code>lognpdf(x, params...)</code></p><pre data-language="matlab"><code>x = 0.05:0.05:5;
+plot(x, lognpdf(x, 0, 0.5))</code></pre>
+<img class="figure" src="../assets/figures/lognpdf.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="lognrnd"><h2><code>lognrnd</code></h2><p>Random numbers of the lognormal distribution.</p><p class="calls"><code>lognrnd(x, params...)</code></p><pre data-language="matlab"><code>rng(1);
+lognrnd(0, 0.5, 1, 4)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.7169    5.1731    4.4179    0.6626</samp></pre></article><article class="function" id="mle"><h2><code>mle</code></h2><p>Maximum-likelihood fit of a named distribution.</p><p class="calls"><code>params = mle(x, 'distribution', 'name')</code></p><pre data-language="matlab"><code>rng(1);
+mle(gamrnd(2, 3, 500, 1), 'distribution', 'gamma')</code></pre>
+<pre class="answer"><samp>ans =
+
+    3.0922  489.7172</samp></pre></article><article class="function" id="mvnrnd"><h2><code>mvnrnd</code></h2><p>Multivariate normal random rows.</p><p class="calls"><code>mvnrnd(mu, Sigma, n)</code></p><pre data-language="matlab"><code>rng(1);
+X = mvnrnd([0 0], [1 0.9; 0.9 1], 300);
+scatter(X(:, 1), X(:, 2))</code></pre>
+<img class="figure" src="../assets/figures/mvnrnd.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="normcdf"><h2><code>normcdf</code></h2><p>Cumulative probability of the normal distribution.</p><p class="calls"><code>normcdf(x, params...)</code></p><pre data-language="matlab"><code>normcdf(1.96)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.9750</samp></pre></article><article class="function" id="normfit"><h2><code>normfit</code></h2><p>Normal distribution fit.</p><p class="calls"><code>[mu, sigma] = normfit(x)</code></p><pre data-language="matlab"><code>rng(1);
+[mu, sigma] = normfit(5 + 2 * randn(200, 1))</code></pre>
+<pre class="answer"><samp>mu =
+
+    4.9103
+
+sigma =
+
+    1.9801</samp></pre></article><article class="function" id="norminv"><h2><code>norminv</code></h2><p>Inverse cumulative probability of the normal distribution.</p><p class="calls"><code>norminv(x, params...)</code></p><pre data-language="matlab"><code>norminv(0.975)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.9600</samp></pre></article><article class="function" id="normpdf"><h2><code>normpdf</code></h2><p>Density of the normal distribution.</p><p class="calls"><code>normpdf(x, params...)</code></p><pre data-language="matlab"><code>x = -4:0.1:4;
+plot(x, normpdf(x, 0, 1))</code></pre>
+<img class="figure" src="../assets/figures/normpdf.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="normrnd"><h2><code>normrnd</code></h2><p>Random numbers of the normal distribution.</p><p class="calls"><code>normrnd(x, params...)</code></p><pre data-language="matlab"><code>rng(1);
+normrnd(10, 2, 1, 4)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.1672    3.1435    2.9857    1.0885</samp></pre></article><article class="function" id="poisscdf"><h2><code>poisscdf</code></h2><p>Cumulative probability of the Poisson distribution.</p><p class="calls"><code>poisscdf(x, params...)</code></p><pre data-language="matlab"><code>poisscdf(4, 4)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.6288</samp></pre></article><article class="function" id="poissinv"><h2><code>poissinv</code></h2><p>Inverse cumulative probability of the Poisson distribution.</p><p class="calls"><code>poissinv(x, params...)</code></p><pre data-language="matlab"><code>poissinv(0.95, 4)</code></pre>
+<pre class="answer"><samp>ans =
+
+     8</samp></pre></article><article class="function" id="poisspdf"><h2><code>poisspdf</code></h2><p>Density of the Poisson distribution.</p><p class="calls"><code>poisspdf(x, params...)</code></p><pre data-language="matlab"><code>bar(0:12, poisspdf(0:12, 4))</code></pre>
+<img class="figure" src="../assets/figures/poisspdf.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="poissrnd"><h2><code>poissrnd</code></h2><p>Random numbers of the Poisson distribution.</p><p class="calls"><code>poissrnd(x, params...)</code></p><pre data-language="matlab"><code>rng(1);
+poissrnd(4, 1, 6)</code></pre>
+<pre class="answer"><samp>ans =
+
+     2     0     1     1     1     3</samp></pre></article><article class="function" id="raylcdf"><h2><code>raylcdf</code></h2><p>Cumulative probability of the Rayleigh distribution.</p><p class="calls"><code>raylcdf(x, params...)</code></p><pre data-language="matlab"><code>raylcdf(1, 1)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.3935</samp></pre></article><article class="function" id="raylinv"><h2><code>raylinv</code></h2><p>Inverse cumulative probability of the Rayleigh distribution.</p><p class="calls"><code>raylinv(x, params...)</code></p><pre data-language="matlab"><code>raylinv(0.5, 1)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.1774</samp></pre></article><article class="function" id="raylpdf"><h2><code>raylpdf</code></h2><p>Density of the Rayleigh distribution.</p><p class="calls"><code>raylpdf(x, params...)</code></p><pre data-language="matlab"><code>x = 0:0.05:5;
+plot(x, raylpdf(x, 1))</code></pre>
+<img class="figure" src="../assets/figures/raylpdf.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="raylrnd"><h2><code>raylrnd</code></h2><p>Random numbers of the Rayleigh distribution.</p><p class="calls"><code>raylrnd(x, params...)</code></p><pre data-language="matlab"><code>rng(1);
+raylrnd(1, 1, 4)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.8495    1.1241    1.8429    1.9706</samp></pre></article><article class="function" id="tcdf"><h2><code>tcdf</code></h2><p>Student t cumulative probability.</p><p class="calls"><code>tcdf(x, nu)</code></p><pre data-language="matlab"><code>tcdf(2.228, 10)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.9750</samp></pre></article><article class="function" id="tinv"><h2><code>tinv</code></h2><p>Student t inverse cumulative probability.</p><p class="calls"><code>tinv(p, nu)</code></p><pre data-language="matlab"><code>tinv(0.975, 10)</code></pre>
+<pre class="answer"><samp>ans =
+
+    2.2281</samp></pre></article><article class="function" id="tpdf"><h2><code>tpdf</code></h2><p>Student t density.</p><p class="calls"><code>tpdf(x, nu)</code></p><pre data-language="matlab"><code>x = -5:0.1:5;
+plot(x, tpdf(x, 3), x, normpdf(x));
+legend('t with 3 degrees', 'normal')</code></pre>
+<img class="figure" src="../assets/figures/tpdf.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="unifcdf"><h2><code>unifcdf</code></h2><p>Cumulative probability of the uniform distribution.</p><p class="calls"><code>unifcdf(x, params...)</code></p><pre data-language="matlab"><code>unifcdf(2, 1, 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.5000</samp></pre></article><article class="function" id="unifinv"><h2><code>unifinv</code></h2><p>Inverse cumulative probability of the uniform distribution.</p><p class="calls"><code>unifinv(x, params...)</code></p><pre data-language="matlab"><code>unifinv(0.25, 1, 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.5000</samp></pre></article><article class="function" id="unifpdf"><h2><code>unifpdf</code></h2><p>Density of the uniform distribution.</p><p class="calls"><code>unifpdf(x, params...)</code></p><pre data-language="matlab"><code>unifpdf([0 2 5], 1, 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0000    0.5000    0.0000</samp></pre></article><article class="function" id="unifrnd"><h2><code>unifrnd</code></h2><p>Random numbers of the uniform distribution.</p><p class="calls"><code>unifrnd(x, params...)</code></p><pre data-language="matlab"><code>rng(1);
+unifrnd(1, 3, 1, 4)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.6058    1.9367    2.6340    2.7131</samp></pre></article><article class="function" id="wblcdf"><h2><code>wblcdf</code></h2><p>Cumulative probability of the Weibull distribution.</p><p class="calls"><code>wblcdf(x, params...)</code></p><pre data-language="matlab"><code>wblcdf(1.5, 1.5, 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.6321</samp></pre></article><article class="function" id="wblinv"><h2><code>wblinv</code></h2><p>Inverse cumulative probability of the Weibull distribution.</p><p class="calls"><code>wblinv(x, params...)</code></p><pre data-language="matlab"><code>wblinv(0.5, 1.5, 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.2488</samp></pre></article><article class="function" id="wblpdf"><h2><code>wblpdf</code></h2><p>Density of the Weibull distribution.</p><p class="calls"><code>wblpdf(x, params...)</code></p><pre data-language="matlab"><code>x = 0.05:0.05:4;
+plot(x, wblpdf(x, 1.5, 2))</code></pre>
+<img class="figure" src="../assets/figures/wblpdf.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="wblrnd"><h2><code>wblrnd</code></h2><p>Random numbers of the Weibull distribution.</p><p class="calls"><code>wblrnd(x, params...)</code></p><pre data-language="matlab"><code>rng(1);
+wblrnd(1.5, 2, 1, 4)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.7217    1.2635    3.3963    3.8832</samp></pre></article>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

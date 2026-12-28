@@ -1,0 +1,30 @@
+# From a three-axis sensor to minutes of activity and a count of steps.
+[pipeline]
+name = "Movement: activity and steps"
+version = 1
+description = "The three axes become one signal; its level gives the minutes of every activity, its rhythm the steps."
+target = "steps.n_steps"
+
+[[step]]
+id = "size"
+block = "motion.strength"
+input = "input"
+[step.params]
+measure = "magnitude"
+
+[[step]]
+id = "steps"
+block = "motion.steps"
+input = "size"
+
+[[step]]
+id = "levels"
+block = "motion.activity"
+input = "input"
+[step.params]
+epoch_s = 5.0
+
+[[step]]
+id = "posture"
+block = "motion.posture"
+input = "input"

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limits | Fiduwave</title>
+<meta name="description" content="What Fiduwave cannot do, and what has not been tested.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="tutorials/index.html">Tutorials</a><a href="blocks/index.html">Blocks</a><a href="functions/index.html">Functions</a><a href="rules.html">Rules</a><a href="guide.html">Guide</a><a href="get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<div class="document"><aside><nav aria-label="On this page"><strong>On this page</strong><ul><li><a href="#what-it-is-not">What it is not</a></li><li><a href="#what-was-not-tested">What was not tested</a></li><li><a href="#what-is-missing">What is missing</a></li><li><a href="#limits-of-the-script-language">Limits of the script language</a></li><li><a href="#limits-of-the-python-export">Limits of the Python export</a></li></ul></nav></aside><article><h1 id="limits">Limits</h1>
+<p>This page says what Fiduwave cannot do and what nobody has tested. Read it before you rely on a number.</p>
+<h2 id="what-it-is-not">What it is not</h2>
+<ul>
+<li><strong>It is not a medical device.</strong> Do not use it to diagnose, to treat or to watch over a patient. A result such as &quot;irregular rhythm&quot; is a hint for research.</li>
+<li><strong>It does not replace knowledge of the signal.</strong> The rules know common mistakes. An analysis without a warning can still answer the wrong question.</li>
+</ul>
+<h2 id="what-was-not-tested">What was not tested</h2>
+<ul>
+<li>No result was compared with MATLAB itself, because MATLAB was not available. The functions follow its public documentation and were compared with SciPy, NumPy and known formulas instead.</li>
+<li>The heartbeat detectors were scored on five records of the MIT-BIH database, about two and a half hours of ECG. Other leads, devices and patients can give other scores.</li>
+<li>Most other methods were tested on signals made by the program itself, whose true answer is known. Real recordings are harder.</li>
+<li>The program ran on one computer with Windows 11. Builds for macOS and Linux were never tried.</li>
+<li>Nobody has yet studied whether the rules and the help make people choose better.</li>
+<li>Many rules name a source whose exact wording still has to be compared. The page with the rules says which.</li>
+</ul>
+<h2 id="what-is-missing">What is missing</h2>
+<ul>
+<li><strong>Files:</strong> HDF5, MATLAB 7.3, SNIRF, XDF, FIF, C3D, Parquet, DICOM and the closed formats of device makers, such as <code>.acq</code> and <code>.adicht</code>; their text exports are read. BIDS folders are not read as a whole.</li>
+<li><strong>Size:</strong> a recording is loaded completely into memory. Half an hour of ECG takes less than a second; a night with many channels needs a lot of memory.</li>
+<li><strong>Live recording</strong> from devices, and anything in real time.</li>
+<li><strong>Working by hand:</strong> marking beats or sleep stages with the mouse, several raters, video beside the signal.</li>
+<li><strong>EEG:</strong> sources inside the brain, artifact subspace reconstruction and sleep staging.</li>
+<li><strong>MRI:</strong> the program works on series of volumes that are already reconstructed and aligned. It does not register, normalise or segment images.</li>
+<li><strong>Machine learning:</strong> clustering and simple classifiers exist as blocks. Splitting by person, calibration and refusal exist only in the Rust library, without a window. There are no neural networks.</li>
+<li><strong>Regulation:</strong> no user accounts, electronic signatures or validated release.</li>
+</ul>
+<h2 id="limits-of-the-script-language">Limits of the script language</h2>
+<ul>
+<li>Matrices have two dimensions, and arrays of structures have one element.</li>
+<li>Tables, classes (<code>classdef</code>), <code>input</code> and interactive programs are not available. <code>readtable</code> returns a structure with one field for each column.</li>
+<li><code>single</code> is stored as <code>double</code>.</li>
+<li>Eigenvectors are computed for symmetric matrices only; eigenvalues for all.</li>
+<li>Simulink models and toolboxes cannot be opened. Fiduwave is not connected with The MathWorks, Inc.</li>
+</ul>
+<h2 id="limits-of-the-python-export">Limits of the Python export</h2>
+<p>The script repeats filters, spectra and heart rate variability with NumPy and SciPy. Blocks without an equivalent there are written as comments with their settings, so that nothing is hidden.</p>
+</article></div>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="get-started.html">Get started</a><a href="tutorials/index.html">Tutorials</a><a href="guide.html">User guide</a><a href="command-line.html">Command line</a></div>
+<div><a href="blocks/index.html">Blocks</a><a href="functions/index.html">Functions</a><a href="templates.html">Templates</a><a href="formats.html">File formats</a></div>
+<div><a href="validation.html">Validation</a><a href="limits.html">Limits</a><a href="rules.html">Rules</a><a href="licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

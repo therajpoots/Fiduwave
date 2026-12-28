@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: search | Fiduwave</title>
+<meta name="description" content="Find, sort, compare and look up.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html" aria-current="page">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../functions/index.html">Functions</a></nav><h1>Search</h1><p class="lead">Find, sort, compare and look up.</p><nav class="names" aria-label="Functions"><a href="#find">find</a><a href="#histc">histc</a><a href="#histcounts">histcounts</a><a href="#intersect">intersect</a><a href="#ismember">ismember</a><a href="#setdiff">setdiff</a><a href="#setxor">setxor</a><a href="#sort">sort</a><a href="#sortrows">sortrows</a><a href="#union">union</a><a href="#unique">unique</a></nav><article class="function" id="find"><h2><code>find</code></h2><p>Indices of non-zero elements.</p><p class="calls"><code>find(x), find(x, n), [r, c] = find(A)</code></p><pre data-language="matlab"><code>find([0 5 0 7])</code></pre>
+<pre class="answer"><samp>ans =
+
+     2     4</samp></pre></article><article class="function" id="histc"><h2><code>histc</code></h2><p>Counts of x in bins given by edges (older interface).</p><p class="calls"><code>histc(x, edges)</code></p><pre data-language="matlab"><code>histc([1 2 2 3 3 3], [1 2 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     2     3</samp></pre></article><article class="function" id="histcounts"><h2><code>histcounts</code></h2><p>Histogram bin counts.</p><p class="calls"><code>[N, edges] = histcounts(x), histcounts(x, nbins), histcounts(x, edges)</code></p><pre data-language="matlab"><code>[n, edges] = histcounts([1 2 2 3 3 3], 3)</code></pre>
+<pre class="answer"><samp>n =
+
+     1     2     3
+
+edges =
+
+    1.0000    1.6667    2.3333    3.0000</samp></pre></article><article class="function" id="intersect"><h2><code>intersect</code></h2><p>Values in both inputs.</p><p class="calls"><code>intersect(a, b)</code></p><pre data-language="matlab"><code>intersect([1 2 3], [2 3 4])</code></pre>
+<pre class="answer"><samp>ans =
+
+     2     3</samp></pre></article><article class="function" id="ismember"><h2><code>ismember</code></h2><p>Membership of values or strings.</p><p class="calls"><code>ismember(a, s), [tf, loc] = ismember(a, s)</code></p><pre data-language="matlab"><code>ismember([1 5], [1 2 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×2 logical array
+
+   1   0</samp></pre></article><article class="function" id="setdiff"><h2><code>setdiff</code></h2><p>Values of a that are not in b.</p><p class="calls"><code>setdiff(a, b)</code></p><pre data-language="matlab"><code>setdiff([1 2 3], 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     3</samp></pre></article><article class="function" id="setxor"><h2><code>setxor</code></h2><p>Values in exactly one input.</p><p class="calls"><code>setxor(a, b)</code></p><pre data-language="matlab"><code>setxor([1 2 3], [2 3 4])</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     4</samp></pre></article><article class="function" id="sort"><h2><code>sort</code></h2><p>Sort elements (NaN last).</p><p class="calls"><code>sort(A), [s, i] = sort(A, 'descend'), sort(A, dim)</code></p><pre data-language="matlab"><code>[s, k] = sort([3 1 2])</code></pre>
+<pre class="answer"><samp>s =
+
+     1     2     3
+
+k =
+
+     2     3     1</samp></pre></article><article class="function" id="sortrows"><h2><code>sortrows</code></h2><p>Sort the rows of a matrix.</p><p class="calls"><code>sortrows(A), sortrows(A, col)</code></p><pre data-language="matlab"><code>sortrows([3 1; 1 2; 2 0])</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     2
+     2     0
+     3     1</samp></pre></article><article class="function" id="union"><h2><code>union</code></h2><p>Values in either input.</p><p class="calls"><code>union(a, b)</code></p><pre data-language="matlab"><code>union([1 2], [2 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     2     3</samp></pre></article><article class="function" id="unique"><h2><code>unique</code></h2><p>Unique values, sorted.</p><p class="calls"><code>unique(x), [u, ia, ic] = unique(x), unique(x, 'stable')</code></p><pre data-language="matlab"><code>unique([3 1 1 2 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     2     3</samp></pre></article>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

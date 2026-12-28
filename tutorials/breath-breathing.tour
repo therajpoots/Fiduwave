@@ -1,0 +1,73 @@
+title: Breathing
+group: Breath and voice
+order: 560
+level: Beginner
+summary: Find every breath, follow the breathing rate, and mark long pauses. Even an ECG or a pulse wave can tell the breathing rate.
+learn: detect breaths | follow the rate | find pauses | get breathing from an ECG
+blocks: resp.breaths, resp.rate_signal, resp.apnoea, ecg.respiration, ppg.derived_respiration
+setup: open sample-data/synthetic/respiration.csv
+setup: template respiration
+setup: tab analyse
+setup: run
+setup: fit
+---
+## Breaths
+say A belt around the chest, for four minutes. The step marks the top of every breath.
+click node:breaths
+do view 20 80
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say From the marks follow the rate, how regular it is, and how long breathing in and breathing out take.
+zoom out
+click tab:values
+wait 0.3
+zoom pane:values
+wait 1.6
+## A pause
+say Halfway, the breathing stops for 14 seconds.
+zoom out
+click node:apnoea
+click tab:timeline
+do view 100 155
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say The pause is found, with its start and its length. Such marks are for research, they are not a diagnosis.
+zoom out
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.6
+## The rate over time
+say Another step turns the breaths into a curve of the breathing rate. In the pause it drops.
+zoom out
+click node:rate
+click tab:timeline
+click "All"
+wait 0.4
+zoom pane:timeline
+wait 1.6
+## No belt? Use the ECG
+say Breathing also turns the heart a little, so the R peaks grow and shrink. This wearable has an ECG and a belt.
+zoom out
+do open sample-data/synthetic/wearable.csv
+do channel ECG
+do clear
+do add ecg.rpeaks as beats after input
+do add ecg.respiration as breathing after beats
+do run
+wait run
+do view 0 40
+click node:beats
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say The step follows the height of the peaks, and out comes the breathing: 15 breaths a minute, as on the belt.
+zoom out
+click node:breathing
+wait 0.4
+zoom pane:timeline
+wait 1.8
+note The pulse wave works too: the block "Respiration from PPG" uses the height, the timing or the baseline of the pulses.
+zoom out

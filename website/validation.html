@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation results | Fiduwave</title>
+<meta name="description" content="What was compared with what: SciPy, annotated recordings and signals with a known answer.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="tutorials/index.html">Tutorials</a><a href="blocks/index.html">Blocks</a><a href="functions/index.html">Functions</a><a href="rules.html">Rules</a><a href="guide.html">Guide</a><a href="get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<div class="document"><aside><nav aria-label="On this page"><strong>On this page</strong><ul><li><a href="#1-numerical-agreement-with-scipy-crate-fiduwave-dsp">1. Numerical agreement with SciPy (crate fiduwave-dsp)</a></li><li><a href="#1b-numerical-agreement-for-the-expansion-inline-constants-from-scipy-1-x-dsp-core-unit-tests">1b. Numerical agreement for the expansion (inline constants from SciPy 1.x, dsp-core unit tests)</a></li><li><a href="#1c-synthetic-ground-truth-for-the-new-packs-cli-runs-of-the-shipped-templates-out-testdata">1c. Synthetic ground truth for the new packs (CLI runs of the shipped templates, out/testdata)</a></li><li><a href="#2-hrv-definitions-crate-fiduwave-biosignal">2. HRV definitions (crate fiduwave-biosignal)</a></li><li><a href="#3-ground-truth-mit-bih-arrhythmia-database-physionet-odc-by">3. Ground truth: MIT-BIH Arrhythmia Database (PhysioNet, ODC-BY)</a></li><li><a href="#4-planted-errors-f1-planted-errors-are-caught">4. Planted errors (F1): planted_errors_are_caught</a></li><li><a href="#5-end-to-end-on-mit-bih-100-30-min-fiduwave-run-hrv-short-term-robust">5. End-to-end on MIT-BIH 100 (30 min, fiduwave run hrv_short_term … --robust)</a></li><li><a href="#6-export-to-code-e2">6. Export to code (E2)</a></li><li><a href="#6b-matlab-coverage-engine-checks-crate-fiduwave-dsp-unit-tests-178-tests">6b. MATLAB-coverage engine checks (crate fiduwave-dsp, unit tests; 178 tests)</a></li><li><a href="#6c-speed-release-build-mit-bih-100-30-min-at-360-hz-650-000-samples-16-threads">6c. Speed (release build, MIT-BIH 100: 30 min at 360 Hz, 650 000 samples, 16 threads)</a></li><li><a href="#6d-the-matlab-language-crate-fiduwave-mlang-22-tests-plus-pipeline-and-dsp-tests">6d. The MATLAB language (crate fiduwave-mlang, 22 tests, plus pipeline and dsp tests)</a></li><li><a href="#7-offline-guarantee">7. Offline guarantee</a></li><li><a href="#8-not-yet-verified">8. Not yet verified</a></li></ul></nav></aside><article><h1 id="validation-results">Validation results</h1>
+<p>The current Windows workspace run passed 509 tests with no failures. The optional timing benchmark was ignored. Command: <code>cargo test --offline --locked --workspace --profile fast --no-fail-fast</code>. This is a software regression check, not clinical validation.</p>
+<p>The 10 real-recording tests include eyes open versus closed EEG at Oz, imagined fist movements within one participant, three needle EMG recordings, breathing and pulse against annotations or another sensor, pressures, heart sounds, sleep, oxygen, movement, slow signals and voice. These examples are not an independent cohort. The synthetic and plausibility tests exercise known inputs, unit changes, missing data and inappropriate settings. Sleep regression tests distinguish an EEG spectrum from a sequence of sleep stage codes, even when the codes are listed first.</p>
+<p>The tables below document earlier reference experiments and timing runs, not fresh measurements of this build. Reference calculations use SciPy and NumPy for development only. The real-recording sources and changes are documented in <code>sample-data/README.md</code>.</p>
+<h2 id="1-numerical-agreement-with-scipy-crate-fiduwave-dsp">1. Numerical agreement with SciPy (crate <code>fiduwave-dsp</code>)</h2>
+<div class="wide"><table>
+<thead><tr><th>Function</th><th>Reference</th><th>Cases</th><th>Max difference</th><th>Test</th></tr></thead>
+<tr><td>Butterworth / Chebyshev I / Chebyshev II design → second-order sections</td><td><code>scipy.signal.iirfilter(..., output='sos')</code></td><td>9 designs (low, high, band-pass, band-stop, orders 1–5, fs 100–1000 Hz)</td><td>coefficients ≤ 1e-9 (identical pairing)</td><td><code>iir_designs_match_scipy_coefficients</code></td></tr>
+<tr><td><code>sosfilt</code>, <code>sosfiltfilt</code> (odd padding, <code>sosfilt_zi</code>)</td><td><code>scipy.signal.sosfilt/sosfiltfilt</code></td><td>5 filters on a 2000-sample ECG-like signal</td><td>≤ 1e-9 of signal range</td><td><code>sosfilt_and_sosfiltfilt_match_scipy</code></td></tr>
+<tr><td>IIR notch</td><td><code>scipy.signal.iirnotch</code></td><td>3</td><td>≤ 1e-12</td><td><code>notch_matches_scipy</code></td></tr>
+<tr><td>FIR window design (Hamming, Hann, Blackman, Kaiser)</td><td><code>scipy.signal.firwin</code></td><td>5</td><td>≤ 1e-12</td><td><code>firwin_matches_scipy</code></td></tr>
+<tr><td>Welch PSD (Hann, density/spectrum scaling, constant/linear detrend, zero-padding) and periodogram</td><td><code>scipy.signal.welch/periodogram</code></td><td>4</td><td>≤ 1e-10 relative</td><td><code>spectra_match_scipy</code></td></tr>
+<tr><td>Savitzky–Golay (<code>mode='interp'</code>), median filter, Gaussian filter</td><td><code>scipy.signal.savgol_filter/medfilt</code>, <code>ndimage.gaussian_filter1d</code></td><td>5</td><td>≤ 1e-9</td><td><code>smoothing_matches_scipy</code></td></tr>
+<tr><td>Polyphase resampling (Kaiser β = 5)</td><td><code>scipy.signal.resample_poly</code></td><td>3 ratios (25/36, 2/1, 1/3)</td><td>≤ 1e-10 relative</td><td><code>resample_poly_matches_scipy</code></td></tr>
+<tr><td>Peak detection (plateaus, height, distance, prominence)</td><td><code>scipy.signal.find_peaks</code></td><td>4</td><td>identical indices, prominences ≤ 1e-12</td><td><code>find_peaks_matches_scipy</code></td></tr>
+<tr><td>Monotone cubic interpolation (PCHIP), linear</td><td><code>scipy.interpolate.PchipInterpolator</code>, <code>np.interp</code></td><td>1 series, 60 knots</td><td>≤ 1e-9</td><td><code>interpolation_matches_scipy</code></td></tr>
+</table></div>
+<h2 id="1b-numerical-agreement-for-the-expansion-inline-constants-from-scipy-1-x-dsp-core-unit-tests">1b. Numerical agreement for the expansion (inline constants from SciPy 1.x, <code>dsp-core</code> unit tests)</h2>
+<div class="wide"><table>
+<thead><tr><th>Function</th><th>Reference</th><th>Max difference</th></tr></thead>
+<tr><td>Elliptic (Cauer) low-pass, order 4, 1 dB / 40 dB → SOS</td><td><code>scipy.signal.ellip</code></td><td>≤ 1e-8 (K(m)/K(1−m) bisection on the degree equation)</td></tr>
+<tr><td>Bessel low-pass, order 4, phase-normalised → SOS</td><td><code>scipy.signal.bessel(norm='phase')</code></td><td>≤ 1e-9</td></tr>
+<tr><td>DPSS tapers (N = 128, NW = 3)</td><td><code>scipy.signal.windows.dpss</code></td><td>≤ 1e-9 (tridiagonal eigenproblem)</td></tr>
+<tr><td>Parks–McClellan equiripple FIR</td><td><code>scipy.signal.remez</code></td><td>≤ 2e-3 on the coefficients (different exchange stopping rule; same ripple)</td></tr>
+<tr><td>Chebyshev, Blackman–Harris, Nuttall, flat-top, Tukey, Gaussian, Bohman, Parzen windows</td><td><code>scipy.signal.windows.*</code></td><td>≤ 1e-12</td></tr>
+<tr><td>Not-a-knot cubic spline, natural spline, Akima</td><td><code>scipy.interpolate.CubicSpline/Akima1DInterpolator</code></td><td>≤ 1e-9 (banded solver with pivoting, O(n) memory)</td></tr>
+<tr><td>Normal / t / χ² / F distributions, normal and t quantiles, t-tests, Mann–Whitney, Wilcoxon, ANOVA, Kruskal–Wallis, D'Agostino normality, Holm/FDR</td><td><code>scipy.stats</code></td><td>≤ 1e-9</td></tr>
+<tr><td>FastICA (logcosh, symmetric), PCA, Levinson, Jacobi eigen, Householder least squares</td><td><code>sklearn.FastICA</code> / NumPy</td><td>mixing recovered up to sign and permutation; eigenvalues ≤ 1e-10</td></tr>
+<tr><td>Orthonormal periodised DWT (Haar, db2–db4)</td><td>perfect reconstruction</td><td>≤ 1e-12 round trip</td></tr>
+<tr><td>Modulation index (Tort), PLV, coherence, transfer entropy, Granger</td><td>analytic synthetic couplings</td><td>directions and bands recovered</td></tr>
+<tr><td>Expression parser, symbolic derivative, Taylor series (exp, sin, ln, …)</td><td>closed forms</td><td>≤ 1e-12 on the coefficients</td></tr>
+<tr><td>Levenberg–Marquardt fits (polynomial, exponential, Gaussian, sine, logistic)</td><td>known parameters</td><td>recovered to ≤ 1e-6 relative on noiseless data</td></tr>
+</table></div>
+<h2 id="1c-synthetic-ground-truth-for-the-new-packs-cli-runs-of-the-shipped-templates-out-testdata">1c. Synthetic ground truth for the new packs (CLI runs of the shipped templates, <code>out/testdata</code>)</h2>
+<div class="wide"><table>
+<thead><tr><th>Template</th><th>Input</th><th>Truth</th><th>Result</th></tr></thead>
+<tr><td>audio_speech</td><td>16 kHz harmonic voice, f0 = 140 ± 15 Hz vibrato, 1 s on / 0.5 s off</td><td>f0 mean 140 Hz; voiced ≈ 0.67</td><td>f0 mean 140.0 Hz, voiced fraction 0.675, 4 activity segments</td></tr>
+<tr><td>lung_heart_sounds</td><td>4 kHz breath noise bursts at 15/min + S1/S2 clicks at 72 bpm, S1–S2 0.30 s</td><td>15 breaths/min; 72 bpm; systole 0.30 s</td><td>14.96 breaths/min; 72.0 bpm, 24 S1 / 24 S2, systole 0.300 s, diastole 0.533 s</td></tr>
+<tr><td>respiration</td><td>synthetic belt, 15 breaths/min</td><td>15/min</td><td>15.00 breaths/min</td></tr>
+<tr><td>fnirs_hb</td><td>two-wavelength intensity with 1 Hz cardiac pulsation and HRF-like blocks</td><td>good coupling</td><td>SCI 0.953, HbO/HbR produced with automatic wavelength pairing</td></tr>
+<tr><td>ecg_full (MIT-BIH 100)</td><td>2273 annotated beats</td><td>mean HR ≈ 75.5 bpm</td><td>2273 beats, 98.6% normal, 1.3% premature, QRS 53 ms, mean RR 795 ms</td></tr>
+<tr><td>eeg_bands</td><td>4-channel pink noise + 10 Hz alpha bursts</td><td>alpha dominant</td><td>alpha_rel 0.566, PLV connectivity matrix 4 × 4</td></tr>
+<tr><td>maths_lab</td><td>ECG at 250 Hz</td><td>none</td><td>spline interpolation to 500 Hz of 75 000 samples in 0.8 s (was a 45 GB dense solve before the banded solver)</td></tr>
+</table></div>
+<p>All 29 templates parse, validate and run end-to-end (<code>all_templates_parse_and_validate</code>; the CLI runs above; the seven MATLAB-coverage templates, the figure gallery and the 3-D figure also run on synthetic data in <code>matlab_templates_run_end_to_end</code>, which also checks that the 3-D figure carries a surface, a filled contour image with its iso-lines and three 3-D axes). A 1-s moving median over an 80 000-sample signal takes 0.13 s (sliding sorted window), down from 5.5 s.</p>
+<h2 id="2-hrv-definitions-crate-fiduwave-biosignal">2. HRV definitions (crate <code>fiduwave-biosignal</code>)</h2>
+<p>Time-domain (mean RR, SDNN n−1, RMSSD, pNN50, SDSD, CVNN, mean HR), Poincaré (SD1, SD2) and sample entropy (m = 2, r = 0.2·SD) agree with the NumPy definitions to ≤ 1e-9 relative; frequency-domain (PCHIP 4 Hz → mean removal → Welch 120 s → trapezoid VLF/LF/HF, peaks, normalised units) to ≤ 1e-7 (<code>hrv_matches_numpy_definitions</code>).</p>
+<h2 id="3-ground-truth-mit-bih-arrhythmia-database-physionet-odc-by">3. Ground truth: MIT-BIH Arrhythmia Database (PhysioNet, ODC-BY)</h2>
+<p><code>fiduwave bench --dir sample-data/mitdb</code> (channel MLII, default Pan–Tompkins settings, 150 ms match window as in ANSI/AAMI EC57; beats = N L R B A a J S V r F e j n E / f Q):</p>
+<div class="wide"><table>
+<thead><tr><th>Record</th><th>Beats</th><th>Detected</th><th>Se</th><th>PPV</th><th>F1</th><th>Timing bias</th><th>Timing SD</th><th>F1 @ 25 ms</th></tr></thead>
+<tr><td>100</td><td>2273</td><td>2273</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>0.2 ms</td><td>1.3 ms</td><td>0.9996</td></tr>
+<tr><td>101</td><td>1865</td><td>1868</td><td>0.9989</td><td>0.9973</td><td>0.9981</td><td>1.5 ms</td><td>1.4 ms</td><td>0.9981</td></tr>
+<tr><td>105</td><td>2572</td><td>2618</td><td>0.9957</td><td>0.9782</td><td>0.9869</td><td>0.8 ms</td><td>8.0 ms</td><td>0.9807</td></tr>
+<tr><td>201</td><td>1963</td><td>1912</td><td>0.9740</td><td>1.0000</td><td>0.9868</td><td>−1.0 ms</td><td>2.6 ms</td><td>0.9853</td></tr>
+<tr><td>203</td><td>2980</td><td>2934</td><td>0.9775</td><td>0.9928</td><td>0.9851</td><td>−3.0 ms</td><td>18.4 ms</td><td>0.8343</td></tr>
+</table></div>
+<p>The &quot;F1 @ 25 ms&quot; column is the jitter-aware score in the spirit of Porr &amp; Macfarlane (2024, R7): record 203 (multiform PVCs, heavy noise) loses most of its score to timing jitter, not to missed beats.</p>
+<p>Synthetic ECG (McSharry model, 250 Hz, 5 min, noise 0.02 mV): detector Se and PPV &gt; 0.97 at a 50 ms tolerance; the HRV template recovers the true RMSSD within 10% (<code>hrv_template_recovers_synthetic_truth</code>).</p>
+<h2 id="4-planted-errors-f1-planted-errors-are-caught">4. Planted errors (F1): <code>planted_errors_are_caught</code></h2>
+<div class="wide"><table>
+<thead><tr><th>Planted mistake</th><th>Rule</th><th>Severity</th><th>Caught</th></tr></thead>
+<tr><td>Low-pass cutoff above Nyquist</td><td>GEN-001</td><td>Block</td><td>yes (run refused before computing)</td></tr>
+<tr><td>LF/HF on a 60 s recording</td><td>ECG-004</td><td>Block</td><td>yes</td></tr>
+<tr><td>Downsampling the raw ECG without anti-aliasing</td><td>GEN-002</td><td>Block</td><td>yes; the same step after a 40 Hz band-pass is correctly allowed</td></tr>
+<tr><td>RR interpolation at 0.5 Hz</td><td>ECG-016</td><td>Block</td><td>yes</td></tr>
+<tr><td>10 s Welch window for VLF</td><td>GEN-008</td><td>Block</td><td>yes</td></tr>
+<tr><td>5–15 Hz detection band feeding the average beat</td><td>ECG-001</td><td>Block</td><td>yes</td></tr>
+<tr><td>100 Hz ECG</td><td>ECG-009</td><td>Warn</td><td>yes</td></tr>
+<tr><td>PPG intervals labelled HRV</td><td>ECG-010</td><td>Warn + relabelled PRV</td><td>yes</td></tr>
+<tr><td>Rat recording with human bands</td><td>ECG-011</td><td>Block</td><td>yes</td></tr>
+<tr><td>30% ectopic beats</td><td>ECG-003 / ECG-013</td><td>Block at the HRV step (refused, F9)</td><td>yes</td></tr>
+<tr><td>Override with a reason</td><td>none</td><td>run proceeds; override on the card and in the methods text</td><td>yes</td></tr>
+</table></div>
+<p>False alarms: the untouched template on clean synthetic data and on MIT-BIH 100 (5 min) raises <strong>no Block</strong> and no refusal (6 notes: zero-phase order, band-pass true order, LF/HF caveat, detrending, SDNN length, entropy settings).</p>
+<h2 id="5-end-to-end-on-mit-bih-100-30-min-fiduwave-run-hrv-short-term-robust">5. End-to-end on MIT-BIH 100 (30 min, <code>fiduwave run hrv_short_term … --robust</code>)</h2>
+<p>RMSSD 56.21 ms, SDNN 46.43 ms, pNN50 9.56%, LF 105 ms², HF 735 ms², breathing 0.30 Hz, kept 100%, 0.35% intervals corrected, 2273 beats. Robustness over 30 one-at-a-time variants: range 31.1–64.1 ms; the artifact-correction threshold and rule are the most influential settings (up to 45%); the conclusion &quot;RMSSD &gt; 20 ms&quot; holds in 31 of 31 variants (<strong>stable</strong>).</p>
+<h2 id="6-export-to-code-e2">6. Export to code (E2)</h2>
+<p><code>repeat_analysis.py</code> written by Fiduwave (NumPy + SciPy only) re-run on the same synthetic CSV reproduces every output of the Rust run to ≤ 3e-13 (RMSSD, SDNN, pNN50, LF, HF, SD1, sample entropy, corrected %).</p>
+<h2 id="6b-matlab-coverage-engine-checks-crate-fiduwave-dsp-unit-tests-178-tests">6b. MATLAB-coverage engine checks (crate <code>fiduwave-dsp</code>, unit tests; 178 tests)</h2>
+<p>Function-level checks of the work added for <code>docs/MATLAB-COVERAGE.md</code>, each against a published constant, a closed-form answer or a SciPy/MATLAB-documented value:</p>
+<div class="wide"><table>
+<thead><tr><th>Area</th><th>Check</th><th>Result</th></tr></thead>
+<tr><td>Wavelet filters</td><td>db2/db4 coefficients vs SciPy <code>daub</code>; sym5/sym8 vs the MATLAB tables; CDF 9/7 (<code>bior4.4</code>) vs the published taps; coif1–5, dmey orthonormality and the PyWavelets tables (<code>reference-tests/external</code>); Fejér–Korovkin fk4–fk22 from the MATLAB R2022b tables (fk4 also equals the waveslim values)</td><td>≤ 1e-9; dmey (an FIR approximation) reconstructs to 2e-2; the published fk8 table is orthonormal only to 2e-9 and is kept as published</td></tr>
+<tr><td>Perfect reconstruction</td><td><code>wavedec</code>/<code>waverec</code> for haar, db2/4/9, sym4/7, coif1–5, bior 1.3/2.2/3.5/4.4/5.5/6.8, rbio 2.4/4.4/5.5/6.8, fk4/8/22 × 8 extension modes × odd/even lengths</td><td>≤ 1e-9 (fk: ≤ 1e-7)</td></tr>
+<tr><td>Chunked CWT</td><td>the chunked, parallel overlap-save CWT engine against the direct full-length transform on a 60 000-sample chirp (<code>chunked_cwt_matches_the_direct_transform</code>)</td><td>&lt; 1e-4</td></tr>
+<tr><td>MODWT / SWT / packets</td><td>round trips, MRA additivity, energy preservation, best-basis reconstruction</td><td>≤ 1e-9</td></tr>
+<tr><td>Denoising</td><td>sqtwolog, rigrsure, heursure, minimaxi and Bayes thresholds halve the error on <code>heavisine</code> + noise</td><td>pass</td></tr>
+<tr><td>CWT</td><td>peak at the tone frequency for Morse/Morlet/bump/Ricker; <code>icwt</code> relative error &lt; 1e-3 (Morlet and Morse); band-limited inverse removes the out-of-band tone</td><td>pass</td></tr>
+<tr><td>Centre frequencies</td><td><code>centfrq</code>: db2 0.667, db4 0.714, haar 0.996 (MATLAB values)</td><td>≤ 0.01</td></tr>
+<tr><td>Wavelet coherence / synchrosqueezing</td><td>coherence &gt; 0.9 at a shared 5 Hz tone, &lt; 0.9 away from it; <code>wsst</code> concentrates &gt; 90% of the energy within 1 Hz of a 10 Hz tone</td><td>pass</td></tr>
+<tr><td>Measurements</td><td>state levels, rise/fall/settling/overshoot on a known pulse train; SNR/THD/SINAD/SFDR on a known three-tone signal; <code>finddelay</code> recovers a planted lag; DTW of a stretched copy</td><td>exact / ≤ tolerance</td></tr>
+<tr><td>Filter design &amp; analysis</td><td><code>buttord</code>/<code>cheb1ord</code>/<code>cheb2ord</code>/<code>ellipord</code> orders vs SciPy; <code>yulewalk</code>/<code>fir2</code> responses; <code>tf2sos</code>/<code>sos2tf</code>/<code>tf2zpk</code>/<code>tf2latc</code> round trips; minimum/linear/allpass phase flags</td><td>pass</td></tr>
+<tr><td>maxflat, fircls, cfirpm, allpass</td><td><code>maxflat</code> IIR with nb = na equals the Butterworth of the same order; the FIR <code>maxflat</code> response is monotone with the right −3 dB point; <code>fircls</code>/<code>fircls1</code> responses stay inside their upper and lower bounds on a dense grid (≤ 5e-4 between grid points); <code>cfirpm</code> one-sided (complex) design passes the positive band and stops the negative one; <code>tf2ca</code> splits a Butterworth into two allpass sections whose average reproduces the filter (deviation &lt; 1e-6); <code>iirgrpdelay</code> flattens a planted group-delay ripple</td><td>pass</td></tr>
+<tr><td>System identification</td><td>AR by Burg/Yule–Walker/covariance recovers planted poles; Prony and Steiglitz–McBride recover an impulse response; LPC conversions (<code>poly2rc</code>, <code>rc2poly</code>, <code>poly2ac</code>, <code>rc2lar</code>, <code>rc2is</code>, Schur) round-trip</td><td>≤ 1e-9</td></tr>
+<tr><td>Time–frequency</td><td>Wigner–Ville and Fourier synchrosqueezing concentrate a tone; <code>ifsst</code> inverts; Hilbert–Huang IMFs; MUSIC/root-MUSIC find two planted sinusoids</td><td>pass</td></tr>
+<tr><td>Multirate</td><td>CIC steady state and first null; multistage decimation ÷20 vs the exact tone (&lt; 0.02); Farrow fractional delay of a ramp exact; NCO frequency and phase</td><td>pass</td></tr>
+<tr><td>Statistics</td><td>normality tests accept normal and reject uniform samples; categorical, variance and runs tests; two-way ANOVA, Friedman and Tukey HSD on textbook examples; Tukey q (Gauss–Legendre <code>ptukey</code>/<code>qtukey</code>) vs tables; Cohen d = 1.265 on a known pair; t-test power 0.80 at n = 64, d = 0.5 and the matching sample size 64 (G*Power values); Kendall and partial correlation; <code>anovan</code> on a balanced 3 × 2 design with one active factor and the interaction: the correct degrees of freedom (2, 1, 2, error 54), factor A significant (p &lt; 1e-6) and factor B not; <code>factoran</code> recovers a planted two-factor loading structure (varimax, communalities &gt; 0.5) and refuses more factors than the Lederman bound allows; <code>mvnrnd</code> sample mean matches the request</td><td>pass</td></tr>
+<tr><td>Percentiles, bootstrap, jackknife</td><td>selection-based percentiles equal the sorted definition at seven probabilities (NaN ignored); the parallel bootstrap of the mean gives a 95% interval that contains 0 with the expected width; the grouped jackknife of the mean on 20 000 samples is unbiased and its standard error equals sd/sqrt(n) within 20%</td><td>≤ 1e-12 / pass</td></tr>
+<tr><td>Kernel density</td><td>the binned evaluation used above two million sample-point products agrees with the exact Gaussian sum on 60 000 normal samples</td><td>&lt; 1e-4</td></tr>
+<tr><td>Distributions</td><td>MLE fits recover the parameters of generated samples (normal, lognormal, gamma, Weibull, beta, Poisson, …); pdf/cdf/icdf consistency; KS density integrates to 1; bootstrap CI contains the truth</td><td>pass</td></tr>
+<tr><td>Regression &amp; mixed models</td><td>OLS vs closed form incl. SE/t/p/CI; ridge/lasso shrinkage; logistic/Poisson IRLS; random-intercept EM recovers the group SD and ICC</td><td>pass</td></tr>
+<tr><td>Clustering &amp; classification</td><td>k-medoids/linkage/DBSCAN/GMM recover planted clusters; cophenetic correlation; silhouette and CH/DB indices; k-NN/naive Bayes/LDA/QDA/tree/SVM accuracy on separable data; subject-grouped cross-validation</td><td>pass</td></tr>
+<tr><td>Curve fitting</td><td>every library model (exp1/2, gaussN, sinN, power1/2, ratMN, weibull, fourierN, polyN) recovers its generating parameters; robust fits ignore planted outliers; <code>csaps</code> matches the cubic spline at p = 1 and the regression line at p = 0</td><td>pass</td></tr>
+<tr><td>Optimisation &amp; ODEs</td><td>Rosenbrock minimum (Nelder–Mead, BFGS, PSO, genetic algorithm within 1e-2); Brent root and minimum; NNLS; simplex LP vs a textbook optimum, a free-variable LP through its dual; penalty <code>fmincon</code>; Dormand–Prince on a known ODE</td><td>≤ 1e-6</td></tr>
+<tr><td>Matrices</td><td>SVD/QR/LU/Cholesky reconstruct; eigenvalues of symmetric and non-symmetric matrices; pinv, rank, cond, null/orth, expm of a rotation generator</td><td>≤ 1e-9</td></tr>
+<tr><td>Audio</td><td>A-weighting 0 dB at 1 kHz, −19.1 dB at 100 Hz, −2.5 dB at 10 kHz and C-weighting −3 dB at 31.5 Hz (IEC 61672 table); K-weighting +0.69 dB at 1 kHz; BS.1770 integrated loudness of a −20 dBFS 1 kHz sine = −23 LUFS and true peak −20 dBTP; octave-band peak at 1 kHz; gammatone band selection; descriptors and pitch methods on known tones; phase vocoder keeps pitch and changes length</td><td>pass</td></tr>
+<tr><td>Control</td><td>second-order system: damping and natural frequency exact, overshoot vs the analytic value, rise/settling times in the expected windows; margins and root locus of a known loop; <code>c2d</code> zoh pole = e^(−T/τ), Tustin ↔ <code>d2c</code> round trip, step response vs 1 − e^(−t); <code>minreal</code> cancels a common factor; Nyquist point of 1/(s+1) at ω = 1</td><td>≤ 1e-9 / pass</td></tr>
+<tr><td>Image</td><td>Otsu threshold on a bimodal image; Sobel/Canny edges of a step; region labelling and properties; phase correlation recovers a planted shift; CLAHE/histeq ranges</td><td>pass</td></tr>
+<tr><td>Symbolic &amp; numerics</td><td>integration rule table vs numeric quadrature; expand/factor round trips; Laplace and z-transform table entries; partial fractions vs SciPy <code>residue</code>; <code>polyscale</code>/<code>polystab</code>; moving statistics with MATLAB endpoint shrinking; Grubbs/GESD outliers</td><td>pass</td></tr>
+<tr><td>Transforms</td><td>FFT-based DCT-II/DCT-III against the direct sums for lengths 1 to 256 and their round trip; FFT convolution against the direct sum for 3000 × 2000 points; FFT cross-correlation against the direct sums</td><td>≤ 1e-8</td></tr>
+<tr><td>Figures</td><td>SVG writer: subplots, legend, ticks, log axes, box plot, pie, quiver and a right-hand axis (<code>svg_has_subplots_legend_and_ticks</code>); 3-D: surface quads of a saddle, a helix as a 3-D line, and the marching-squares contour of a bump giving a closed ring of 4 segments (<code>svg_draws_3d_axes</code>)</td><td>pass</td></tr>
+</table></div>
+<p>Block level: <code>every_matlab_block_runs_with_defaults</code> runs 155 block/option combinations (every MATLAB-coverage block, incl. the new wavelet families, CIC/multistage/Farrow/NCO, Bayes denoising, polyscale/polystab, random draws, the box/pie/quiver/yyaxis plots, maxflat/fircls/cfirpm/allpass designs, the LTI conversions, factor analysis, anovan, mvnrnd, the genetic algorithm, the fk14 wavelet and the plot3/surface plots) on a synthetic recording and requires status Ok; the help build test covers every new block, parameter and output.</p>
+<h2 id="6c-speed-release-build-mit-bih-100-30-min-at-360-hz-650-000-samples-16-threads">6c. Speed (release build, MIT-BIH 100: 30 min at 360 Hz, 650 000 samples, 16 threads)</h2>
+<p><code>tools/time-templates.ps1</code> runs every template through the CLI and lists the steps that take more than a second. Before and after the performance work of 23 December 2026:</p>
+<div class="wide"><table>
+<thead><tr><th>Template</th><th>Before</th><th>After</th><th>What changed</th></tr></thead>
+<tr><td>signal_measurements</td><td>1033 s</td><td>1.2 s</td><td>change-point search with prefix sums (was quadratic); DTW/EDR decimate to <code>max_points</code></td></tr>
+<tr><td>statistics_lab</td><td>over 6 min (stopped)</td><td>6.2 s</td><td>leave-one-out jackknife was quadratic in the sample count: grouped jackknife above 2000 samples; parallel bootstrap; percentiles by selection instead of a sort; binned kernel density; robust regression hoists the leverage and selects the MAD</td></tr>
+<tr><td>wavelet_toolbox</td><td>33 s</td><td>2.1 s</td><td>chunked, parallel overlap-save CWT (8192-sample chunks) instead of one 1 GB full-length transform; <code>wsst</code> and coherence on the same grid</td></tr>
+<tr><td>decomposition</td><td>15.2 s</td><td>4.8 s</td><td>EMD stops on MATLAB's relative tolerance instead of a per-sample ratio that never converged (8.0 s to 1.4 s); VMD works on the positive half spectrum, bin-major and chunked across cores (6.9 s to 2.9 s)</td></tr>
+<tr><td>maths_lab</td><td>4.3 s</td><td>2.6 s</td><td>one analytic signal shared by envelope, phase and frequency; autocorrelation through the FFT</td></tr>
+<tr><td>every other template</td><td>≤ 1.6 s</td><td>≤ 1 s</td><td></td></tr>
+</table></div>
+<p>Also made linear or n log n: DCT-II/III (one FFT, Makhoul), convolution and cross-correlation above a few million operations (FFT), spline evaluation on all cores for long query grids. In the app, the timeline is drawn from a cached min-max pyramid, and the Welch spectrum, histogram, heat-map colour limits, report text and decimated figure points are computed once per result instead of every frame; pipelines run on a worker thread so the window stays responsive while a step runs.</p>
+<h2 id="6d-the-matlab-language-crate-fiduwave-mlang-22-tests-plus-pipeline-and-dsp-tests">6d. The MATLAB language (crate <code>fiduwave-mlang</code>, 22 tests, plus pipeline and dsp tests)</h2>
+<p><code>crates/mlang/tests/language.rs</code> runs scripts and compares the variables they leave behind with expected values. MATLAB itself was never run, because it is not installed on the build machine: the expected values were worked out by hand or follow the documented behaviour of MATLAB. &quot;MATLAB&quot; in the last column means that documented behaviour, not a MATLAB output:</p>
+<div class="wide"><table>
+<thead><tr><th>Test</th><th>What is checked</th><th>Reference value</th></tr></thead>
+<tr><td>arithmetic and ranges</td><td>precedence (<code>-2^2 = -4</code>, <code>2^3^2 = 64</code>, <code>2^-1</code>), ranges with negative steps, <code>.^</code> reductions, matrix product</td><td>hand-computed</td></tr>
+<tr><td>matrix literals and strings</td><td>transpose vs string rule (<code>[1 -2]</code> has two elements, <code>[1 - 2]</code> one), <code>'it''s'</code>, char codes, char column</td><td>MATLAB rules</td></tr>
+<tr><td>indexing</td><td><code>end</code>, growth on assignment, deletion with <code>[]</code>, logical masks in column-major order (<code>a(a &gt; 12)</code> on <code>magic(4)</code> gives <code>16 14 15 13</code>), column deletion</td><td>MATLAB</td></tr>
+<tr><td>cells and structs</td><td>brace indexing, <code>cellfun</code> with and without <code>UniformOutput</code>, dynamic fields, <code>fieldnames</code>, <code>rmfield</code>, <code>deal</code></td><td>MATLAB</td></tr>
+<tr><td>control flow and functions</td><td><code>for</code>/<code>while</code>/<code>switch</code> (cell cases), recursion, multiple outputs, captured variables in anonymous functions, <code>for</code> over matrix columns</td><td>MATLAB</td></tr>
+<tr><td>varargs and handles</td><td><code>nargin</code>, <code>varargout</code>, <code>feval</code>, <code>str2func</code>, <code>func2str</code> text (<code>@(t)t+1</code>)</td><td>MATLAB</td></tr>
+<tr><td>errors</td><td><code>error('id:x', fmt, ...)</code> caught with <code>identifier</code> and <code>message</code>, line numbers in errors, index out of range, undefined name, dimension mismatch</td><td>MATLAB messages</td></tr>
+<tr><td>display</td><td><code>x = 3</code> prints <code>     3</code> (width 6), <code>[1.5 2.25]</code> prints with four decimals, <code>disp(pi)</code>, <code>fprintf('%5.2f|%d')</code>, <code>num2str(pi, 8)</code>, <code>sprintf('%g', 1e-5)</code>, <code>mat2str</code>, <code>int32(7) / int32(2) = 4</code>, <code>true + true = 2</code></td><td>MATLAB</td></tr>
+<tr><td>built-in values</td><td><code>std([2 4 4 4 5 5 7 9]) = 2.1381</code>, <code>mod(-7, 3) = 2</code>, <code>rem(-7, 3) = -1</code>, <code>[1 2; 3 4] \ [5; 6] = [-4; 4.5]</code>, <code>polyfit</code>, <code>roots</code>, <code>trapz</code>, <code>interp1</code>, <code>kron</code>, <code>rank(magic(4)) = 3</code>, <code>var(x, 1)</code></td><td>MATLAB</td></tr>
+<tr><td>strings and regular expressions</td><td><code>regexprep</code>, <code>regexp</code> tokens and matches, <code>strsplit</code>, <code>num2str([1 2 3]) = '1  2  3'</code>, <code>sprintf('%d,', [1 2 3])</code>, <code>dec2bin</code>, <code>strfind</code></td><td>MATLAB</td></tr>
+<tr><td>signal functions</td><td>FFT peak bin, <code>filtfilt</code> with <code>butter(2, 0.2)</code> attenuating a 5 Hz tone to 0.941 (= 1 / (1 + 0.5^4)), <code>pwelch</code> peak at 5 Hz with MATLAB's default segment length and NFFT, <code>hilbert</code> envelope, <code>findpeaks</code> count, <code>xcorr</code> peak, <code>decimate</code>/<code>resample</code> lengths, <code>wavedec</code> bookkeeping</td><td>analytic / MATLAB defaults</td></tr>
+<tr><td>statistics</td><td><code>prctile</code> and <code>quantile</code> (MATLAB definition), <code>zscore</code>, skewness 0.65625 and kurtosis 2.78125 of <code>[2 4 4 4 5 5 7 9]</code>, <code>ttest</code>, <code>corrcoef</code>, <code>normcdf(0)</code>, <code>norminv(0.975)</code>, <code>expcdf</code></td><td>MATLAB</td></tr>
+<tr><td>plot model</td><td>figures, subplots, line specs (<code>'r--'</code>, <code>LineWidth</code>), <code>hold on</code>, titles, labels, legends, <code>stem</code>, <code>imagesc</code> + <code>colorbar</code> + <code>colormap</code>, <code>surf</code> with <code>view</code>, <code>close all</code></td><td>MATLAB semantics</td></tr>
+<tr><td>workspace commands</td><td><code>clear</code>, <code>exist</code>, <code>evalc('whos')</code>, <code>help</code>, <code>is_function</code>, builtin count above 450</td><td></td></tr>
+<tr><td>cancel</td><td>a <code>while true</code> loop stops with &quot;Operation terminated by user.&quot; when the cancel flag is set</td><td></td></tr>
+</table></div>
+<p><code>crates/mlang/src</code> unit tests cover the lexer, parser, operators, indexing, formatting and the regular-expression engine. <code>pipeline::script_figures</code> has a conversion test (legend names, colours, images, box plots from raw samples, pie slices, contours); <code>matlab_blocks.rs</code> runs five</p>
+<p><code>script.matlab</code> cases (signal, numbers, channels, RR intervals, figures and printed text) and an end-to-end test that checks the output signal, the <code>out.*</code> scalars, the printed text and the converted figure. <code>dsp-core</code> checks <code>filtfilt_ba</code> (direct form with steady-state initial conditions, the MATLAB <code>filtfilt(b, a, x)</code> path) against <code>sosfiltfilt</code> of the same Butterworth band-pass to 1e-6.</p>
+<p>Measured on MIT-BIH 100 (650 000 samples) on 24 December 2026: <code>docs/examples/ecg_demo.m</code> (band-pass</p>
+<p><code>filtfilt</code>, <code>findpeaks</code>, RR statistics, three subplots and a Welch plot) finds 2273 beats, and the reference annotations hold 2273. All but one agree within 50 ms. RMSSD over every interval is 61.4 ms, against 63.2 ms from the annotations. The command-line run takes 0.3 s including the figure files. The first version of this script set its threshold from the largest sample of the recording and found only 2071 beats (RMSSD 501.1 ms), which was wrong.</p>
+<h2 id="7-offline-guarantee">7. Offline guarantee</h2>
+<p><code>cli/tests/offline_guard.rs</code> checks the compiled dependency tree (<code>cargo tree -e normal</code>) against a deny list of networking crates (reqwest, hyper, tokio, rustls, …): none present.</p>
+<h2 id="8-not-yet-verified">8. Not yet verified</h2>
+<ul>
+<li>Agreement with NeuroKit2 and Kubios on real recordings (fixtures used NumPy definitions; NeuroKit2 was not installed on the build machine).</li>
+<li>The user study (Phase 4): protocol in <code>docs/paper/user-study-protocol.md</code>.</li>
+<li>Rules marked <em>ToConfirm</em> in <code>docs/RULES.md</code> still need their citation checked against the primary source.</li>
+<li>24-hour files: a 30-minute MIT-BIH file runs in ≈ 0.4 s (debug build, release faster); longer files are loaded fully into memory (streaming, A11, is not implemented).</li>
+<li>The 147 toolbox and pack blocks added in the expansion are verified against SciPy/analytic constants at function level and against synthetic ground truth at template level; they have not yet been compared with NeuroKit2, MNE, Praat or Kubios on real recordings.</li>
+<li>Python export (E2) covers the core blocks; toolbox and pack blocks appear as parameter comments.</li>
+<li>The MATLAB-coverage blocks are checked against constants, closed forms and SciPy at function level (§6b) and for running on synthetic data at block level; they have not been compared number-for-number with MATLAB itself (not installed), except where the MATLAB documentation gives the value.</li>
+</ul>
+</article></div>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="get-started.html">Get started</a><a href="tutorials/index.html">Tutorials</a><a href="guide.html">User guide</a><a href="command-line.html">Command line</a></div>
+<div><a href="blocks/index.html">Blocks</a><a href="functions/index.html">Functions</a><a href="templates.html">Templates</a><a href="formats.html">File formats</a></div>
+<div><a href="validation.html">Validation</a><a href="limits.html">Limits</a><a href="rules.html">Rules</a><a href="licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

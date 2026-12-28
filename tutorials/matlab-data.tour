@@ -1,0 +1,53 @@
+title: Text, cells, structures and functions
+group: MATLAB language
+order: 1060
+level: Researcher
+summary: The language beyond numbers: strings, cell arrays, structures, tables of results, anonymous functions, and error handling.
+learn: format text | use cells and structs | write functions in one line | loop over subjects | catch errors
+setup: tab script
+setup: focus
+---
+## Text
+say Sprintf formats numbers into text, and strings can be split, joined and searched.
+double tab:console
+wait 0.4
+click console-input
+zoom pane:console@0.31,0.66 1.6
+type "s = sprintf('%d beats in %.1f s', 74, 60)"
+key Enter
+wait 0.5
+type "words = strsplit(s, ' ')"
+key Enter
+wait 0.5
+type "str2double(words{1})"
+key Enter
+wait 1.2
+## Structures
+say A structure keeps values with names together, for example everything about one subject.
+type "p.name = 'S01'; p.age = 34; p.rates = [62 71 90]; p"
+key Enter
+wait 1
+type "mean(p.rates)"
+key Enter
+wait 1
+## Functions
+say One line is enough for a function. Arrayfun applies it to many values.
+type "area = @(r) pi * r.^2;"
+key Enter
+wait 0.4
+type "arrayfun(area, 1:4)"
+key Enter
+wait 1.2
+## Loops
+say Loops and conditions work as you know them. Here one line for every subject.
+type "rates = {'S01', 62; 'S02', 95; 'S03', 71};"
+key Enter
+wait 0.3
+type "for k = 1:3, fprintf('%s: %d bpm%s\\n', rates{k,1}, rates{k,2}, repmat(' (high)', 1, rates{k,2} > 90)), end"
+key Enter
+wait 1.6
+## When something fails
+say Try and catch keep a script alive when one file is broken.
+type "try, error('no signal'); catch e, disp(['skipped: ' e.message]), end"
+key Enter
+wait 1.8

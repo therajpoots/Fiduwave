@@ -1,0 +1,67 @@
+title: When does which frequency happen?
+group: Mathematics
+order: 710
+level: Researcher
+summary: Spectrogram, wavelet scalogram and synchrosqueezed transform of a tone that rises from 2 to 40 Hz, and a line that follows it.
+learn: make a spectrogram | choose the window | make a scalogram | sharpen it with synchrosqueezing | follow the ridge
+blocks: gen.waveform, timefreq.spectrogram, timefreq.cwt, wavelet.cwt, wavelet.synchrosqueeze, timefreq.advanced, timefreq.band_power_over_time, measure.ridge
+setup: synth eeg
+setup: tab analyse
+setup: clear
+setup: add gen.waveform as sweep after input waveform=chirp frequency_hz=2 end_frequency_hz=40 fs=250 duration_s=20
+setup: add timefreq.spectrogram as spectrogram after sweep window_s=1 max_hz=60
+setup: add wavelet.cwt as scalogram after sweep f_min_hz=1 f_max_hz=60
+setup: add wavelet.synchrosqueeze as sharp after sweep f_min_hz=1 f_max_hz=60
+setup: add measure.ridge as ridge after spectrogram
+setup: run
+setup: fit
+---
+## The signal
+say A test signal whose pitch rises from 2 to 40 hertz in twenty seconds.
+click node:sweep
+do view 0 5
+wait 0.4
+zoom pane:timeline
+wait 1.6
+## Spectrogram
+say Many short Fourier transforms side by side give the spectrogram. Time runs to the right, frequency upwards.
+zoom out
+click node:spectrogram
+wait 0.5
+zoom pane:heatmap
+wait 1.8
+say A window of one second gives a line of this width. Make the window four times shorter, and the line gets thicker.
+zoom out
+double param:window_s
+key Ctrl+A
+type "0.25"
+key Enter
+click "Run"
+wait run
+zoom pane:heatmap
+wait 1.8
+note Long windows sharpen frequency and blur time, short windows do the opposite. No setting gives both; this is a law, not a fault.
+## Wavelets
+say The scalogram uses short windows for fast parts and long ones for slow parts. Its frequency axis is logarithmic.
+zoom out
+click node:scalogram
+wait 0.5
+hover pane:heatmap @0.97,0.2 0.1
+zoom pane:heatmap
+wait 1.8
+say Synchrosqueezing moves the energy to where it belongs. The line becomes thin.
+zoom out
+click node:sharp
+wait 0.5
+hover pane:heatmap @0.97,0.2 0.1
+zoom pane:heatmap
+wait 1.8
+## Follow it
+say The ridge step follows the strongest line, and gives its frequency over time as a signal of its own.
+zoom out
+click node:ridge
+wait 0.5
+zoom pane:figures
+wait 1.8
+note More views are in "Advanced time-frequency views": Wigner-Ville, Hilbert-Huang, MUSIC and cross spectrogram.
+zoom out

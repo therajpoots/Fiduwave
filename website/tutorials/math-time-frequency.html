@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When does which frequency happen? | Fiduwave</title>
+<meta name="description" content="Spectrogram, wavelet scalogram and synchrosqueezed transform of a tone that rises from 2 to 40 Hz, and a line that follows it.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#mathematics">Mathematics</a></nav><h1>When does which frequency happen?</h1><p class="lead">Spectrogram, wavelet scalogram and synchrosqueezed transform of a tone that rises from 2 to 40 Hz, and a line that follows it.</p><p class="meta">Researcher · 0:25</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/math-time-frequency.webp" aria-label="When does which frequency happen?"><source src="../media/math-time-frequency.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.53"><time>0:03</time>The signal</button></li><li><button type="button" data-at="5.08"><time>0:05</time>Spectrogram</button></li><li><button type="button" data-at="13.53"><time>0:14</time>Wavelets</button></li><li><button type="button" data-at="20.68"><time>0:21</time>Follow it</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/math-time-frequency.mp4" download>Film (MP4, 3.6 MB)</a> <a class="button small" href="../media/math-time-frequency.gif" download>Animated picture (GIF, 3.3 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>make a spectrogram</li><li>choose the window</li><li>make a scalogram</li><li>sharpen it with synchrosqueezing</li><li>follow the ridge</li></ul></section><section><h2>Try it yourself</h2><p>Make a test signal of the kind <em>eeg</em>, or let the program show the tutorial: <em>Tutorials</em>, then <em>When does which frequency happen?</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>The signal</h3><p data-from="2.53">A test signal whose pitch rises from 2 to 40 hertz in twenty seconds.</p><h3>Spectrogram</h3><p data-from="5.08">Many short Fourier transforms side by side give the spectrogram. Time runs to the right, frequency upwards.</p><p data-from="8.68">A window of one second gives a line of this width. Make the window four times shorter, and the line gets thicker.</p><p class="note">Long windows sharpen frequency and blur time, short windows do the opposite. No setting gives both; this is a law, not a fault.</p><h3>Wavelets</h3><p data-from="13.53">The scalogram uses short windows for fast parts and long ones for slow parts. Its frequency axis is logarithmic.</p><p data-from="17.27">Synchrosqueezing moves the energy to where it belongs. The line becomes thin.</p><h3>Follow it</h3><p data-from="20.68">The ridge step follows the strongest line, and gives its frequency over time as a signal of its own.</p><p class="note">More views are in &quot;Advanced time-frequency views&quot;: Wigner-Ville, Hilbert-Huang, MUSIC and cross spectrogram.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/gen-waveform.html">Waveform generator</a><a class="chip" href="../blocks/timefreq-spectrogram.html">Spectrogram</a><a class="chip" href="../blocks/timefreq-cwt.html">Scalogram</a><a class="chip" href="../blocks/wavelet-cwt.html">Continuous wavelet transform</a><a class="chip" href="../blocks/wavelet-synchrosqueeze.html">Wavelet synchrosqueezed transform</a><a class="chip" href="../blocks/timefreq-advanced.html">Advanced time–frequency views</a><a class="chip" href="../blocks/timefreq-band-power-over-time.html">Band power over time</a><a class="chip" href="../blocks/measure-ridge.html">Time–frequency ridge</a></p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/math-spectrum.html"><small>Before</small>Which frequencies are inside?</a><a class="next" href="../tutorials/math-wavelets.html"><small>Next</small>The world of wavelets</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

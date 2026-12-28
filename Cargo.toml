@@ -1,0 +1,79 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/signal-model",
+    "crates/dsp-core",
+    "crates/io",
+    "crates/biosignal",
+    "crates/help",
+    "crates/rules",
+    "crates/pipeline",
+    "crates/robustness",
+    "crates/provenance",
+    "crates/sync",
+    "crates/ml",
+    "crates/mlang",
+    "crates/tour",
+    "cli",
+    "app",
+    "recorder",
+    "site",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.95"
+
+[workspace.dependencies]
+fiduwave-signal-model = { path = "crates/signal-model" }
+fiduwave-dsp = { path = "crates/dsp-core" }
+fiduwave-io = { path = "crates/io" }
+fiduwave-biosignal = { path = "crates/biosignal" }
+fiduwave-help = { path = "crates/help" }
+fiduwave-rules = { path = "crates/rules" }
+fiduwave-pipeline = { path = "crates/pipeline" }
+fiduwave-robustness = { path = "crates/robustness" }
+fiduwave-provenance = { path = "crates/provenance" }
+fiduwave-sync = { path = "crates/sync" }
+fiduwave-mlang = { path = "crates/mlang" }
+fiduwave-tour = { path = "crates/tour" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+rustfft = "6"
+blake3 = { version = "1", features = ["pure"] }
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+calamine = { version = "0.40", default-features = false }
+egui_tiles = "0.19"
+rayon = "1"
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+eframe = { version = "0.38", default-features = false, features = ["accesskit", "default_fonts", "glow", "clipboard", "links"] }
+egui = "0.38"
+egui_plot = "0.39"
+rfd = { version = "0.18", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+
+# optimised but quick to rebuild: recorder and website builder
+[profile.fast]
+inherits = "release"
+opt-level = 2
+lto = false
+codegen-units = 16
+incremental = true
+debug = false
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false

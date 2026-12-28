@@ -1,0 +1,43 @@
+title: Denoise with wavelets
+group: Clean the signal
+order: 460
+level: Researcher
+summary: Wavelets separate a signal into layers. Small values in the fine layers are noise and can be removed without touching the peaks.
+learn: denoise with wavelets | compare soft and hard rules | look at the layers
+blocks: wavelet.denoise, wavelet.decompose, wavelet.modwt, timefreq.wavelet_denoise
+setup: open sample-data/synthetic/ecg-noisy.csv
+setup: tab clean
+setup: clear
+setup: add wavelet.denoise as denoise levels=5
+setup: add wavelet.decompose as layers levels=5
+setup: run
+setup: fit
+---
+## Denoise
+say The step splits the signal into layers, shrinks small values, and puts the layers together again.
+click node:denoise
+do view 10 13
+wait 0.3
+zoom pane:timeline
+say Look at the peaks: they keep their height, which a simple low-pass filter could not promise.
+wait 1
+## The layers
+say Here are the layers themselves, from the finest details down to the slow trend.
+zoom out
+click node:layers
+wait 0.4
+zoom pane:timeline
+wait 1.4
+## Choices
+say Seven families of wavelets are ready, and four rules for the threshold.
+zoom out
+double node:denoise
+wait 0.4
+zoom dialog
+scroll dialog -200
+wait 0.3
+click param:rule
+wait 1.2
+key Esc
+wait 0.3
+zoom out

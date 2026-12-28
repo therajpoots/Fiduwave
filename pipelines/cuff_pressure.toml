@@ -1,0 +1,11 @@
+# What an automatic device on the arm does.
+[pipeline]
+name = "Blood pressure from a cuff"
+version = 1
+description = "The pulses in the emptying cuff give the mean, systolic and diastolic pressure."
+target = "cuff.mean_pressure"
+
+[[step]]
+id = "cuff"
+block = "bp.cuff"
+input = "input"

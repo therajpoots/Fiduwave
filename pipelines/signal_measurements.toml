@@ -1,0 +1,49 @@
+# Signal measurements the way the MATLAB Signal Processing Toolbox reports them.
+[pipeline]
+name = "Signal measurements (levels, spectral, change points)"
+version = 1
+description = "Band-pass the signal, then measure levels and crest factor, spectral measurements (mean/median frequency, bandwidths, THD/SNR/SFDR), the analytic envelope with spectral entropy over time, and change points of the mean."
+target = "spectral.medfreq_hz"
+
+[[step]]
+id = "filt"
+block = "filter.bandpass"
+input = "input"
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+
+[[step]]
+id = "levels"
+block = "measure.levels"
+input = "filt"
+
+[[step]]
+id = "spectral"
+block = "measure.spectral"
+input = "filt"
+
+[[step]]
+id = "envelope"
+block = "measure.envelope"
+input = "filt"
+[step.params]
+method = "analytic"
+
+[[step]]
+id = "entropy"
+block = "measure.envelope"
+input = "filt"
+[step.params]
+method = "pentropy"
+window_s = 1.0
+
+[[step]]
+id = "changes"
+block = "measure.change_points"
+input = "filt"
+[step.params]
+statistic = "rms"
+max_changes = 4
+min_distance_s = 2.0

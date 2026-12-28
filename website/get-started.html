@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get started | Fiduwave</title>
+<meta name="description" content="Install Fiduwave, open the first recording and get a first result.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="tutorials/index.html">Tutorials</a><a href="blocks/index.html">Blocks</a><a href="functions/index.html">Functions</a><a href="rules.html">Rules</a><a href="guide.html">Guide</a><a href="get-started.html" aria-current="page">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<div class="document"><aside><nav aria-label="On this page"><strong>On this page</strong><ul><li><a href="#install">Install</a></li><li><a href="#your-first-result">Your first result</a></li><li><a href="#learn-it-from-the-program">Learn it from the program</a></li><li><a href="#your-own-recording">Your own recording</a></li><li><a href="#build-it-from-the-source">Build it from the source</a></li></ul></nav></aside><article><h1 id="get-started">Get started</h1>
+<p>You need a computer with Windows 10 or 11 (64 bit) and a graphics driver with OpenGL. You do not need an account, a network, Python or MATLAB.</p>
+<h2 id="install">Install</h2>
+<p><a href="download/fiduwave-0.1.0-windows-x64.zip">Download the portable Windows x64 archive</a></p>
+<p>There is nothing to install. Unpack the archive into a folder of your own, for example on a USB stick, and start <code>fiduwave-app.exe</code>. The folder also holds the command line program <code>fiduwave.exe</code> and the folder <code>sample-data</code> with recordings to try.</p>
+<p><a href="download/fiduwave-0.1.0-windows-x64.zip.sha256">SHA-256 checksum</a></p>
+<p>This preview is unsigned. Verify the source and checksum before running it. If in doubt, build it from reviewed source instead.</p>
+<p>If the window stays white on a laptop with two graphics chips, open <em>Graphics settings</em> in Windows and give <code>fiduwave-app.exe</code> the dedicated chip.</p>
+<h2 id="your-first-result">Your first result</h2>
+<video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="media/start-first-result.webp" aria-label="From a recording to a checked result"><source src="media/start-first-result.mp4" type="video/mp4"></video>
+<ol>
+<li>Under <strong>Recordings of people</strong>, choose <strong>EEG, closed eyes</strong>. This opens a one-minute, 64-channel example.</li>
+<li>Choose <strong>Templates</strong> and <strong>Band powers and connectivity</strong>. In Signals, select <strong>Oz</strong>, at the back of the head.</li>
+<li>Press <strong>Run</strong> or <code>F5</code>. Select <strong>bands</strong>, then <strong>Values</strong>. Compare relative alpha power with the peak near 10 Hz in the spectrum.</li>
+<li>In <strong>Trust</strong>, check the warnings and how much data was used. Press <strong>Test the robustness</strong> to see the range under alternative settings. A narrow range does not rule out bias.</li>
+<li>Open <strong>EEG, open eyes</strong>, repeat with the same channel and compare. For a different example, start <strong>Needle EMG, healthy</strong> and inspect turns and amplitudes.</li>
+<li>Use <strong>Report</strong> to keep settings, checksums and results. Python export only reproduces supported steps; read the comments for omitted operations.</li>
+</ol>
+<p>Point at anything that you do not know. A box explains what it is, what it is for, and what it does with your present settings.</p>
+<h2 id="learn-it-from-the-program">Learn it from the program</h2>
+<p>Press <strong>Tutorials</strong> in the toolbar. Each tutorial plays in your own window: the program moves the pointer, presses the buttons and explains every step. You can stop it at any moment and go on by yourself. The same tutorials are on this site as films.</p>
+<p>A good order for the first hour:</p>
+<ol>
+<li><em>Your first trustworthy result</em></li>
+<li><em>A tour of the window</em></li>
+<li><em>Let the program explain itself</em></li>
+<li><em>Build your own pipeline</em></li>
+<li><em>The trust card</em></li>
+<li>The film of the signal you work with</li>
+</ol>
+<h2 id="your-own-recording">Your own recording</h2>
+<p>The program opens CSV and text (also as AcqKnowledge, LabChart, OpenSignals, OpenBCI, Shimmer, Polar and Empatica write it), Excel, MATLAB (<code>-v7</code>), EEGLAB, EDF and BDF, WFDB, BrainVision, WAV, NIfTI and NumPy files. When a file does not say how fast it was sampled, a window asks for the rate and shows at once whether the heart rate would be possible with it.</p>
+<p>After opening, the program shows what it believes each channel is and why. Correct it in the pane <em>Signals</em> if it is wrong: rules and defaults depend on the kind of signal, the mains frequency of your country and the species. <em>Import settings</em> in the same pane lets you rename channels, change units and choose another time column.</p>
+<p>The next time you start the program, <em>Go on where you stopped</em> opens the same recording with the same settings.</p>
+<h2 id="build-it-from-the-source">Build it from the source</h2>
+<p>You need Rust 1.95 or later from <a href="https://rustup.rs">https://rustup.rs</a>. Then, in the folder of the project:</p>
+<pre data-language="powershell"><code>cargo build --release
+.\target\release\fiduwave-app.exe</code></pre>
+<p>The first build downloads the packages it needs and takes some minutes. After that everything works without a network. <code>cargo test --workspace</code> runs all tests.</p>
+</article></div>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="get-started.html">Get started</a><a href="tutorials/index.html">Tutorials</a><a href="guide.html">User guide</a><a href="command-line.html">Command line</a></div>
+<div><a href="blocks/index.html">Blocks</a><a href="functions/index.html">Functions</a><a href="templates.html">Templates</a><a href="formats.html">File formats</a></div>
+<div><a href="validation.html">Validation</a><a href="limits.html">Limits</a><a href="rules.html">Rules</a><a href="licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

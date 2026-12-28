@@ -1,0 +1,45 @@
+# Clean an ECG for viewing: baseline, mains notch, low-pass, quality strip and beats.
+[pipeline]
+name = "Clean ECG"
+version = 1
+description = "Baseline removal, mains notch, 40 Hz low-pass, quality screen and R peaks."
+target = "peaks.mean_hr"
+
+[[step]]
+id = "baseline"
+block = "baseline.remove"
+input = "input"
+[step.params]
+method = "highpass"
+cutoff_hz = 0.5
+
+[[step]]
+id = "notch"
+block = "filter.notch"
+input = "baseline"
+[step.params]
+mains_hz = 50.0
+q = 30.0
+
+[[step]]
+id = "lowpass"
+block = "filter.lowpass"
+input = "notch"
+[step.params]
+cutoff_hz = 40.0
+order = 4
+
+[[step]]
+id = "quality"
+block = "ecg.quality"
+input = "lowpass"
+
+[[step]]
+id = "peaks"
+block = "ecg.rpeaks"
+input = "quality"
+
+[[step]]
+id = "beat"
+block = "ecg.template_beat"
+input = "peaks"

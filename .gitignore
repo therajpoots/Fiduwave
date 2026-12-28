@@ -1,0 +1,10 @@
+# build results
+/target/
+# example outputs, reports and pictures made while working
+/out/
+# editors and systems
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

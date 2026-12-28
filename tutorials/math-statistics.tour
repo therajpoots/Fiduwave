@@ -1,0 +1,64 @@
+title: Is the difference real?
+group: Mathematics
+order: 780
+level: Researcher
+summary: Compare the alpha rhythm with closed and with open eyes: look at both groups, check the distribution, test the difference, and add a bootstrap interval.
+learn: make two groups | compare them in a box plot | check for a normal distribution | read p value and effect size | bootstrap a confidence interval
+blocks: math.describe, stats.describe_more, stats.compare, stats.compare_more, stats.posthoc, stats.normality, stats.normality_more, stats.distribution, stats.resample, stats.correct_pvalues, stats.anova, stats.anovan, stats.bland_altman, math.histogram
+setup: open sample-data/synthetic/eeg.csv
+setup: channel O1
+setup: tab analyse
+setup: clear
+setup: add timefreq.band_power_over_time as power after input bands=alpha:8-13 window_s=2 step_s=2
+setup: add multi.select as alpha after power index=1
+setup: add math.crop as closed after alpha start_s=0 end_s=60
+setup: add math.crop as open after alpha start_s=60 end_s=120
+setup: add stats.normality as shape after closed
+setup: add stats.compare as test after closed second_input=open test=mann_whitney
+setup: add stats.resample as bootstrap after closed statistic=median
+setup: run
+setup: fit
+---
+## Two groups
+say The strength of the alpha rhythm, measured every two seconds. After one minute the eyes open.
+click node:alpha
+click "All" in pane:timeline
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say Two crop steps make two groups of 30 values: closed and open.
+zoom out
+zoom canvas 1.8
+wait 1.4
+## Look before you test
+say Is one group normally distributed? The values follow the curve only roughly, and the highest one lies far off the line.
+zoom out
+click node:shape
+wait 0.5
+zoom pane:figures
+wait 1.8
+note A t-test needs values that are close to normal, or many of them. A rank test needs neither.
+## The test
+say So a rank test is the careful choice. The box plot shows both groups: they do not even touch.
+zoom out
+click node:test
+wait 0.5
+zoom pane:figures
+wait 1.8
+say The p value is tiny. The effect size of 1 says more: every value with closed eyes is higher than every value with open eyes.
+zoom out
+click tab:values
+wait 0.3
+zoom pane:values
+wait 1.8
+note Many tests at once need a correction. A rule reminds you, and the block "Multiple-comparison correction" does it.
+## How sure?
+say Bootstrapping draws the sample again a thousand times. The median is 245, and the truth lies most likely between 231 and 263.
+zoom out
+click node:bootstrap
+wait 0.4
+click tab:values
+zoom pane:values
+wait 1.8
+note There are also tests for paired data, variances and distributions, analysis of variance with post-hoc comparison, and mixed models for repeated measurements.
+zoom out

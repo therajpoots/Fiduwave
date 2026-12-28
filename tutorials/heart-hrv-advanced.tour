@@ -1,0 +1,48 @@
+title: HRV beyond RMSSD
+group: Heart and blood
+order: 543
+level: Expert
+summary: Poincaré plots, geometric measures, entropy over many scales, and HRV that changes over time.
+learn: read a Poincaré plot | use geometric and nonlinear measures | follow HRV over time
+blocks: hrv.geometric, hrv.nonlinear_extended, hrv.mse, hrv.time_varying, hrv.long_term, hrv.frequency_lomb, hrv.rsa
+setup: open sample-data/mitdb/100.hea
+setup: template hrv_extended
+setup: add hrv.time_varying as changing after clean
+setup: tab analyse
+setup: run
+setup: fit
+---
+## The cloud
+say Each dot is one interval against the next one. The width of the cloud is SD1, its length SD2.
+click node:clean
+wait 0.4
+zoom pane:poincare
+wait 1.4
+## Shape and disorder
+say Geometric measures use the shape of the histogram and are robust against single wrong beats.
+zoom out
+click node:geo
+wait 0.4
+zoom pane:values
+wait 1
+say Nonlinear measures ask how predictable the rhythm is: entropy, scaling and fractal dimension.
+zoom out
+click node:nl
+wait 0.4
+zoom pane:values
+wait 1.2
+say Multiscale entropy repeats that question for slower and slower versions of the rhythm.
+zoom out
+click node:mse
+wait 0.4
+zoom pane:curve
+wait 1
+## Over time
+say Two-minute windows show how HRV changes during the recording.
+zoom out
+click node:changing
+wait 0.4
+click "All"
+zoom pane:timeline
+wait 1.2
+zoom out

@@ -1,0 +1,41 @@
+title: Heartbeats from a strap or a watch
+group: Heart and blood
+order: 544
+level: Beginner
+summary: Chest straps and watches save no wave, only the time from beat to beat. Open such a list and get heart rate variability from most of a day.
+learn: open a list of intervals | correct missed beats | read HRV of a long recording
+blocks: hrv.clean, hrv.time_domain, hrv.frequency_domain, hrv.nonlinear
+setup: open sample-data/real/heartbeat-intervals-day.csv
+setup: tab analyse
+setup: run
+setup: fit
+---
+## A list of times
+say 67 thousand numbers: the time from each heartbeat to the next, over 17 hours of a healthy person. There is no sampling rate, and none is needed.
+zoom pane:timeline
+wait 2.0
+## Clean
+say A missed beat makes an interval twice as long. The step finds such values and replaces them: here one in a thousand.
+zoom out
+click node:clean
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.8
+## What the day tells
+say 66 beats a minute on average. RMSSD is 50 milliseconds, and SDNN 148, because day and night are both inside.
+zoom out
+click node:td
+click tab:values
+wait 0.4
+zoom pane:values
+wait 2.0
+say Each interval against the next one. The long cloud is the change between rest and activity.
+zoom out
+click node:nl
+click tab:poincare
+wait 0.4
+zoom pane:poincare
+wait 2.0
+note Compare SDNN only between recordings of the same length: it grows with time. From RR interval time series from healthy subjects on PhysioNet.
+zoom out

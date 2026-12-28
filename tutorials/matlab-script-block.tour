@@ -1,0 +1,51 @@
+title: Your script as a pipeline step
+group: MATLAB language
+order: 1050
+level: Researcher
+summary: Put a script into the pipeline. It gets the signal as x, gives the result back as y, and is recorded in the report like every other step.
+learn: add a script step | hand over the signal | give back numbers | use it in a batch run
+blocks: script.matlab
+setup: open sample-data/synthetic/emg.csv
+setup: tab analyse
+setup: clear
+setup: add filter.bandpass as clean low_hz=20 high_hz=450
+setup: fit
+---
+## Add it
+say Is there no block for what you need? Take the block "MATLAB script", and write it yourself.
+click library-search
+type "matlab"
+wait 0.4
+click block:script.matlab
+wait 0.8
+## Write
+say A double click opens the code. The signal comes in as x, its time as t and its rate as fs. What you store in y goes out.
+double node:matlab
+wait 0.5
+zoom dialog
+wait 1.2
+say This script computes the Teager energy of a muscle signal: it is large where the signal is both strong and fast. The largest value becomes a number of its own.
+click param:code@0.5,0.5
+key Ctrl+A
+type "% Teager energy of a muscle\ny = x .^ 2 - [x(1); x(1:end-1)] .* [x(2:end); x(end)];\ny = movmean(y, round(0.05 * fs));\nout.largest = max(y);"
+wait 1.2
+key Esc
+key Esc
+zoom out
+click "Run"
+wait run
+## Look
+say Every contraction stands out clearly. The result is a signal like any other, and the next step can use it.
+click node:matlab
+wait 0.4
+do view 0 6
+zoom pane:timeline
+wait 1.8
+say And the number stands in the values, with the name that the script gave it.
+zoom out
+click tab:values
+wait 0.3
+zoom pane:values
+wait 1.6
+note In a batch run over many files the same code runs on every recording, and the report contains it.
+zoom out

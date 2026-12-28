@@ -1,0 +1,30 @@
+# How often the oxygen falls, and whether the breath stops before it.
+[pipeline]
+name = "Night: oxygen and breathing"
+version = 1
+description = "Falls of at least 3 percent points are counted per hour; the nasal flow shows the pauses before them."
+target = "oxygen.events_per_hour"
+
+[[step]]
+id = "oxygen"
+block = "resp.desaturation"
+input = "input"
+[step.params]
+drop_pct = 3.0
+
+[[step]]
+id = "nose"
+block = "source.channel"
+input = "input"
+[step.params]
+other_channel = "Nasal flow"
+
+[[step]]
+id = "breaths"
+block = "resp.breaths"
+input = "nose"
+
+[[step]]
+id = "pauses"
+block = "resp.apnoea"
+input = "breaths"

@@ -1,0 +1,35 @@
+# Respiration belt or airflow: breath detection, rate signal and apnoea events.
+[pipeline]
+name = "Respiration: breaths, rate, apnoea"
+version = 1
+description = "Low-pass 1 Hz, breath detection, breathing-rate signal and apnoea screening."
+target = "breaths.rate_bpm"
+
+[[step]]
+id = "lp"
+block = "filter.lowpass"
+input = "input"
+[step.params]
+cutoff_hz = 1.0
+order = 2
+
+[[step]]
+id = "breaths"
+block = "resp.breaths"
+input = "lp"
+[step.params]
+min_breath_s = 1.0
+
+[[step]]
+id = "rate"
+block = "resp.rate_signal"
+input = "breaths"
+[step.params]
+smooth_s = 30.0
+
+[[step]]
+id = "apnoea"
+block = "resp.apnoea"
+input = "breaths"
+[step.params]
+max_gap_s = 10.0

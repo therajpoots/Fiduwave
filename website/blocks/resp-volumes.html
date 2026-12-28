@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidal volume and ventilation | Fiduwave</title>
+<meta name="description" content="Adds up the flow of air to litres for every breath.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#respiration">Respiration</a></nav><h1>Tidal volume and ventilation</h1><p class="lead">Adds up the flow of air to litres for every breath.</p><p class="meta"><code>resp.volumes</code> · takes a signal · gives a signal</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-resp-volumes.webp" aria-label="The block Tidal volume and ventilation at work"><source src="../media/block-resp-volumes.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>How much a person breathes in a minute.</p></section><section class="watch-out"><h2>Watch out</h2><p>Needs a calibrated flow meter. A belt around the chest cannot give litres.</p></section></div><section class="text"><p>The volume is the integral of the flow between two changes of its direction. Breaths begin where the flow rises above a share of its usual peak, so that shivers around zero do not count. Minute ventilation is the tidal volume times the breaths in a minute.</p>
+</section><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Positive values mean</strong><br><code>positive_is</code></td><td><code>in</code></td><td><code>in</code> <code>out</code></td><td>Whether the flow is positive while breathing in or while breathing out.</td></tr><tr><td><strong>Smallest flow of a breath</strong><br><code>level</code></td><td><code>0.1</code></td><td>0 to 0.900</td><td>A share of the usual peak flow; smaller movements around zero are no breath. <span class="also">The robustness test also tries <code>0.05</code>, <code>0.2</code>.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Tidal volume</strong><br><code>tidal_volume</code></td><td>Air of one breath. About half a litre at rest.</td></tr><tr><td><strong>Minute ventilation</strong><br><code>minute_ventilation</code></td><td>Air breathed in a minute.</td></tr><tr><td><strong>Breathing rate</strong><br><code>breaths_per_min</code></td><td>Breaths in a minute.</td></tr><tr><td><strong>Time breathing in</strong><br><code>ti_s</code></td><td>Average time of the breath in.</td></tr><tr><td><strong>Time breathing out</strong><br><code>te_s</code></td><td>Average time of the breath out.</td></tr><tr><td><strong>Share of breathing in</strong><br><code>duty_cycle_pct</code></td><td>Time of breathing in as a share of the whole breath.</td></tr><tr><td><strong>Peak flow in</strong><br><code>peak_flow_in</code></td><td>Highest flow while breathing in.</td></tr><tr><td><strong>Peak flow out</strong><br><code>peak_flow_out</code></td><td>Highest flow while breathing out.</td></tr><tr><td><strong>Loss of air</strong><br><code>leak_pct</code></td><td>How much more goes in than comes out. More than 15% points to a leak or a wrong zero.</td></tr><tr><td><strong>Breaths</strong><br><code>n_breaths</code></td><td>Number of breaths detected.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#RSP-002">RSP-002</a> The sum of a flow in litres a second is a volume. The sum of anything else is not.</li><li><a href="../rules.html#RSP-003">RSP-003</a> Over several breaths as much air comes out as goes in, apart from a few percent.</li></ul><h2>In the methods text</h2><blockquote>Tidal volume and ventilation, with level = 0.1, positive is = in.</blockquote><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/breath-lung-function.html">A lung function test</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#lung_function">Lung function test</a></li><li><a href="../templates.html#ventilation">CO2 and volume of every breath</a></li></ul></section></div><h2>More from Respiration</h2><p class="chips"><a class="chip" href="../blocks/resp-breaths.html">Breath detection &amp; rate</a><a class="chip" href="../blocks/resp-rate-signal.html">Respiratory rate signal</a><a class="chip" href="../blocks/resp-apnoea.html">Apnoea-like events</a><a class="chip" href="../blocks/resp-spirometry.html">Lung function test</a><a class="chip" href="../blocks/resp-capnogram.html">CO2 of every breath</a><a class="chip" href="../blocks/resp-desaturation.html">Oxygen falls</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

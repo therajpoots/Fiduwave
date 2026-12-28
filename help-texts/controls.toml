@@ -1,0 +1,1455 @@
+# Hover help for app controls (buttons, panels, settings): id = "control.<name>".
+
+[[entry]]
+id = "control.import"
+name = "Open a recording"
+what = "Opens a recording from your computer."
+purpose = "Start here. Your original file is never changed."
+right_now = "Reads text tables (CSV, TSV, TXT, and those of AcqKnowledge, LabChart, OpenSignals, OpenBCI, Shimmer, Polar and Empatica), Excel, MATLAB .mat, EEGLAB .set, EDF and BDF, WFDB (PhysioNet), BrainVision, WAV sound, NIfTI images, NumPy .npy, raw numbers and Fiduwave JSON."
+keywords = ["open", "load", "file", "import", "eeglab", "labchart", "acqknowledge", "biopac", "shimmer", "empatica", "polar", "openbci"]
+
+[[entry]]
+id = "control.synthetic"
+name = "Make a test signal"
+what = "Makes a recording from a computer model: ECG, PPG, EMG, EEG, skin conductance, breathing, speech, heart and lung sounds, fNIRS, fMRI or movement, with the truth marked."
+purpose = "Trying the app without a file, or testing a pipeline against known truth."
+keywords = ["synthetic", "test signal", "demo"]
+
+[[entry]]
+id = "control.templates"
+name = "Templates"
+what = "Ready-made pipelines for common tasks."
+purpose = "One click to a sensible starting point that you can then adjust."
+keywords = ["template", "preset", "start"]
+
+[[entry]]
+id = "control.run"
+name = "Run"
+what = "Checks the pipeline against the validity rules and then computes every step."
+purpose = "Produces the results, the findings and the trust card."
+watch_out = "A blocking rule stops the run unless you override it with a reason."
+keywords = ["run", "execute", "compute"]
+
+[[entry]]
+id = "control.robustness"
+name = "Robustness test"
+what = "Repeats your analysis with other reasonable settings."
+purpose = "Checking that your result does not depend on one choice."
+watch_out = "Takes longer on large files."
+keywords = ["robustness", "multiverse", "alternatives", "sensitivity"]
+
+[[entry]]
+id = "control.export_report"
+name = "Export report"
+what = "Saves your results, settings and warnings."
+purpose = "Your thesis, paper or lab record."
+right_now = "Writes a Markdown report, a JSON run record and the methods paragraph into the folder you choose."
+keywords = ["report", "export", "save results"]
+
+[[entry]]
+id = "control.export_python"
+name = "Export as Python"
+what = "Writes a readable Python script that repeats this analysis with NumPy and SciPy."
+purpose = "Sharing the exact analysis with people who do not use Fiduwave."
+watch_out = "The app itself never needs Python."
+keywords = ["python", "script", "export code"]
+
+[[entry]]
+id = "control.save_pipeline"
+name = "Save pipeline"
+what = "Saves the block chain and its settings as a small text file. After the first time it goes to the same file again; Save pipeline as asks for another one."
+purpose = "Reusing or sharing the analysis without the data."
+keywords = ["save", "pipeline", "toml"]
+
+[[entry]]
+id = "control.load_pipeline"
+name = "Load pipeline"
+what = "Opens a saved pipeline file."
+purpose = "Repeating an earlier analysis."
+keywords = ["load", "pipeline"]
+
+[[entry]]
+id = "control.help_level"
+name = "Help level"
+what = "Chooses how the hover boxes are worded: Student, Researcher, Expert or Off."
+purpose = "Beginners get plain words; experts get short technical notes."
+keywords = ["help", "level", "student", "expert"]
+
+[[entry]]
+id = "control.help_search"
+name = "Help search"
+what = "Type what you want to do, such as 'remove mains hum', and the matching block or button is listed."
+purpose = "Finding the right control without knowing its name. Keyword matching, no AI."
+keywords = ["search", "find", "help"]
+
+[[entry]]
+id = "control.mode"
+name = "Guided or expert mode"
+what = "Guided mode asks simple questions and hides advanced settings; expert mode shows every parameter."
+purpose = "The same project works for students and specialists."
+keywords = ["mode", "guided", "expert", "beginner"]
+
+[[entry]]
+id = "control.undo"
+name = "Undo"
+what = "Takes back the last change to the pipeline."
+purpose = "Editing is non-destructive: nothing is ever lost."
+keywords = ["undo"]
+
+[[entry]]
+id = "control.redo"
+name = "Redo"
+what = "Re-applies a change you undid."
+purpose = "Pairs with Undo."
+keywords = ["redo"]
+
+[[entry]]
+id = "control.step_enabled"
+name = "Step on/off"
+what = "Switches one step off without deleting it."
+purpose = "Seeing what a step changes."
+keywords = ["enable", "disable", "bypass"]
+
+[[entry]]
+id = "control.add_block"
+name = "Add block"
+what = "Adds a processing step after the selected one."
+purpose = "Building the pipeline."
+keywords = ["add", "block", "step"]
+
+[[entry]]
+id = "control.remove_block"
+name = "Remove block"
+what = "Deletes the selected step from the pipeline."
+purpose = "Can be undone."
+keywords = ["remove", "delete", "block"]
+
+[[entry]]
+id = "control.move_block"
+name = "Move block"
+what = "Moves the selected step earlier or later."
+purpose = "Order matters: filter before detection, detect before HRV."
+keywords = ["move", "reorder"]
+
+[[entry]]
+id = "control.timeline"
+name = "Timeline"
+what = "Shows the signals stacked over time. The wheel zooms, dragging moves, and with the pointer here the arrow keys, Home, End, plus and minus work too. Red marks were found by the chosen step, yellow marks came with the file."
+purpose = "Looking at the data before and after each step."
+keywords = ["timeline", "plot", "zoom", "pan"]
+
+[[entry]]
+id = "control.before_after"
+name = "Before and after"
+what = "Overlays the raw signal on the processed one and shows what was removed."
+purpose = "Seeing exactly what a step did to your data."
+keywords = ["before", "after", "overlay", "difference"]
+
+[[entry]]
+id = "control.quality_strip"
+name = "Quality strip"
+what = "Colour bar under the signal: green good, yellow fair, red poor, grey missing."
+purpose = "Where the data can be trusted."
+keywords = ["quality", "colour", "strip"]
+
+[[entry]]
+id = "control.block_graph"
+name = "Blocks"
+what = "The processing steps as a chain of boxes. Click one to edit it, double-click it for all options, double-click the empty canvas to add one."
+purpose = "The same pipeline that the timeline shows."
+keywords = ["blocks", "graph", "pipeline"]
+
+[[entry]]
+id = "control.inspector"
+name = "Inspector"
+what = "Settings of the selected block, with the rule findings that apply to it."
+purpose = "Where you change parameters."
+keywords = ["inspector", "settings", "parameters"]
+
+[[entry]]
+id = "control.trust_bar"
+name = "Trust bar"
+what = "The main result with its robustness range, the data kept and whether the conclusion is stable."
+purpose = "One line that says how far to trust the number."
+keywords = ["trust", "range", "kept", "stable"]
+
+[[entry]]
+id = "control.learn_more"
+name = "Learn more"
+what = "Opens the full offline page for the hovered item: equation, assumptions and the key paper."
+purpose = "Going deeper without leaving the app or the network being on."
+keywords = ["learn", "more", "reference"]
+
+[[entry]]
+id = "control.batch"
+name = "Batch run"
+what = "Applies the current pipeline to every supported file in a folder."
+purpose = "Whole studies with a progress and error list."
+keywords = ["batch", "folder", "many files"]
+
+[[entry]]
+id = "control.channel_select"
+name = "Channel"
+what = "Which channel of the recording the pipeline starts from."
+purpose = "Multi-channel files need a choice."
+keywords = ["channel", "select"]
+
+[[entry]]
+id = "control.events"
+name = "Events"
+what = "Markers from the file, from detectors or added by hand."
+purpose = "Annotations on the timeline, such as beats or rhythm changes."
+keywords = ["events", "markers", "annotations"]
+
+[[entry]]
+id = "control.override_rule"
+name = "Override a rule"
+what = "Lets the run continue past a blocking rule, with a reason that is written into the report."
+purpose = "You stay in charge, and reviewers can see why."
+watch_out = "The override and its reason appear on the trust card."
+keywords = ["override", "rule", "reason"]
+
+[[entry]]
+id = "control.spectrum_view"
+name = "Spectrum"
+what = "Live power spectrum of the selected track."
+purpose = "Finding rhythms and noise such as mains hum."
+keywords = ["spectrum", "fft"]
+
+[[entry]]
+id = "control.report_chapter"
+name = "Chapters of the report"
+what = "Jumps to this chapter of the report."
+purpose = "Finding the methods paragraph or the settings of every step without scrolling."
+keywords = ["report", "chapter", "methods", "jump"]
+
+[[entry]]
+id = "control.batch_open"
+name = "Open this recording"
+what = "Opens the recording in the workspace, with the same pipeline."
+purpose = "Looking at a recording that was refused, or whose result stands out from the others."
+keywords = ["batch", "open", "recording"]
+
+[[entry]]
+id = "control.conclusion_clear"
+name = "Clear the statement"
+what = "Removes the statement from the pipeline."
+purpose = "The robustness test then only reports how far the number itself moves."
+keywords = ["clear", "conclusion", "statement"]
+
+[[entry]]
+id = "control.conclusion"
+name = "Conclusion check"
+what = "A statement such as 'RMSSD is above 30 ms' tested across all robustness variants."
+purpose = "Answers 'does my finding survive?', not only 'does the number move?'."
+keywords = ["conclusion", "stability", "survive"]
+
+[[entry]]
+id = "control.metadata"
+name = "Metadata"
+what = "Subject, device, species, mains frequency, electrode site and filters already applied."
+purpose = "Several rules read these, for example species for HRV bands."
+keywords = ["metadata", "subject", "device"]
+
+[[entry]]
+id = "control.findings"
+name = "Findings"
+what = "The list of rule results for this run: blocks, warnings and notes."
+purpose = "Each one explains what to change or why it matters."
+keywords = ["findings", "warnings", "rules"]
+
+[[entry]]
+id = "control.tabs"
+name = "Workflow tabs"
+what = "Project, Import, Sync, Clean, Analyse, Trust and Report, in the order of a typical study."
+purpose = "Each tab shows the blocks and panels for that stage."
+keywords = ["tabs", "workflow"]
+
+[[entry]]
+id = "control.sync_add"
+name = "Add the aligned channel"
+what = "Takes the signal of the second device over into this recording, moved and stretched so that both share one clock."
+purpose = "Analysing signals of two devices together, such as the time from the heartbeat to the pulse."
+watch_out = "Where the second device did not record, samples are missing. Crop to the common part before you filter."
+keywords = ["align", "resample", "second device", "merge", "clock"]
+
+[[entry]]
+id = "control.sync_panel"
+name = "Sync"
+what = "Lines up recordings from different devices."
+purpose = "Comparing signals that were recorded together."
+watch_out = "Check the timing error shown beside it."
+keywords = ["sync", "align", "devices", "drift"]
+
+[[entry]]
+id = "control.rate_check"
+name = "Sampling-rate check"
+what = "Compares the stated rate with the timestamps and lists dropped or duplicated samples."
+purpose = "Wrong rates silently stretch every result."
+keywords = ["sampling rate", "timestamps", "dropped"]
+
+[[entry]]
+id = "control.target_output"
+name = "Main result"
+what = "The number shown in the trust bar and tested by the robustness test."
+purpose = "Choose the number your study is about. Automatic takes the first number of the last step that measures something."
+keywords = ["target", "main result", "automatic"]
+
+[[entry]]
+id = "control.node_library"
+name = "Node library"
+what = "Every processing block, grouped by family, as boxes you can click or drag onto the node editor."
+purpose = "Building a pipeline the way you would in Simulink or Blender."
+right_now = "Click a box to add it after the selected node. Drag it onto the canvas to place it where you want, or onto a wire to put it in between."
+keywords = ["library", "palette", "blocks", "nodes", "add"]
+
+[[entry]]
+id = "control.node_options"
+name = "Node options"
+what = "Every setting of one node, including the advanced ones, with its help, its inputs and its results."
+purpose = "Opens on double-click, like a block dialog in Simulink."
+watch_out = "Changes apply immediately to the pipeline; press Run to recompute."
+keywords = ["options", "dialog", "parameters", "settings", "node"]
+
+[[entry]]
+id = "control.rename_node"
+name = "Rename node"
+what = "Changes the short id of the node; wires, the main result and the conclusion follow the new name."
+purpose = "Readable ids make reports and exported scripts easier to follow."
+keywords = ["rename", "id", "name"]
+
+[[entry]]
+id = "control.node_input"
+name = "Node input"
+what = "Which node feeds this one."
+purpose = "The same as dragging a wire into the input port."
+watch_out = "A node cannot feed itself or one of its own ancestors."
+keywords = ["input", "wire", "connect"]
+
+[[entry]]
+id = "control.heatmap_view"
+name = "Heat map"
+what = "Shows a matrix as colours: a spectrogram or scalogram (time across, frequency up), a connectivity matrix, an MRI slice, or stacked epochs."
+purpose = "Seeing how frequency content, coupling or an image varies in two dimensions at once."
+right_now = "Shows the selected node's matrix; if it has none, the last node that produced one."
+watch_out = "Colours are stretched between the 2nd and 98th percentile by default, so extreme values look clipped. Turn the clip off to see the full range."
+keywords = ["heat map", "spectrogram", "scalogram", "image", "matrix", "connectivity", "colour"]
+
+[[entry]]
+id = "control.polezero_view"
+name = "Pole–zero plot"
+what = "Draws the zeros (circles) and poles (crosses) of a filter in the z-plane, with the unit circle."
+purpose = "Checking that a filter is stable (all poles inside the circle) and seeing where it cuts (zeros near the circle)."
+right_now = "Shows the selected filter-design node; if none is selected, the last filter in the pipeline."
+watch_out = "Poles on or outside the unit circle mean the filter will blow up."
+keywords = ["pole", "zero", "z-plane", "z-transform", "stability", "unit circle"]
+
+[[entry]]
+id = "control.freqresp_view"
+name = "Frequency response"
+what = "Plots how much a filter lets through at each frequency (magnitude in dB), its phase, and its group delay."
+purpose = "Seeing exactly what a filter keeps, removes and delays before you apply it."
+right_now = "Computed from the selected filter design at 1024 frequencies up to half the sampling rate."
+watch_out = "A zero-phase filter is applied twice, so its real attenuation is double what one pass shows."
+keywords = ["frequency response", "magnitude", "phase", "group delay", "bode", "filter design"]
+
+[[entry]]
+id = "control.poincare_view"
+name = "Poincaré plot"
+what = "Plots each beat interval against the next one, with the SD1/SD2 ellipse."
+purpose = "Seeing short-term (SD1) and long-term (SD2) heart rate variability, and spotting ectopic beats as points far from the cloud."
+right_now = "Uses the RR series of the selected node, or the last beat detector in the pipeline."
+keywords = ["poincare", "sd1", "sd2", "rr", "hrv", "scatter"]
+
+[[entry]]
+id = "control.histogram_view"
+name = "Histogram"
+what = "Counts how often each value occurs and draws the counts as bars."
+purpose = "Seeing the distribution of RR intervals, sample values or any list of numbers."
+right_now = "Shows the selected node's RR intervals, peak heights or signal samples."
+keywords = ["histogram", "distribution", "bins", "counts"]
+
+[[entry]]
+id = "control.curve_view"
+name = "Curve"
+what = "Plots any x–y result of a node: a cross-correlation, a phase curve, a Bland–Altman cloud, a template beat, a Taylor polynomial."
+purpose = "Looking at results that are neither a signal over time nor a spectrum."
+right_now = "Shows the selected node's curve output, or its extra output when the main value is something else."
+keywords = ["curve", "plot", "xy", "waveform", "line"]
+
+[[entry]]
+id = "control.values_view"
+name = "Values & text"
+what = "Lists every number the selected node produced, with its unit, plus any text report the node wrote."
+purpose = "Reading exact values and tables, and copying them out."
+right_now = "Shows the selected node; nodes without numbers show their text or 'nothing yet'."
+keywords = ["values", "numbers", "table", "text", "results"]
+
+[[entry]]
+id = "control.show_saved"
+name = "Show in folder"
+what = "Opens the folder with the file that was just saved."
+purpose = "Finding a report, figure or script without searching for it."
+keywords = ["saved", "folder", "explorer", "finder", "where"]
+
+[[entry]]
+id = "control.values_copy"
+name = "Copy the values"
+what = "Puts the numbers and the text of the selected step on the clipboard."
+purpose = "Pasting results into a spreadsheet, a thesis or an e-mail."
+right_now = "Copies names, values and units, separated by tabs, with every digit."
+keywords = ["copy", "clipboard", "values", "spreadsheet", "excel"]
+
+[[entry]]
+id = "control.dock_mode"
+name = "Docked or floating"
+what = "Switches between a docked workspace, where every window is a tab you can split, drag and resize, and floating windows over a desk."
+purpose = "Docked keeps everything visible and adjusts itself when the window changes size. Floating lets you overlap windows freely."
+keywords = ["dock", "docked", "floating", "layout", "tabs", "split"]
+
+[[entry]]
+id = "control.library_all"
+name = "Show every block"
+what = "Empties the search field, so that the library shows all blocks in their categories again. Escape does the same."
+purpose = "Going back to browsing after a search."
+keywords = ["clear", "empty", "library", "all blocks"]
+
+[[entry]]
+id = "control.library_search"
+name = "Search the library"
+what = "Finds blocks by the words you type: names, categories and words of the help, the best match first. The arrow keys choose a line and Enter adds it. Ctrl+F jumps here."
+purpose = "Finding a block among many without opening every category."
+keywords = ["search", "find", "library", "filter", "blocks"]
+
+[[entry]]
+id = "control.windows_menu"
+name = "Windows"
+what = "Opens or closes each editor window of the workspace."
+purpose = "Showing only the views you need for the current task."
+right_now = "In docked mode a window opens as a new tab; drag the tab to split the space."
+keywords = ["windows", "panes", "show", "hide", "workspace"]
+
+[[entry]]
+id = "control.figures_view"
+name = "Figures"
+what = "The figures drawn by the plot nodes of the last run: subplots laid out on a grid, with titles, labels, legends, colour bars and reference lines."
+purpose = "Making the exact plots you want for a paper or a report, as in MATLAB figure / subplot / plot."
+right_now = "Choose a figure in the list; Save SVG writes a vector file at the figure's size in mm, Save PNG a raster image of this window."
+watch_out = "Several plot nodes aiming at the same figure and subplot overlay their series (hold on); give each node its own subplot index to separate them."
+keywords = ["figure", "subplot", "plot", "export", "svg", "png", "legend", "colormap", "hold on", "exportgraphics", "saveas"]
+
+[[entry]]
+id = "control.menu_file"
+name = "File menu"
+what = "Opening recordings, making test signals, loading and saving pipelines, exporting reports and Python scripts, batch runs and the start screen."
+purpose = "Everything that reads or writes files lives here."
+keywords = ["file", "menu", "open", "save", "export"]
+
+[[entry]]
+id = "control.menu_edit"
+name = "Edit menu"
+what = "Undo and redo, node options, enabling, removing and arranging nodes, and the guided or expert mode."
+purpose = "Changing the pipeline without touching the mouse on the canvas."
+keywords = ["edit", "menu", "undo", "redo", "mode"]
+
+[[entry]]
+id = "control.menu_view"
+name = "View menu"
+what = "Dark or light theme, the list of windows, the layout reset, docked or floating windows and the workspace presets."
+purpose = "Arranging the interface the way you work."
+keywords = ["view", "menu", "theme", "windows", "layout"]
+
+[[entry]]
+id = "control.menu_pipeline"
+name = "Pipeline menu"
+what = "Run, robustness test, templates, the node library and the timestamp check."
+purpose = "The analysis itself: what runs and with which starting pipeline."
+keywords = ["pipeline", "menu", "run", "template"]
+
+[[entry]]
+id = "control.menu_scripting"
+name = "Scripting menu"
+what = "The command window, the script editor, the workspace variables, running or stopping a script and adding a script node to the pipeline."
+purpose = "Working the MATLAB way: typed commands and scripts next to the block pipeline."
+keywords = ["scripting", "menu", "matlab", "script", "command window"]
+
+[[entry]]
+id = "control.menu_help"
+name = "Help menu"
+what = "The help panel, the help search, the help level and the About box."
+purpose = "Finding an explanation when hovering is not enough."
+keywords = ["help", "menu", "about"]
+
+[[entry]]
+id = "control.theme"
+name = "Theme"
+what = "Switches between the dark and the light interface."
+purpose = "Dark for long sessions and dim rooms; light for bright rooms and screenshots in papers."
+keywords = ["theme", "dark", "light", "colour"]
+
+[[entry]]
+id = "control.status_bar"
+name = "Status bar"
+what = "The trust summary of the last run on the left, the latest message in the middle and what is running on the right."
+purpose = "One glance tells you whether the result is trustworthy and whether the app is busy."
+keywords = ["status", "bar", "message", "busy"]
+
+[[entry]]
+id = "control.console_input"
+name = "Command window"
+what = "Type a MATLAB-language command and press Enter to run it; Shift+Enter adds a line, Tab completes a name, the up and down arrows walk through earlier commands."
+purpose = "Trying a function on the loaded recording (x, t, fs, rec) or on the pipeline results (results.<step>) without building a pipeline."
+watch_out = "Commands run on a worker thread; a long loop can be stopped with the Stop button. Variables stay until you clear them."
+keywords = ["command", "console", "matlab", "prompt", "type", "run"]
+
+[[entry]]
+id = "control.console_output"
+name = "Command output"
+what = "What the commands printed: results, disp and fprintf text, and errors in red with the line number."
+purpose = "Reading results and error messages. Text can be selected and copied."
+keywords = ["output", "console", "text", "error"]
+
+[[entry]]
+id = "control.console_stop"
+name = "Stop script"
+what = "Asks the running command or script to stop at its next statement."
+purpose = "Ending a loop that runs too long or a script that was started by mistake."
+watch_out = "A single long built-in call finishes before the stop takes effect."
+keywords = ["stop", "cancel", "interrupt", "ctrl+c"]
+
+[[entry]]
+id = "control.console_clear"
+name = "Clear command window"
+what = "Removes the printed text from the command window (the same as typing clc)."
+purpose = "A clean view before the next command. Variables are not touched."
+keywords = ["clear", "clc", "console"]
+
+[[entry]]
+id = "control.console_reload"
+name = "Reload variables"
+what = "Loads the selected channel again as x, t, fs, unit and name, every channel under rec, and the last pipeline run under results."
+purpose = "Getting the variables back after a clear, or after changing the selected channel."
+watch_out = "Variables with the same names are overwritten."
+keywords = ["reload", "variables", "recording", "x", "fs"]
+
+[[entry]]
+id = "control.workspace_view"
+name = "Workspace"
+what = "Every variable of the command window with its value, size and class. Click a name to print it in the command window; the box filters by name."
+purpose = "Seeing what a script has produced, as in MATLAB's workspace browser."
+keywords = ["workspace", "variables", "browser"]
+
+[[entry]]
+id = "control.workspace_clear"
+name = "Clear all variables"
+what = "Deletes every variable (the same as typing clear)."
+purpose = "Starting afresh. Use Reload variables to get the recording back."
+keywords = ["clear", "variables", "workspace"]
+
+[[entry]]
+id = "control.editor_view"
+name = "Script editor"
+what = "A text editor for MATLAB-language scripts with syntax colours: keywords blue, known functions yellow, comments green, strings orange."
+purpose = "Writing analyses longer than one line, saving them as .m files and running them with F9."
+watch_out = "The editor edits a copy in memory; press Save to write the file."
+keywords = ["editor", "script", "m-file", "code", "syntax"]
+
+[[entry]]
+id = "control.editor_run"
+name = "Run script"
+what = "Runs the whole editor text in the command window's workspace. F9 runs the selected text when something is selected."
+purpose = "Executing the script on the loaded recording; its figures open in the Figures window."
+keywords = ["run", "script", "f9", "execute"]
+
+[[entry]]
+id = "control.editor_open"
+name = "Open script"
+what = "Loads a .m file into the editor."
+purpose = "Continuing an analysis written earlier, here or in MATLAB or Octave."
+keywords = ["open", "script", "m-file"]
+
+[[entry]]
+id = "control.editor_save"
+name = "Save script"
+what = "Writes the editor text to its file, or asks for a file name (Save as)."
+purpose = "Keeping the script with your project; scripts are plain text."
+keywords = ["save", "script", "m-file"]
+
+[[entry]]
+id = "control.editor_new"
+name = "New script"
+what = "Empties the editor for a new script."
+purpose = "Starting another analysis. Save the current one first if it matters."
+watch_out = "Unsaved text is lost."
+keywords = ["new", "script", "empty"]
+
+[[entry]]
+id = "control.editor_to_node"
+name = "Script to pipeline node"
+what = "Adds a MATLAB script node after the selected node with the editor text as its code."
+purpose = "Turning a working script into a repeatable, reportable pipeline step."
+watch_out = "Inside a node the input arrives as x, fs and t and the output must be left in y."
+keywords = ["node", "script block", "pipeline", "matlab"]
+
+[[entry]]
+id = "control.start_screen"
+name = "Start screen"
+what = "The first screen: open a recording, make a test signal, try a template, open the command window or continue with a recent file."
+purpose = "Getting to a working analysis in one click."
+keywords = ["start", "welcome", "home"]
+
+[[entry]]
+id = "control.start_open"
+name = "Open a recording"
+what = "Chooses a file on your computer and loads it."
+purpose = "The usual way to begin. The original file is never changed."
+keywords = ["open", "recording", "file"]
+
+[[entry]]
+id = "control.start_synth"
+name = "Make a test signal"
+what = "Opens the list of test signals: brain, eyes, muscles, movement, heart, breath, voice, sleep, skin and metabolism, all with a known truth."
+purpose = "Trying the app without a file, or checking a pipeline against known truth."
+keywords = ["synthetic", "test signal"]
+
+[[entry]]
+id = "control.start_script"
+name = "Command window"
+what = "Opens the scripting workspace: editor, command window, variables and figures."
+purpose = "For people who prefer typing MATLAB-style commands to wiring blocks."
+keywords = ["command window", "script", "matlab"]
+
+[[entry]]
+id = "control.start_template"
+name = "Try a template"
+what = "Makes this test signal, loads the pipeline that fits it and runs it."
+purpose = "Seeing a complete analysis, its figures and its trust card in seconds."
+right_now = "{signal}"
+keywords = ["template", "example", "demo"]
+
+[[entry]]
+id = "control.recent_files"
+name = "Recent and sample recordings"
+what = "Files opened before, and recordings of people from public databases that come with the program."
+purpose = "Reopening a recording in one click."
+keywords = ["recent", "sample", "files"]
+
+[[entry]]
+id = "control.fit_graph"
+name = "Fit the graph"
+what = "Zooms and pans the node editor so that every node is visible."
+purpose = "Finding your way back after zooming into a corner."
+keywords = ["fit", "zoom", "graph", "nodes"]
+
+[[entry]]
+id = "control.timeline_page"
+name = "Earlier and later"
+what = "Moves the view of the timeline by most of its width."
+purpose = "Walking through a long recording step by step."
+keywords = ["page", "scroll", "earlier", "later", "timeline"]
+
+[[entry]]
+id = "control.timeline_span"
+name = "Length of the view"
+what = "Shows 1 second, 10 seconds or 1 minute around the middle of the current view."
+purpose = "One second shows the shape of a heartbeat, ten seconds show the rhythm, one minute shows slow changes."
+keywords = ["zoom", "seconds", "timeline", "span"]
+
+[[entry]]
+id = "control.timeline_overview"
+name = "The whole recording"
+what = "A small picture of the complete recording. The marked part is what the timeline shows."
+purpose = "Click or drag here to jump to another moment."
+keywords = ["overview", "map", "jump", "navigate"]
+
+[[entry]]
+id = "control.quit"
+name = "Quit"
+what = "Closes the program."
+purpose = "Ending the session."
+watch_out = "Save the pipeline first: unsaved changes are lost."
+keywords = ["quit", "exit", "close"]
+
+[[entry]]
+id = "control.arrange"
+name = "Arrange the nodes"
+what = "Puts the nodes in tidy columns from left to right."
+purpose = "Making a pipeline readable again after many changes. The connections do not change."
+keywords = ["arrange", "layout", "tidy", "nodes"]
+
+[[entry]]
+id = "control.reset_layout"
+name = "Reset the layout"
+what = "Puts the panes of this workspace back to their first arrangement."
+purpose = "Finding your way back after panes were moved or closed. Your data and pipeline stay as they are."
+keywords = ["layout", "panes", "reset", "workspace"]
+
+[[entry]]
+id = "control.help_panel"
+name = "Help pane"
+what = "Opens the pane that explains whatever is under the pointer."
+purpose = "Reading an explanation while you keep working."
+keywords = ["help", "explain"]
+
+[[entry]]
+id = "control.about"
+name = "About Fiduwave"
+what = "Shows the version, the licence and what is inside the program."
+purpose = "Citing the version you used, or checking the licence."
+keywords = ["about", "version", "licence"]
+
+[[entry]]
+id = "control.recent_clear"
+name = "Forget the list"
+what = "Empties the list of recently opened recordings."
+purpose = "Removing file names from this computer. The recordings themselves are not touched."
+keywords = ["recent", "clear", "privacy"]
+
+[[entry]]
+id = "control.tutorials"
+name = "Tutorials"
+what = "Opens the list of tutorials. Each one plays in the real program with real clicks."
+purpose = "Learning a feature by watching it, then doing it yourself."
+keywords = ["tutorial", "learn", "video", "show", "lesson"]
+
+[[entry]]
+id = "control.tutorial_play"
+name = "Show me"
+what = "Plays the chosen tutorial here in the program."
+purpose = "Watching every step at its real place. Your own work is put aside and comes back afterwards."
+keywords = ["play", "tutorial", "demo"]
+
+[[entry]]
+id = "control.tutorial_speed"
+name = "Speed of the tutorial"
+what = "How fast the pointer moves, texts are typed and captions change."
+purpose = "1x is the normal speed. Choose a slower one to follow every click, a faster one to look for a place."
+right_now = "The keys + and - change it while a tutorial plays. The program keeps your choice."
+keywords = ["speed", "slow", "fast", "tutorial", "pace"]
+
+[[entry]]
+id = "control.tutorial_stop"
+name = "Stop the tutorial"
+what = "Ends the tutorial and brings your own work back."
+purpose = "Getting back to work at once."
+keywords = ["stop", "tutorial"]
+
+[[entry]]
+id = "control.pane_maximise"
+name = "Maximise a pane"
+what = "Shows one pane over the whole workspace, or puts it back."
+purpose = "Looking closely at a figure or a long pipeline. A double click on the tab does the same."
+keywords = ["maximise", "full", "pane", "zoom"]
+
+[[entry]]
+id = "control.pane_close"
+name = "Close a pane"
+what = "Removes the pane from the workspace."
+purpose = "Making room. Open it again from View, Windows."
+keywords = ["close", "pane", "tab"]
+
+[[entry]]
+id = "control.node_port"
+name = "Output of a node"
+what = "The point where the result of a node leaves it."
+purpose = "Drag from here to the left side of another node to connect them."
+watch_out = "One output can feed many nodes, but every node takes one input. Blocks that compare two signals get the second one from a setting; its wire is dashed."
+keywords = ["port", "wire", "connect", "output"]
+
+[[entry]]
+id = "control.node_source"
+name = "Input"
+what = "The channel of the recording that feeds the pipeline."
+purpose = "Everything in the pipeline starts here. Choose the channel in the Signals pane."
+keywords = ["input", "source", "channel"]
+
+[[entry]]
+id = "control.licence"
+name = "Licence"
+what = "Fiduwave is free software under the MIT licence: you may use, change, share and sell it if the licence text stays with it."
+purpose = "Knowing what you may do with the program and its code."
+watch_out = "The software comes without any warranty and is not a medical device."
+keywords = ["licence", "license", "mit", "open source"]
+
+[[entry]]
+id = "control.reset_block"
+name = "Reset to defaults"
+what = "Puts every setting of this node back to its default."
+purpose = "Starting again after trying many settings."
+keywords = ["reset", "defaults", "settings"]
+
+[[entry]]
+id = "control.close_window"
+name = "Close"
+what = "Closes this window."
+purpose = "Going back to the workspace."
+keywords = ["close"]
+
+[[entry]]
+id = "control.tab_project"
+name = "Project workspace"
+what = "Shows the recording, the results and the pipeline together."
+purpose = "An overview of the whole analysis."
+keywords = ["workspace", "project", "overview"]
+
+[[entry]]
+id = "control.tab_import"
+name = "Import workspace"
+what = "Shows the channels with their units, rates and context beside the raw signal."
+purpose = "Checking that a file was read correctly before anything is computed."
+keywords = ["workspace", "import", "channels", "units"]
+
+[[entry]]
+id = "control.tab_sync"
+name = "Sync workspace"
+what = "Lines up two recordings of the same person from different devices."
+purpose = "Comparing or combining devices whose clocks differ."
+keywords = ["workspace", "sync", "align", "devices"]
+
+[[entry]]
+id = "control.tab_clean"
+name = "Clean workspace"
+what = "Puts the block library beside the timeline and the node editor."
+purpose = "Filtering, removing hum and drift, and judging signal quality."
+keywords = ["workspace", "clean", "filter"]
+
+[[entry]]
+id = "control.tab_analyse"
+name = "Analyse workspace"
+what = "The library, the pipeline and every result view."
+purpose = "Computing results and looking at them from all sides."
+keywords = ["workspace", "analyse", "results"]
+
+[[entry]]
+id = "control.tab_script"
+name = "Script workspace"
+what = "A script editor, a command window, the variables and the figures."
+purpose = "Working with commands and scripts in the MATLAB style."
+keywords = ["workspace", "script", "command", "matlab"]
+
+[[entry]]
+id = "control.tab_trust"
+name = "Trust workspace"
+what = "The trust card, the findings of the rules and the robustness test."
+purpose = "Deciding whether a result can be believed."
+keywords = ["workspace", "trust", "rules", "robustness"]
+
+[[entry]]
+id = "control.tab_report"
+name = "Report workspace"
+what = "The finished report with its methods text, figures and warnings."
+purpose = "Reading everything once more before you export it."
+keywords = ["workspace", "report", "export"]
+
+[[entry]]
+id = "template.hrv_short_term"
+name = "Short-term HRV from ECG"
+what = "Cleans an ECG, checks its quality, finds the heartbeats, corrects artifacts and computes time and frequency measures of heart rate variability."
+purpose = "The standard five-minute HRV analysis, with its validity checks."
+keywords = ["template", "short", "term", "hrv", "from", "ecg"]
+
+[[entry]]
+id = "template.ecg_clean"
+name = "Clean ECG"
+what = "Removes baseline drift, mains hum and high-frequency noise from an ECG and scores its quality."
+purpose = "Getting an ECG ready to look at or to analyse."
+keywords = ["template", "clean", "ecg"]
+
+[[entry]]
+id = "template.ppg_prv"
+name = "PPG pulse-rate variability"
+what = "Finds the pulses in a PPG and computes the variability of the pulse rate."
+purpose = "Pulse analysis for wearables. It is labelled as pulse rate variability, not HRV."
+keywords = ["template", "ppg", "pulse", "rate", "variability"]
+
+[[entry]]
+id = "template.emg_envelope"
+name = "EMG envelope and onsets"
+what = "Filters and rectifies an EMG, draws its envelope and marks when the muscle is active."
+purpose = "Seeing when and how strongly a muscle works."
+keywords = ["template", "emg", "envelope", "and", "onsets"]
+
+[[entry]]
+id = "template.spectrum"
+name = "Power spectrum"
+what = "Computes how the power of a signal is spread over frequency."
+purpose = "Finding rhythms and noise."
+keywords = ["template", "power", "spectrum"]
+
+[[entry]]
+id = "template.spectrogram"
+name = "Spectrogram and scalogram"
+what = "Shows how the frequencies of a signal change over time, with Fourier windows and with wavelets."
+purpose = "Signals whose content changes."
+keywords = ["template", "spectrogram", "and", "scalogram"]
+
+[[entry]]
+id = "template.filter_designer"
+name = "Filter designer (z-domain)"
+what = "Designs filters and shows their frequency response and their poles and zeros."
+purpose = "Understanding a filter before using it."
+keywords = ["template", "filter", "designer", "domain"]
+
+[[entry]]
+id = "template.ecg_full"
+name = "ECG: beats, intervals, resting rate, arrhythmia screen"
+what = "A complete ECG analysis: beats, intervals, resting heart rate, beat types and a rhythm screen."
+purpose = "An overview of one ECG recording for research."
+keywords = ["template", "ecg", "beats", "intervals", "resting", "rate", "arrhythmia", "screen"]
+
+[[entry]]
+id = "template.hrv_extended"
+name = "HRV: geometric, nonlinear, multiscale"
+what = "Geometric, nonlinear and multiscale measures of heart rate variability with a Poincaré plot."
+purpose = "Going beyond RMSSD and SDNN."
+keywords = ["template", "hrv", "geometric", "nonlinear", "multiscale"]
+
+[[entry]]
+id = "template.eeg_bands"
+name = "EEG: re-reference, band powers, connectivity"
+what = "Changes the reference of an EEG, computes the power in the classic bands and the coupling between channels."
+purpose = "A first look at resting EEG."
+keywords = ["template", "eeg", "reference", "band", "powers", "connectivity"]
+
+[[entry]]
+id = "template.audio_speech"
+name = "Audio and speech"
+what = "Mel spectrogram, MFCC, pitch, formants and loudness."
+purpose = "Describing a voice or another sound."
+keywords = ["template", "audio", "and", "speech"]
+
+[[entry]]
+id = "template.heart_sounds"
+name = "Heart sounds"
+what = "Marks the first and the second heart sound, measures systole and diastole, and shows the energy between the sounds."
+purpose = "Research on a phonocardiogram from an electronic stethoscope."
+keywords = ["template", "heart", "sounds", "pcg", "murmur", "stethoscope"]
+
+[[entry]]
+id = "template.lung_sounds"
+name = "Lung sounds"
+what = "Counts crackles, finds wheezes with their time and pitch, and marks the breaths."
+purpose = "Research on breathing sounds from an electronic stethoscope."
+keywords = ["template", "lung", "sounds", "crackles", "wheezes", "stethoscope"]
+
+[[entry]]
+id = "template.fnirs_hb"
+name = "fNIRS: optical density and haemoglobin"
+what = "Turns raw light intensity into changes of oxygenated and deoxygenated haemoglobin and checks the quality."
+purpose = "Functional near-infrared spectroscopy."
+keywords = ["template", "fnirs", "optical", "density", "and", "haemoglobin"]
+
+[[entry]]
+id = "template.fmri_roi"
+name = "fMRI: regions, ALFF, connectivity"
+what = "Cleans region time series, computes slow fluctuations and the correlation between regions."
+purpose = "Resting-state analysis of regions."
+keywords = ["template", "fmri", "regions", "alff", "connectivity"]
+
+[[entry]]
+id = "template.emg_full"
+name = "EMG: features, fatigue, envelope"
+what = "Amplitude and frequency features over time and the drop of the median frequency."
+purpose = "Studying muscle fatigue."
+keywords = ["template", "emg", "features", "fatigue", "envelope"]
+
+[[entry]]
+id = "template.respiration"
+name = "Respiration: breaths, rate, apnoea"
+what = "Finds breaths, computes the breathing rate and marks long pauses."
+purpose = "Breathing analysis."
+keywords = ["template", "respiration", "breaths", "rate", "apnoea"]
+
+[[entry]]
+id = "template.eda_scr"
+name = "EDA: tonic, phasic, responses"
+what = "Separates slow and fast skin conductance and counts the responses."
+purpose = "Studies of arousal and stress."
+keywords = ["template", "eda", "tonic", "phasic", "responses"]
+
+[[entry]]
+id = "template.maths_lab"
+name = "Maths lab"
+what = "Taylor series, interpolation, curve fitting and the Hilbert transform."
+purpose = "Teaching and trying out mathematics on a signal."
+keywords = ["template", "maths", "lab"]
+
+[[entry]]
+id = "template.decomposition"
+name = "Decomposition"
+what = "Splits a signal with EMD, VMD and wavelets, and removes noise with wavelets."
+purpose = "Separating a mixture of rhythms."
+keywords = ["template", "decomposition"]
+
+[[entry]]
+id = "template.figure_ecg_overview"
+name = "Figure: ECG overview"
+what = "A figure with several subplots: signal, beats, intervals and spectrum."
+purpose = "A ready figure for a thesis or paper."
+keywords = ["template", "figure", "ecg", "overview"]
+
+[[entry]]
+id = "template.quality_mains"
+name = "Quality and mains hum"
+what = "Scores the signal quality, marks artifacts and cancels mains hum with an adaptive filter."
+purpose = "Noisy recordings."
+keywords = ["template", "quality", "and", "mains", "hum"]
+
+[[entry]]
+id = "template.signal_measurements"
+name = "Signal measurements"
+what = "Levels, rise times, spectral purity, change points and envelopes."
+purpose = "Measuring pulses and test signals."
+keywords = ["template", "signal", "measurements"]
+
+[[entry]]
+id = "template.wavelet_toolbox"
+name = "Wavelet toolbox tour"
+what = "Many wavelet tools on one signal."
+purpose = "Learning what each wavelet tool shows."
+keywords = ["template", "wavelet", "toolbox", "tour"]
+
+[[entry]]
+id = "template.statistics_lab"
+name = "Statistics lab"
+what = "Descriptions, tests, distributions, regression and clustering."
+purpose = "Trying statistics on a real signal."
+keywords = ["template", "statistics", "lab"]
+
+[[entry]]
+id = "template.control_systems"
+name = "Control systems"
+what = "Step and frequency responses, poles, margins and a controller."
+purpose = "Teaching control theory."
+keywords = ["template", "control", "systems"]
+
+[[entry]]
+id = "template.audio_toolbox"
+name = "Audio toolbox"
+what = "Weighting, loudness, filter banks and pitch methods."
+purpose = "Acoustic analysis."
+keywords = ["template", "audio", "toolbox"]
+
+[[entry]]
+id = "template.filter_toolbox"
+name = "Filter toolbox"
+what = "Order estimates, unusual filter designs and conversions between filter forms."
+purpose = "Advanced filter design."
+keywords = ["template", "filter", "toolbox"]
+
+[[entry]]
+id = "template.figure_gallery"
+name = "Figure gallery"
+what = "Box plots, pie charts, two axes, arrows and other plot types."
+purpose = "Choosing a plot type."
+keywords = ["template", "figure", "gallery"]
+
+[[entry]]
+id = "template.figure_3d"
+name = "Figure: 3-D"
+what = "Surfaces, contours and curves in three dimensions."
+purpose = "Showing data with two inputs."
+keywords = ["template", "figure"]
+
+[[entry]]
+id = "control.synth_kind"
+name = "Kind of test signal"
+what = "Chooses which body signal the computer model makes."
+purpose = "Practising with any signal, even without a device."
+keywords = ["synthetic", "kind", "test signal"]
+
+[[entry]]
+id = "control.synth_duration"
+name = "Length"
+what = "How many seconds the test recording lasts. Zero takes a length that suits the signal."
+purpose = "Longer recordings show slow rhythms, short ones are quick to work with."
+keywords = ["length", "duration", "seconds"]
+
+[[entry]]
+id = "control.synth_hr"
+name = "Heart rate"
+what = "Beats per minute of the modelled heart."
+purpose = "Checking whether an analysis finds the rate you set."
+keywords = ["heart rate", "bpm"]
+
+[[entry]]
+id = "control.synth_noise"
+name = "Noise"
+what = "How much random noise is added to the signal."
+purpose = "Finding out when a method starts to fail."
+keywords = ["noise", "quality"]
+
+[[entry]]
+id = "control.synth_ectopic"
+name = "Early beats"
+what = "The share of heartbeats that come too early."
+purpose = "Seeing what early beats do to heart rate variability."
+keywords = ["ectopic", "early", "extrasystole"]
+
+[[entry]]
+id = "control.synth_mains"
+name = "Mains hum"
+what = "Adds the 50 Hz hum of the electric power network."
+purpose = "Practising how to remove it."
+keywords = ["mains", "hum", "50 hz"]
+
+[[entry]]
+id = "control.signal_type"
+name = "Type of the channel"
+what = "Tells the program what this channel measures."
+purpose = "The checks and the pipelines depend on it. Correct it when the program guessed wrong."
+keywords = ["type", "channel", "signal"]
+
+[[entry]]
+id = "control.checksum"
+name = "Checksum of the file"
+what = "A fingerprint of the original file. It changes when a single byte changes."
+purpose = "Proving later that the same file was analysed. The original is never modified."
+keywords = ["checksum", "fingerprint", "original"]
+
+[[entry]]
+id = "control.log_frequency"
+name = "Logarithmic frequency axis"
+what = "Gives every factor of ten the same width on the frequency axis."
+purpose = "Seeing low and high frequencies equally well."
+keywords = ["log", "frequency", "axis"]
+
+[[entry]]
+id = "control.color_map"
+name = "Colour map"
+what = "Chooses which colours stand for low and high values."
+purpose = "Viridis, magma and cividis are readable for everyone; diverging suits values around zero."
+keywords = ["colour map", "colormap", "heat map"]
+
+[[entry]]
+id = "control.color_clip"
+name = "Ignore outliers"
+what = "Spreads the colours between the 2nd and the 98th percentile of the values."
+purpose = "A few extreme values cannot hide the structure of the rest."
+keywords = ["outliers", "percentile", "colours"]
+
+[[entry]]
+id = "control.new_pipeline"
+name = "New pipeline"
+what = "Starts an empty pipeline to build from the first node on."
+purpose = "An analysis of your own. Undo brings the former pipeline back."
+keywords = ["new", "empty", "pipeline", "start", "blank"]
+
+[[entry]]
+id = "control.pipeline_name"
+name = "Name of the pipeline"
+what = "The file or the template this pipeline comes from. A star means that it has changes which are not in its file yet."
+purpose = "Knowing what Ctrl+S will write. Your work is also kept for the next start without saving."
+keywords = ["name", "file", "star", "unsaved", "changed"]
+
+[[entry]]
+id = "control.duplicate_block"
+name = "Duplicate node"
+what = "Makes a second node with the same settings and the same input beside the first one."
+purpose = "Comparing two settings side by side: change one value in the copy and run."
+keywords = ["copy", "duplicate", "node", "compare", "ctrl+d"]
+
+[[entry]]
+id = "control.quick_add"
+name = "Add a node by its name"
+what = "Type a few letters of what you need. The best matches appear; Enter or a click adds one. It takes its input from the nearest node that fits, and on a wire it goes in between."
+purpose = "The quickest way to build a pipeline without searching through the library."
+keywords = ["quick", "add", "type", "insert", "node", "search"]
+
+[[entry]]
+id = "control.stop_run"
+name = "Stop"
+what = "Ends the job that is running. The last result stays on the screen."
+purpose = "Changing your mind while a long run, a robustness test or a batch run is under way. A batch run keeps the recordings it has finished."
+keywords = ["stop", "cancel", "abort", "interrupt"]
+
+[[entry]]
+id = "control.live"
+name = "Live"
+what = "Runs the pipeline again by itself after every change of a setting."
+purpose = "Pulling at a value and watching what it does to the result."
+watch_out = "Switch it off for long recordings, where one run takes several seconds."
+keywords = ["live", "automatic", "auto run", "update"]
+
+[[entry]]
+id = "control.text_size"
+name = "Text size"
+what = "Makes the whole interface larger or smaller. Ctrl with plus, minus and 0 do the same."
+purpose = "Reading comfortably on a high-resolution screen, or in front of a class."
+keywords = ["text", "size", "zoom", "larger", "smaller", "scale", "font"]
+
+[[entry]]
+id = "control.shortcuts"
+name = "Keyboard and mouse"
+what = "The list of all shortcuts and mouse gestures."
+purpose = "Working faster once you know the program."
+keywords = ["keyboard", "shortcut", "keys", "mouse", "hotkey"]
+
+[[entry]]
+id = "control.resume"
+name = "Go on where you stopped"
+what = "Opens the recording, the pipeline, the script and the workspace of the last time, also with changes that were never saved."
+purpose = "Continuing yesterday's work with one click. It is kept on this computer only."
+keywords = ["continue", "resume", "last", "session", "restore"]
+
+[[entry]]
+id = "control.import_settings"
+name = "Import settings"
+what = "Shows how a file was understood before it is opened: the time column, the sampling rate, and the name, type and unit of every channel."
+purpose = "Correcting what the program guessed. Files that do not say their sampling rate open this window by themselves."
+keywords = ["import", "settings", "sampling rate", "wizard", "rename", "unit", "channel"]
+
+[[entry]]
+id = "control.import_rate"
+name = "Sampling rate"
+what = "How many values per second the device stored, in Hz."
+purpose = "Every time and every frequency is calculated from it. The manual of the device or its export window tells it."
+watch_out = "A wrong rate gives wrong heart rates and wrong filters without any error message. Compare the length below with the real length of the recording."
+keywords = ["sampling rate", "hz", "frequency", "samples per second"]
+
+[[entry]]
+id = "control.import_time"
+name = "Time column"
+what = "The column that holds the time of every row. The sampling rate is calculated from it, and missing samples are found."
+purpose = "Choose another one when the wrong column was found, or none when the file has only values."
+keywords = ["time", "column", "timestamp", "clock"]
+
+[[entry]]
+id = "control.import_intervals"
+name = "Heartbeat intervals"
+what = "Reads the numbers as times between heartbeats, in milliseconds or seconds, not as samples of a wave."
+purpose = "Chest straps, watches and other programs write such lists. They need no sampling rate, and heart rate variability works at once."
+watch_out = "With a wrong answer here every number of the analysis is wrong."
+keywords = ["rr", "intervals", "heartbeat", "polar", "chest strap", "ibi"]
+
+[[entry]]
+id = "control.import_sheet"
+name = "Sheet"
+what = "The sheet of the spreadsheet that holds the recording."
+purpose = "Workbooks often have a sheet for every subject or every device."
+keywords = ["sheet", "excel", "workbook"]
+
+[[entry]]
+id = "control.import_raw"
+name = "The bytes of the file"
+what = "How the numbers stand in the file: their size, their order, how many channels there are and what one step is worth."
+purpose = "Reading files of a device that writes numbers without any description. The picture below shows at once whether it is right."
+keywords = ["raw", "binary", "bytes", "16-bit", "interleaved"]
+
+[[entry]]
+id = "control.import_channel"
+name = "Channel"
+what = "Whether this channel is opened, under which name, and in which unit its numbers are."
+purpose = "Leaving out what is not needed and giving clear names for the report."
+keywords = ["channel", "name", "unit", "rename", "leave out"]
+
+[[entry]]
+id = "control.import_open"
+name = "Open with these settings"
+what = "Opens the file as described above. The file itself is not changed."
+purpose = "The settings are kept for a batch run over the other files of the same device."
+keywords = ["open", "import", "accept"]
+
+[[entry]]
+id = "template.eeg_alpha_map"
+name = "Map of the alpha rhythm"
+what = "Draws the power of the alpha rhythm on the head, once with closed and once with open eyes."
+purpose = "Seeing how the rhythm at the back of the head fades when the eyes open."
+keywords = ["template", "alpha", "topography", "scalp map", "eyes closed"]
+
+[[entry]]
+id = "template.eeg_p300"
+name = "Answer to rare tones (P300)"
+what = "Averages the answers to rare and usual tones, measures their peaks, draws the P300 on the head and shows the rhythms."
+purpose = "The classic oddball experiment from the raw signal to the numbers."
+keywords = ["template", "p300", "erp", "oddball", "evoked potential"]
+
+[[entry]]
+id = "template.eeg_motor_imagery"
+name = "Imagined movement (BCI)"
+what = "Learns to tell imagined movements of both hands apart and tests itself on unseen trials."
+purpose = "A first brain-computer interface, with an honest accuracy."
+keywords = ["template", "bci", "csp", "motor imagery"]
+
+[[entry]]
+id = "template.eeg_flicker"
+name = "Flickering lights (SSVEP)"
+what = "Finds out which flickering light the person looked at."
+purpose = "The fastest kind of brain-computer interface."
+keywords = ["template", "ssvep", "bci", "cca"]
+
+[[entry]]
+id = "template.eeg_suppression"
+name = "Burst suppression in anaesthesia"
+what = "Finds flat stretches of an EEG and their share of the time."
+purpose = "Depth of anaesthesia in research."
+keywords = ["template", "burst suppression", "anaesthesia"]
+
+[[entry]]
+id = "template.nerve_cells"
+name = "Spikes: detection, sorting, answer"
+what = "Finds spikes, sorts them into cells, checks one cell and shows its answer to a stimulus."
+purpose = "From the raw electrode to a cell that answers after so many milliseconds."
+keywords = ["template", "spike sorting", "psth", "neuron"]
+
+[[entry]]
+id = "template.brain_ripples"
+name = "Fast oscillations (ripples)"
+what = "Finds short bursts of fast waves and shows them in a wavelet map."
+purpose = "Ripples of the hippocampus and other fast oscillations."
+keywords = ["template", "ripple", "hfo", "hippocampus"]
+
+[[entry]]
+id = "template.eye_movements"
+name = "Saccades, fixations and blinks"
+what = "Finds saccades and fixations in the gaze and blinks in the electrode above the eye."
+purpose = "Reading and search experiments."
+keywords = ["template", "saccade", "fixation", "blink", "eog", "eye tracking"]
+
+[[entry]]
+id = "template.pupil_light"
+name = "Pupil and light"
+what = "Takes blinks out of a pupil recording and averages the answer to a light."
+purpose = "Size and speed of the light reflex."
+keywords = ["template", "pupil", "light reflex"]
+
+[[entry]]
+id = "template.gait_emg"
+name = "Walking with EMG of the leg"
+what = "Counts steps, measures symmetry and averages the activity of calf and shin over the gait cycle."
+purpose = "Seeing a limp in the numbers and in the muscles."
+keywords = ["template", "gait", "emg", "heel strike", "symmetry"]
+
+[[entry]]
+id = "template.daily_movement"
+name = "Activity levels and steps"
+what = "Joins the three axes of a sensor and gives steps, minutes of activity and posture."
+purpose = "Wearables and phones."
+keywords = ["template", "accelerometer", "steps", "activity"]
+
+[[entry]]
+id = "template.tremor"
+name = "Tremor of the hand"
+what = "Measures frequency and size of a tremor at rest and while the hand holds something."
+purpose = "Telling a rest tremor from an action tremor."
+keywords = ["template", "tremor", "parkinson"]
+
+[[entry]]
+id = "template.balance"
+name = "Balance with open and closed eyes"
+what = "Compares the sway of the body with open and with closed eyes."
+purpose = "Balance tests on a force plate."
+keywords = ["template", "balance", "sway", "force plate"]
+
+[[entry]]
+id = "template.jump"
+name = "Jump on a force plate"
+what = "Gives height, speed and power of a jump in two independent ways."
+purpose = "Sports science with a force plate."
+keywords = ["template", "jump", "power", "force"]
+
+[[entry]]
+id = "template.nerve_reflex"
+name = "Stimulated nerve: M and H wave"
+what = "Averages the answers to a nerve stimulus and measures the direct wave and the reflex."
+purpose = "Nerve conduction and H reflex."
+keywords = ["template", "h reflex", "m wave", "nerve"]
+
+[[entry]]
+id = "template.emg_fibres"
+name = "Speed along the muscle fibres"
+what = "Measures how fast the potentials run along the muscle between two electrodes."
+purpose = "Fatigue and muscle research with an electrode array."
+keywords = ["template", "conduction velocity", "array"]
+
+[[entry]]
+id = "template.emg_needle"
+name = "Needle EMG: turns and amplitudes"
+what = "Counts turns and measures their size in a needle recording."
+purpose = "Comparing healthy muscles with diseases of nerve and muscle."
+keywords = ["template", "needle emg", "willison", "neuropathy", "myopathy"]
+
+[[entry]]
+id = "template.blood_pressure"
+name = "Beats, wave and baroreflex"
+what = "Measures every beat of an arterial pressure, the shape of the wave and the baroreflex."
+purpose = "From the raw pressure to the reflex that steadies it."
+keywords = ["template", "blood pressure", "baroreflex", "pulse wave"]
+
+[[entry]]
+id = "template.impedance_cardiography"
+name = "Impedance cardiography"
+what = "Reads the working times and the stroke volume of the heart from the impedance of the chest."
+purpose = "The heart without a needle."
+keywords = ["template", "icg", "pep", "lvet", "stroke volume"]
+
+[[entry]]
+id = "template.cuff_pressure"
+name = "Pressure from a cuff"
+what = "Reads systolic, mean and diastolic pressure from an emptying cuff."
+purpose = "What an automatic device does."
+keywords = ["template", "cuff", "oscillometric"]
+
+[[entry]]
+id = "template.lung_function"
+name = "Lung function test"
+what = "Measures a forced breath and checks whether it was good enough."
+purpose = "FEV1 and FVC with the quality rules of ATS and ERS."
+keywords = ["template", "spirometry", "fev1", "fvc"]
+
+[[entry]]
+id = "template.ventilation"
+name = "CO2 and volume of every breath"
+what = "Gives the CO2 at the end of every breath and the air of every breath."
+purpose = "Watching the breathing."
+keywords = ["template", "capnography", "tidal volume"]
+
+[[entry]]
+id = "template.night_oxygen"
+name = "Oxygen falls in the night"
+what = "Counts falls of the oxygen in the night and pauses of the breath."
+purpose = "Research on sleep apnoea."
+keywords = ["template", "spo2", "odi", "apnoea"]
+
+[[entry]]
+id = "template.sleep_night"
+name = "A night of sleep"
+what = "Draws the hypnogram, gives the numbers of a sleep report and the spectrogram of the night."
+purpose = "A scored night in one view."
+keywords = ["template", "hypnogram", "sleep", "polysomnography"]
+
+[[entry]]
+id = "template.wrist_week"
+name = "A week on the wrist"
+what = "Finds the nights in a week of movement, describes the days and fits a daily wave to the temperature of the skin."
+purpose = "Sleep and body clock at home."
+keywords = ["template", "actigraphy", "circadian", "cosinor"]
+
+[[entry]]
+id = "template.hrv_intervals"
+name = "HRV from heartbeat intervals"
+what = "Heart rate variability from a list of times between heartbeats, without any ECG."
+purpose = "Data of chest straps, watches and other programs."
+watch_out = "Without the wave nobody can see whether a strange interval is a real early beat or a fault of the device."
+keywords = ["hrv", "rr intervals", "polar", "chest strap", "watch", "template"]
+
+[[entry]]
+id = "template.wearable"
+name = "Several sensors"
+what = "Gives every sensor its own branch: heart rate, pulse, breathing, answers of the skin and movement."
+purpose = "Wearables and monitors that record many signals at once. Sensors that are missing are left out."
+keywords = ["wearable", "wristband", "multimodal", "monitor", "template"]
+
+[[entry]]
+id = "template.glucose"
+name = "Glucose: time in range"
+what = "Gives time in range, variability, risks and the average day."
+purpose = "The standard report of glucose sensors."
+keywords = ["template", "cgm", "time in range", "diabetes"]
+
+[[entry]]
+id = "template.stomach"
+name = "Slow waves of the stomach"
+what = "Finds the rhythm of the stomach and the share of normal waves."
+purpose = "Research on digestion."
+keywords = ["template", "electrogastrogram", "stomach"]

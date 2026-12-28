@@ -1,0 +1,53 @@
+title: Missing samples do not go unnoticed
+group: Import
+order: 310
+level: Researcher
+summary: A device lost data for a tenth of a second. See how the gap is found, why the analysis refuses, and how to repair it honestly.
+learn: find gaps | understand a refusal | fill short gaps within a limit
+blocks: math.fill_gaps, quality.missing_map
+expect: trouble
+setup: open sample-data/synthetic/ecg-gap.csv
+setup: template hrv_short_term
+setup: tab clean
+---
+## The gap
+say In this recording 25 samples are missing. The timestamps give it away.
+click tab:signals
+zoom pane:signals
+mark timestamps
+wait 1.2
+mark off
+say Fiduwave keeps the hole at its true place, so everything after it stays at the right time.
+zoom out
+do view 29.5 31
+zoom pane:timeline
+wait 1
+## The refusal
+say Many programs would join the ends and carry on. This one stops and says why.
+zoom out
+click "Run"
+wait run
+click node:filt
+wait 0.3
+zoom pane:values
+wait 1
+## The repair
+say A tenth of a second may be filled. Click the input, then the block "Fill gaps": it goes to the start.
+zoom out
+click tab:library
+click library-search
+type "fill gaps"
+wait 0.4
+click node:input
+click block:math.fill_gaps
+wait 0.8
+click "Run"
+wait run
+say It has a limit: gaps longer than the limit stay empty, because nobody can know what happened there.
+click node:fill_gaps
+wait 0.3
+zoom pane:inspector
+say Now the analysis runs, and the report says that samples were filled.
+zoom out
+click node:td
+wait 1

@@ -1,0 +1,32 @@
+# Short bursts of fast waves in an electrode of the hippocampus.
+[pipeline]
+name = "Ripples of the hippocampus"
+version = 1
+description = "The method of Staba finds events between 80 and 500 Hz; a wavelet map of the first seconds shows their frequency."
+target = "ripples.events_per_min"
+
+[[step]]
+id = "ripples"
+block = "ieeg.ripples"
+input = "input"
+[step.params]
+low_hz = 80.0
+high_hz = 500.0
+threshold_sd = 5.0
+
+[[step]]
+id = "part"
+block = "math.crop"
+input = "input"
+[step.params]
+start_s = 0.0
+end_s = 8.0
+
+[[step]]
+id = "map"
+block = "timefreq.cwt"
+input = "part"
+[step.params]
+f_min_hz = 40.0
+f_max_hz = 400.0
+time_step = 4

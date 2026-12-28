@@ -1,0 +1,22 @@
+# How much of an EEG in deep anaesthesia is flat?
+[pipeline]
+name = "EEG: burst suppression"
+version = 1
+description = "Flat stretches within 5 microvolts are found and their share is given for every half minute, beside the spectrogram."
+target = "flat.suppression_ratio_pct"
+
+[[step]]
+id = "flat"
+block = "eeg.suppression"
+input = "input"
+[step.params]
+limit_uv = 5.0
+min_s = 0.5
+window_s = 30.0
+
+[[step]]
+id = "map"
+block = "timefreq.spectrogram"
+input = "input"
+[step.params]
+window_s = 2.0

@@ -1,0 +1,48 @@
+title: Plots with commands
+group: MATLAB language
+order: 1030
+level: Beginner
+summary: Lines, colours, legends, subplots, bars, images and surfaces, with the plot commands of MATLAB.
+learn: plot with styles | use subplots | write words on an axis | draw a surface
+setup: tab script
+setup: focus
+---
+## Lines and colours
+say A letter is a colour, dashes are a line style, and every part can be set by name.
+click console-input
+type "x = 0:0.05:10; plot(x, sin(x), 'r--', 'LineWidth', 2); hold on; plot(x, cos(x))"
+key Enter
+wait 0.5
+type "legend('sine', 'cosine'); grid on; xlabel('x'); ylabel('value')"
+key Enter
+wait 0.5
+zoom pane:figures
+wait 1.6
+## Subplots
+say Subplot divides the figure. Bars, stairs, stems, histograms and pies are ready.
+zoom out
+type "figure; subplot(2,2,1); bar([3 5 2 7]); subplot(2,2,2); histogram(randn(1,500))"
+key Enter
+wait 0.4
+type "subplot(2,2,3); stem(exp(-(0:12)/4)); subplot(2,2,4); pie([3 2 1])"
+key Enter
+wait 0.6
+zoom pane:figures
+wait 1.8
+## Words on the axis
+say Xticklabels writes words under the bars, and yline draws a limit with its name.
+zoom out
+type "figure; bar([62 71 95]); xticklabels({'rest', 'walk', 'run'}); yline(90, 'r--', 'limit'); ylabel('bpm')"
+key Enter
+wait 0.6
+zoom pane:figures
+wait 1.6
+## Surfaces and maps
+say Surf, contourf and imagesc draw matrices. Colormap changes the colours.
+zoom out
+type "figure; [X, Y] = meshgrid(-2:0.1:2); Z = X .* exp(-X.^2 - Y.^2); surf(X, Y, Z); colormap(turbo)"
+key Enter
+wait 0.6
+zoom pane:figures
+wait 1.8
+zoom out

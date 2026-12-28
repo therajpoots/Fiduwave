@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: constants | Fiduwave</title>
+<meta name="description" content="Numbers with a name, and the limits of numbers.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html" aria-current="page">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../functions/index.html">Functions</a></nav><h1>Constants</h1><p class="lead">Numbers with a name, and the limits of numbers.</p><nav class="names" aria-label="Functions"><a href="#inf-1">Inf</a><a href="#nan-2">NaN</a><a href="#eps">eps</a><a href="#false">false</a><a href="#flintmax">flintmax</a><a href="#i">i</a><a href="#inf">inf</a><a href="#intmax">intmax</a><a href="#intmin">intmin</a><a href="#j">j</a><a href="#nan">nan</a><a href="#pi">pi</a><a href="#realmax">realmax</a><a href="#realmin">realmin</a><a href="#true">true</a></nav><article class="function" id="inf-1"><h2><code>Inf</code></h2><p>Positive infinity.</p><p class="calls"><code>Inf</code></p><pre data-language="matlab"><code>1 / 0 == Inf</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="nan-2"><h2><code>NaN</code></h2><p>Not a number.</p><p class="calls"><code>NaN</code></p><pre data-language="matlab"><code>x = [1 NaN 3];
+mean(x(~isnan(x)))</code></pre>
+<pre class="answer"><samp>ans =
+
+     2</samp></pre></article><article class="function" id="eps"><h2><code>eps</code></h2><p>Floating-point relative accuracy (2.2204e-16), or the spacing at x.</p><p class="calls"><code>eps or eps(x)</code></p><pre data-language="matlab"><code>1 + eps &gt; 1</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="false"><h2><code>false</code></h2><p>Logical zero.</p><p class="calls"><code>false or false(m, n)</code></p><pre data-language="matlab"><code>found = false</code></pre>
+<pre class="answer"><samp>found =
+
+  logical
+
+   0</samp></pre></article><article class="function" id="flintmax"><h2><code>flintmax</code></h2><p>Largest consecutive integer in double precision (2^53).</p><p class="calls"><code>flintmax</code></p><pre data-language="matlab"><code>flintmax == 2^53</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="i"><h2><code>i</code></h2><p>The imaginary unit.</p><p class="calls"><code>i</code></p><pre data-language="matlab"><code>z = 3 + 4i;
+abs(z)</code></pre>
+<pre class="answer"><samp>ans =
+
+     5</samp></pre></article><article class="function" id="inf"><h2><code>inf</code></h2><p>Positive infinity.</p><p class="calls"><code>inf</code></p><pre data-language="matlab"><code>max([3 inf 5])</code></pre>
+<pre class="answer"><samp>ans =
+
+   Inf</samp></pre></article><article class="function" id="intmax"><h2><code>intmax</code></h2><p>Largest value of an integer type (int32 by default), returned in that class.</p><p class="calls"><code>intmax('int32')</code></p><pre data-language="matlab"><code>intmax('int16')</code></pre>
+<pre class="answer"><samp>ans =
+
+  int16
+
+   32767</samp></pre></article><article class="function" id="intmin"><h2><code>intmin</code></h2><p>Smallest value of an integer type (int32 by default), returned in that class.</p><p class="calls"><code>intmin('int32')</code></p><pre data-language="matlab"><code>intmin('int16')</code></pre>
+<pre class="answer"><samp>ans =
+
+  int16
+
+   -32768</samp></pre></article><article class="function" id="j"><h2><code>j</code></h2><p>The imaginary unit.</p><p class="calls"><code>j</code></p><pre data-language="matlab"><code>exp(j * pi)</code></pre>
+<pre class="answer"><samp>ans =
+
+   -1.0000 + 0.0000i</samp></pre></article><article class="function" id="nan"><h2><code>nan</code></h2><p>Not a number.</p><p class="calls"><code>nan</code></p><pre data-language="matlab"><code>isnan([1 nan 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×3 logical array
+
+   0   1   0</samp></pre></article><article class="function" id="pi"><h2><code>pi</code></h2><p>The ratio of a circle's circumference to its diameter, 3.1416.</p><p class="calls"><code>pi</code></p><pre data-language="matlab"><code>area = pi * 2^2</code></pre>
+<pre class="answer"><samp>area =
+
+   12.5664</samp></pre></article><article class="function" id="realmax"><h2><code>realmax</code></h2><p>Largest finite double.</p><p class="calls"><code>realmax</code></p><pre data-language="matlab"><code>realmax</code></pre>
+<pre class="answer"><samp>ans =
+
+   1.7977e+308</samp></pre></article><article class="function" id="realmin"><h2><code>realmin</code></h2><p>Smallest positive normalised double.</p><p class="calls"><code>realmin</code></p><pre data-language="matlab"><code>realmin</code></pre>
+<pre class="answer"><samp>ans =
+
+   2.2251e-308</samp></pre></article><article class="function" id="true"><h2><code>true</code></h2><p>Logical one.</p><p class="calls"><code>true or true(m, n)</code></p><pre data-language="matlab"><code>any([false true false])</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

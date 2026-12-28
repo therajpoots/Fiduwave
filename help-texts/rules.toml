@@ -1,0 +1,722 @@
+# Hover help for validity rules: id = "rule.<RULE-ID>". The 'what' is the rule; 'purpose' says why it exists.
+
+[[entry]]
+id = "rule.GEN-001"
+name = "Cutoff below half the sampling rate"
+what = "A filter cannot act above half the sampling rate (the Nyquist frequency)."
+purpose = "A cutoff at or above it is mathematically meaningless and would fail or do nothing."
+keywords = ["nyquist", "cutoff"]
+
+[[entry]]
+id = "rule.GEN-002"
+name = "Anti-aliasing before downsampling"
+what = "Reducing the sampling rate without a low-pass filter folds fast components into the slow range."
+purpose = "Aliased noise looks like real signal and cannot be removed afterwards."
+keywords = ["aliasing", "downsample"]
+
+[[entry]]
+id = "rule.GEN-003"
+name = "Zero-phase doubles the order"
+what = "Forward–backward filtering squares the magnitude response: the effective order doubles and the cutoff attenuation becomes about 6 dB instead of 3 dB."
+purpose = "So that the order you report is the order that acted."
+keywords = ["zero phase", "order"]
+
+[[entry]]
+id = "rule.GEN-004"
+name = "Band-pass true order"
+what = "A band-pass of order N has 2N poles in most libraries."
+purpose = "Methods sections should state the true order."
+keywords = ["bandpass", "order"]
+
+[[entry]]
+id = "rule.GEN-005"
+name = "High-order or narrow IIR needs sections"
+what = "High orders or very narrow bands are numerically unstable as a single polynomial; second-order sections are required."
+purpose = "Fiduwave always uses sections; exported code must too."
+keywords = ["sos", "stability"]
+
+[[entry]]
+id = "rule.GEN-006"
+name = "Zero-phase cannot run live"
+what = "Forward–backward filters use future samples."
+purpose = "A live (real-time) pipeline must use causal filters."
+keywords = ["live", "real time", "causal"]
+
+[[entry]]
+id = "rule.GEN-007"
+name = "Filter before epoching"
+what = "Filtering short epochs lets edge effects contaminate each epoch."
+purpose = "Filter the continuous recording, then cut it."
+keywords = ["epoch", "edge"]
+
+[[entry]]
+id = "rule.GEN-008"
+name = "Frequency resolution finer than the band"
+what = "The spectrum step must be smaller than the narrowest band you integrate."
+purpose = "Otherwise one bin decides the whole band power."
+keywords = ["resolution", "band"]
+
+[[entry]]
+id = "rule.GEN-009"
+name = "Hilbert phase needs a narrow band"
+what = "Instantaneous phase is meaningful only for a narrow-band signal."
+purpose = "Defined for a future Hilbert block."
+keywords = ["hilbert", "phase"]
+
+[[entry]]
+id = "rule.GEN-010"
+name = "Mains filter must match the country"
+what = "The notch must sit at the mains frequency of the recording site: 50 or 60 Hz."
+purpose = "A 60 Hz notch leaves 50 Hz hum untouched."
+keywords = ["mains", "country"]
+
+[[entry]]
+id = "rule.GEN-011"
+name = "Entropy settings must match"
+what = "Entropy values are comparable only with the same length, tolerance and embedding settings."
+purpose = "The settings are recorded with every value."
+keywords = ["entropy", "comparable"]
+
+[[entry]]
+id = "rule.GEN-012"
+name = "Filtering before Granger causality"
+what = "Filtering can distort causality estimates."
+purpose = "Defined for a future coupling block."
+keywords = ["granger"]
+
+[[entry]]
+id = "rule.GEN-013"
+name = "Multiple comparisons"
+what = "Many tests need multiple-comparison correction."
+purpose = "Defined for a future statistics block."
+keywords = ["statistics", "correction"]
+
+[[entry]]
+id = "rule.ECG-001"
+name = "QRS band must not feed morphology"
+what = "A narrow 5–15 Hz detection filter destroys P, ST and T shapes."
+purpose = "ST, QT and P-wave measurements need the wide-band ECG."
+keywords = ["morphology", "st", "qt"]
+
+[[entry]]
+id = "rule.ECG-002"
+name = "Causal high-pass distorts ST"
+what = "A causal high-pass at 0.5 Hz or above bends the ST segment."
+purpose = "Use 0.05 Hz, or zero-phase filtering."
+keywords = ["st segment", "highpass"]
+
+[[entry]]
+id = "rule.ECG-003"
+name = "No HRV during AF or frequent ectopy"
+what = "HRV describes sinus rhythm; it must not be computed during atrial fibrillation or with many ectopic beats."
+purpose = "The numbers would describe the arrhythmia, not autonomic control."
+keywords = ["atrial fibrillation", "ectopic", "rhythm"]
+
+[[entry]]
+id = "rule.ECG-004"
+name = "LF needs at least 2 minutes"
+what = "LF power needs about 2 minutes of data; 5 minutes is the standard."
+purpose = "Shorter windows cannot resolve the LF band."
+keywords = ["lf", "duration"]
+
+[[entry]]
+id = "rule.ECG-005"
+name = "ULF needs 24 hours"
+what = "Ultra-low-frequency power needs about a day of recording."
+purpose = "ULF on short data is noise."
+keywords = ["ulf", "24 hour"]
+
+[[entry]]
+id = "rule.ECG-006"
+name = "SDNN only between equal lengths"
+what = "SDNN grows with recording length."
+purpose = "Compare only recordings of the same length."
+keywords = ["sdnn", "length"]
+
+[[entry]]
+id = "rule.ECG-007"
+name = "Breathing outside the HF band"
+what = "If breathing is slower than 0.15 Hz or faster than 0.40 Hz, the standard HF band is misleading."
+purpose = "Respiratory modulation leaks into LF or beyond HF."
+keywords = ["breathing", "hf"]
+
+[[entry]]
+id = "rule.ECG-008"
+name = "LF/HF is not balance"
+what = "LF/HF should not be presented as a simple sympathetic-to-parasympathetic balance."
+purpose = "The ratio has no such clean interpretation."
+keywords = ["lf hf", "balance"]
+
+[[entry]]
+id = "rule.ECG-009"
+name = "Low sampling rate adds timing error"
+what = "Below 250 Hz, beat timing is coarse, which matters most when HRV is low."
+purpose = "Interpolation can help but cannot fully recover the timing."
+keywords = ["sampling rate", "timing"]
+
+[[entry]]
+id = "rule.ECG-010"
+name = "PRV is not HRV"
+what = "Pulse-rate variability from PPG must not be labelled heart rate variability."
+purpose = "Pulse arrival time varies with blood pressure and vessel tone."
+keywords = ["ppg", "prv"]
+
+[[entry]]
+id = "rule.ECG-011"
+name = "Human bands are for humans"
+what = "Human HRV frequency bands must not be applied directly to animals."
+purpose = "Rodents breathe and beat far faster."
+keywords = ["animal", "species"]
+
+[[entry]]
+id = "rule.ECG-012"
+name = "Implausible intervals"
+what = "Intervals below 300 ms or above 2000 ms are false or missed beats."
+purpose = "They must be corrected or removed before HRV."
+keywords = ["implausible", "missed beats"]
+
+[[entry]]
+id = "rule.ECG-013"
+name = "Corrected beats limit"
+what = "More than 5% corrected beats warns; more than 20% blocks."
+purpose = "HRV from heavily corrected series describes the correction, not the heart."
+keywords = ["corrected", "percent"]
+
+[[entry]]
+id = "rule.ECG-014"
+name = "Detector input already narrow-band"
+what = "The detector expects a wide-band ECG and applies its own 5–15 Hz band."
+purpose = "Feeding it a narrower band changes its behaviour."
+keywords = ["detector", "band"]
+
+[[entry]]
+id = "rule.ECG-015"
+name = "Ultra-short recording"
+what = "Under 60 s warns; under 10 intervals blocks."
+purpose = "Short-term HRV is unstable on very short data."
+keywords = ["ultra short", "duration"]
+
+[[entry]]
+id = "rule.ECG-016"
+name = "RR interpolation rate"
+what = "The interpolation rate must exceed twice the top of the HF band."
+purpose = "Otherwise HF cannot be represented."
+keywords = ["interpolation", "nyquist"]
+
+[[entry]]
+id = "rule.ECG-017"
+name = "Detector refractory period"
+what = "A refractory period below 200 ms detects T waves; above 400 ms misses fast beats."
+purpose = "Keeps the detector physiological."
+keywords = ["refractory"]
+
+[[entry]]
+id = "rule.ECG-018"
+name = "Acceptance rate"
+what = "Below 50% usable data warns; below 20% the result is refused."
+purpose = "A number from a sliver of data is not a result."
+keywords = ["kept", "refuse"]
+
+[[entry]]
+id = "rule.ECG-019"
+name = "Arbitrary units"
+what = "Amplitude outputs in arbitrary units cannot be compared between recordings."
+purpose = "Set the unit in the metadata when it is known."
+keywords = ["units", "amplitude"]
+
+[[entry]]
+id = "rule.ECG-020"
+name = "RR series detrended"
+what = "The mean (or a slope) is removed from the interpolated series before the spectrum."
+purpose = "Recorded so that VLF values can be interpreted."
+keywords = ["detrend"]
+
+[[entry]]
+id = "rule.EMG-001"
+name = "Surface EMG below 1000 Hz"
+what = "Surface EMG has energy up to about 450 Hz; sampling below 1000 Hz may lose content."
+purpose = "Spectral measures are unreliable."
+keywords = ["emg", "sampling rate"]
+
+[[entry]]
+id = "rule.EMG-002"
+name = "Rectify before the envelope"
+what = "A low-pass on raw EMG cancels positive and negative swings; rectify first."
+purpose = "Otherwise the envelope is near zero."
+keywords = ["rectify", "envelope"]
+
+[[entry]]
+id = "rule.EMG-003"
+name = "Normalise amplitude"
+what = "Comparing EMG amplitude between people or sessions needs normalisation."
+purpose = "Electrode placement and skin change the raw amplitude."
+keywords = ["normalisation", "mvc"]
+
+[[entry]]
+id = "rule.EMG-004"
+name = "Notch removes EMG energy"
+what = "A 50/60 Hz notch also removes real muscle energy."
+purpose = "Prefer spectral interpolation or report the loss."
+keywords = ["notch", "emg"]
+
+[[entry]]
+id = "rule.EMG-005"
+name = "Median frequency in dynamic movement"
+what = "Median frequency as a fatigue measure is unreliable in fast dynamic movement."
+purpose = "Defined; needs a context track to fire."
+keywords = ["median frequency", "fatigue"]
+
+[[entry]]
+id = "rule.EMG-006"
+name = "Trunk EMG and the heart"
+what = "Trunk and chest EMG should be checked for ECG contamination."
+purpose = "The heartbeat is a large signal under those electrodes."
+keywords = ["trunk", "ecg contamination"]
+
+[[entry]]
+id = "rule.EEG-001"
+name = "ICA needs enough data"
+what = "ICA needs enough samples for the channel count; the rank falls after average referencing or interpolation."
+purpose = "Defined for the future EEG pack."
+keywords = ["ica", "rank"]
+
+[[entry]]
+id = "rule.EEG-002"
+name = "Strong high-pass and ERPs"
+what = "Strong high-pass filtering can create false ERP components."
+purpose = "Defined for the future EEG pack."
+keywords = ["erp", "highpass"]
+
+[[entry]]
+id = "rule.EEG-003"
+name = "Scalp gamma may be muscle"
+what = "Scalp gamma power may be muscle activity."
+purpose = "Defined for the future EEG pack."
+keywords = ["gamma", "muscle"]
+
+[[entry]]
+id = "rule.EEG-004"
+name = "Volume conduction"
+what = "Sensor-level connectivity can reflect volume conduction."
+purpose = "Defined for the future EEG pack."
+keywords = ["connectivity"]
+
+[[entry]]
+id = "rule.EEG-005"
+name = "PAC amplitude filter width"
+what = "Phase-amplitude coupling needs an amplitude filter wide enough to include the modulation sidebands."
+purpose = "Defined for the future EEG pack."
+keywords = ["pac", "coupling"]
+
+[[entry]]
+id = "rule.ML-001"
+name = "No subject in both train and test"
+what = "The same person must not appear in training and test sets when claiming performance on new people."
+purpose = "Otherwise the model learns identities, not the condition."
+keywords = ["leakage", "subject"]
+
+[[entry]]
+id = "rule.ML-002"
+name = "Fit preprocessing inside the fold"
+what = "Scaling, feature selection and oversampling must be fitted on the training fold only."
+purpose = "Fitting on all data leaks test information."
+keywords = ["leakage", "scaling"]
+
+[[entry]]
+id = "rule.ML-003"
+name = "Accuracy alone is not enough"
+what = "Accuracy alone must not be reported for imbalanced classes."
+purpose = "Predicting the majority class already scores high."
+keywords = ["imbalance", "accuracy"]
+
+[[entry]]
+id = "rule.ML-004"
+name = "Revalidate after a device change"
+what = "A model used on a different device or sampling rate needs revalidation."
+purpose = "Dataset shift breaks performance claims."
+keywords = ["shift", "device"]
+
+[[entry]]
+id = "rule.GEN-014"
+name = "Spectral resolution coarser than the band"
+what = "The frequency step of the spectrum must be smaller than the narrowest band you measure."
+purpose = "A band narrower than one bin cannot be measured; the value would be one or two arbitrary bins."
+keywords = ["resolution", "band", "window"]
+
+[[entry]]
+id = "rule.GEN-015"
+name = "Upsampling adds no information"
+what = "Interpolating to a higher rate only changes the grid; it does not add detail that was not recorded."
+purpose = "Prevents reporting an interpolated rate as a recording rate."
+keywords = ["interpolation", "upsampling"]
+
+[[entry]]
+id = "rule.GEN-016"
+name = "Expression produced non-finite values"
+what = "A formula that divides by zero or takes the log of a negative number gives infinite or undefined samples."
+purpose = "The block stops instead of passing NaN values downstream silently."
+keywords = ["expression", "nan", "infinite"]
+
+[[entry]]
+id = "rule.GEN-017"
+name = "Taylor polynomial outside its radius"
+what = "A Taylor series only converges within a certain distance of its centre; beyond it the polynomial diverges."
+purpose = "Warns when the plotted range reaches past the estimated radius of convergence."
+keywords = ["taylor", "radius of convergence"]
+
+[[entry]]
+id = "rule.GEN-018"
+name = "Unstable IIR filter"
+what = "A pole outside the unit circle makes an IIR filter's output grow without bound."
+purpose = "Blocks coefficients that would blow up the signal."
+keywords = ["stable", "pole", "unit circle"]
+
+[[entry]]
+id = "rule.GEN-019"
+name = "Second input must share the sampling rate"
+what = "Two signals can only be combined sample by sample when they are sampled at the same rate."
+purpose = "Resample one of them first."
+keywords = ["sampling rate", "second input"]
+
+[[entry]]
+id = "rule.EEG-006"
+name = "EEG band near the Nyquist limit"
+what = "Band powers close to half the sampling rate are attenuated by the anti-aliasing filter of the amplifier."
+purpose = "Lower the top band or use a higher sampling rate."
+keywords = ["nyquist", "band power", "eeg"]
+
+[[entry]]
+id = "rule.AUD-001"
+name = "Audio analysis needs an audio sampling rate"
+what = "Lung sounds need at least 4 kHz, heart sounds 1 kHz and speech 2 kHz of sampling to contain the analysed frequencies."
+purpose = "A downsampled copy has lost the sounds the detectors look for."
+keywords = ["audio", "sampling rate", "lung", "pcg"]
+
+[[entry]]
+id = "rule.AUD-002"
+name = "Pitch range must fit the frame"
+what = "A frame must hold at least two periods of the lowest pitch to estimate it."
+purpose = "Lengthen the frame or raise the minimum pitch."
+keywords = ["pitch", "frame", "yin"]
+
+[[entry]]
+id = "rule.NIR-001"
+name = "MBLL needs two separated wavelengths and a plausible DPF"
+what = "The Beer–Lambert inversion separates HbO from HbR only when the two wavelengths straddle 805 nm and the path-length factor is realistic."
+purpose = "Blocks physically meaningless haemoglobin values."
+keywords = ["mbll", "wavelength", "dpf", "fnirs"]
+
+[[entry]]
+id = "rule.NIR-002"
+name = "Poor scalp coupling"
+what = "A scalp coupling index below 0.75 means the optode pair has poor contact."
+purpose = "Haemoglobin values from such channels are unreliable."
+keywords = ["sci", "coupling", "fnirs"]
+
+[[entry]]
+id = "rule.MRI-001"
+name = "BOLD band-pass below half the volume rate"
+what = "With one volume every TR seconds, nothing above 1/(2·TR) Hz exists in the series."
+purpose = "Blocks an upper band edge at or above the Nyquist frequency."
+keywords = ["fmri", "tr", "band-pass"]
+
+[[entry]]
+id = "rule.MRI-002"
+name = "Few volumes for connectivity"
+what = "Resting-state correlations are unstable in short runs."
+purpose = "Warns below about 150 volumes."
+keywords = ["connectivity", "fmri", "volumes"]
+
+[[entry]]
+id = "rule.PCG-001"
+name = "Heart sounds that hardly stand out"
+what = "The loudness of one beat is hardly like that of the next, or many beats lack one of the two sounds."
+purpose = "Keeps a heart rate from being read out of speech, breathing or a stethoscope that moves."
+keywords = ["heart sounds", "noise", "s1", "s2"]
+
+[[entry]]
+id = "rule.RSP-001"
+name = "Breathing rate outside the detector band"
+what = "The breath detector works between 3 and 60 breaths per minute."
+purpose = "A rate outside it points to a wrong signal or settings."
+keywords = ["respiration", "rate"]
+
+[[entry]]
+id = "rule.EDA-001"
+name = "EDA sampled too slowly"
+what = "Below 4 Hz the shape and rise time of skin conductance responses cannot be resolved."
+purpose = "Warns about low EDA sampling rates."
+keywords = ["eda", "sampling rate"]
+
+[[entry]]
+id = "rule.EEG-007"
+name = "Few electrodes for a map"
+what = "Between the electrodes of a map the colours are calculated. With fewer than 16 electrodes most of the picture is."
+purpose = "Keeps a smooth picture from being taken for a measurement."
+keywords = ["topography", "electrodes", "interpolation"]
+
+[[entry]]
+id = "rule.EEG-008"
+name = "Rest shorter than the wavelets"
+what = "A wavelet of a low frequency is long. When the time before the event is shorter, the answer leaks into the rest it is compared with."
+purpose = "Asks for more time before the event, or for a higher lowest frequency."
+keywords = ["ersp", "baseline", "wavelet"]
+
+[[entry]]
+id = "rule.EEG-009"
+name = "Windows fixed before the analysis"
+what = "Whoever looks for a peak in the averaged response and then measures it there will always find one."
+purpose = "Reminds you to take the windows from the literature or from other data."
+keywords = ["erp", "window", "circular analysis"]
+
+[[entry]]
+id = "rule.EEG-010"
+name = "No better than guessing"
+what = "With few trials, guessing alone reaches much more than 50% now and then."
+purpose = "Compares the accuracy with the value that guessing reaches in one of twenty cases."
+keywords = ["accuracy", "chance level", "bci"]
+
+[[entry]]
+id = "rule.EMG-007"
+name = "Speed along the fibres needs fast sampling"
+what = "The delay between two electrodes is only 2 to 3 ms, a few samples at the usual rates."
+purpose = "Warns below 2000 samples a second."
+keywords = ["conduction velocity", "sampling rate"]
+
+[[entry]]
+id = "rule.EMG-008"
+name = "Speed that muscle fibres do not reach"
+what = "Muscle fibres carry potentials at 3 to 5 m/s. A speed far away from this comes from wrong electrodes, not from the muscle."
+purpose = "Points to electrodes across the fibres or on both sides of the place where the nerve enters."
+keywords = ["conduction velocity", "electrode placement"]
+
+[[entry]]
+id = "rule.SPK-001"
+name = "Spikes need fast sampling"
+what = "A spike lasts about a millisecond. Slow recordings, such as field potentials, do not contain it."
+purpose = "Stops the detection below 5000 samples a second and warns below 15,000."
+keywords = ["spikes", "sampling rate"]
+
+[[entry]]
+id = "rule.SPK-002"
+name = "Spikes closer than a cell can recover"
+what = "After a spike a cell is silent for 2 ms or more. Shorter intervals show that the group holds several cells."
+purpose = "Says how pure a sorted unit is."
+keywords = ["refractory period", "isolation", "sorting"]
+
+[[entry]]
+id = "rule.SPK-003"
+name = "A filtered spike looks like a ripple"
+what = "A band-pass filter answers to every sharp edge with a short oscillation."
+purpose = "Asks you to look at the raw signal before you call an event a ripple."
+keywords = ["ripple", "filter ringing", "gibbs"]
+
+[[entry]]
+id = "rule.SPK-004"
+name = "Fast oscillations need fast sampling"
+what = "To show waves of 500 Hz well, a recording needs about four samples for each of them."
+purpose = "Warns when the upper part of the band is not in the recording."
+keywords = ["hfo", "sampling rate"]
+
+[[entry]]
+id = "rule.EYE-001"
+name = "Saccades need fast sampling"
+what = "A small saccade lasts 30 ms. Slow trackers see it as one jump and cannot tell its speed."
+purpose = "Stops below 60 samples a second and warns below 200."
+keywords = ["saccade", "sampling rate", "eye tracker"]
+
+[[entry]]
+id = "rule.EYE-002"
+name = "Electrodes give volts, not degrees"
+what = "How many microvolts belong to one degree differs from person to person and with the light."
+purpose = "Reminds you to calibrate before sizes are compared."
+keywords = ["eog", "calibration"]
+
+[[entry]]
+id = "rule.EYE-003"
+name = "A high-pass filter distorts the gaze"
+what = "It pulls the signal back to zero while the eye looks to the side, so every fixation becomes a slope."
+purpose = "Warns when the slow part of the signal is missing."
+keywords = ["eog", "high-pass", "drift"]
+
+[[entry]]
+id = "rule.EYE-004"
+name = "Too few valid samples of the pupil"
+what = "After taking out blinks and lost samples too little is left."
+purpose = "Warns below 60% valid samples."
+keywords = ["pupil", "blinks", "data loss"]
+
+[[entry]]
+id = "rule.MOT-001"
+name = "Steps need at least 20 samples a second"
+what = "Each step has a sharp shock and two of them come in a second."
+purpose = "Stops step detection and gait analysis on slow recordings."
+keywords = ["steps", "gait", "sampling rate"]
+
+[[entry]]
+id = "rule.MOT-002"
+name = "Tremor band against the sampling rate"
+what = "A rhythm can only be seen when the recording has clearly more than two samples for each of its waves."
+purpose = "Stops when the upper limit of the tremor is too high for the recording."
+keywords = ["tremor", "nyquist"]
+
+[[entry]]
+id = "rule.MOT-003"
+name = "Too few strides"
+what = "The likeness of the strides settles only after several of them."
+purpose = "Warns below ten strides."
+keywords = ["gait", "regularity", "strides"]
+
+[[entry]]
+id = "rule.MOT-004"
+name = "The sensor at rest does not show one g"
+what = "At rest an accelerometer measures gravity alone, which is 1 g in every direction."
+purpose = "Finds wrong units and uncalibrated sensors."
+keywords = ["calibration", "gravity", "accelerometer"]
+
+[[entry]]
+id = "rule.MOT-005"
+name = "Activity limits belong to one place"
+what = "The same walk gives other values at the wrist than at the hip."
+purpose = "Reminds you to use the limits of the place where the sensor sat."
+keywords = ["cut points", "wrist", "hip"]
+
+[[entry]]
+id = "rule.MOT-006"
+name = "Both heights of a jump must agree"
+what = "The push and the time in the air give the height in two ways. A difference comes from bent knees, from movement in the quiet second or from slow sampling."
+purpose = "Warns when the heights differ by more than 15%, and below 500 samples a second."
+keywords = ["jump", "impulse", "flight time"]
+
+[[entry]]
+id = "rule.MOT-007"
+name = "Balance needs long recordings of equal length"
+what = "The path grows with every second, and slow sway shows only after half a minute."
+purpose = "Warns below 25 seconds."
+keywords = ["balance", "duration", "sway"]
+
+[[entry]]
+id = "rule.BPR-001"
+name = "The pressure wave needs fast sampling"
+what = "The rise of the pulse takes a tenth of a second and the notch even less."
+purpose = "Warns below 100 samples a second."
+keywords = ["blood pressure", "sampling rate", "notch"]
+
+[[entry]]
+id = "rule.BPR-002"
+name = "The baroreflex needs minutes"
+what = "Slow waves of the pressure last ten seconds, and only some of them make a usable run of beats."
+purpose = "Stops below two minutes, warns below five and when fewer than five runs are found."
+keywords = ["baroreflex", "duration", "sequences"]
+
+[[entry]]
+id = "rule.BPR-003"
+name = "Stroke volume from impedance is a model"
+what = "The chest is treated as a cylinder full of blood. This is good for changes and poor for absolute values."
+purpose = "Reminds you to report changes within a person."
+keywords = ["stroke volume", "kubicek", "impedance"]
+
+[[entry]]
+id = "rule.BPR-004"
+name = "Pressures that no arm shows"
+what = "A pulse below 10 mmHg, or a pressure above 300, comes from the sensor and not from the body."
+purpose = "Points to flushing, damping and wrong calibration."
+keywords = ["blood pressure", "artifact", "damping"]
+
+[[entry]]
+id = "rule.BPR-005"
+name = "Implausible times of the heart valve"
+what = "The heart pumps for 200 to 400 ms after a preparation of 60 to 150 ms."
+purpose = "Points to a wrong place of B or X."
+keywords = ["pep", "lvet", "b point"]
+
+[[entry]]
+id = "rule.BPR-006"
+name = "Cuff pressures rest on fixed shares"
+what = "Only the mean pressure is measured. Systolic and diastolic pressure come from shares that every maker chooses."
+purpose = "Reminds you to name the shares."
+keywords = ["oscillometric", "ratio", "cuff"]
+
+[[entry]]
+id = "rule.RSP-002"
+name = "Litres need a calibrated flow"
+what = "The sum of a flow in litres a second is a volume. The sum of anything else is not."
+purpose = "Stops when the unit is not L/s or L."
+keywords = ["spirometry", "calibration", "unit"]
+
+[[entry]]
+id = "rule.RSP-003"
+name = "More air in than out"
+what = "Over several breaths as much air comes out as goes in, apart from a few percent."
+purpose = "Finds leaks and a wrong zero of the flow meter."
+keywords = ["leak", "drift", "flow"]
+
+[[entry]]
+id = "rule.RSP-004"
+name = "Acceptability of a forced breath"
+what = "The breath must start at once and go on until nothing comes out."
+purpose = "Warns when the start was slow or the lungs were not empty, after the ATS and ERS statement of 2019."
+keywords = ["spirometry", "quality", "acceptability"]
+
+[[entry]]
+id = "rule.RSP-005"
+name = "Oximeter too slow"
+what = "Devices that average over many seconds hide short falls of the oxygen."
+purpose = "Warns when the values come more rarely than every three seconds."
+keywords = ["spo2", "averaging", "oximeter"]
+
+[[entry]]
+id = "rule.SLP-001"
+name = "Epochs without a stage"
+what = "Epochs that nobody has scored count as time in bed, but not as sleep."
+purpose = "Warns above 5%."
+keywords = ["hypnogram", "scoring"]
+
+[[entry]]
+id = "rule.SLP-002"
+name = "Sleep stages are defined for 30 s"
+what = "The rules of sleep scoring look at pieces of 30 s."
+purpose = "Warns for other lengths, because published values cannot be compared."
+keywords = ["epoch", "aasm"]
+
+[[entry]]
+id = "rule.SLP-003"
+name = "Movement counts belong to one device"
+what = "Each maker counts movement in its own way."
+purpose = "Reminds you to set the scale and to name the device."
+keywords = ["actigraphy", "counts", "device"]
+
+[[entry]]
+id = "rule.SLP-004"
+name = "A rhythm needs whole periods"
+what = "A wave can be fitted to half a day, but it says nothing about the other half."
+purpose = "Stops below one period and warns below two."
+keywords = ["cosinor", "circadian", "duration"]
+
+[[entry]]
+id = "rule.SLP-005"
+name = "Likeness of the days needs five days"
+what = "With two or three days one odd day decides."
+purpose = "Warns below five days."
+keywords = ["interdaily stability", "duration"]
+
+[[entry]]
+id = "rule.GLU-001"
+name = "Glucose needs 14 days with 70% of the data"
+what = "Fewer days do not stand for the usual life of a person."
+purpose = "Follows the international consensus of 2019."
+keywords = ["cgm", "duration", "consensus"]
+
+[[entry]]
+id = "rule.GLU-002"
+name = "Glucose needs its unit"
+what = "100 mg/dL is normal, 100 mmol/L is impossible."
+purpose = "Stops when the unit is not known."
+keywords = ["glucose", "unit"]
+
+[[entry]]
+id = "rule.GLU-003"
+name = "The stomach needs half an hour"
+what = "Three waves a minute give 90 waves in half an hour, just enough to judge their rhythm."
+purpose = "Warns below about 30 minutes."
+keywords = ["electrogastrogram", "duration"]

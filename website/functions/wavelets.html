@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: wavelets | Fiduwave</title>
+<meta name="description" content="Wavelets, and other ways to take a signal apart.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html" aria-current="page">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../functions/index.html">Functions</a></nav><h1>Wavelets</h1><p class="lead">Wavelets, and other ways to take a signal apart.</p><nav class="names" aria-label="Functions"><a href="#appcoef">appcoef</a><a href="#cwt">cwt</a><a href="#detcoef">detcoef</a><a href="#dwt">dwt</a><a href="#emd">emd</a><a href="#idwt">idwt</a><a href="#imodwt">imodwt</a><a href="#kmeans">kmeans</a><a href="#modwt">modwt</a><a href="#pca">pca</a><a href="#vmd">vmd</a><a href="#wavedec">wavedec</a><a href="#waverec">waverec</a><a href="#wden">wden</a><a href="#wdenoise">wdenoise</a><a href="#wnoise">wnoise</a></nav><article class="function" id="appcoef"><h2><code>appcoef</code></h2><p>Approximation coefficients at the coarsest level.</p><p class="calls"><code>a = appcoef(c, l, 'db4')</code></p><pre data-language="matlab"><code>[c, l] = wavedec(1:8, 2, 'haar');
+appcoef(c, l, 'haar')</code></pre>
+<pre class="answer"><samp>ans =
+
+   11.0000    7.0000</samp></pre></article><article class="function" id="cwt"><h2><code>cwt</code></h2><p>Continuous wavelet transform (Morse by default); plots the scalogram when no output is requested.</p><p class="calls"><code>[wt, f] = cwt(x, fs), cwt(x, 'amor', fs)</code></p><pre data-language="matlab"><code>t = 0:0.004:4;
+cwt(chirp(t, 2, 4, 60), 250)</code></pre>
+<img class="figure" src="../assets/figures/cwt.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="detcoef"><h2><code>detcoef</code></h2><p>Detail coefficients at a level.</p><p class="calls"><code>d = detcoef(c, l, level)</code></p><pre data-language="matlab"><code>[c, l] = wavedec(1:8, 2, 'haar');
+detcoef(c, l, 1)</code></pre>
+<pre class="answer"><samp>ans =
+
+   -0.7071   -0.7071   -0.7071    4.9497</samp></pre></article><article class="function" id="dwt"><h2><code>dwt</code></h2><p>Single-level discrete wavelet transform.</p><p class="calls"><code>[cA, cD] = dwt(x, 'db4')</code></p><pre data-language="matlab"><code>[cA, cD] = dwt([1 2 3 4], 'haar')</code></pre>
+<pre class="answer"><samp>cA =
+
+    2.1213    4.9497
+
+cD =
+
+   -0.7071   -0.7071</samp></pre></article><article class="function" id="emd"><h2><code>emd</code></h2><p>Empirical mode decomposition (one column per IMF).</p><p class="calls"><code>[imf, residual] = emd(x)</code></p><pre data-language="matlab"><code>t = 0:0.005:5;
+[imf, res] = emd(sin(2*pi*t) + 0.5*sin(2*pi*8*t));
+plot(t, imf(:, 1))</code></pre>
+<img class="figure" src="../assets/figures/emd.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="idwt"><h2><code>idwt</code></h2><p>Single-level inverse discrete wavelet transform.</p><p class="calls"><code>x = idwt(cA, cD, 'db4')</code></p><pre data-language="matlab"><code>[cA, cD] = dwt([1 2 3 4], 'haar');
+idwt(cA, cD, 'haar')</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.0000    2.0000    3.0000    4.0000</samp></pre></article><article class="function" id="imodwt"><h2><code>imodwt</code></h2><p>Inverse MODWT.</p><p class="calls"><code>x = imodwt(w, 'db4')</code></p><pre data-language="matlab"><code>x = sin((1:128) / 5);
+max(abs(x - imodwt(modwt(x, 'db4', 3), 'db4'))) &lt; 1e-10</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="kmeans"><h2><code>kmeans</code></h2><p>k-means clustering of the rows of X.</p><p class="calls"><code>[idx, C] = kmeans(X, k)</code></p><pre data-language="matlab"><code>rng(1);
+X = [randn(20, 2); randn(20, 2) + 6];
+[idx, C] = kmeans(X, 2);
+C</code></pre>
+<pre class="answer"><samp>C =
+
+    6.1755    6.2120
+    0.3502   -0.1230</samp></pre></article><article class="function" id="modwt"><h2><code>modwt</code></h2><p>Maximal overlap discrete wavelet transform (one row per level plus the scaling row).</p><p class="calls"><code>w = modwt(x, 'db4', level)</code></p><pre data-language="matlab"><code>w = modwt(sin((1:128) / 5), 'db4', 3);
+size(w)</code></pre>
+<pre class="answer"><samp>ans =
+
+     4   128</samp></pre></article><article class="function" id="pca"><h2><code>pca</code></h2><p>Principal component analysis of the columns of X.</p><p class="calls"><code>[coeff, score, latent, explained] = pca(X)</code></p><pre data-language="matlab"><code>rng(1);
+x = randn(100, 1);
+X = [x, 2*x + 0.1*randn(100, 1)];
+[coeff, score, latent, explained] = pca(X);
+explained</code></pre>
+<pre class="answer"><samp>explained =
+
+   99.9601
+    0.0399</samp></pre></article><article class="function" id="vmd"><h2><code>vmd</code></h2><p>Variational mode decomposition.</p><p class="calls"><code>[imf, residual] = vmd(x, 'NumIMFs', k)</code></p><pre data-language="matlab"><code>t = 0:0.005:5;
+imf = vmd(sin(2*pi*t) + 0.5*sin(2*pi*8*t), 'NumIMFs', 2);
+plot(t, imf)</code></pre>
+<img class="figure" src="../assets/figures/vmd.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="wavedec"><h2><code>wavedec</code></h2><p>Multilevel discrete wavelet decomposition (MATLAB coefficient layout).</p><p class="calls"><code>[c, l] = wavedec(x, n, 'db4')</code></p><pre data-language="matlab"><code>[c, l] = wavedec(1:8, 2, 'haar')</code></pre>
+<pre class="answer"><samp>c =
+
+   11.0000    7.0000   -2.0000    2.0000   -0.7071   -0.7071   -0.7071    4.9497
+
+l =
+
+     2     2     4     8</samp></pre></article><article class="function" id="waverec"><h2><code>waverec</code></h2><p>Reconstruction from wavedec coefficients.</p><p class="calls"><code>x = waverec(c, l, 'db4')</code></p><pre data-language="matlab"><code>[c, l] = wavedec(1:8, 2, 'haar');
+waverec(c, l, 'haar')</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.0000    2.0000    3.0000    4.0000    5.0000    6.0000    7.0000    8.0000</samp></pre></article><article class="function" id="wden"><h2><code>wden</code></h2><p>Wavelet denoising (classic interface).</p><p class="calls"><code>wden(x, 'rigrsure'|'sqtwolog'|'heursure'|'minimaxi', 's'|'h', 'mln'|'sln'|'one', level, 'db4')</code></p><pre data-language="matlab"><code>rng(1);
+[x, xn] = wnoise('blocks', 9, 5);
+plot(wden(xn, 'sqtwolog', 's', 'one', 4, 'haar'))</code></pre>
+<img class="figure" src="../assets/figures/wden.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="wdenoise"><h2><code>wdenoise</code></h2><p>Wavelet denoising.</p><p class="calls"><code>wdenoise(x, level, 'Wavelet', 'sym4', 'DenoisingMethod', 'Bayes'|'SURE'|'UniversalThreshold')</code></p><pre data-language="matlab"><code>rng(1);
+t = 0:0.002:1;
+x = sin(2*pi*3*t) + 0.3*randn(size(t));
+plot(t, x, t, wdenoise(x, 5));
+legend('noisy', 'denoised')</code></pre>
+<img class="figure" src="../assets/figures/wdenoise.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="wnoise"><h2><code>wnoise</code></h2><p>Test signals of the wavelet toolbox (blocks, bumps, heavisine, doppler) with 2^n points, or n points when n is above 20. With a third number the second output is the signal with noise.</p><p class="calls"><code>x = wnoise('heavisine', n), [x, xn] = wnoise('blocks', n, snr)</code></p><pre data-language="matlab"><code>rng(1);
+[x, xn] = wnoise('doppler', 10, 7);
+plot(xn);
+hold on;
+plot(x)</code></pre>
+<img class="figure" src="../assets/figures/wnoise.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

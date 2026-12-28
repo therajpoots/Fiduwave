@@ -1,0 +1,65 @@
+title: Does your conclusion survive?
+group: Trust
+order: 1130
+level: Researcher
+summary: Write down what you want to claim, and see in how many of the variants the claim still holds.
+learn: write a conclusion | test it | see which analyses disagree | what to do with an unstable claim
+setup: open sample-data/mitdb/100.hea
+setup: template hrv_short_term
+setup: tab trust
+setup: run
+---
+## Say it
+say Often a paper does not claim a number, but a statement. For example: RMSSD is above 30 milliseconds.
+zoom pane:inspector
+wait 0.6
+double conclusion-value
+key Ctrl+A
+type "30"
+key Enter
+wait 0.3
+click "Set"
+wait 1.2
+## Test it
+say The robustness test now counts in how many variants the statement is true.
+zoom out
+click "Run"
+wait run
+click "Test the robustness"
+wait run
+wait 0.4
+zoom trust-value 2
+wait 1.8
+say It holds in every variant. The number moves a lot, but the conclusion stands.
+zoom out
+scroll pane:trust -160
+wait 0.4
+zoom variants 1.8
+wait 1.8
+## A bolder claim
+say Now a bolder statement: RMSSD is above 50 milliseconds.
+zoom out
+double conclusion-value
+key Ctrl+A
+type "50"
+key Enter
+wait 0.3
+click "Set"
+wait 0.3
+click "Run"
+wait run
+scroll pane:trust 600
+wait 0.3
+click "Test the robustness"
+wait run
+wait 0.4
+zoom trust-value 2
+wait 1.6
+say Two of the 31 analyses disagree: they are the red dots. The verdict is only mostly stable now.
+zoom out
+scroll pane:trust -160
+wait 0.4
+zoom variants 1.8
+wait 2
+note An unstable conclusion is not a wrong one. Report the range, explain your choice of settings, or record more data.
+zoom out

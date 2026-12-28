@@ -1,0 +1,60 @@
+title: Save and share a pipeline
+group: Share
+order: 1320
+level: Beginner
+summary: A pipeline is a small text file. Save it, read it, send it, open it again, and undo every change.
+learn: save a pipeline | read the file | undo and redo | open it with another recording
+setup: open sample-data/mitdb/100.hea
+setup: template ecg_clean
+setup: tab analyse
+setup: run
+setup: fit
+---
+## Save
+say A pipeline is saved as a small text file. It holds the steps and their settings, never your data.
+answer saved/my-pipeline.toml
+click "File"
+wait 0.5
+click "Save pipeline"
+wait 1.2
+note From now on Ctrl+S writes to the same file. A star beside its name marks changes that are not in the file yet.
+say This is the file. Everybody can read it, compare two versions line by line, and keep it in Git.
+do tab script
+do script saved/my-pipeline.toml
+wait 0.4
+zoom pane:editor
+wait 1.4
+scroll editor-text -260
+wait 1.4
+## Change and undo
+say Try things without fear. Here a step is removed, and Ctrl+Z brings it back.
+zoom out
+do tab analyse
+do fit
+wait 0.3
+click node:notch
+zoom canvas 1.6
+wait 0.3
+click "Remove"
+wait 1
+key Ctrl+Z
+wait 1.2
+## Open it again
+say On another computer: open another recording, load the file, and run the same analysis.
+zoom out
+do open sample-data/mitdb/101.hea
+do clear
+wait 0.4
+answer saved/my-pipeline.toml
+click "File"
+wait 0.5
+click "Load pipeline"
+wait 0.8
+click "Run"
+wait run
+click "Fit"
+wait 0.3
+zoom canvas 1.6
+wait 1.4
+note The file is plain text in the TOML format, so it can be read without this program.
+zoom out

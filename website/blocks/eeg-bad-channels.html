@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bad channel detection | Fiduwave</title>
+<meta name="description" content="Flags flat, noisy or uncorrelated channels and drops them.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#eeg">EEG</a></nav><h1>Bad channel detection</h1><p class="lead">Flags flat, noisy or uncorrelated channels and drops them.</p><p class="meta"><code>eeg.bad_channels</code> · takes anything · gives several channels</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-eeg-bad-channels.webp" aria-label="The block Bad channel detection at work"><source src="../media/block-eeg-bad-channels.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Cleaning the channel set before referencing and ICA.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>z threshold</strong><br><code>z_threshold</code></td><td><code>3</code></td><td>0.500 to 20</td><td>Robust z-score of the log variance beyond which a channel is bad. <span class="also">The robustness test also tries <code>2.5</code>, <code>4</code>.</span></td></tr><tr><td><strong>Minimum correlation</strong><br><code>min_correlation</code></td><td><code>0.2</code></td><td>0 to 1</td><td>A channel correlating less than this with every other is bad.</td></tr><tr><td><strong>Drop bad channels</strong><br><code>drop_bad</code></td><td>on</td><td>on, off</td><td>Remove the flagged channels from the output.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Bad channels</strong><br><code>n_bad</code></td><td>Number of channels flagged.</td></tr><tr><td><strong>Good channels</strong><br><code>n_good</code></td><td>Number of channels kept.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#EEG-001">EEG-001</a> ICA needs enough samples for the channel count; the rank falls after average referencing or interpolation.</li></ul><h2>In the methods text</h2><blockquote>Bad channel detection, with drop bad = on, min correlation = 0.2, z threshold = 3.</blockquote><h2>Source</h2><p>Bigdely-Shamlo et al. 2015 (PREP)</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/brain-blinks.html">Remove eye blinks from EEG</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#eeg_bands">Band powers and connectivity</a></li></ul></section></div><h2>More from EEG</h2><p class="chips"><a class="chip" href="../blocks/eeg-band-powers.html">EEG band powers &amp; Hjorth</a><a class="chip" href="../blocks/eeg-erp.html">Event-related potential</a><a class="chip" href="../blocks/eeg-microstates.html">Microstates</a><a class="chip" href="../blocks/eeg-sleep-events.html">Sleep spindles &amp; slow waves</a><a class="chip" href="../blocks/eeg-asymmetry.html">Frontal asymmetry</a><a class="chip" href="../blocks/eeg-epoch-reject.html">Epoch rejection by amplitude</a><a class="chip" href="../blocks/eeg-topography.html">Map of the scalp</a><a class="chip" href="../blocks/eeg-rhythms.html">Rhythms after an event</a><a class="chip" href="../blocks/eeg-components.html">Peaks of a response</a><a class="chip" href="../blocks/eeg-suppression.html">Burst suppression</a><a class="chip" href="../blocks/bci-motor-imagery.html">Imagined movement</a><a class="chip" href="../blocks/bci-flicker.html">Flicker recognition</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

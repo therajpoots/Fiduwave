@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empirical mode decomposition | Fiduwave</title>
+<meta name="description" content="Sifts the signal into intrinsic mode functions from fastest to slowest plus a residual.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#decomposition">Decomposition</a></nav><h1>Empirical mode decomposition</h1><p class="lead">Sifts the signal into intrinsic mode functions from fastest to slowest plus a residual.</p><p class="meta"><code>decomp.emd</code> · takes a signal · gives several channels</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-decomp-emd.webp" aria-label="The block Empirical mode decomposition at work"><source src="../media/block-decomp-emd.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Adaptive decomposition of nonlinear, non-stationary signals.</p></section><section class="watch-out"><h2>Watch out</h2><p>Mode mixing is common; EEMD is more robust.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Maximum IMFs</strong><br><code>max_imfs</code></td><td><code>8</code></td><td>1 to 30</td><td>The most intrinsic mode functions to extract.</td></tr><tr><td><strong>Maximum sifting iterations</strong> <span class="tag">expert</span><br><code>max_sift</code></td><td><code>50</code></td><td>1 to 1000</td><td>Limit on sifting steps per mode.</td></tr><tr><td><strong>Sift tolerance</strong> <span class="tag">expert</span><br><code>sd_threshold</code></td><td><code>0.2</code></td><td>0.00100 to 10</td><td>Sifting of a mode stops when the energy of the change between two sifts falls below this fraction of the energy of the mode (MATLAB's SiftRelativeTolerance, default 0.2). <span class="careful">Below about 0.05 the modes tend to over-sift into near-constant amplitude ripples.</span> <span class="also">The robustness test also tries <code>0.3</code>.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>IMFs</strong><br><code>n_imfs</code></td><td>Number of intrinsic mode functions.</td></tr><tr><td><strong>IMF median frequency (Hz)</strong><br><code>imf_median_hz</code></td><td>Median instantaneous frequency of this mode.</td></tr></table></div><h2>In the methods text</h2><blockquote>Empirical mode decomposition, with max imfs = 8, max sift = 50, sd threshold = 0.2.</blockquote><h2>Source</h2><p>Huang et al. 1998</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/math-decomposition.html">Take a signal apart</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#decomposition">Decomposition: EMD, VMD, DWT</a></li></ul></section></div><h2>More from Decomposition</h2><p class="chips"><a class="chip" href="../blocks/decomp-pca.html">PCA</a><a class="chip" href="../blocks/decomp-ica.html">ICA</a><a class="chip" href="../blocks/decomp-ica-clean.html">ICA artifact removal</a><a class="chip" href="../blocks/decomp-eemd.html">Ensemble EMD</a><a class="chip" href="../blocks/decomp-vmd.html">Variational mode decomposition</a><a class="chip" href="../blocks/decomp-nmf.html">Non-negative matrix factorisation</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

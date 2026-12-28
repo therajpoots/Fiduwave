@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Periodogram | Fiduwave</title>
+<meta name="description" content="Power spectral density from one FFT of the whole signal.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#spectra">Spectra</a></nav><h1>Periodogram</h1><p class="lead">Power spectral density from one FFT of the whole signal.</p><p class="meta"><code>spectrum.periodogram</code> · takes a signal · gives a spectrum</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-spectrum-periodogram.webp" aria-label="The block Periodogram at work"><source src="../media/block-spectrum-periodogram.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>The finest frequency resolution; noisy but unbiased.</p></section><section class="watch-out"><h2>Watch out</h2><p>Average with Welch or multitaper when the estimate is too jumpy.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Detrend</strong><br><code>detrend</code></td><td><code>constant</code></td><td><code>none</code> <code>constant</code> <code>linear</code></td><td>Remove a constant or a line from each segment before transforming. <span class="also">The robustness test also tries <code>linear</code>.</span></td></tr><tr><td><strong>Scaling</strong> <span class="tag">expert</span><br><code>scaling</code></td><td><code>density</code></td><td><code>density</code> <code>spectrum</code></td><td>Density (units²/Hz) or spectrum (units²).</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Peak frequency (Hz)</strong><br><code>peak_frequency_hz</code></td><td>Frequency with the most power.</td></tr><tr><td><strong>Total power</strong><br><code>total_power</code></td><td>Integrated power over the analysed range.</td></tr><tr><td><strong>Resolution (Hz)</strong><br><code>resolution_hz</code></td><td>Frequency spacing of the spectrum.</td></tr></table></div><h2>In the methods text</h2><blockquote>Periodogram, with detrend = constant, scaling = density.</blockquote><h2>Source</h2><p>Schuster 1898; SciPy periodogram</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/workspace-nodes.html">Work with nodes and connections</a></li><li><a href="../tutorials/math-spectrum.html">Which frequencies are inside?</a></li></ul></section></div><h2>More from Spectra</h2><p class="chips"><a class="chip" href="../blocks/spectrum-welch-full.html">Welch PSD</a><a class="chip" href="../blocks/spectrum-multitaper.html">Multitaper PSD</a><a class="chip" href="../blocks/spectrum-ar.html">Autoregressive PSD</a><a class="chip" href="../blocks/spectrum-lomb-scargle.html">Lomb–Scargle</a><a class="chip" href="../blocks/spectrum-band-powers.html">Band powers</a><a class="chip" href="../blocks/spectrum-peak.html">Spectral peak &amp; SNR</a><a class="chip" href="../blocks/spectrum-shape.html">Spectral shape</a><a class="chip" href="../blocks/spectrum-aperiodic.html">Aperiodic</a><a class="chip" href="../blocks/spectrum-welch.html">Power spectrum</a><a class="chip" href="../blocks/sysid-ar-model.html">AR model</a><a class="chip" href="../blocks/sysid-convert.html">Linear prediction conversions</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

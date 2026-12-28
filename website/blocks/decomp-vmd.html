@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variational mode decomposition | Fiduwave</title>
+<meta name="description" content="Finds a fixed number of narrow-band modes and their centre frequencies by optimisation.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#decomposition">Decomposition</a></nav><h1>Variational mode decomposition</h1><p class="lead">Finds a fixed number of narrow-band modes and their centre frequencies by optimisation.</p><p class="meta"><code>decomp.vmd</code> · takes a signal · gives several channels</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-decomp-vmd.webp" aria-label="The block Variational mode decomposition at work"><source src="../media/block-decomp-vmd.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Separating rhythms with known count, more robust than EMD.</p></section><section class="watch-out"><h2>Watch out</h2><p>Alpha sets the bandwidth of the modes; the number of modes must be chosen.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Number of modes</strong><br><code>n_modes</code></td><td><code>4</code></td><td>1 to 32</td><td>How many modes VMD extracts. <span class="also">The robustness test also tries <code>3</code>, <code>6</code>.</span></td></tr><tr><td><strong>Alpha</strong><br><code>alpha</code></td><td><code>2000</code></td><td>1 to 10000000</td><td>The bandwidth constraint of VMD. <span class="also">The robustness test also tries <code>1000</code>, <code>4000</code>.</span></td></tr><tr><td><strong>Tau</strong> <span class="tag">expert</span><br><code>tau</code></td><td><code>0</code></td><td>0 to 10</td><td>Lagrangian step of VMD (0 = allow noise slack).</td></tr><tr><td><strong>DC mode</strong> <span class="tag">expert</span><br><code>dc_mode</code></td><td>off</td><td>on, off</td><td>Pin the first mode to zero frequency.</td></tr><tr><td><strong>Maximum iterations</strong> <span class="tag">expert</span><br><code>max_iter</code></td><td><code>500</code></td><td>10 to 10000</td><td>How many iterations the algorithm may run before stopping.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Mode centre frequency (Hz)</strong><br><code>mode_centre_hz</code></td><td>Centre frequency of this VMD mode.</td></tr><tr><td><strong>Iterations</strong><br><code>iterations</code></td><td>How many iterations ran.</td></tr></table></div><h2>In the methods text</h2><blockquote>Variational mode decomposition, with alpha = 2000, dc mode = off, max iter = 500, n modes = 4, tau = 0.</blockquote><h2>Source</h2><p>Dragomiretskiy &amp; Zosso 2014</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/math-decomposition.html">Take a signal apart</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#decomposition">Decomposition: EMD, VMD, DWT</a></li></ul></section></div><h2>More from Decomposition</h2><p class="chips"><a class="chip" href="../blocks/decomp-pca.html">PCA</a><a class="chip" href="../blocks/decomp-ica.html">ICA</a><a class="chip" href="../blocks/decomp-ica-clean.html">ICA artifact removal</a><a class="chip" href="../blocks/decomp-emd.html">Empirical mode decomposition</a><a class="chip" href="../blocks/decomp-eemd.html">Ensemble EMD</a><a class="chip" href="../blocks/decomp-nmf.html">Non-negative matrix factorisation</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

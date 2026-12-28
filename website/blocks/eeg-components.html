@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peaks of a response (N1, P3 ...) | Fiduwave</title>
+<meta name="description" content="Measures height and time of the named waves of an averaged response.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#eeg">EEG</a></nav><h1>Peaks of a response (N1, P3 ...)</h1><p class="lead">Measures height and time of the named waves of an averaged response.</p><p class="meta"><code>eeg.components</code> · takes a signal · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-eeg-components.webp" aria-label="The block Peaks of a response (N1, P3 ...) at work"><source src="../media/block-eeg-components.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>The numbers of an ERP study: N1, P2, P3, N400.</p></section><section class="watch-out"><h2>Watch out</h2><p>Choose the windows before you look at the average, or chance looks like an effect.</p></section></div><section class="text"><p>For each window the block gives the peak, its time, the mean and the moment at which half of the area is reached. The mean and the half-area time suffer less from noise than the peak does. A sign after the window tells whether the wave goes up (+) or down (-). Reference: Luck 2014.</p>
+</section><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Windows of the peaks</strong><br><code>windows</code></td><td><code>N1 0.08-0.15 -, P2 0.15-0.25 +, P3 0.25-0.50 +</code></td><td>text</td><td>One entry for each peak: a name, two times in seconds and a sign, separated by commas. <span class="careful">Take the windows from the literature or from other data, not from this average.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Peak</strong><br><code>peak</code></td><td>Height of the wave inside its window.</td></tr><tr><td><strong>Time of the peak</strong><br><code>peak_ms</code></td><td>Milliseconds from the event to the peak.</td></tr><tr><td><strong>Mean in the window</strong><br><code>mean</code></td><td>Average over the window; noise moves it less than the peak.</td></tr><tr><td><strong>Half-area time</strong><br><code>half_area_ms</code></td><td>The moment at which half of the area of the wave is reached; steadier than the time of the peak.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#EEG-009">EEG-009</a> Whoever looks for a peak in the averaged response and then measures it there will always find one.</li></ul><h2>In the methods text</h2><blockquote>Peaks of a response, with windows = N1 0.08-0.15 -, P2 0.15-0.25 +, P3 0.25-0.50 +.</blockquote><h2>Source</h2><p>Luck 2014, An Introduction to the Event-Related Potential Technique</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/brain-p300.html">The answer to a rare tone (P300)</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#eeg_p300">Answer to rare tones (P300)</a></li></ul></section></div><h2>More from EEG</h2><p class="chips"><a class="chip" href="../blocks/eeg-band-powers.html">EEG band powers &amp; Hjorth</a><a class="chip" href="../blocks/eeg-erp.html">Event-related potential</a><a class="chip" href="../blocks/eeg-microstates.html">Microstates</a><a class="chip" href="../blocks/eeg-bad-channels.html">Bad channel detection</a><a class="chip" href="../blocks/eeg-sleep-events.html">Sleep spindles &amp; slow waves</a><a class="chip" href="../blocks/eeg-asymmetry.html">Frontal asymmetry</a><a class="chip" href="../blocks/eeg-epoch-reject.html">Epoch rejection by amplitude</a><a class="chip" href="../blocks/eeg-topography.html">Map of the scalp</a><a class="chip" href="../blocks/eeg-rhythms.html">Rhythms after an event</a><a class="chip" href="../blocks/eeg-suppression.html">Burst suppression</a><a class="chip" href="../blocks/bci-motor-imagery.html">Imagined movement</a><a class="chip" href="../blocks/bci-flicker.html">Flicker recognition</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

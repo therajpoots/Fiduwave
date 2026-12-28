@@ -1,0 +1,117 @@
+# Three-dimensional figures: surface, contour, 3-D line and 3-D trajectory, on any signal (ECG by default).
+[pipeline]
+name = "Figure: 3-D (surf, contourf, plot3)"
+version = 1
+description = "A 2 x 2 figure on a 10 s crop: the STFT spectrogram as a surface (surf) and as filled contours (contourf), the signal against its Hilbert transform over time (plot3) and the trajectory of the two leads against the Hilbert transform (plot3, trajectory mode). Drag the azimuth and elevation sliders in the Figures window to turn the 3-D axes."
+target = "levels.rms"
+
+[[step]]
+id = "props"
+block = "plot.figure"
+input = "input"
+[step.params]
+figure = "3-D"
+size = "double_column"
+font_pt = 9.0
+palette = "okabe_ito"
+suptitle = "Surface, contour and 3-D line plots"
+
+[[step]]
+id = "crop"
+block = "math.crop"
+input = "props"
+[step.params]
+start_s = 10.0
+end_s = 20.0
+
+[[step]]
+id = "filt"
+block = "filter.bandpass"
+input = "crop"
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+
+[[step]]
+id = "spec"
+block = "timefreq.spectrogram"
+input = "filt"
+[step.params]
+window_s = 0.5
+overlap = 0.8
+window = "hann"
+max_hz = 40.0
+db = true
+
+[[step]]
+id = "p_surf"
+block = "plot.surface"
+input = "spec"
+[step.params]
+figure = "3-D"
+rows = 2
+cols = 2
+index = 1
+kind = "surf"
+colormap = "viridis"
+azimuth = -37.5
+elevation = 30.0
+title = "Spectrogram as a surface (surf)"
+
+[[step]]
+id = "p_contour"
+block = "plot.surface"
+input = "spec"
+[step.params]
+figure = "3-D"
+rows = 2
+cols = 2
+index = 2
+kind = "contourf"
+levels = 8
+colormap = "viridis"
+title = "Spectrogram as filled contours (contourf)"
+
+[[step]]
+id = "hilb"
+block = "transform.hilbert"
+input = "filt"
+[step.params]
+output = "analytic_imag"
+
+[[step]]
+id = "p_line3"
+block = "plot.plot3"
+input = "filt"
+[step.params]
+figure = "3-D"
+rows = 2
+cols = 2
+index = 3
+second_input = "hilb"
+mode = "time"
+azimuth = -50.0
+elevation = 25.0
+title = "Signal and Hilbert transform over time (plot3)"
+
+[[step]]
+id = "p_traj"
+block = "plot.plot3"
+input = "filt"
+[step.params]
+figure = "3-D"
+rows = 2
+cols = 2
+index = 4
+second_input = "hilb"
+mode = "trajectory"
+z_channel = "V5"
+azimuth = -37.5
+elevation = 30.0
+title = "Lead trajectory (plot3, trajectory)"
+
+[[step]]
+id = "levels"
+block = "measure.levels"
+input = "filt"

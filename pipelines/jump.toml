@@ -1,0 +1,13 @@
+# Height and power of a jump from the force on the ground.
+[pipeline]
+name = "Jump: height and power"
+version = 1
+description = "The push gives the height, and the time in the air gives it a second time."
+target = "jump.height_impulse_cm"
+
+[[step]]
+id = "jump"
+block = "motion.jump"
+input = "input"
+[step.params]
+still_s = 1.0

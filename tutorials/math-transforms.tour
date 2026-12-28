@@ -1,0 +1,61 @@
+title: Envelope, autocorrelation, derivative
+group: Mathematics
+order: 750
+level: Researcher
+summary: Everyday transforms on a pulse wave: find the period, take derivatives, get the phase of every beat, and follow an envelope.
+learn: find a period with autocorrelation | take a second derivative | get the phase with Hilbert | draw an envelope
+blocks: transform.autocorrelation, transform.derivative, transform.hilbert, transform.cepstrum, transform.dct, transform.convolve, transform.integrate, transform.cross_correlation, transform.more, transform.modulate, measure.envelope
+setup: open sample-data/synthetic/ppg.csv
+setup: tab analyse
+setup: clear
+setup: add filter.bandpass as pulse after input low_hz=0.7 high_hz=8
+setup: add transform.autocorrelation as repeat after pulse max_lag_s=4
+setup: add transform.derivative as acceleration after pulse order=2
+setup: add filter.bandpass as narrow after input low_hz=0.8 high_hz=1.8
+setup: add transform.hilbert as phase after narrow output=wrapped_phase
+setup: add gen.expression as swell after input expression=(1~+~0.7*sin(2*pi*0.3*t))*sin(2*pi*12*t) fs=250 duration_s=10
+setup: add measure.envelope as envelope after swell
+setup: run
+setup: fit
+---
+## How long is the period?
+say Autocorrelation compares a signal with a shifted copy of itself. It peaks whenever one more beat has passed.
+click node:repeat
+wait 0.4
+zoom pane:curve
+wait 1.8
+## Derivatives
+say The second derivative shows small changes of the slope. For a pulse wave it is called the acceleration plethysmogram.
+zoom out
+click node:acceleration
+do view 10 15
+wait 0.4
+zoom pane:timeline
+wait 1.8
+note Every derivative makes noise louder, so filter first. The library also has a smooth derivative by Savitzky and Golay.
+## Phase
+say The Hilbert transform tells where in its cycle a signal is. The phase runs from minus pi to pi once per beat.
+zoom out
+click node:phase
+do view 10 15
+wait 0.4
+zoom pane:timeline
+wait 1.8
+note Phase has a clear meaning only for a narrow band. That is why this branch keeps 0.8 to 1.8 Hz only; a rule warns you when the band is wide.
+## Envelope
+say A tone that swells and fades: the envelope runs along its tops and its bottoms.
+zoom out
+click node:envelope
+click "All" in pane:timeline
+wait 0.4
+zoom pane:timeline
+wait 1.8
+## More
+say Convolution, integrals, cosine transform, cepstrum and chirp z-transform are in the library, under Transforms.
+zoom out
+click library-search
+type "transform"
+wait 0.4
+zoom pane:library
+wait 1.6
+zoom out

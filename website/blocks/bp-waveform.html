@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shape of the pressure wave | Fiduwave</title>
+<meta name="description" content="Averages the pulse waves and measures the parts of their shape.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#blood-pressure-flow">Blood pressure &amp; flow</a></nav><h1>Shape of the pressure wave</h1><p class="lead">Averages the pulse waves and measures the parts of their shape.</p><p class="meta"><code>bp.waveform</code> · takes a signal · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-bp-waveform.webp" aria-label="The block Shape of the pressure wave at work"><source src="../media/block-bp-waveform.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Stiffness of the arteries, strength of the heart, supply of the heart muscle.</p></section><section class="watch-out"><h2>Watch out</h2><p>The shape changes from the heart to the finger; compare the same place only.</p></section></div><section class="text"><p>The notch marks the closing of the aortic valve, so the time up to it is the ejection time. The form factor is</p>
+<p><code>(mean - diastolic) / (systolic - diastolic)</code>. The supply-demand ratio is the area after the notch over the area before it. The decay time is that of an exponential through the fall after the notch. Reference: Nichols, O'Rourke &amp; Vlachopoulos.</p>
+</section><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Rise time</strong><br><code>rise_time_ms</code></td><td>From the foot to the top of the wave.</td></tr><tr><td><strong>Ejection time</strong><br><code>ejection_time_ms</code></td><td>From the foot to the notch: so long the heart pumps.</td></tr><tr><td><strong>Pressure at the notch</strong><br><code>notch_pressure</code></td><td>Pressure when the valve closes.</td></tr><tr><td><strong>Steepest rise</strong><br><code>steepest_rise</code></td><td>Fastest growth of the pressure. It follows the force of the heart.</td></tr><tr><td><strong>Form factor</strong><br><code>form_factor</code></td><td>Where the mean lies between diastolic and systolic pressure: about 0.33 at the arm.</td></tr><tr><td><strong>Supply over demand</strong><br><code>supply_demand_pct</code></td><td>Area of the pause of the heart over the area of its beat.</td></tr><tr><td><strong>Decay time</strong><br><code>decay_time_s</code></td><td>Time constant of the falling pressure in the pause.</td></tr><tr><td><strong>Beats</strong><br><code>n_beats</code></td><td>Number of beats detected.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#BPR-001">BPR-001</a> The rise of the pulse takes a tenth of a second and the notch even less.</li></ul><h2>In the methods text</h2><blockquote>Shape of the pressure wave, with default settings.</blockquote><h2>Source</h2><p>Nichols, O'Rourke &amp; Vlachopoulos, McDonald's Blood Flow in Arteries</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/heart-pressure.html">Blood pressure of every beat</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#blood_pressure">Beats, wave and baroreflex</a></li></ul></section></div><h2>More from Blood pressure &amp; flow</h2><p class="chips"><a class="chip" href="../blocks/bp-beats.html">Pressure of every beat</a><a class="chip" href="../blocks/bp-baroreflex.html">Baroreflex sensitivity</a><a class="chip" href="../blocks/icg-beats.html">Impedance cardiography</a><a class="chip" href="../blocks/bp-cuff.html">Pressure from a cuff</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

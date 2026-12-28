@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glucose: time in range, variability | Fiduwave</title>
+<meta name="description" content="The standard numbers of continuous glucose monitoring and the average day.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#glucose-stomach">Glucose &amp; stomach</a></nav><h1>Glucose: time in range, variability</h1><p class="lead">The standard numbers of continuous glucose monitoring and the average day.</p><p class="meta"><code>glucose.metrics</code> · takes a signal · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-glucose-metrics.webp" aria-label="The block Glucose: time in range, variability at work"><source src="../media/block-glucose-metrics.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Diabetes research and teaching.</p></section><section class="watch-out"><h2>Watch out</h2><p>Not for treatment decisions. Fourteen days with 70% of the values are needed.</p></section></div><section class="text"><p>Time in range is the share of values from 70 to 180 mg/dL. The glucose management indicator is <code>3.31 + 0.02392 mean</code>. The risk indices use <code>f = 1.509 (ln(g)^1.084 - 5.381)</code> and <code>22.77 f^2</code>, for low and high values apart. MAGE is the mean of the swings larger than one standard deviation. References: Battelino et al. 2019; Kovatchev et al. 1997; Bergenstal et al. 2018.</p>
+</section><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Hour of the start</strong><br><code>start_hour</code></td><td><code>-1</code></td><td>-1 to 24</td><td>The time of the day at which the recording starts, such as 21.5 for half past nine in the evening.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Time in range</strong><br><code>time_in_range_pct</code></td><td>Share of values from 70 to 180 mg/dL. The usual aim is above 70%.</td></tr><tr><td><strong>Time below 70</strong><br><code>time_below_70_pct</code></td><td>Share of values below 70 mg/dL. The usual aim is below 4%.</td></tr><tr><td><strong>Time below 54</strong><br><code>time_below_54_pct</code></td><td>Share of dangerously low values. The usual aim is below 1%.</td></tr><tr><td><strong>Time above 180</strong><br><code>time_above_180_pct</code></td><td>Share of values above 180 mg/dL. The usual aim is below 25%.</td></tr><tr><td><strong>Time above 250</strong><br><code>time_above_250_pct</code></td><td>Share of very high values. The usual aim is below 5%.</td></tr><tr><td><strong>Mean glucose</strong><br><code>mean_glucose</code></td><td>Average of all values.</td></tr><tr><td><strong>Glucose management indicator</strong><br><code>gmi_pct</code></td><td>The HbA1c that belongs to this mean glucose.</td></tr><tr><td><strong>Spread of the glucose</strong><br><code>sd_glucose</code></td><td>Standard deviation of all values.</td></tr><tr><td><strong>Variation</strong><br><code>cv_pct</code></td><td>Spread in percent of the mean. Up to 36% counts as stable.</td></tr><tr><td><strong>Mean size of the swings (MAGE)</strong><br><code>mage</code></td><td>Average of the swings that are larger than one standard deviation.</td></tr><tr><td><strong>Risk of low values</strong><br><code>low_risk_index</code></td><td>Low blood glucose index: above 2.5 the risk of a dangerous fall is raised.</td></tr><tr><td><strong>Risk of high values</strong><br><code>high_risk_index</code></td><td>High blood glucose index.</td></tr><tr><td><strong>Length</strong><br><code>days</code></td><td>Length of the recording in days.</td></tr><tr><td><strong>Values that are there</strong><br><code>data_available_pct</code></td><td>Share of the values that the sensor delivered. At least 70% are needed.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#GLU-001">GLU-001</a> Fewer days do not stand for the usual life of a person.</li><li><a href="../rules.html#GLU-002">GLU-002</a> 100 mg/dL is normal, 100 mmol/L is impossible.</li></ul><h2>In the methods text</h2><blockquote>Glucose: time in range, variability, with start hour = -1.</blockquote><h2>Source</h2><p>Battelino et al. 2019; Kovatchev et al. 1997; Bergenstal et al. 2018</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/body-glucose.html">Glucose and the stomach</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#glucose">Glucose: time in range</a></li></ul></section></div><h2>More from Glucose &amp; stomach</h2><p class="chips"><a class="chip" href="../blocks/stomach-rhythm.html">Slow waves of the stomach</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

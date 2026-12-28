@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: signal | Fiduwave</title>
+<meta name="description" content="Peaks, resampling, envelopes, convolution and measurements.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html" aria-current="page">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../functions/index.html">Functions</a></nav><h1>Signal</h1><p class="lead">Peaks, resampling, envelopes, convolution and measurements.</p><nav class="names" aria-label="Functions"><a href="#alignsignals">alignsignals</a><a href="#cceps">cceps</a><a href="#cellfun_len">cellfun_len</a><a href="#cusum">cusum</a><a href="#czt">czt</a><a href="#dct">dct</a><a href="#decimate">decimate</a><a href="#downsample">downsample</a><a href="#dtw">dtw</a><a href="#edr">edr</a><a href="#envelope">envelope</a><a href="#fft">fft</a><a href="#fftshift">fftshift</a><a href="#findchangepts">findchangepts</a><a href="#finddelay">finddelay</a><a href="#findpeaks">findpeaks</a><a href="#goertzel">goertzel</a><a href="#hilbert">hilbert</a><a href="#icceps">icceps</a><a href="#idct">idct</a><a href="#ifft">ifft</a><a href="#ifftshift">ifftshift</a><a href="#instfreq">instfreq</a><a href="#interp">interp</a><a href="#interp1">interp1</a><a href="#interp2">interp2</a><a href="#pchip">pchip</a><a href="#poly">poly</a><a href="#polyder">polyder</a><a href="#polyfit">polyfit</a><a href="#polyint">polyint</a><a href="#polyval">polyval</a><a href="#rceps">rceps</a><a href="#resample">resample</a><a href="#roots">roots</a><a href="#spline">spline</a><a href="#statelevels">statelevels</a><a href="#unwrap">unwrap</a><a href="#upfirdn">upfirdn</a><a href="#upsample">upsample</a><a href="#xcorr">xcorr</a><a href="#xcov">xcov</a><a href="#zerocrossrate">zerocrossrate</a></nav><article class="function" id="alignsignals"><h2><code>alignsignals</code></h2><p>Align two signals by their estimated delay.</p><p class="calls"><code>[xa, ya, d] = alignsignals(x, y)</code></p><pre data-language="matlab"><code>[xa, ya, d] = alignsignals([1 2 3 0 0], [0 0 1 2 3])</code></pre>
+<pre class="answer"><samp>xa =
+
+     1
+     2
+     3
+     0
+     0
+
+ya =
+
+     0
+     0
+     1
+     2
+     3
+
+d =
+
+     0</samp></pre></article><article class="function" id="cceps"><h2><code>cceps</code></h2><p>Complex cepstrum of a real signal and the number of samples of delay that were removed.</p><p class="calls"><code>[c, nd] = cceps(x)</code></p><pre data-language="matlab"><code>[c, nd] = cceps([1 0.5 0.25 0.125])</code></pre>
+<pre class="answer"><samp>c =
+
+   -0.0484    0.5065    0.1277    0.0428
+
+nd =
+
+     0</samp></pre></article><article class="function" id="cellfun_len"><h2><code>cellfun_len</code></h2><p>Length of every cell.</p><p class="calls"><code>cellfun_len(c)</code></p><pre data-language="matlab"><code>cellfun_len({'a', [1 2 3]})</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     3</samp></pre></article><article class="function" id="cusum"><h2><code>cusum</code></h2><p>Cumulative-sum control chart change points.</p><p class="calls"><code>[iupper, ilower] = cusum(x)</code></p><pre data-language="matlab"><code>rng(1);
+[up, lo] = cusum([randn(1, 50), randn(1, 50) + 3])</code></pre>
+<pre class="answer"><samp>up =
+
+    52    53    54    55    56    57    58    59    60    61    62    63    64    65    66    67    68    69    70    71    72    73    74    75    76    77    78    79    80    81    82    83    84    85    86    87    88    89    90    91    92    93    94    95    96    97    98    99   100
+
+lo =
+
+     1×0 empty double array</samp></pre></article><article class="function" id="czt"><h2><code>czt</code></h2><p>Chirp z-transform.</p><p class="calls"><code>czt(x, m, w, a)</code></p><pre data-language="matlab"><code>abs(czt([1 2 3 4]))</code></pre>
+<pre class="answer"><samp>ans =
+
+   10.0000
+    2.8284
+    2.0000
+    2.8284</samp></pre></article><article class="function" id="dct"><h2><code>dct</code></h2><p>Discrete cosine transform (type II, orthonormal).</p><p class="calls"><code>dct(x)</code></p><pre data-language="matlab"><code>dct([1 2 3 4])</code></pre>
+<pre class="answer"><samp>ans =
+
+    5.0000   -2.2304    0.0000   -0.1585</samp></pre></article><article class="function" id="decimate"><h2><code>decimate</code></h2><p>Reduce the sampling rate by an integer factor (with anti-aliasing).</p><p class="calls"><code>decimate(x, r)</code></p><pre data-language="matlab"><code>numel(decimate(sin((1:100) / 10), 4))</code></pre>
+<pre class="answer"><samp>ans =
+
+    25</samp></pre></article><article class="function" id="downsample"><h2><code>downsample</code></h2><p>Keep every n-th sample.</p><p class="calls"><code>downsample(x, n)</code></p><pre data-language="matlab"><code>downsample(1:6, 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     3     5</samp></pre></article><article class="function" id="dtw"><h2><code>dtw</code></h2><p>Dynamic time warping distance and path.</p><p class="calls"><code>[dist, ix, iy] = dtw(x, y)</code></p><pre data-language="matlab"><code>[d, ix, iy] = dtw([1 2 3], [1 2 2 3])</code></pre>
+<pre class="answer"><samp>d =
+
+     0
+
+ix =
+
+     1
+     2
+     2
+     3
+
+iy =
+
+     1
+     2
+     3
+     4</samp></pre></article><article class="function" id="edr"><h2><code>edr</code></h2><p>Edit distance on real signals.</p><p class="calls"><code>edr(x, y, tol)</code></p><pre data-language="matlab"><code>edr([1 2 3], [1 2 9], 0.5)</code></pre>
+<pre class="answer"><samp>ans =
+
+     1</samp></pre></article><article class="function" id="envelope"><h2><code>envelope</code></h2><p>Signal envelope.</p><p class="calls"><code>[up, lo] = envelope(x), envelope(x, n, 'peak'|'rms'|'analytic')</code></p><pre data-language="matlab"><code>t = 0:0.001:1;
+x = exp(-3*t) .* sin(2*pi*40*t);
+[up, lo] = envelope(x);
+plot(t, x, t, up, t, lo)</code></pre>
+<img class="figure" src="../assets/figures/envelope.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="fft"><h2><code>fft</code></h2><p>Discrete Fourier transform (per column for matrices).</p><p class="calls"><code>fft(x), fft(x, n)</code></p><pre data-language="matlab"><code>abs(fft([1 0 -1 0]))</code></pre>
+<pre class="answer"><samp>ans =
+
+     0     2     0     2</samp></pre></article><article class="function" id="fftshift"><h2><code>fftshift</code></h2><p>Move the zero frequency to the centre.</p><p class="calls"><code>fftshift(X)</code></p><pre data-language="matlab"><code>fftshift([0 1 2 -2 -1])</code></pre>
+<pre class="answer"><samp>ans =
+
+    -2    -1     0     1     2</samp></pre></article><article class="function" id="findchangepts"><h2><code>findchangepts</code></h2><p>Abrupt changes in a signal.</p><p class="calls"><code>findchangepts(x, 'MaxNumChanges', k, 'Statistic', 'mean'|'rms'|'std'|'linear', 'MinDistance', n, 'MinThreshold', c)</code></p><pre data-language="matlab"><code>findchangepts([1 1 1 5 5 5 5], 'MaxNumChanges', 1)</code></pre>
+<pre class="answer"><samp>ans =
+
+     4</samp></pre></article><article class="function" id="finddelay"><h2><code>finddelay</code></h2><p>Delay of y relative to x in samples.</p><p class="calls"><code>finddelay(x, y)</code></p><pre data-language="matlab"><code>finddelay([1 2 3 0 0], [0 0 1 2 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+     0</samp></pre></article><article class="function" id="findpeaks"><h2><code>findpeaks</code></h2><p>Local maxima with their places, widths and prominences.</p><p class="calls"><code>[pks, locs, w, p] = findpeaks(y), findpeaks(y, fs), findpeaks(y, x), 'MinPeakHeight', 'MinPeakDistance', 'MinPeakProminence', 'MinPeakWidth', 'MaxPeakWidth', 'Threshold', 'WidthReference', 'NPeaks', 'SortStr'</code></p><pre data-language="matlab"><code>t = 0:0.01:4;
+y = sin(2*pi*t) .* t;
+[pks, locs] = findpeaks(y, t);
+plot(t, y, locs, pks, 'ro');
+locs</code></pre>
+<pre class="answer"><samp>locs =
+
+    0.3200    1.2700    2.2600    3.2600</samp></pre><img class="figure" src="../assets/figures/findpeaks.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="goertzel"><h2><code>goertzel</code></h2><p>DFT at the given 1-based bin indices.</p><p class="calls"><code>goertzel(x, k)</code></p><pre data-language="matlab"><code>abs(goertzel([1 0 -1 0], 2))</code></pre>
+<pre class="answer"><samp>ans =
+
+     2</samp></pre></article><article class="function" id="hilbert"><h2><code>hilbert</code></h2><p>Analytic signal (complex) whose imaginary part is the Hilbert transform.</p><p class="calls"><code>hilbert(x)</code></p><pre data-language="matlab"><code>t = 0:0.001:1;
+x = (1 + 0.5*cos(2*pi*3*t)) .* sin(2*pi*40*t);
+plot(t, x, t, abs(hilbert(x)));
+legend('signal', 'envelope')</code></pre>
+<img class="figure" src="../assets/figures/hilbert.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="icceps"><h2><code>icceps</code></h2><p>Signal from its complex cepstrum; nd puts the delay back.</p><p class="calls"><code>x = icceps(c, nd)</code></p><pre data-language="matlab"><code>[c, nd] = cceps([1 0.5 0.25 0.125]);
+icceps(c, nd)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.0000    0.5000    0.2500    0.1250</samp></pre></article><article class="function" id="idct"><h2><code>idct</code></h2><p>Inverse discrete cosine transform.</p><p class="calls"><code>idct(c)</code></p><pre data-language="matlab"><code>idct(dct([1 2 3 4]))</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.0000    2.0000    3.0000    4.0000</samp></pre></article><article class="function" id="ifft"><h2><code>ifft</code></h2><p>Inverse discrete Fourier transform.</p><p class="calls"><code>ifft(X), ifft(X, n)</code></p><pre data-language="matlab"><code>ifft(fft([1 2 3 4]))</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     2     3     4</samp></pre></article><article class="function" id="ifftshift"><h2><code>ifftshift</code></h2><p>Undo fftshift.</p><p class="calls"><code>ifftshift(X)</code></p><pre data-language="matlab"><code>ifftshift([-2 -1 0 1 2])</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     2    -2    -1     0</samp></pre></article><article class="function" id="instfreq"><h2><code>instfreq</code></h2><p>Instantaneous frequency from the spectrogram.</p><p class="calls"><code>[f, t] = instfreq(x, fs)</code></p><pre data-language="matlab"><code>t = 0:0.001:2;
+f = instfreq(chirp(t, 20, 2, 100), 1000);
+plot(f)</code></pre>
+<img class="figure" src="../assets/figures/instfreq.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="interp"><h2><code>interp</code></h2><p>Increase the sampling rate by an integer factor.</p><p class="calls"><code>interp(x, r)</code></p><pre data-language="matlab"><code>interp([1 2 3 4], 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.0005    1.7369    2.0010    2.1577    3.0016    4.1407    4.0021    2.0805</samp></pre></article><article class="function" id="interp1"><h2><code>interp1</code></h2><p>1-D interpolation (NaN outside the range unless 'extrap').</p><p class="calls"><code>interp1(x, v, xq), interp1(x, v, xq, 'spline'|'pchip'|'nearest'|'linear')</code></p><pre data-language="matlab"><code>interp1([1 2 3], [10 20 15], [1.5 2.5])</code></pre>
+<pre class="answer"><samp>ans =
+
+   15.0000   17.5000</samp></pre></article><article class="function" id="interp2"><h2><code>interp2</code></h2><p>2-D bilinear interpolation on a grid.</p><p class="calls"><code>interp2(x, y, Z, xq, yq)</code></p><pre data-language="matlab"><code>interp2(1:2, 1:2, [1 2; 3 4], 1.5, 1.5)</code></pre>
+<pre class="answer"><samp>ans =
+
+    2.5000</samp></pre></article><article class="function" id="pchip"><h2><code>pchip</code></h2><p>Shape-preserving piecewise cubic interpolation.</p><p class="calls"><code>pchip(x, y, xq)</code></p><pre data-language="matlab"><code>pchip([1 2 3], [1 4 9], 2.5)</code></pre>
+<pre class="answer"><samp>ans =
+
+    6.2188</samp></pre></article><article class="function" id="poly"><h2><code>poly</code></h2><p>Polynomial with the given roots (or the characteristic polynomial of a matrix).</p><p class="calls"><code>poly(r), poly(A)</code></p><pre data-language="matlab"><code>poly([1 2 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+     1    -6    11    -6</samp></pre></article><article class="function" id="polyder"><h2><code>polyder</code></h2><p>Derivative of a polynomial.</p><p class="calls"><code>polyder(p)</code></p><pre data-language="matlab"><code>polyder([1 2 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+     2     2</samp></pre></article><article class="function" id="polyfit"><h2><code>polyfit</code></h2><p>Least-squares polynomial fit (coefficients in descending powers).</p><p class="calls"><code>p = polyfit(x, y, n), [p, S] = polyfit(x, y, n)</code></p><pre data-language="matlab"><code>p = polyfit([1 2 3 4], [2 4 6 8.1], 1)</code></pre>
+<pre class="answer"><samp>p =
+
+    2.0300   -0.0500</samp></pre></article><article class="function" id="polyint"><h2><code>polyint</code></h2><p>Integral of a polynomial.</p><p class="calls"><code>polyint(p), polyint(p, k)</code></p><pre data-language="matlab"><code>polyint([3 2 1])</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     1     1     0</samp></pre></article><article class="function" id="polyval"><h2><code>polyval</code></h2><p>Evaluate a polynomial (descending powers).</p><p class="calls"><code>polyval(p, x)</code></p><pre data-language="matlab"><code>polyval([1 0 -1], 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+     8</samp></pre></article><article class="function" id="rceps"><h2><code>rceps</code></h2><p>Real cepstrum.</p><p class="calls"><code>rceps(x)</code></p><pre data-language="matlab"><code>c = rceps([1 0.5 0.25 0.125])</code></pre>
+<pre class="answer"><samp>c =
+
+   -0.0484    0.2747    0.1277    0.2747</samp></pre></article><article class="function" id="resample"><h2><code>resample</code></h2><p>Rational-rate resampling by p/q with an anti-aliasing filter.</p><p class="calls"><code>resample(x, p, q)</code></p><pre data-language="matlab"><code>resample([1 2 3 4 5 6], 1, 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.0617    2.7954    5.4664</samp></pre></article><article class="function" id="roots"><h2><code>roots</code></h2><p>Roots of a polynomial.</p><p class="calls"><code>roots(p)</code></p><pre data-language="matlab"><code>roots([1 -6 11 -6])</code></pre>
+<pre class="answer"><samp>ans =
+
+    3.0000
+    2.0000
+    1.0000</samp></pre></article><article class="function" id="spline"><h2><code>spline</code></h2><p>Cubic spline interpolation.</p><p class="calls"><code>spline(x, y, xq)</code></p><pre data-language="matlab"><code>x = 0:4;
+xq = 0:0.1:4;
+plot(x, sin(x), 'o', xq, spline(x, sin(x), xq))</code></pre>
+<img class="figure" src="../assets/figures/spline.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="statelevels"><h2><code>statelevels</code></h2><p>The two state levels of a bilevel waveform.</p><p class="calls"><code>levels = statelevels(x)</code></p><pre data-language="matlab"><code>statelevels([0 0 5 5 0 0 5 5])</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0250    4.9750</samp></pre></article><article class="function" id="unwrap"><h2><code>unwrap</code></h2><p>Unwrap radian phase.</p><p class="calls"><code>unwrap(phase)</code></p><pre data-language="matlab"><code>unwrap([0 3 -3 0])</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0000    3.0000    3.2832    6.2832</samp></pre></article><article class="function" id="upfirdn"><h2><code>upfirdn</code></h2><p>Upsample, FIR filter, downsample.</p><p class="calls"><code>upfirdn(x, h, p, q)</code></p><pre data-language="matlab"><code>upfirdn([1 2 3], [1 1], 2, 1)</code></pre>
+<pre class="answer"><samp>ans =
+
+     1
+     1
+     2
+     2
+     3
+     3</samp></pre></article><article class="function" id="upsample"><h2><code>upsample</code></h2><p>Insert n-1 zeros between samples.</p><p class="calls"><code>upsample(x, n)</code></p><pre data-language="matlab"><code>upsample([1 2 3], 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     0     2     0     3     0</samp></pre></article><article class="function" id="xcorr"><h2><code>xcorr</code></h2><p>Cross-correlation (autocorrelation with one input).</p><p class="calls"><code>[r, lags] = xcorr(x, y, maxlag, 'coeff'|'biased'|'unbiased')</code></p><pre data-language="matlab"><code>[r, lags] = xcorr([1 2 3], [1 2 3])</code></pre>
+<pre class="answer"><samp>r =
+
+     3     8    14     8     3
+
+lags =
+
+    -2    -1     0     1     2</samp></pre></article><article class="function" id="xcov"><h2><code>xcov</code></h2><p>Cross-covariance (means removed).</p><p class="calls"><code>[c, lags] = xcov(x, y, maxlag)</code></p><pre data-language="matlab"><code>[c, lags] = xcov([1 2 3], [1 2 3])</code></pre>
+<pre class="answer"><samp>c =
+
+   -0.5000
+    0.0000
+    1.0000
+    0.0000
+   -0.5000
+
+lags =
+
+    -2
+    -1
+     0
+     1
+     2</samp></pre></article><article class="function" id="zerocrossrate"><h2><code>zerocrossrate</code></h2><p>Fraction of sign changes.</p><p class="calls"><code>zerocrossrate(x)</code></p><pre data-language="matlab"><code>zerocrossrate([1 -1 1 -1])</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.7500</samp></pre></article>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

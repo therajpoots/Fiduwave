@@ -1,0 +1,58 @@
+title: Tremor with the stimulator off and on
+group: Muscles and movement
+order: 533
+level: Beginner
+summary: A real recording of a finger in Parkinson's disease. Measure the tremor, then see what a stimulator in the brain changes.
+learn: measure frequency and size of a tremor | compare two channels | read a spectrogram
+blocks: motion.tremor, timefreq.spectrogram
+setup: open sample-data/real/tremor-stimulator.csv
+setup: template tremor
+setup: tab analyse
+setup: run
+setup: fit
+---
+## Off
+say The speed of a finger, measured with a laser while the hand rests. The stimulator in the brain is off.
+zoom out
+click node:input
+click tab:timeline
+do view 10 18
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say One rhythm holds most of the movement: 4.6 times a second, almost five millimetres wide.
+zoom out
+click node:rest
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 1.8
+say It is there all the time, as the bright line shows.
+zoom out
+click node:map
+click tab:heatmap
+wait 0.4
+zoom pane:heatmap
+wait 1.6
+## On
+say The second channel is the same finger with the stimulator on.
+zoom out
+do channel Finger stimulator on
+do run
+wait run
+say The line is gone. Only small slow movements are left.
+zoom out
+click node:map
+click tab:heatmap
+wait 0.4
+zoom pane:heatmap
+wait 1.6
+say And the strength is a small part of what it was.
+zoom out
+click node:rest
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.8
+note Subject 8 of the database Effect of Deep Brain Stimulation on Parkinsonian Tremor on PhysioNet.
+zoom out

@@ -1,0 +1,41 @@
+title: Build an analysis from blocks
+group: Home
+order: 2
+level: Film
+summary: Search a block, add it, connect it, open its settings and run.
+setup: synth emg
+setup: tab analyse
+setup: clear
+setup: add filter.bandpass as clean after input low_hz=20 high_hz=450
+setup: fit
+---
+say Search for what you need, and click it: it joins the chosen step.
+click node:clean
+click library-search
+type "spectrogram"
+wait 0.4
+click block:timefreq.spectrogram
+wait 0.6
+click node:clean
+double library-search
+key Ctrl+A
+type "envelope"
+wait 0.4
+click block:emg.envelope
+wait 0.6
+say Double-click a block, and every setting is there, with its explanation.
+double node:envelope
+wait 0.6
+zoom dialog
+wait 1.4
+zoom out
+key Escape
+wait 0.3
+click "Run"
+wait run
+say Each result opens in the view that suits it.
+click node:spectrogram
+wait 0.4
+zoom pane:heatmap
+wait 1.4
+zoom out

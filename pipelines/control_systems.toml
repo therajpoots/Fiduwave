@@ -1,0 +1,45 @@
+# Classic control analysis of a second-order system (no signal needed).
+[pipeline]
+name = "Control systems: Bode, step, root locus, margins"
+version = 1
+description = "Analyses G(s) = 4 / (s² + 1.2 s + 4): Bode data with margins, step response characteristics, root locus of the closed loop, and a zero-order-hold discretisation at 10 ms."
+target = "step.overshoot_pct"
+
+[[step]]
+id = "bode"
+block = "control.analyze"
+input = "input"
+[step.params]
+method = "bode"
+numerator = "4"
+denominator = "1, 1.2, 4"
+
+[[step]]
+id = "step"
+block = "control.analyze"
+input = "input"
+[step.params]
+method = "step"
+numerator = "4"
+denominator = "1, 1.2, 4"
+t_end = 12.0
+
+[[step]]
+id = "rlocus"
+block = "control.analyze"
+input = "input"
+[step.params]
+method = "rlocus"
+numerator = "4"
+denominator = "1, 1.2, 4"
+
+[[step]]
+id = "c2d"
+block = "control.analyze"
+input = "input"
+[step.params]
+method = "c2d"
+numerator = "4"
+denominator = "1, 1.2, 4"
+ts = 0.01
+discretization = "zoh"

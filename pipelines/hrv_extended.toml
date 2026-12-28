@@ -1,0 +1,61 @@
+# Extended HRV: time, frequency, geometric, extended nonlinear and multiscale entropy, with the Poincaré and histogram windows.
+[pipeline]
+name = "HRV: geometric, nonlinear, multiscale"
+version = 1
+description = "R peaks, artifact correction, then time-domain, frequency-domain, geometric (triangular index, TINN), extended nonlinear (DFA, entropies) and multiscale entropy."
+target = "td.rmssd"
+
+[[step]]
+id = "filt"
+block = "filter.bandpass"
+input = "input"
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+
+[[step]]
+id = "peaks"
+block = "ecg.rpeaks"
+input = "filt"
+
+[[step]]
+id = "clean"
+block = "hrv.clean"
+input = "peaks"
+[step.params]
+detection = "local_median"
+threshold = 0.25
+correction = "interpolate"
+
+[[step]]
+id = "td"
+block = "hrv.time_domain"
+input = "clean"
+
+[[step]]
+id = "fd"
+block = "hrv.frequency_domain"
+input = "clean"
+
+[[step]]
+id = "geo"
+block = "hrv.geometric"
+input = "clean"
+
+[[step]]
+id = "nl"
+block = "hrv.nonlinear_extended"
+input = "clean"
+
+[[step]]
+id = "mse"
+block = "hrv.mse"
+input = "clean"
+[step.params]
+max_scale = 10
+
+[conclusion]
+output = "td.rmssd"
+op = ">"
+value = 20.0

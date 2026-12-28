@@ -1,0 +1,33 @@
+title: Fifty-nine ready pipelines
+group: Start here
+order: 150
+level: Beginner
+summary: Templates cover every kind of signal, from nerve cells to glucose. Load one, run it, then change it to fit your study.
+learn: find the template for your signal | see what it computes | make it your own
+setup: synth eeg
+setup: tab project
+---
+## Find one
+say The templates stand in groups: brain, nerve cells, eyes, muscles, movement, heart, breath, sleep, skin and more.
+click "Templates"
+wait 1.6
+hover "Lung function test" 1.4
+say Point at a name to read what the pipeline does.
+hover "Band powers and connectivity" 2.0
+click "Band powers and connectivity"
+## Run it
+say Load it and run it. Here it is an EEG with eight channels.
+click "Run"
+wait run
+zoom canvas 1.6
+wait 0.8
+## Make it yours
+say A template is a normal pipeline. Click a step to look at its result, change it or remove it.
+zoom out
+click node:conn
+wait 0.8
+zoom pane:heatmap
+say Every change can be undone, and the original template stays as it is.
+zoom out
+wait 0.8
+note A template fits itself to your recording: channels with other names are found, and steps without a sensor are left out. The status line says what was changed.

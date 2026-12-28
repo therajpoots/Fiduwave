@@ -1,0 +1,24 @@
+title: Batch runs and checks
+group: Command line
+order: 1410
+level: Researcher
+kind: terminal
+summary: Run a study overnight, test the robustness, check a pipeline before it runs, and score the beat detectors against cardiologists.
+learn: run a folder | check a pipeline first | test robustness | score detectors
+---
+## Check first
+say Before a long run: does any rule object to this pipeline with this kind of recording?
+run fiduwave check hrv_short_term sample-data/mitdb/100.hea
+wait 2.5
+## A whole folder
+say One pipeline, every recording in a folder, one table. What cannot be trusted is refused, with the reason.
+run fiduwave batch hrv_short_term sample-data/mitdb --out batch
+wait 3
+## Robustness
+say The robustness test works here, too. The conclusion comes with its range.
+run fiduwave run hrv_short_term sample-data/mitdb/100.hea --robust
+wait 3
+## Test the detectors
+say How good are the beat detectors? This compares them with the marks of cardiologists in the MIT-BIH database.
+run fiduwave bench --method all
+wait 3

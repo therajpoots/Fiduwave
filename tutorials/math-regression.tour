@@ -1,0 +1,72 @@
+title: Regression, clusters and classifiers
+group: Mathematics
+order: 790
+level: Expert
+summary: Fit a trend to a tiring muscle, group pieces of EEG without labels, and train a classifier that is tested on data it has never seen.
+learn: fit a robust trend | judge the residuals | find clusters | cross-validate a classifier | read a confusion matrix
+blocks: stats.regression, stats.trend, stats.mixed_model, stats.correlation, stats.correlation_more, stats.cluster, stats.classify, stats.factor_analysis, math.segment, script.matlab, generator.mvnrnd
+setup: open sample-data/synthetic/emg.csv
+setup: tab analyse
+setup: clear
+setup: add emg.median_frequency as speed after input window_s=1
+setup: add stats.regression as trend after speed model=robust
+setup: run
+setup: fit
+---
+## A trend
+say A muscle works for half a minute and tires. Its median frequency, once per second, slowly falls.
+click node:speed
+wait 0.4
+zoom pane:curve
+wait 1.4
+say Robust regression draws the line. Single points far away hardly pull on it.
+zoom out
+click node:trend
+wait 0.5
+zoom pane:figures
+wait 1.8
+say The slope is minus 1.15 hertz per second, and its p value says that this is no accident.
+zoom out
+click tab:values
+wait 0.3
+zoom pane:values
+wait 1.8
+## Features
+say Now brain waves. A short script turns two minutes of EEG into a table: one row for every two seconds.
+zoom out
+do open sample-data/synthetic/eeg.csv
+do channel O1
+do clear
+do add script.matlab as table after input code=w~=~2*fs;~n~=~floor(numel(x)/w);~F~=~zeros(n,3);~for~k~=~1:n,~s~=~x((k-1)*w+1:k*w);~F(k,1)~=~log10(bandpower(s,fs,[8~13]));~F(k,2)~=~log10(bandpower(s,fs,[13~30]));~F(k,3)~=~(k*2~>~60);~end;~y~=~F;~names~=~{'alpha','beta','eyes'};
+do add stats.cluster as groups after table k=2
+do add stats.classify as classifier after table label_column=3
+do fit
+do run
+wait run
+click node:table
+wait 0.4
+zoom pane:inspector
+wait 1.6
+note The columns are the power of alpha and beta waves, and whether the eyes were open.
+## Without labels
+say Clustering finds two groups by itself. They turn out to be closed and open eyes.
+zoom out
+click node:groups
+wait 0.5
+zoom pane:figures
+wait 1.8
+## With labels
+say The classifier learns from four fifths of the rows and is tested on the rest, five times.
+zoom out
+click node:classifier
+wait 0.5
+zoom pane:inspector
+wait 1.4
+say The confusion matrix counts hits and misses. Here there are no misses, because the test signal is an easy one.
+zoom out
+click tab:heatmap
+wait 0.3
+zoom pane:heatmap
+wait 1.8
+note With several people in the table, choose the column with the person as the group: then nobody is in the training and in the test set at the same time.
+zoom out

@@ -1,0 +1,13 @@
+# The direct answer and the reflex of a muscle after a stimulus of its nerve.
+[pipeline]
+name = "Nerve: direct wave and reflex"
+version = 1
+description = "All answers are averaged; latency and height of both waves and their ratio are measured."
+target = "waves.h_m_ratio_pct"
+
+[[step]]
+id = "waves"
+block = "emg.evoked"
+input = "input"
+[step.params]
+event_label = "stimulus"

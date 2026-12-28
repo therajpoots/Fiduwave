@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality index (any signal) | Fiduwave</title>
+<meta name="description" content="Scores every window of the signal and shows the score as a colour strip: green is good, yellow is fair, red is poor.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#quality-artifacts">Quality &amp; artifacts</a></nav><h1>Quality index (any signal)</h1><p class="lead">Scores every window of the signal and shows the score as a colour strip: green is good, yellow is fair, red is poor.</p><p class="meta"><code>quality.index</code> · takes a signal · gives a signal</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-quality-index.webp" aria-label="The block Quality index (any signal) at work"><source src="../media/block-quality-index.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Seeing which parts of a recording are usable and reporting how much data was kept.</p></section><section class="watch-out"><h2>Watch out</h2><p>A window is compared with the rest of the same recording. If everything is bad, nothing stands out.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Window length (s)</strong><br><code>window_s</code></td><td><code>5</code></td><td>0.100 to 3600</td><td>How long each analysis window is, in seconds. <span class="also">The robustness test also tries <code>2</code>, <code>10</code>.</span></td></tr><tr><td><strong>Good threshold</strong> <span class="tag">expert</span><br><code>good_threshold</code></td><td><code>0.7</code></td><td>0 to 1</td><td>Score at or above which a window is 'good'.</td></tr><tr><td><strong>Fair threshold</strong> <span class="tag">expert</span><br><code>fair_threshold</code></td><td><code>0.4</code></td><td>0 to 1</td><td>Score at or above which a window is 'fair'.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Kept (%)</strong><br><code>kept_pct</code></td><td>Share of windows or items that passed the quality check.</td></tr><tr><td><strong>Windows</strong><br><code>n_windows</code></td><td>Number of windows.</td></tr><tr><td><strong>Poor windows</strong><br><code>poor_windows</code></td><td>Windows rated poor or missing.</td></tr></table></div><h2>In the methods text</h2><blockquote>Quality index, with fair threshold = 0.4, good threshold = 0.7, window s = 5.</blockquote><h2>Source</h2><p>Orphanidou et al. 2015 (signal quality concepts)</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/clean-quality.html">How good is this signal?</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#quality_mains">Quality, artifacts, mains hum</a></li></ul></section></div><h2>More from Quality &amp; artifacts</h2><p class="chips"><a class="chip" href="../blocks/quality-artifacts.html">Artifact events</a><a class="chip" href="../blocks/quality-noise-stress.html">Noise stress test</a><a class="chip" href="../blocks/quality-missing-map.html">Missing-data map</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

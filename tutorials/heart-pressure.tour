@@ -1,0 +1,68 @@
+title: Blood pressure of every beat
+group: Heart and blood
+order: 546
+level: Researcher
+summary: Pressure in an artery, beat by beat, with the reflex that steadies it. Then the same in a real intensive care recording.
+learn: measure every beat | read the pressure wave | measure the baroreflex | understand a refusal
+blocks: bp.beats, bp.waveform, bp.baroreflex
+expect: trouble
+setup: synth pressure
+setup: tab analyse
+setup: run
+setup: fit
+---
+## Every beat
+say A thin tube in an artery shows the pressure all the time. The top of every beat is marked.
+zoom out
+click node:beats
+click tab:timeline
+do view 20 28
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say The average wave: a steep rise, the notch when the valve closes, and a slow fall.
+zoom out
+click node:wave
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 1.8
+## The reflex
+say When the pressure rises, the heart slows down. Every short line is one such run of beats, and its slope is the strength of the reflex.
+zoom out
+click node:reflex
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 2.2
+say 12 milliseconds for every mmHg, exactly what was put into this model.
+zoom out
+click node:reflex
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.6
+## In intensive care
+say A real patient: the pressure in an artery, in the artery of the lung and in a vein.
+zoom out
+do open sample-data/real/intensive-care-pressures.hea
+do pane timeline
+do run
+wait run
+say 145 over 62, close to the note in the record.
+zoom out
+click node:beats
+click tab:timeline
+do view 60 70
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say But no reflex. The program refuses to give a number, because this heart is driven by a pacemaker and cannot answer.
+zoom out
+click node:reflex
+click tab:findings
+wait 0.4
+zoom pane:findings
+wait 2.0
+note Record mgh016 of the MGH/MF Waveform Database on PhysioNet. Its header states 150 over 70 with a mean of 83, and a pacemaker.
+zoom out

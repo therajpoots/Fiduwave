@@ -1,0 +1,25 @@
+# When does the heart start and stop pumping, and how much?
+[pipeline]
+name = "Impedance cardiography"
+version = 1
+description = "The slope of the chest impedance is averaged around the R peaks of the ECG and marked with B, C and X."
+target = "heart.lvet_ms"
+
+[[step]]
+id = "ecg"
+block = "source.channel"
+input = "input"
+[step.params]
+other_channel = "ECG"
+
+[[step]]
+id = "r"
+block = "ecg.rpeaks"
+input = "ecg"
+
+[[step]]
+id = "heart"
+block = "icg.beats"
+input = "input"
+[step.params]
+second_input = "r"

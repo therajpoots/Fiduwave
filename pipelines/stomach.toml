@@ -1,0 +1,13 @@
+# The rhythm of the stomach in an electrogastrogram.
+[pipeline]
+name = "Stomach: slow waves"
+version = 1
+description = "The dominant rhythm of the whole recording and of windows of four minutes."
+target = "rhythm.normal_pct"
+
+[[step]]
+id = "rhythm"
+block = "stomach.rhythm"
+input = "input"
+[step.params]
+window_min = 4.0

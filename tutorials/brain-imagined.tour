@@ -1,0 +1,45 @@
+title: Read imagined movements
+group: Brain
+order: 504
+level: Researcher
+summary: A real recording of a person who only imagines closing the left or the right fist. The program learns to tell them apart and is tested on trials it has not seen.
+learn: read events from a file | learn spatial filters (CSP) | test on unseen trials | see the rhythm fade
+blocks: bci.motor_imagery, eeg.rhythms, source.channel
+setup: open sample-data/real/eeg-imagined-fists.edf
+setup: tab analyse
+setup: run
+setup: fit
+---
+do template eeg_motor_imagery
+do run
+wait run
+do fit
+## Only a thought
+say 45 times this person imagined closing a fist, left or right. The marks in the file say which one.
+do view 0 14
+zoom pane:timeline
+wait 1.6
+say The thought makes a rhythm of the opposite half of the brain fade: blue means less power after the mark.
+zoom out
+click node:fading
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 2.0
+## Learn it
+say This step looks for the mix of electrodes that differs most between left and right.
+zoom out
+click node:patterns
+click tab:figures
+wait 0.4
+zoom pane:figures
+wait 2.0
+say It identifies 43 of 45 held-out trials. The 62% line is a chance threshold, not a test on new people.
+zoom out
+click node:patterns
+click tab:values
+wait 0.4
+zoom pane:values
+wait 2.0
+note Every trial is tested by a model that was trained without it. A test on the training data would look better and mean nothing. Subject 7 of the EEG Motor Movement/Imagery Dataset.
+zoom out

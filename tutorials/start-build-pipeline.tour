@@ -1,0 +1,63 @@
+title: Build your own pipeline
+group: Start here
+order: 140
+level: Beginner
+summary: From an empty canvas to the start and the end of every muscle contraction in three clicks.
+learn: add blocks from the library | connect steps | change a setting | run and read the numbers
+blocks: filter.bandpass, emg.envelope, emg.onsets
+setup: synth emg
+setup: tab analyse
+setup: clear
+---
+## Add the steps
+say A muscle signal, and an empty pipeline with only an input. Each step you add has one way in and one way out.
+zoom canvas 1.6
+wait 0.8
+zoom out
+say Search the library and click a block. It is added behind the chosen step and connected.
+click library-search
+type "band-pass"
+wait 0.4
+click block:filter.bandpass
+say Next, the envelope: how strongly the muscle works.
+click library-search
+key Ctrl+A
+type "envelope"
+wait 0.4
+click block:emg.envelope
+say Then find out when it works.
+click library-search
+key Ctrl+A
+type "onset"
+wait 0.4
+click block:emg.onsets
+zoom canvas 1.8
+## Change a setting
+say A double click opens all options of a step.
+zoom out
+double node:bandpass
+wait 0.4
+zoom dialog
+say Every setting has an explanation, its default, its allowed range and sensible alternatives.
+hover param:low_hz 1.6
+double param:low_hz
+key Ctrl+A
+type "20"
+key Enter
+wait 0.2
+double param:high_hz
+key Ctrl+A
+type "450"
+key Enter
+## Run
+say Run it from here and close the window.
+click "Run pipeline"
+wait run
+key Esc
+zoom out
+say Every contraction is found, with its start and its end.
+click node:onsets
+wait 0.4
+zoom pane:timeline
+wait 1.4
+zoom out

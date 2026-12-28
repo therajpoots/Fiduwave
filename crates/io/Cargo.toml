@@ -1,0 +1,16 @@
+[package]
+name = "fiduwave-io"
+description = "File readers and writers (CSV, Excel, MAT, NPY, WFDB, EDF/BDF, BrainVision, WAV, NIfTI, raw, JSON), smart import and checksums"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fiduwave-signal-model = { workspace = true }
+fiduwave-dsp = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+blake3 = { workspace = true }
+flate2 = { workspace = true }
+calamine = { workspace = true }

@@ -1,0 +1,66 @@
+title: What a night is made of
+group: Sleep, skin and metabolism
+order: 580
+level: Beginner
+summary: From the stages that a sleep laboratory has scored to a sleep report, and a look at deep sleep in the EEG.
+learn: read a hypnogram | read a sleep report | see deep sleep in the EEG | read a week from the wrist
+blocks: sleep.night, timefreq.band_power_over_time, sleep.wrist, rhythm.rest_activity
+setup: open sample-data/real/sleep-stages.edf
+setup: tab analyse
+setup: run
+setup: fit
+---
+## Stages
+say A real night, scored every 30 seconds by a specialist. Deep sleep is lower. Thick lines mark rapid eye movement (REM) sleep.
+zoom out
+click node:night
+wait 0.3
+double tab:figures
+wait 2.6
+click "Back to the workspace"
+say 7 hours and 15 minutes of sleep, a third of it deep, with 18 percent in five periods of REM sleep.
+zoom out
+click node:night
+click tab:values
+wait 0.4
+zoom pane:values
+wait 2.0
+## Deep sleep
+say Twenty minutes of the same night with the EEG.
+zoom out
+do open sample-data/real/sleep-eeg.edf
+do run
+wait run
+do fit
+say Slow and very high waves, one or two a second: this is deep sleep.
+zoom out
+click node:input
+click tab:timeline
+do view 900 915
+wait 0.4
+zoom pane:timeline
+wait 1.8
+say The lowest frequencies glow, and the band near 13 hertz is in the spindle frequency range.
+zoom out
+click node:map
+click tab:heatmap
+wait 0.4
+zoom pane:heatmap
+wait 1.8
+## A week on the wrist
+say A watch cannot see the brain, but it knows when the arm rests. Seven days of movement counts:
+zoom out
+do synth actigraphy
+do pane timeline
+do run
+wait run
+do fit
+say Seven nights from about 23 to 7 o'clock, one row for every day.
+zoom out
+click node:nights
+wait 0.3
+double tab:figures
+wait 2.4
+click "Back to the workspace"
+note Record st7022 of the Sleep-EDF Database on PhysioNet. The week is a model.
+zoom out

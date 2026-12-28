@@ -1,0 +1,40 @@
+title: How good is this signal?
+group: Clean the signal
+order: 430
+level: Beginner
+summary: Score every few seconds of a recording, mark artifacts, and always know how much of the data was kept.
+learn: score the quality | read the coloured strip | find artifacts | see the share of usable data
+blocks: quality.index, quality.artifacts, ecg.quality, ppg.quality
+setup: open sample-data/mitdb/105.hea
+setup: tab clean
+setup: clear
+setup: add quality.index as quality
+setup: add quality.artifacts as artifacts
+setup: run
+---
+## Score
+say This real ECG is known for its noise. The quality step gives every five seconds a score.
+click node:quality
+wait 0.4
+zoom pane:timeline
+say Green is good, yellow is fair, red is poor. A click on the strip below jumps to a bad part.
+click "1 min"
+wait 0.4
+click overview@0.665,0.5
+wait 1.6
+## Numbers
+say The most important number: how much of the recording is usable at all.
+zoom out
+zoom pane:values
+wait 1
+## Artifacts
+say The next step marks single faults: spikes, jumps, flat lines and clipping. Heartbeats are not mistaken for spikes.
+zoom out
+click node:artifacts
+wait 0.5
+zoom pane:values
+wait 1
+say These marks travel with the data, and the trust card shows how much was kept.
+zoom out
+mark "TRUST"
+wait 1

@@ -1,0 +1,70 @@
+title: Test your pipeline with noise
+group: Trust
+order: 1140
+level: Researcher
+summary: Add noise of a known strength to a clean signal, and see when the quality check warns and when beat detection gives way.
+learn: add realistic noise | compare with the truth | see the quality strip warn before the numbers go wrong
+blocks: quality.noise_stress, ecg.quality, ecg.rpeaks
+setup: synth ecg
+setup: tab analyse
+setup: clear
+setup: add quality.noise_stress as noise after input noise=emg snr_db=6
+setup: add ecg.quality as quality after noise
+setup: add ecg.rpeaks as beats after quality
+setup: run
+setup: fit
+---
+## A little noise
+say This test signal has 350 heartbeats, exactly. The first step adds muscle noise of a chosen strength.
+click node:beats
+wait 0.3
+zoom pane:timeline
+wait 1.6
+say 350 beats are found: the pipeline does not care about so little noise. The strip below the signal is green.
+zoom out
+click tab:values
+wait 0.3
+zoom pane:values
+wait 1.6
+## Stronger
+say Now the noise is three times as large as the heartbeats: a signal to noise ratio of minus 10 decibels.
+zoom out
+click node:noise
+wait 0.3
+double param:snr_db
+key Ctrl+A
+type "-10"
+key Enter
+click "Run"
+wait run
+click node:beats
+wait 0.3
+click tab:timeline
+wait 0.3
+zoom pane:timeline
+wait 1.8
+note The number of beats is still right, but the strip turns yellow. It warns before the numbers go wrong.
+wait 1.4
+## Too much
+say Ten times as large, minus 20 decibels: no eye finds a heartbeat here. The strip is red.
+zoom out
+click node:noise
+wait 0.3
+double param:snr_db
+key Ctrl+A
+type "-20"
+key Enter
+click "Run"
+wait run
+click node:beats
+wait 0.3
+zoom pane:timeline
+wait 1.8
+say And the number of beats is far too high. Without the strip, you would only see a number.
+zoom out
+click tab:values
+wait 0.3
+zoom pane:values
+wait 1.8
+note Do this before a study: it tells you how noisy a recording may be until your own pipeline fails.
+zoom out

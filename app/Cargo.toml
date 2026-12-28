@@ -1,0 +1,39 @@
+[package]
+name = "fiduwave-app"
+description = "Fiduwave desktop application (egui): timeline, block editor, inspector, trust bar, hover help"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "fiduwave_app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "fiduwave-app"
+path = "src/main.rs"
+
+[dependencies]
+fiduwave-signal-model = { workspace = true }
+fiduwave-dsp = { workspace = true }
+fiduwave-io = { workspace = true }
+fiduwave-biosignal = { workspace = true }
+fiduwave-help = { workspace = true }
+fiduwave-rules = { workspace = true }
+fiduwave-pipeline = { workspace = true }
+fiduwave-robustness = { workspace = true }
+fiduwave-provenance = { workspace = true }
+fiduwave-sync = { workspace = true }
+fiduwave-mlang = { workspace = true }
+fiduwave-tour = { workspace = true }
+eframe = { workspace = true }
+egui = { workspace = true }
+egui_plot = { workspace = true }
+egui_tiles = { workspace = true }
+rfd = { workspace = true }
+serde = { workspace = true }
+toml = { workspace = true }
+png = "0.18"
+# re-enable winit's default features (eframe is built without its defaults to drop wgpu)
+winit = { version = "0.30", default-features = true }

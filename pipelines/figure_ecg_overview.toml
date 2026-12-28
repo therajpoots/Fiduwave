@@ -1,0 +1,152 @@
+# Publication figure from an ECG: four subplots in one double-column figure (MATLAB-style plotting).
+[pipeline]
+name = "Figure: ECG overview (subplots)"
+version = 1
+description = "A 2 × 2 figure: raw and filtered ECG overlaid with beat markers, the Welch spectrum on a log frequency axis, the RR-interval histogram, and the heart-rate signal with error bars and a resting-rate reference line. Exported as SVG at 170 × 110 mm with the Okabe–Ito palette."
+target = "td.rmssd"
+
+[[step]]
+id = "props"
+block = "plot.figure"
+input = "input"
+[step.params]
+figure = "ECG overview"
+size = "double_column"
+font_pt = 9.0
+palette = "okabe_ito"
+suptitle = "MIT-BIH record: ECG, spectrum, RR intervals, heart rate"
+
+[[step]]
+id = "p_raw"
+block = "plot.signal"
+input = "props"
+[step.params]
+figure = "ECG overview"
+rows = 2
+cols = 2
+index = 1
+kind = "line"
+legend_label = "raw"
+color = "grey"
+line_width = 0.8
+title = "ECG"
+xlim = "100, 106"
+
+[[step]]
+id = "filt"
+block = "filter.bandpass"
+input = "p_raw"
+[step.params]
+low_hz = 0.5
+high_hz = 40.0
+order = 4
+
+[[step]]
+id = "p_filt"
+block = "plot.signal"
+input = "filt"
+[step.params]
+figure = "ECG overview"
+rows = 2
+cols = 2
+index = 1
+kind = "line"
+legend_label = "0.5–40 Hz"
+line_width = 1.2
+
+[[step]]
+id = "peaks"
+block = "ecg.rpeaks"
+input = "p_filt"
+
+[[step]]
+id = "p_peaks"
+block = "plot.signal"
+input = "peaks"
+[step.params]
+figure = "ECG overview"
+rows = 2
+cols = 2
+index = 1
+kind = "scatter"
+marker = "o"
+color = "r"
+legend_label = "R peaks"
+
+[[step]]
+id = "welch"
+block = "spectrum.welch_full"
+input = "filt"
+[step.params]
+segment_s = 4.0
+
+[[step]]
+id = "p_spec"
+block = "plot.spectrum"
+input = "welch"
+[step.params]
+figure = "ECG overview"
+rows = 2
+cols = 2
+index = 2
+scale = "semilogx"
+title = "Welch spectrum"
+legend = false
+
+[[step]]
+id = "clean"
+block = "hrv.clean"
+input = "peaks"
+
+[[step]]
+id = "td"
+block = "hrv.time_domain"
+input = "clean"
+
+[[step]]
+id = "p_hist"
+block = "plot.histogram"
+input = "clean"
+[step.params]
+figure = "ECG overview"
+rows = 2
+cols = 2
+index = 3
+bins = 40
+normalization = "probability"
+title = "RR intervals"
+x_label = "RR (ms)"
+legend = false
+
+[[step]]
+id = "hr"
+block = "ecg.heart_rate"
+input = "peaks"
+[step.params]
+smooth_s = 10.0
+
+[[step]]
+id = "p_hr"
+block = "plot.errorbar"
+input = "hr"
+[step.params]
+figure = "ECG overview"
+rows = 2
+cols = 2
+index = 4
+window_s = 120.0
+spread = "std"
+title = "Heart rate"
+y_label = "bpm"
+legend_label = "2-min mean ± SD"
+
+[[step]]
+id = "p_ref"
+block = "plot.reference"
+input = "p_hr"
+[step.params]
+figure = "ECG overview"
+rows = 2
+cols = 2
+index = 4
+ylines = "60 @ resting reference"

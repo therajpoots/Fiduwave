@@ -1,0 +1,71 @@
+title: Heart rate variability
+group: Heart and blood
+order: 542
+level: Beginner
+summary: RMSSD, SDNN, LF and HF from an ECG, with the checks that decide whether they mean anything.
+learn: see the time between beats | compute time and frequency measures | read the two rhythms | respect the length rules
+blocks: hrv.clean, hrv.time_domain, hrv.frequency_domain, hrv.nonlinear
+expect: trouble
+setup: synth ecg
+setup: template hrv_short_term
+setup: tab analyse
+setup: run
+setup: fit
+---
+## The chain
+say From the ECG to HRV: filter, check the quality, find beats, correct wrong intervals, then measure.
+zoom canvas 1.8
+wait 1.6
+say This is what HRV looks at: the time from one beat to the next. It is never quite the same.
+zoom out
+click node:clean
+click tab:timeline
+wait 0.4
+zoom pane:timeline
+wait 1.8
+## In time
+say RMSSD tells how much the time between beats changes from one beat to the next. SDNN tells how much it varies overall.
+zoom out
+click node:td
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.8
+## In frequency
+say The spectrum of the intervals shows two rhythms: one near 0.1 hertz, and one at the breathing rate, 0.25 hertz.
+zoom out
+click node:fd
+click tab:spectrum
+wait 0.4
+zoom pane:spectrum
+wait 1.8
+say A plot of every interval against the next one shows the same as a cloud. A long and narrow cloud means slow changes.
+zoom out
+click node:nl
+click tab:poincare
+wait 0.4
+zoom pane:poincare
+wait 1.8
+## Can you trust it?
+say Slow rhythms need time. Here five minutes were recorded, and no rule objects.
+zoom out
+click tab:findings
+wait 0.4
+zoom pane:findings
+wait 1.4
+say Watch what happens with the first minute only. A crop step takes it, and a new link feeds it to the filter.
+zoom out
+click tab:nodes
+do add math.crop as first_minute after input start_s=0 end_s=60
+do fit
+wait 0.4
+drag out:first_minute -> in:filt
+wait 0.8
+click "Run"
+wait run
+click tab:findings
+wait 0.3
+zoom pane:findings
+wait 2
+note The rules follow the Task Force standard of 1996: LF is refused below two minutes, and carries a warning below five.
+zoom out

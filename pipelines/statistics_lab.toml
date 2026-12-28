@@ -1,0 +1,43 @@
+# Statistics on the samples of a signal: distribution fit, normality tests, bootstrap and a regression on time.
+[pipeline]
+name = "Statistics lab (distribution, normality, bootstrap, regression)"
+version = 1
+description = "Describes the sample distribution, tests normality four ways, fits the best distribution by AIC with quantiles, bootstraps the median, and fits a robust regression against time with confidence intervals."
+target = "dist.aic"
+
+[[step]]
+id = "describe"
+block = "stats.describe_more"
+input = "input"
+[step.params]
+bin_method = "fd"
+
+[[step]]
+id = "normality"
+block = "stats.normality_more"
+input = "input"
+
+[[step]]
+id = "dist"
+block = "stats.distribution"
+input = "input"
+[step.params]
+family = "best"
+curve = "pdf"
+probabilities = "0.025, 0.5, 0.975"
+
+[[step]]
+id = "boot"
+block = "stats.resample"
+input = "input"
+[step.params]
+statistic = "median"
+n_boot = 1000
+
+[[step]]
+id = "trend"
+block = "stats.regression"
+input = "input"
+[step.params]
+model = "robust"
+predictors = "time"

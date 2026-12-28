@@ -1,0 +1,30 @@
+# HRV from a list of heartbeat intervals, as chest straps and watches save them.
+[pipeline]
+name = "HRV from heartbeat intervals"
+version = 1
+description = "Repairs missed and doubled beats, then the variability in time, in frequency and by nonlinear measures."
+target = "td.rmssd"
+
+[[step]]
+id = "clean"
+block = "hrv.clean"
+input = "input"
+[step.params]
+detection = "local_median"
+threshold = 0.25
+correction = "interpolate"
+
+[[step]]
+id = "td"
+block = "hrv.time_domain"
+input = "clean"
+
+[[step]]
+id = "fd"
+block = "hrv.frequency_domain"
+input = "clean"
+
+[[step]]
+id = "nl"
+block = "hrv.nonlinear"
+input = "clean"

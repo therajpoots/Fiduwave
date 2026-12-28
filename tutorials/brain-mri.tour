@@ -1,0 +1,78 @@
+title: Pictures from an MRI file
+group: Brain
+order: 508
+level: Researcher
+summary: Open a NIfTI file, look at a slice, clean it, separate the tissue, measure every region, find the edges, and see why a scanner needs all of its data.
+learn: open NIfTI | show a slice | separate and measure regions | detect edges | understand k-space
+blocks: mri.slice, image.filter, image.threshold, image.regions, image.edges, image.contrast, image.geometry, image.distance, image.register, image.roi, image.histogram, mri.kspace, wavelet.image
+setup: open sample-data/synthetic/head-phantom.nii
+setup: tab analyse
+setup: clear
+setup: add mri.slice as slice after input path=sample-data/synthetic/head-phantom.nii slice_z=6
+setup: add image.filter as calm after slice method=median
+setup: add image.threshold as mask after calm method=adaptive window=15
+setup: add image.regions as regions after mask already_binary=true min_area=100
+setup: add image.edges as edges after calm
+setup: add image.histogram as brightness after calm
+setup: add mri.kspace as quarter after slice keep_fraction=0.25
+setup: run
+setup: fit
+---
+## A slice
+say A NIfTI file holds pictures of the whole head over time. This step takes out one slice. Drag the border down to see it larger.
+click node:slice
+wait 0.3
+drag above:nodes -> canvas @0.5,0.2
+wait 0.3
+click "Fit"
+wait 0.4
+zoom pane:heatmap
+wait 1.6
+note The head is a synthetic phantom: a skull, the brain, two dark ventricles, and one bright spot.
+## Clean and count
+say A median filter removes grains and keeps the borders sharp.
+zoom out
+click node:calm
+wait 0.5
+zoom pane:heatmap
+wait 1.4
+say How often does each brightness occur? The hills are air, brain and bone.
+zoom out
+click node:brightness
+click tab:curve
+wait 0.4
+zoom pane:curve
+wait 1.6
+## Separate
+say The threshold splits bright from dark. The adaptive method compares every point with its neighbourhood.
+zoom out
+click node:mask
+click tab:heatmap
+wait 0.4
+zoom pane:heatmap
+wait 1.6
+say Connected parts become regions. Each one has an area, a centre, a size and a shape.
+zoom out
+click node:regions
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.8
+## Edges
+say The Canny method draws the borders between tissues as thin lines.
+zoom out
+click node:edges
+wait 0.5
+zoom pane:heatmap
+wait 1.6
+## What the scanner measures
+say A scanner does not take a picture. It measures k-space, the waves that the picture is made of. Here only the middle quarter is used.
+zoom out
+click node:quarter
+wait 0.5
+zoom pane:heatmap
+wait 1.8
+say A faster scan, but the borders are blurred and have echoes. Tick this box to see the k-space itself.
+click "show the extra matrix"
+wait 1.8
+zoom out

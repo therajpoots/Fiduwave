@@ -1,0 +1,70 @@
+title: Work with nodes and connections
+group: Workspace
+order: 210
+level: Beginner
+summary: Add steps, make branches, connect by dragging, drop a block onto a wire, switch a step off and tidy up.
+learn: add a step in between | make a branch | connect steps by dragging | drop a block onto a wire | switch a step off | undo anything
+blocks: spectrum.periodogram, filter.notch
+setup: synth emg
+setup: tab analyse
+setup: clear
+setup: add filter.bandpass as filter low_hz=20 high_hz=450
+setup: add emg.envelope as envelope
+setup: add emg.onsets as bursts
+setup: fit
+---
+## Add steps
+say A step takes its input on the left and gives its result on the right.
+zoom canvas 1.7
+wait 1
+say Right-click a step to put another one behind it. Where the next step can use the result, the new one goes in between.
+right node:filter
+wait 0.5
+click "Filters"
+wait 0.4
+click "Notch filter"
+wait 1
+say Otherwise it becomes a branch of its own: here a spectrum beside the envelope.
+click "Fit"
+right node:notch
+wait 0.5
+click "Spectra"
+wait 0.4
+click "Periodogram"
+wait 1
+## Connect by hand
+say Drag from the right side of one step to the left side of another. Now the spectrum shows the raw signal.
+click "Fit"
+drag out:input -> in:periodogram
+wait 0.8
+click "Arrange"
+wait 0.8
+say Drop a block from the library onto a wire, and it stands in between.
+zoom out
+click library-search
+type "outlier"
+wait 0.4
+drag block:preprocess.outliers -> node:filter@1.065,0.5
+wait 1.2
+say A connection that makes no sense is refused, and a message says why.
+zoom canvas 1.7
+drag out:periodogram -> in:envelope
+zoom out
+wait 1.4
+say Every change can be undone.
+zoom canvas 1.7
+key Ctrl+Z
+wait 1
+## Switch off
+say Switch a step off to see what happens without it. The signal simply passes through.
+click node:filter
+click "Enable/disable"
+wait 1
+click "Enable/disable"
+## Tidy up
+say Drag the boxes where you like them, or let the program arrange them.
+drag node:bursts -> node:bursts@0.9,2.6
+wait 0.5
+click "Arrange"
+wait 1
+zoom out

@@ -1,0 +1,63 @@
+title: The world of wavelets
+group: Mathematics
+order: 720
+level: Researcher
+summary: See the shape of a wavelet, take an ECG apart into layers and packets, and compare two signals at every scale.
+learn: look at a wavelet | split a signal into layers | pick the best packets | compare two signals with wavelet coherence
+blocks: wavelet.function, wavelet.decompose, wavelet.modwt, wavelet.packets, wavelet.coherence, wavelet.image, timefreq.dwt, generator.wnoise
+setup: open sample-data/synthetic/wearable.csv
+setup: tab analyse
+setup: clear
+setup: add wavelet.function as shape after input wavelet=db4
+setup: add wavelet.modwt as layers after input method=modwtmra levels=6
+setup: add wavelet.packets as packets after input depth=3 output=best_basis
+setup: add wavelet.coherence as both after input other_channel=PPG f_min_hz=0.5 f_max_hz=20
+setup: run
+setup: fit
+---
+## The shape
+say A wavelet is a short wave. This is Daubechies 4, a favourite for heartbeats.
+click node:shape
+click "All" in pane:timeline
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say Haar, Daubechies, symlets, coiflets and many more are ready. Choose another one, and the shape changes.
+zoom out
+click param:wavelet
+wait 0.7
+click "sym8"
+wait 0.3
+click "Run"
+wait run
+click "All" in pane:timeline
+zoom pane:timeline
+wait 1.6
+## Layers
+say A wavelet transform splits the ECG into layers, from fast to slow. The beats live in the middle layers, the drift in the last.
+zoom out
+click node:layers
+do view 10 14
+wait 0.4
+double tab:timeline
+wait 1.8
+say Added together again, the layers give back every sample.
+wait 1.2
+note The plain wavelet transform halves the number of points at every level. This one, called MODWT, keeps all points, so that events stay in place.
+## Packets
+say Wavelet packets split the fast parts as well, and choose the split that describes the signal with the fewest large numbers.
+click "Back to the workspace"
+click node:packets
+wait 0.4
+double tab:timeline
+wait 1.8
+## Two signals
+say Wavelet coherence shows when two signals move together, and how fast. Here: heart and pulse, for three minutes.
+click "Back to the workspace"
+click node:both
+wait 0.5
+zoom pane:heatmap
+wait 1.8
+say Bright means together. During the walk the movement disturbs the pulse, and the picture gets patchy.
+wait 1.6
+zoom out

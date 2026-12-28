@@ -1,0 +1,46 @@
+# Surface EMG: band-pass, mains notch, time/frequency features over windows, fatigue (median-frequency slope), envelope.
+[pipeline]
+name = "EMG: features and fatigue"
+version = 1
+description = "Band-pass 20–450 Hz and 50 Hz notch, rectified envelope, windowed time/frequency features, and the median-frequency fatigue slope."
+target = "fatigue.mdf_slope_hz_per_min"
+
+[[step]]
+id = "filt"
+block = "filter.bandpass"
+input = "input"
+[step.params]
+low_hz = 20.0
+high_hz = 450.0
+order = 4
+
+[[step]]
+id = "notch"
+block = "filter.notch"
+input = "filt"
+[step.params]
+mains_hz = 50.0
+q = 30.0
+
+[[step]]
+id = "env"
+block = "emg.envelope"
+input = "notch"
+[step.params]
+cutoff_hz = 6.0
+order = 2
+
+[[step]]
+id = "features"
+block = "emg.features"
+input = "notch"
+[step.params]
+window_s = 1.0
+step_s = 0.5
+
+[[step]]
+id = "fatigue"
+block = "emg.fatigue"
+input = "notch"
+[step.params]
+window_s = 1.0

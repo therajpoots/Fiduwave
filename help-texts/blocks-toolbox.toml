@@ -1,0 +1,1358 @@
+# Hover help for the toolbox and pack blocks added in the expansion. One [[entry]] per block id.
+
+[[entry]]
+id = "gen.waveform"
+name = "Waveform generator"
+what = "Makes a test signal: sine, square, triangle, sawtooth, chirp, impulse, step, white or pink noise."
+purpose = "Trying blocks on a known signal, or building test inputs for a filter."
+watch_out = "It ignores its input except to copy the sampling rate and duration when you leave those at 0."
+keywords = ["generator", "sine", "noise", "chirp", "test signal"]
+
+[[entry]]
+id = "gen.expression"
+name = "Expression generator"
+what = "Makes a signal from a formula in t (seconds), for example sin(2*pi*5*t) + 0.5*t."
+purpose = "Building exact test signals, modulated tones or any mathematical function of time."
+watch_out = "Division by zero or log of a negative number stops the block with an error instead of producing NaN."
+keywords = ["formula", "expression", "generate", "function of time"]
+
+[[entry]]
+id = "source.channel"
+name = "Pick a channel"
+what = "Takes a named channel of the recording as the signal for this branch."
+purpose = "Starting a second branch from another sensor (the PPG next to the ECG, the right hemisphere next to the left)."
+keywords = ["channel", "source", "select channel"]
+
+[[entry]]
+id = "source.all_channels"
+name = "All channels"
+what = "Bundles every channel of a type (or all channels) into one multi-channel value."
+purpose = "Feeding ICA, PCA, re-referencing, connectivity or synergy blocks that need several channels."
+watch_out = "All channels must share one sampling rate; resample first if they do not."
+keywords = ["channels", "multi", "all"]
+
+[[entry]]
+id = "filter.adaptive"
+name = "Adaptive filter"
+what = "Learns, sample by sample, how a reference signal leaks into your signal and subtracts that estimate (LMS, NLMS, RLS or Wiener)."
+purpose = "Removing noise when you have a second recording of the noise itself: motion from an accelerometer, mains from a pick-up wire, the mother's ECG from a fetal one."
+watch_out = "The step size decides speed against misadjustment; too large and the filter oscillates, too small and it never converges."
+keywords = ["adaptive", "lms", "nlms", "rls", "wiener", "reference"]
+
+[[entry]]
+id = "filter.adaptive_mains"
+name = "Adaptive mains canceller"
+what = "Fits a sine and cosine at the mains frequency (and harmonics) that track the hum's amplitude and phase, then subtracts them."
+purpose = "Removing 50/60 Hz hum without the dip of a notch filter, especially when the hum drifts."
+watch_out = "Set the mains frequency for the country of recording."
+keywords = ["mains", "hum", "adaptive", "50 Hz", "60 Hz"]
+
+[[entry]]
+id = "filter.line_enhancer"
+name = "Adaptive line enhancer"
+what = "Predicts the periodic part of the signal from a delayed copy of itself and separates it from the broadband part."
+purpose = "Pulling a weak periodic rhythm out of noise, or removing a periodic interference without a reference channel."
+keywords = ["line enhancer", "periodic", "adaptive"]
+
+[[entry]]
+id = "filter.kalman"
+name = "Kalman smoother"
+what = "Tracks a slowly changing level (or level and slope) through noisy samples with a Kalman filter."
+purpose = "Smoothing trends such as heart rate, temperature or a slowly drifting baseline while keeping steps."
+watch_out = "Process and measurement variances set the trade-off between smoothness and lag."
+keywords = ["kalman", "tracking", "smooth", "trend"]
+
+[[entry]]
+id = "filter.comb"
+name = "Comb notch"
+what = "Applies a notch at the mains frequency and at each harmonic (100, 150 Hz … for 50 Hz mains)."
+purpose = "Removing hum whose harmonics are also visible in the spectrum."
+watch_out = "Every notch removes real signal energy at that frequency too."
+keywords = ["comb", "harmonics", "notch", "mains"]
+
+[[entry]]
+id = "filter.spectral_interpolation"
+name = "Spectral interpolation"
+what = "Replaces the spectrum around the mains frequency with the level of the neighbouring bins, then transforms back."
+purpose = "Removing hum without the ringing and the dip of a notch filter (Leske & Dalal 2019)."
+keywords = ["mains", "spectral interpolation", "hum"]
+
+[[entry]]
+id = "filter.savgol"
+name = "Savitzky–Golay"
+what = "Fits a small polynomial to a sliding window and takes its value (or derivative) at the centre."
+purpose = "Smoothing while keeping peaks sharp, or computing a smooth derivative."
+watch_out = "The window must be longer than the features you want to keep, in samples."
+keywords = ["savitzky", "golay", "smooth", "derivative"]
+
+[[entry]]
+id = "preprocess.detrend"
+name = "Detrend"
+what = "Removes a constant, a straight line or a polynomial fitted to the whole signal."
+purpose = "Taking out offsets and slow drift before spectra or correlations."
+watch_out = "A polynomial of high degree can follow real slow waves and remove them."
+keywords = ["detrend", "drift", "offset"]
+
+[[entry]]
+id = "preprocess.outliers"
+name = "Outlier repair (Hampel)"
+what = "Replaces samples that are far from the local median (in robust standard deviations) with that median."
+purpose = "Removing isolated spikes such as electrode pops without touching the rest."
+watch_out = "Sharp real events (a QRS complex) can look like spikes if the window is too short."
+keywords = ["hampel", "outlier", "spike", "median"]
+
+[[entry]]
+id = "preprocess.lowess"
+name = "LOWESS smoothing"
+what = "Locally weighted regression: a smooth curve through the data that ignores outliers."
+purpose = "Estimating a trend or baseline robustly; subtract it to detrend."
+watch_out = "Slow (O(n²)); use on short or downsampled signals."
+keywords = ["lowess", "loess", "trend", "robust"]
+
+[[entry]]
+id = "preprocess.ewma"
+name = "Exponential smoothing"
+what = "A one-pole low-pass: each output is a weighted average of the new sample and the previous output."
+purpose = "Simple causal smoothing with a chosen time constant, as used in real-time systems."
+watch_out = "It delays the signal by about the time constant."
+keywords = ["ewma", "exponential", "smoothing"]
+
+[[entry]]
+id = "preprocess.units"
+name = "Convert units"
+what = "Converts between units of the same kind (mV ↔ µV) or applies a gain and declares the new unit."
+purpose = "Fixing files whose unit was wrong or missing, or applying an amplifier gain."
+watch_out = "Converting between different kinds (V to µS) is refused on purpose."
+keywords = ["units", "gain", "convert", "mV", "µV"]
+
+[[entry]]
+id = "preprocess.rereference"
+name = "Re-reference channels"
+what = "Subtracts a reference from every channel: the common average, one channel, or the mean of linked channels (mastoids)."
+purpose = "Standard EEG referencing before spectra, ERPs or ICA."
+watch_out = "Average referencing reduces the rank by one; tell ICA to use one component fewer."
+keywords = ["reference", "car", "average reference", "mastoid"]
+
+[[entry]]
+id = "preprocess.rectify"
+name = "Rectify"
+what = "Makes every sample positive (full-wave), keeps only the positive half, or squares the signal."
+purpose = "The first step of an EMG envelope or an energy measure."
+keywords = ["rectify", "absolute", "envelope"]
+
+[[entry]]
+id = "quality.index"
+name = "Quality index (any signal)"
+what = "Scores every window of the signal and shows the score as a colour strip: green is good, yellow is fair, red is poor."
+purpose = "Seeing which parts of a recording are usable and reporting how much data was kept."
+watch_out = "A window is compared with the rest of the same recording. If everything is bad, nothing stands out."
+expert = "ECG: likeness of the beats to the median beat and calmness between them. Other signals: range and mean step size of the window relative to the median window, plus flat, missing and clipped stretches. Signals that come in bursts (EMG, sound, skin conductance, movement) get wide limits."
+keywords = ["quality", "sqi", "strip", "kept"]
+
+[[entry]]
+id = "quality.artifacts"
+name = "Artifact events"
+what = "Marks flat stretches, clipping, baseline jumps and spikes as events, and measures the mains level."
+purpose = "Documenting what is wrong with a recording before deciding how to clean it."
+keywords = ["artifact", "clipping", "flatline", "jump", "spike"]
+
+[[entry]]
+id = "quality.noise_stress"
+name = "Noise stress test"
+what = "Adds a chosen kind of noise at a chosen signal-to-noise ratio."
+purpose = "Testing where a detector or measure breaks down (Porr & Macfarlane 2024)."
+watch_out = "Use on a copy of the pipeline; do not report results from noise-added data as measurements."
+keywords = ["noise", "stress test", "snr", "robustness"]
+
+[[entry]]
+id = "quality.missing_map"
+name = "Missing-data map"
+what = "Shows where samples are missing (NaN) per window and lists the gaps the importer found."
+purpose = "Knowing when, how much and why data is missing before analysis."
+keywords = ["missing", "gaps", "nan"]
+
+[[entry]]
+id = "math.expression"
+name = "Expression (point-wise)"
+what = "Applies a formula to every sample: x is the sample, t the time, plus mean, sd, min and max of the signal."
+purpose = "Custom transforms such as x^2, log(abs(x)+1) or (x - mean)/sd without a new block."
+keywords = ["formula", "expression", "transform", "pointwise"]
+
+[[entry]]
+id = "math.taylor"
+name = "Taylor series"
+what = "Expands a formula into its Taylor polynomial around a point, plots the polynomial against the exact function and their error."
+purpose = "Learning or checking series approximations: coefficients, derivatives, and where the approximation breaks down."
+watch_out = "Outside the radius of convergence the polynomial diverges; the error curve shows it."
+keywords = ["taylor", "series", "polynomial", "approximation", "derivative"]
+
+[[entry]]
+id = "math.arithmetic"
+name = "Arithmetic"
+what = "Adds, subtracts, multiplies, divides or takes max/min of the signal with a constant or with a second signal."
+purpose = "Combining channels (difference of two leads) or scaling a signal."
+watch_out = "Two signals must share the sampling rate."
+keywords = ["add", "subtract", "multiply", "divide", "combine"]
+
+[[entry]]
+id = "math.pointwise"
+name = "Point-wise function"
+what = "Applies one function to every sample: abs, square, sqrt, log, exp, sign, clip, dB and more."
+purpose = "Building blocks for energy, dB scales and rectification."
+keywords = ["abs", "square", "log", "dB", "clip"]
+
+[[entry]]
+id = "math.normalize"
+name = "Normalise"
+what = "Rescales the signal: z-score, robust z-score, min–max, unit energy, peak, or percent of maximum."
+purpose = "Making signals comparable across people or devices."
+watch_out = "Z-scores depend on the recording's own mean and SD; normalise segments consistently."
+keywords = ["normalise", "zscore", "minmax", "scale"]
+
+[[entry]]
+id = "math.interpolate"
+name = "Interpolate / change rate"
+what = "Resamples the signal onto a new grid with a chosen interpolation: nearest, linear, splines, Akima, Lagrange or sinc."
+purpose = "Changing the rate for alignment, or comparing interpolation methods."
+watch_out = "Going down in rate without a low-pass filter aliases; use the Resample block for that."
+keywords = ["interpolate", "spline", "akima", "pchip", "sinc", "lagrange"]
+
+[[entry]]
+id = "math.fill_gaps"
+name = "Fill gaps (with limits)"
+what = "Interpolates across missing samples that are shorter than the limit, refuses longer gaps and records every filled stretch."
+purpose = "Repairing short dropouts without inventing long stretches of data."
+watch_out = "Filled samples stay marked in the run record forever."
+keywords = ["gap", "fill", "missing", "interpolate"]
+
+[[entry]]
+id = "math.curve_fit"
+name = "Curve fit"
+what = "Fits a model (polynomial, exponential, Gaussian, sine, power, logistic or your own formula) to the signal by least squares."
+purpose = "Measuring decay constants, peak widths, trends or any parametric shape."
+watch_out = "Nonlinear fits can converge to a wrong local minimum; check R² and the residual."
+keywords = ["fit", "regression", "exponential", "gaussian", "levenberg"]
+
+[[entry]]
+id = "math.segment"
+name = "Segment into windows"
+what = "Cuts the signal into fixed, sliding or event-locked windows and stacks them as rows of a matrix."
+purpose = "Epoching for ERPs, per-window features, or a heat map of repeated responses."
+watch_out = "Filter the continuous signal before cutting it, or every window gets edge artifacts."
+keywords = ["segment", "epoch", "window", "event-locked"]
+
+[[entry]]
+id = "math.histogram"
+name = "Histogram"
+what = "Counts how often values fall into bins, with the distribution's statistics."
+purpose = "Seeing the spread of a signal or of RR intervals."
+keywords = ["histogram", "distribution", "bins"]
+
+[[entry]]
+id = "math.describe"
+name = "Descriptive statistics"
+what = "Mean, SD, quartiles, range, skewness, kurtosis, RMS, MAD and zero crossings of the input."
+purpose = "A quick numeric summary for the report."
+keywords = ["statistics", "mean", "median", "describe"]
+
+[[entry]]
+id = "math.crop"
+name = "Crop in time"
+what = "Keeps only the part of the signal between two times."
+purpose = "Analysing one task block or removing a bad start."
+keywords = ["crop", "trim", "cut", "window"]
+
+[[entry]]
+id = "multi.select"
+name = "Select one channel"
+what = "Takes one channel out of a multi-channel value, by position or by name."
+purpose = "Continuing with a single component, band or IMF."
+keywords = ["select", "component", "pick"]
+
+[[entry]]
+id = "multi.combine"
+name = "Combine channels"
+what = "Sums, averages or takes the median/max/min/RMS across channels sample by sample."
+purpose = "Averaging electrodes, or reconstructing a signal from chosen components."
+keywords = ["combine", "sum", "average channels"]
+
+[[entry]]
+id = "fft.spectrum"
+name = "FFT (magnitude & phase)"
+what = "Computes the Fourier transform of the whole signal: amplitude per frequency plus the (unwrapped) phase."
+purpose = "Finding rhythms, hum and harmonics; the phase goes to the extra output."
+watch_out = "Without averaging the FFT is noisy; Welch or multitaper give smoother power estimates."
+keywords = ["fft", "fourier", "spectrum", "phase", "magnitude"]
+
+[[entry]]
+id = "transform.dct"
+name = "Discrete cosine transform"
+what = "Transforms the signal into cosine coefficients (DCT-II); optionally keeps only the first ones or inverts."
+purpose = "Compression-style analysis and smooth low-order approximations."
+keywords = ["dct", "cosine transform"]
+
+[[entry]]
+id = "transform.hilbert"
+name = "Hilbert transform"
+what = "Builds the analytic signal and returns its envelope, instantaneous phase or instantaneous frequency."
+purpose = "Amplitude envelopes, phase for synchrony, and frequency tracking of a narrow-band signal."
+watch_out = "Phase and frequency are only meaningful after a narrow band-pass."
+keywords = ["hilbert", "envelope", "phase", "instantaneous frequency", "analytic"]
+
+[[entry]]
+id = "transform.cepstrum"
+name = "Real cepstrum"
+what = "Inverse Fourier transform of the log magnitude spectrum: periodicities in the spectrum appear as peaks in quefrency."
+purpose = "Pitch and echo detection, and separating source from filter in speech."
+keywords = ["cepstrum", "quefrency", "pitch"]
+
+[[entry]]
+id = "transform.autocorrelation"
+name = "Autocorrelation"
+what = "Correlates the signal with delayed copies of itself."
+purpose = "Finding periodicity and its strength (the first peak after lag zero)."
+keywords = ["autocorrelation", "periodicity", "lag"]
+
+[[entry]]
+id = "transform.cross_correlation"
+name = "Cross-correlation"
+what = "Correlates two signals at every lag and finds the lag of best match."
+purpose = "Measuring delays between two sensors or two channels."
+watch_out = "Both signals need the same sampling rate."
+keywords = ["cross-correlation", "lag", "delay", "alignment"]
+
+[[entry]]
+id = "transform.convolve"
+name = "Convolution"
+what = "Convolves the signal with a kernel: a list of numbers or a second signal."
+purpose = "Applying any FIR response, smoothing kernels or matched filters."
+keywords = ["convolve", "kernel", "fir"]
+
+[[entry]]
+id = "transform.derivative"
+name = "Derivative"
+what = "Central-difference derivative of the signal (up to the fourth order)."
+purpose = "Slopes, velocities and QRS-like edge detection."
+watch_out = "Differentiation amplifies high-frequency noise; smooth first."
+keywords = ["derivative", "slope", "difference"]
+
+[[entry]]
+id = "transform.integrate"
+name = "Integral (cumulative)"
+what = "Cumulative trapezoid integral of the signal, optionally after removing the mean."
+purpose = "Velocity from acceleration, charge from current, or an area under a curve over time."
+watch_out = "Any offset grows into a ramp; remove the mean first."
+keywords = ["integrate", "cumulative", "area"]
+
+[[entry]]
+id = "zdomain.filter_design"
+name = "Filter designer"
+what = "Designs an IIR (Butterworth, Chebyshev, elliptic, Bessel) or FIR (window, least-squares, equiripple) filter, applies it, and exposes the design for the pole–zero and frequency-response windows."
+purpose = "Seeing what a filter really does before trusting it: magnitude, phase, group delay, poles and zeros."
+watch_out = "Open the Pole–zero and Frequency response windows on this node to inspect the design."
+keywords = ["filter design", "pole zero", "frequency response", "elliptic", "bessel", "remez", "fir"]
+
+[[entry]]
+id = "zdomain.transfer_function"
+name = "Transfer function H(z)"
+what = "Applies a filter from numerator b and denominator a coefficients and shows its poles and zeros."
+purpose = "Teaching and testing z-domain systems, or applying coefficients from a paper."
+watch_out = "A pole outside the unit circle makes the filter unstable; the block refuses it."
+keywords = ["transfer function", "z-transform", "poles", "zeros", "coefficients"]
+
+[[entry]]
+id = "zdomain.signal_zeros"
+name = "Zeros of a signal's z-transform"
+what = "Takes a short segment and finds the zeros of its z-transform polynomial X(z)."
+purpose = "Seeing a finite sequence in the z-plane: minimum phase, zeros on the unit circle, and so on."
+watch_out = "Keep the segment short (≤ 128 samples); root finding on long polynomials is unreliable."
+keywords = ["z-transform", "zeros", "z-plane"]
+
+[[entry]]
+id = "zdomain.impulse_step"
+name = "Impulse & step response"
+what = "Runs the filter on an impulse and on a step."
+purpose = "Seeing ringing, overshoot and settling time in the time domain."
+keywords = ["impulse response", "step response"]
+
+[[entry]]
+id = "zdomain.response_table"
+name = "Frequency response table"
+what = "Magnitude (dB), phase and group delay of the filter on a frequency grid, as a matrix."
+purpose = "Exporting the response or inspecting exact numbers."
+keywords = ["frequency response", "group delay", "magnitude", "phase"]
+
+[[entry]]
+id = "spectrum.periodogram"
+name = "Periodogram"
+what = "Power spectral density from one FFT of the whole signal."
+purpose = "The finest frequency resolution; noisy but unbiased."
+watch_out = "Average with Welch or multitaper when the estimate is too jumpy."
+keywords = ["periodogram", "psd", "spectrum"]
+
+[[entry]]
+id = "spectrum.welch_full"
+name = "Welch PSD"
+what = "Averages the spectra of overlapping windowed segments."
+purpose = "A smooth, reliable power spectrum; the standard choice."
+watch_out = "Longer segments give finer resolution but fewer averages."
+keywords = ["welch", "psd", "spectrum", "segments"]
+
+[[entry]]
+id = "spectrum.multitaper"
+name = "Multitaper PSD"
+what = "Averages spectra taken with orthogonal tapers (Slepian/DPSS or sine) on the same segment."
+purpose = "Low-variance spectra from short records without cutting them into pieces."
+watch_out = "The time–bandwidth product sets the smoothing; peaks broaden by about NW/T Hz."
+keywords = ["multitaper", "dpss", "slepian", "psd"]
+
+[[entry]]
+id = "spectrum.ar"
+name = "Autoregressive PSD"
+what = "Fits an autoregressive model (Burg or Yule–Walker) and takes its spectrum."
+purpose = "Smooth spectra with sharp peaks from short data, as used in classic HRV analysis."
+watch_out = "The model order controls detail; too high invents peaks."
+keywords = ["autoregressive", "burg", "yule-walker", "parametric spectrum"]
+
+[[entry]]
+id = "spectrum.lomb_scargle"
+name = "Lomb–Scargle periodogram"
+what = "A spectrum for unevenly sampled data, such as RR intervals, without resampling."
+purpose = "Spectral HRV and any irregularly timed series."
+keywords = ["lomb", "scargle", "uneven", "rr spectrum"]
+
+[[entry]]
+id = "spectrum.band_powers"
+name = "Band powers"
+what = "Absolute and relative power in bands you define, such as delta:0.5-4, alpha:8-13."
+purpose = "EEG bands, HRV bands or any custom ranges from one spectrum."
+watch_out = "The spectrum's resolution must be finer than the narrowest band."
+keywords = ["band power", "relative power", "bands"]
+
+[[entry]]
+id = "spectrum.peak"
+name = "Spectral peak & SNR"
+what = "Finds the strongest frequency in a range with its power, bandwidth, Q factor and signal-to-noise ratio."
+purpose = "Tremor frequency, alpha peak, breathing rate, mains level."
+keywords = ["peak", "snr", "dominant frequency", "q factor"]
+
+[[entry]]
+id = "spectrum.shape"
+name = "Spectral shape"
+what = "Centroid, bandwidth, roll-off, flatness, crest, entropy, median and edge frequency of a spectrum."
+purpose = "Compact descriptors for audio, EMG and EEG spectra."
+keywords = ["centroid", "flatness", "rolloff", "spectral edge"]
+
+[[entry]]
+id = "spectrum.aperiodic"
+name = "Aperiodic (1/f) fit"
+what = "Fits the 1/f background of a spectrum and reports the peaks above it."
+purpose = "Separating the aperiodic exponent from oscillations (FOOOF-style)."
+watch_out = "Fixed mode only (no knee); check R² before using the exponent."
+keywords = ["aperiodic", "1/f", "fooof", "exponent"]
+
+[[entry]]
+id = "timefreq.spectrogram"
+name = "Spectrogram (STFT)"
+what = "Power over time and frequency from short overlapping Fourier transforms."
+purpose = "Seeing how rhythms, hum and bursts change over time."
+watch_out = "Longer windows give better frequency detail and worse time detail."
+keywords = ["spectrogram", "stft", "time-frequency", "heat map"]
+
+[[entry]]
+id = "timefreq.cwt"
+name = "Scalogram (continuous wavelet)"
+what = "Wavelet magnitude over time and frequency with a Morlet or Ricker wavelet."
+purpose = "Time–frequency detail that adapts: fine in time at high frequencies, fine in frequency at low ones."
+keywords = ["wavelet", "cwt", "scalogram", "morlet"]
+
+[[entry]]
+id = "timefreq.dwt"
+name = "Wavelet decomposition (DWT)"
+what = "Splits the signal into detail levels (D1 finest) and the approximation, each reconstructed at the original rate."
+purpose = "Multi-resolution analysis and per-level energy."
+keywords = ["dwt", "wavelet", "daubechies", "levels"]
+
+[[entry]]
+id = "timefreq.wavelet_denoise"
+name = "Wavelet denoise"
+what = "Shrinks small wavelet coefficients (soft threshold) and reconstructs."
+purpose = "Removing broadband noise while keeping sharp features."
+keywords = ["wavelet", "denoise", "threshold"]
+
+[[entry]]
+id = "timefreq.wavelet_baseline"
+name = "Wavelet baseline removal"
+what = "Removes the coarsest approximation level, taking out slow baseline wander."
+purpose = "Baseline removal with almost no distortion of the QRS."
+keywords = ["wavelet", "baseline", "wander"]
+
+[[entry]]
+id = "timefreq.mel_spectrogram"
+name = "Mel spectrogram"
+what = "A spectrogram with frequency bands spaced on the mel (hearing) scale, in log power."
+purpose = "Speech and sound analysis the way the ear hears it."
+keywords = ["mel", "spectrogram", "audio"]
+
+[[entry]]
+id = "timefreq.band_power_over_time"
+name = "Band power over time"
+what = "Power in each band computed in sliding windows, as one channel per band."
+purpose = "Watching alpha, theta or any band rise and fall over a session."
+watch_out = "The window must be long enough to resolve the narrowest band."
+keywords = ["band power", "time course", "sliding"]
+
+[[entry]]
+id = "decomp.pca"
+name = "PCA"
+what = "Principal components of several channels: directions of largest variance, their scores and loadings."
+purpose = "Dimension reduction, finding the dominant common signal, artifact inspection."
+keywords = ["pca", "principal components", "variance"]
+
+[[entry]]
+id = "decomp.ica"
+name = "ICA (FastICA)"
+what = "Separates channels into statistically independent sources and flags likely artifact components."
+purpose = "Finding blinks, heartbeats and muscle in EEG, or separating mixed sources."
+watch_out = "Needs enough data: about 20 × k² samples for k components."
+keywords = ["ica", "independent components", "fastica", "blink"]
+
+[[entry]]
+id = "decomp.ica_clean"
+name = "ICA artifact removal"
+what = "Runs ICA, removes flagged (or chosen) components and reconstructs the channels."
+purpose = "Cleaning blinks and muscle from EEG without cutting data."
+watch_out = "Check which components were removed; the text lists them."
+keywords = ["ica", "clean", "artifact removal", "eye blink", "remove blinks"]
+
+[[entry]]
+id = "decomp.emd"
+name = "Empirical mode decomposition"
+what = "Sifts the signal into intrinsic mode functions from fastest to slowest plus a residual."
+purpose = "Adaptive decomposition of nonlinear, non-stationary signals."
+watch_out = "Mode mixing is common; EEMD is more robust."
+keywords = ["emd", "imf", "huang"]
+
+[[entry]]
+id = "decomp.eemd"
+name = "Ensemble EMD"
+what = "EMD averaged over many noisy copies of the signal, which reduces mode mixing."
+purpose = "A more stable version of EMD."
+watch_out = "Slower than EMD; the ensemble size trades time for stability."
+keywords = ["eemd", "ensemble", "imf"]
+
+[[entry]]
+id = "decomp.vmd"
+name = "Variational mode decomposition"
+what = "Finds a fixed number of narrow-band modes and their centre frequencies by optimisation."
+purpose = "Separating rhythms with known count, more robust than EMD."
+watch_out = "Alpha sets the bandwidth of the modes; the number of modes must be chosen."
+keywords = ["vmd", "modes", "decomposition"]
+
+[[entry]]
+id = "decomp.nmf"
+name = "Non-negative matrix factorisation"
+what = "Factorises a non-negative matrix (spectrogram, envelopes) into a few basis patterns and their activations."
+purpose = "Sound source patterns, muscle synergies, spectral templates."
+watch_out = "Only non-negative data; negative entries are clipped."
+keywords = ["nmf", "factorisation", "synergy"]
+
+[[entry]]
+id = "stats.compare"
+name = "Compare two sets"
+what = "Tests whether two sets of numbers differ: Welch or Student t, paired t, Mann–Whitney or Wilcoxon, with effect sizes."
+purpose = "Before/after or group comparisons on features or segments."
+watch_out = "Several tests need multiple-comparison correction; set the number of comparisons."
+keywords = ["t-test", "mann-whitney", "wilcoxon", "compare", "p-value"]
+
+[[entry]]
+id = "stats.correlation"
+name = "Correlation"
+what = "Pearson and Spearman correlation between the input and a second set, with p-values and the regression line."
+purpose = "How strongly two measures move together."
+watch_out = "Correlation is not causation, and outliers inflate Pearson's r."
+keywords = ["correlation", "pearson", "spearman"]
+
+[[entry]]
+id = "stats.trend"
+name = "Trend over time"
+what = "Linear regression of the input against time: slope per second and per minute, r and p."
+purpose = "Is this measure drifting over the session?"
+keywords = ["trend", "slope", "regression", "drift"]
+
+[[entry]]
+id = "stats.bland_altman"
+name = "Bland–Altman & concordance"
+what = "Agreement between two methods: bias, limits of agreement, proportional bias, Lin's concordance."
+purpose = "Comparing a new device or algorithm with a reference."
+watch_out = "Correlation is not agreement; report the bias and limits."
+keywords = ["bland-altman", "agreement", "concordance", "device comparison"]
+
+[[entry]]
+id = "stats.normality"
+name = "Normality check"
+what = "D'Agostino–Pearson test of normality with skewness, kurtosis and an outlier count."
+purpose = "Choosing between parametric and rank tests."
+keywords = ["normality", "skewness", "kurtosis", "outliers"]
+
+[[entry]]
+id = "stats.correct_pvalues"
+name = "Multiple-comparison correction"
+what = "Adjusts a list of p-values by Bonferroni, Holm or Benjamini–Hochberg FDR."
+purpose = "Controlling false positives when many tests are run."
+keywords = ["bonferroni", "holm", "fdr", "p-values"]
+
+[[entry]]
+id = "stats.anova"
+name = "One-way ANOVA & Kruskal–Wallis"
+what = "Tests whether several groups differ, parametric and rank versions, with η²."
+purpose = "Comparing more than two conditions."
+watch_out = "Follow-up pairwise tests need correction."
+keywords = ["anova", "kruskal", "groups"]
+
+[[entry]]
+id = "coupling.coherence"
+name = "Coherence"
+what = "Magnitude-squared coherence between two signals per frequency, with the cross-spectral phase."
+purpose = "How strongly two signals share a rhythm, and the delay between them."
+watch_out = "Between EEG electrodes, part of the coherence is volume conduction."
+keywords = ["coherence", "cross-spectrum", "coupling"]
+
+[[entry]]
+id = "coupling.phase_sync"
+name = "Phase locking (PLV / PLI)"
+what = "Phase locking value and phase lag index between two band-passed signals."
+purpose = "Phase synchrony in a band; PLI ignores zero-lag mixing."
+watch_out = "The band must be narrow for the phase to mean anything."
+keywords = ["plv", "pli", "phase locking", "synchrony"]
+
+[[entry]]
+id = "coupling.pac"
+name = "Phase–amplitude coupling"
+what = "Modulation index: how the amplitude of a fast rhythm depends on the phase of a slow one."
+purpose = "Theta–gamma coupling and similar nested rhythms."
+watch_out = "The amplitude band must be wide enough to hold the sidebands (≥ 2 × the phase frequency)."
+keywords = ["pac", "modulation index", "theta gamma", "cross-frequency"]
+
+[[entry]]
+id = "coupling.information"
+name = "Mutual information & transfer entropy"
+what = "Information shared between two signals and the directed information flow from each to the other."
+purpose = "Nonlinear dependence and direction without a linear model."
+watch_out = "Binned estimates need many samples and depend on the bin count."
+keywords = ["mutual information", "transfer entropy", "directed"]
+
+[[entry]]
+id = "coupling.granger"
+name = "Granger causality"
+what = "Tests whether the past of one signal improves the prediction of the other (both directions)."
+purpose = "Directed linear influence between two series."
+watch_out = "Filtering before this test distorts it; use broadband data."
+keywords = ["granger", "causality", "var", "directed"]
+
+[[entry]]
+id = "coupling.lagged_correlation"
+name = "Lagged correlation"
+what = "Pearson correlation at every lag between two signals."
+purpose = "Finding the delay at which two signals match best."
+keywords = ["lag", "correlation", "delay"]
+
+[[entry]]
+id = "coupling.connectivity"
+name = "Connectivity matrix"
+what = "Pairwise correlation, coherence, PLV, PLI or mutual information between all channels as a matrix."
+purpose = "Network pictures of EEG, fNIRS or fMRI regions."
+watch_out = "Sensor-level EEG connectivity partly reflects volume conduction."
+keywords = ["connectivity", "matrix", "network", "heat map"]
+
+[[entry]]
+id = "ecg.detect"
+name = "R-peaks (Hamilton / Elgendi)"
+what = "Alternative QRS detectors to compare with Pan–Tompkins."
+purpose = "Checking that beats do not depend on one detector."
+keywords = ["qrs", "hamilton", "elgendi", "r-peak"]
+
+[[entry]]
+id = "ecg.heart_rate"
+name = "Heart rate signal"
+what = "Instantaneous heart rate at every sample, interpolated between beats."
+purpose = "Plotting heart rate over the session on the timeline."
+keywords = ["heart rate", "bpm", "tachogram"]
+
+[[entry]]
+id = "ecg.resting_hr"
+name = "Resting heart rate"
+what = "The lowest average heart rate over any window of the chosen length, plus percentile and mean."
+purpose = "A resting heart rate from a long recording in a defined, reproducible way."
+watch_out = "Depends on the window length; 5 minutes is the usual choice."
+keywords = ["resting heart rate", "rhr"]
+
+[[entry]]
+id = "ecg.hr_recovery"
+name = "Heart-rate recovery"
+what = "Peak heart rate and its fall one and two minutes after exercise ends."
+purpose = "Exercise-test reporting (HRR1, HRR2)."
+watch_out = "Give the end-of-exercise time or the peak is taken automatically."
+keywords = ["recovery", "exercise", "hrr"]
+
+[[entry]]
+id = "ecg.intervals"
+name = "Intervals: QRS, QT/QTc, PR, ST"
+what = "Measures QRS width, QT and rate-corrected QTc, PR interval and ST level on the average beat."
+purpose = "Morphology measures for research reporting."
+watch_out = "Needs a wide-band ECG (not the 5–15 Hz detector band); values on the average beat only."
+keywords = ["qt", "qtc", "qrs", "pr", "st", "intervals"]
+
+[[entry]]
+id = "ecg.classify_beats"
+name = "Beat classification"
+what = "Labels each beat as normal, premature, premature-wide or late from RR timing and shape."
+purpose = "Counting ectopic beats and marking them as events."
+watch_out = "A screening rule, not a clinical classifier."
+keywords = ["ectopic", "premature", "pvc", "beat class"]
+
+[[entry]]
+id = "ecg.arrhythmia_screen"
+name = "Arrhythmia screen (research)"
+what = "Irregularity measures, ectopic burden, pauses, brady/tachycardia fractions and an AF-like irregularity flag."
+purpose = "Describing rhythm for research; feeds the HRV rhythm rule."
+watch_out = "This is not a diagnosis."
+keywords = ["arrhythmia", "atrial fibrillation", "irregularity", "screen"]
+
+[[entry]]
+id = "hrv.geometric"
+name = "Geometric HRV"
+what = "HRV triangular index and TINN from the RR histogram with 1/128-s bins."
+purpose = "Classic geometric measures for long recordings."
+watch_out = "Needs many intervals; short records give unstable values."
+keywords = ["triangular index", "tinn", "geometric"]
+
+[[entry]]
+id = "hrv.nonlinear_extended"
+name = "Nonlinear HRV (extended)"
+what = "DFA α1/α2, approximate, sample and permutation entropy, Lempel–Ziv, Hurst, fractal dimension and recurrence measures."
+purpose = "A full nonlinear panel from one block."
+watch_out = "Comparable only with equal length and settings."
+keywords = ["dfa", "entropy", "nonlinear", "fractal", "rqa"]
+
+[[entry]]
+id = "hrv.mse"
+name = "Multiscale entropy"
+what = "Sample entropy of the RR series coarse-grained at scales 1…N."
+purpose = "Complexity across time scales."
+keywords = ["multiscale entropy", "complexity"]
+
+[[entry]]
+id = "hrv.time_varying"
+name = "Time-varying HRV"
+what = "RMSSD, SDNN, heart rate and pNN50 in sliding windows as time series."
+purpose = "Watching HRV change over a session."
+watch_out = "Short windows give noisy values; 2–5 minutes is typical."
+keywords = ["time-varying", "sliding", "rmssd over time"]
+
+[[entry]]
+id = "hrv.long_term"
+name = "Long-term HRV"
+what = "SDANN, SDNN index and the ULF/VLF bands from a recording of hours."
+purpose = "24-hour style reporting."
+watch_out = "Needs at least 30 minutes; ULF needs about 24 hours."
+keywords = ["sdann", "ulf", "24-hour", "long-term"]
+
+[[entry]]
+id = "hrv.frequency_lomb"
+name = "Frequency-domain HRV (Lomb–Scargle)"
+what = "Spectral HRV computed directly on the uneven RR series, without resampling."
+purpose = "A check against the resampled Welch estimate."
+keywords = ["lomb", "hrv", "lf", "hf"]
+
+[[entry]]
+id = "hrv.rsa"
+name = "Respiratory sinus arrhythmia"
+what = "Peak–valley RSA: the RR range within each breath, averaged, from a respiration signal."
+purpose = "Vagal tone estimate tied to breathing."
+watch_out = "Needs a clean respiration signal."
+keywords = ["rsa", "peak-valley", "respiration"]
+
+[[entry]]
+id = "ppg.morphology"
+name = "Pulse morphology"
+what = "Per-pulse foot, peak, dicrotic notch, rise time, width, augmentation and reflection indices, with a template match."
+purpose = "Vascular and pulse-shape features from PPG."
+keywords = ["morphology", "dicrotic", "augmentation index", "pulse"]
+
+[[entry]]
+id = "ppg.quality"
+name = "Pulse quality"
+what = "Keeps only pulses that match the average pulse shape."
+purpose = "Removing motion-corrupted pulses before PRV."
+keywords = ["ppg quality", "template", "pulse rejection"]
+
+[[entry]]
+id = "ppg.spo2"
+name = "SpO2 (red + infrared)"
+what = "Ratio-of-ratios oxygen saturation from red and infrared PPG with a linear calibration."
+purpose = "Estimating SpO2 from dual-wavelength recordings."
+watch_out = "Uses a generic calibration unless you enter the device's coefficients; not validated for clinical use."
+keywords = ["spo2", "oxygen", "ratio of ratios", "pulse oximetry"]
+
+[[entry]]
+id = "ppg.pat"
+name = "Pulse arrival time"
+what = "Delay from each ECG R-peak to the following PPG foot and peak."
+purpose = "Pulse arrival / transit time for blood-pressure research."
+watch_out = "Needs an ECG R-peak step as the second input."
+keywords = ["pat", "ptt", "pulse transit", "arrival time"]
+
+[[entry]]
+id = "ppg.derived_respiration"
+name = "Respiration from PPG"
+what = "Derives a breathing waveform from pulse amplitude, interval or baseline modulation."
+purpose = "Breathing rate without a respiration belt."
+watch_out = "Fails during motion or irregular rhythm."
+keywords = ["respiration", "ppg", "derived"]
+
+[[entry]]
+id = "resp.breaths"
+name = "Breath detection & rate"
+what = "Finds breaths in a respiration signal and reports rate, depth and timing variability."
+purpose = "Respiratory rate and breath-by-breath features."
+keywords = ["breath", "respiration rate", "respiratory"]
+
+[[entry]]
+id = "resp.rate_signal"
+name = "Respiratory rate signal"
+what = "Instantaneous breathing rate at every sample."
+purpose = "Plotting respiration rate over time."
+keywords = ["respiratory rate", "breaths per minute"]
+
+[[entry]]
+id = "resp.apnoea"
+name = "Apnoea-like events"
+what = "Marks long pauses between breaths and stretches of shallow breathing."
+purpose = "Screening a sleep or rest recording for pauses (research only)."
+watch_out = "Not a clinical apnoea score."
+keywords = ["apnoea", "apnea", "pause", "shallow"]
+
+[[entry]]
+id = "emg.features"
+name = "EMG feature set"
+what = "Time-domain (MAV, RMS, WL, ZC, SSC, WAMP) and frequency-domain (MNF, MDF) EMG features, overall or in windows."
+purpose = "Classification features and fatigue tracking."
+keywords = ["emg features", "mav", "rms", "mdf", "mnf"]
+
+[[entry]]
+id = "emg.fatigue"
+name = "Fatigue (MDF slope)"
+what = "Slope of the median frequency over a sustained contraction."
+purpose = "A standard fatigue index for isometric contractions."
+watch_out = "Unreliable during dynamic movement."
+keywords = ["fatigue", "tired muscle", "median frequency", "slope"]
+
+[[entry]]
+id = "emg.normalise_mvc"
+name = "Normalise to MVC"
+what = "Expresses the envelope as a percentage of a maximum voluntary contraction value."
+purpose = "Comparing amplitudes across people or sessions."
+watch_out = "Without a true MVC it uses the recording's own 99th percentile and says so."
+keywords = ["mvc", "normalise", "percent"]
+
+[[entry]]
+id = "emg.cocontraction"
+name = "Co-contraction index"
+what = "How much two muscles are active at the same time."
+purpose = "Agonist–antagonist coordination."
+watch_out = "To compare people or days, first normalise both muscles to a maximal contraction, and choose none as the unit."
+keywords = ["co-contraction", "cci", "antagonist"]
+
+[[entry]]
+id = "emg.remove_ecg"
+name = "Remove ECG from EMG"
+what = "Subtracts a scaled average heartbeat template at each R-peak."
+purpose = "Cleaning trunk or chest EMG of heart artifacts."
+watch_out = "Give an ECG R-peak step as the second input when available."
+keywords = ["ecg contamination", "template subtraction", "emg"]
+
+[[entry]]
+id = "emg.synergies"
+name = "Muscle synergies (NMF)"
+what = "Factorises several muscle envelopes into a few synergies and their activations."
+purpose = "Coordination patterns across muscles."
+keywords = ["synergies", "nmf", "muscles"]
+
+[[entry]]
+id = "eeg.band_powers"
+name = "EEG band powers & Hjorth"
+what = "Delta to gamma absolute and relative power, ratios, alpha peak, Hjorth parameters and the spectral edge."
+purpose = "The standard quantitative-EEG panel for one channel."
+watch_out = "Gamma on the scalp may be muscle."
+keywords = ["eeg", "band power", "alpha", "theta", "hjorth"]
+
+[[entry]]
+id = "eeg.erp"
+name = "Event-related potential"
+what = "Cuts epochs around events, baseline-corrects, rejects large ones and averages."
+purpose = "ERP waveforms and peak amplitudes/latencies."
+watch_out = "A strong high-pass before this step can create false components."
+keywords = ["erp", "epoch", "average", "evoked"]
+
+[[entry]]
+id = "eeg.microstates"
+name = "Microstates"
+what = "Clusters the scalp maps at GFP peaks into a few templates and labels every sample."
+purpose = "Microstate templates, durations and coverage."
+watch_out = "Needs several channels (ideally many)."
+keywords = ["microstates", "gfp", "topography"]
+
+[[entry]]
+id = "eeg.bad_channels"
+name = "Bad channel detection"
+what = "Flags flat, noisy or uncorrelated channels and drops them."
+purpose = "Cleaning the channel set before referencing and ICA."
+keywords = ["bad channel", "flat", "noisy"]
+
+[[entry]]
+id = "eeg.sleep_events"
+name = "Sleep spindles & slow waves"
+what = "Detects sigma-band spindles and large slow waves as events."
+purpose = "Sleep EEG feature counts per minute."
+watch_out = "Thresholds are heuristic; check examples on the timeline."
+keywords = ["spindle", "slow wave", "sleep"]
+
+[[entry]]
+id = "eeg.asymmetry"
+name = "Frontal asymmetry"
+what = "ln(right power) − ln(left power) in a band between two channels."
+purpose = "Frontal alpha asymmetry and similar lateralisation indices."
+keywords = ["asymmetry", "frontal", "alpha"]
+
+[[entry]]
+id = "eeg.epoch_reject"
+name = "Epoch rejection"
+what = "Removes epochs whose amplitude or peak-to-peak range exceeds thresholds."
+purpose = "Artifact rejection on segmented data."
+keywords = ["epoch", "reject", "artifact"]
+
+[[entry]]
+id = "eda.decompose"
+name = "Tonic / phasic decomposition"
+what = "Splits skin conductance into a slow tonic level and fast phasic responses."
+purpose = "The first step of any EDA analysis."
+watch_out = "Different methods give different phasic amplitudes; report the method."
+keywords = ["eda", "tonic", "phasic", "scl"]
+
+[[entry]]
+id = "eda.scr"
+name = "Skin conductance responses"
+what = "Detects SCRs in the phasic signal with onset, amplitude, rise and recovery, plus SCL statistics."
+purpose = "Counting and sizing responses."
+keywords = ["scr", "eda", "response", "amplitude"]
+
+[[entry]]
+id = "eda.event_related"
+name = "Event-related SCR"
+what = "The SCR amplitude in a window after each event and the response rate."
+purpose = "Stimulus-locked EDA analysis."
+keywords = ["event-related", "scr", "stimulus"]
+
+[[entry]]
+id = "eda.artifacts"
+name = "EDA artifact check"
+what = "Flags out-of-range values, rapid jumps and flat stretches."
+purpose = "Finding detached electrodes and motion in EDA."
+keywords = ["eda artifact", "detached", "jump"]
+
+[[entry]]
+id = "audio.features"
+name = "Frame features"
+what = "RMS level, zero-crossing rate, spectral centroid, flatness, roll-off and flux per frame."
+purpose = "Generic sound description over time."
+keywords = ["audio features", "rms", "zcr", "centroid"]
+
+[[entry]]
+id = "audio.mfcc"
+name = "MFCC"
+what = "Mel-frequency cepstral coefficients per frame."
+purpose = "Compact speech and sound features."
+keywords = ["mfcc", "cepstral", "speech"]
+
+[[entry]]
+id = "audio.pitch"
+name = "Pitch, jitter & shimmer"
+what = "Fundamental frequency track (YIN or autocorrelation) with voicing, jitter and shimmer."
+purpose = "Voice analysis: pitch statistics and perturbation measures."
+watch_out = "Jitter and shimmer here come from frame-wise estimates, not cycle-by-cycle marks."
+keywords = ["pitch", "f0", "jitter", "shimmer", "yin"]
+
+[[entry]]
+id = "audio.formants"
+name = "Formants"
+what = "Follows the three lowest resonances of the mouth and throat, F1 to F3, with linear prediction."
+purpose = "Telling vowels apart: F1 falls when the mouth closes, F2 rises when the tongue moves forward."
+keywords = ["formant", "lpc", "vowel"]
+
+[[entry]]
+id = "audio.activity"
+name = "Voice / sound activity"
+what = "Marks frames whose energy exceeds the noise floor as active segments."
+purpose = "Finding speech or events in a long recording."
+keywords = ["vad", "activity", "silence"]
+
+[[entry]]
+id = "audio.loudness"
+name = "Loudness & clipping"
+what = "RMS and peak levels in dBFS, crest factor, clipped-sample percentage and an SNR estimate."
+purpose = "Level checks before analysis."
+keywords = ["loudness", "dbfs", "clipping", "crest"]
+
+[[entry]]
+id = "audio.denoise"
+name = "Spectral subtraction"
+what = "Estimates the noise spectrum from the quietest frames and subtracts it."
+purpose = "Cleaning stationary background noise from recordings."
+watch_out = "Over-subtraction causes musical noise."
+keywords = ["denoise", "spectral subtraction", "noise"]
+
+[[entry]]
+id = "lung.adventitious"
+name = "Crackles & wheezes"
+what = "Detects short explosive crackles and sustained narrow-band wheezes in lung sounds."
+purpose = "Counting adventitious sounds per minute (research)."
+watch_out = "Needs at least 4 kHz sampling; not a diagnosis."
+keywords = ["crackle", "wheeze", "lung sound", "auscultation"]
+
+[[entry]]
+id = "lung.breath_cycles"
+name = "Breath cycles from sound"
+what = "Segments breathing cycles from the sound envelope."
+purpose = "Breathing rate from a lung-sound recording."
+keywords = ["breath cycle", "lung sound", "rate"]
+
+[[entry]]
+id = "pcg.envelope"
+name = "Shannon energy envelope"
+what = "A normalised envelope that emphasises medium-intensity heart sounds."
+purpose = "The first step of heart-sound segmentation."
+keywords = ["shannon energy", "envelope", "pcg"]
+
+[[entry]]
+id = "pcg.s1s2"
+name = "S1/S2 segmentation"
+what = "Finds the first and second heart sounds, heart rate, systole/diastole durations and murmur energy ratios."
+purpose = "Heart-sound timing and screening features (research)."
+watch_out = "Not a diagnosis; check the events on the timeline."
+learn_more = """Clicks of the stethoscope are taken out first (Schmidt et al. 2010). The loudness, 200 values a second, repeats with every beat: the lag at
+which it is most like itself is the length of a beat. The chain of sounds that keeps closest to that rhythm gives one sound of every beat, the
+average beat shows where the other one lies, and the shorter pause is the systole. Checked against the ECG in 76 recordings of the
+PhysioNet/CinC Challenge 2016: the heart rate was right within 8% in all recordings with a steady ECG."""
+keywords = ["s1", "s2", "heart sound", "murmur", "phonocardiogram"]
+
+[[entry]]
+id = "fnirs.optical_density"
+name = "Optical density"
+what = "Converts raw light intensity to optical density change −ln(I/mean I)."
+purpose = "The first fNIRS step before the Beer–Lambert law."
+keywords = ["optical density", "fnirs", "intensity"]
+
+[[entry]]
+id = "fnirs.mbll"
+name = "Modified Beer–Lambert (HbO/HbR)"
+what = "Turns two wavelengths of optical density into oxy- and deoxy-haemoglobin changes."
+purpose = "Haemoglobin signals from fNIRS."
+watch_out = "The DPF and distance scale the result; use published values."
+keywords = ["mbll", "beer-lambert", "hbo", "hbr", "fnirs"]
+
+[[entry]]
+id = "fnirs.sci"
+name = "Scalp coupling index"
+what = "Correlation of the cardiac band between the two wavelengths of a channel."
+purpose = "Checking optode contact."
+keywords = ["sci", "coupling", "optode", "contact"]
+
+[[entry]]
+id = "fnirs.motion_correct"
+name = "Motion artifact correction"
+what = "Detects sudden variance spikes and interpolates across them."
+purpose = "Removing motion artifacts from fNIRS channels."
+keywords = ["motion", "fnirs", "spike", "spline"]
+
+[[entry]]
+id = "fnirs.short_channel"
+name = "Short-channel regression"
+what = "Removes the scalp signal measured by a short-separation channel."
+purpose = "Reducing systemic physiology in long channels."
+keywords = ["short channel", "regression", "fnirs"]
+
+[[entry]]
+id = "fnirs.block_average"
+name = "Block average"
+what = "Averages the response around event onsets with a baseline."
+purpose = "The haemodynamic response to a task."
+keywords = ["block average", "hrf", "task"]
+
+[[entry]]
+id = "fnirs.glm"
+name = "GLM with canonical HRF"
+what = "Fits the expected blood response of every task, plus drift, to the signal. Neighbouring samples are alike, so the memory of the noise is estimated and removed before the t value is computed."
+purpose = "Measuring how strongly a place on the head answers a task (β) and how sure that is (t)."
+keywords = ["glm", "hrf", "regression", "task"]
+
+[[entry]]
+id = "fnirs.hrf"
+name = "Canonical HRF"
+what = "Generates the double-gamma haemodynamic response function."
+purpose = "Seeing or using the model response shape."
+keywords = ["hrf", "haemodynamic"]
+
+[[entry]]
+id = "fmri.preprocess"
+name = "BOLD preprocessing"
+what = "Detrends, optionally regresses out nuisance series and band-passes a BOLD time series."
+purpose = "Standard resting-state preprocessing of region series."
+watch_out = "The band must stay below half the volume rate (1/TR)."
+keywords = ["bold", "fmri", "band-pass", "nuisance"]
+
+[[entry]]
+id = "fmri.motion"
+name = "Motion metrics"
+what = "Framewise displacement from six motion parameters and DVARS from the region series."
+purpose = "Quantifying head motion per volume."
+watch_out = "Motion parameters must be channels named trans*/rot* or listed."
+keywords = ["framewise displacement", "dvars", "motion"]
+
+[[entry]]
+id = "fmri.scrub"
+name = "Scrub high-motion volumes"
+what = "Marks volumes with high framewise displacement as missing."
+purpose = "Motion censoring before connectivity."
+keywords = ["scrub", "censor", "motion"]
+
+[[entry]]
+id = "fmri.alff"
+name = "ALFF / fALFF"
+what = "Amplitude of low-frequency fluctuations and its fraction of the total."
+purpose = "Resting-state local activity measures."
+keywords = ["alff", "falff", "resting state"]
+
+[[entry]]
+id = "fmri.glm"
+name = "Task GLM"
+what = "Fits the expected blood response of every task, plus drift, to the signal of a region. Neighbouring pictures are alike, so the memory of the noise is estimated and removed before the t value is computed."
+purpose = "Finding the regions that answer a task."
+watch_out = "Testing many regions needs a correction for multiple comparisons."
+keywords = ["glm", "task", "bold"]
+
+[[entry]]
+id = "fmri.seed_connectivity"
+name = "Seed-based connectivity"
+what = "Correlation (and Fisher z) of a seed region with every other region."
+purpose = "Functional connectivity maps across the extracted regions."
+watch_out = "Short runs give unstable correlations."
+keywords = ["seed", "connectivity", "fisher z"]
+
+[[entry]]
+id = "mri.relaxometry"
+name = "T2* / T1 relaxometry fit"
+what = "Fits a decay (T2*) or inversion-recovery (T1) model to signal values at several echo or inversion times."
+purpose = "Quantitative relaxation times from multi-echo data."
+keywords = ["t2*", "t1", "relaxometry", "fit"]
+
+[[entry]]
+id = "mri.slice"
+name = "MRI slice viewer"
+what = "Loads one slice of a NIfTI volume (or a preview from the recording) as an image for the heat map window."
+purpose = "Looking at the anatomy or the region map behind the extracted series."
+keywords = ["mri", "slice", "image", "nifti"]
+
+[[entry]]
+id = "mri.kspace"
+name = "k-space reconstruction"
+what = "Reconstructs an image from raw k-space by a 2-D inverse FFT, optionally with undersampling."
+purpose = "Understanding MRI image formation; reconstructing exported raw data."
+watch_out = "Without a file it uses the input image or a phantom to simulate the process."
+keywords = ["k-space", "reconstruction", "ifft", "mri"]
+
+[[entry]]
+id = "plot.signal"
+name = "Plot (line / scatter / stem / stairs / area / bar)"
+what = "Draws the input in a figure subplot as a line, markers, stems, steps, a filled area or bars; the input passes through unchanged."
+purpose = "The MATLAB plot family with colours, line styles, markers, titles, labels, legend, grid, log axes, axis limits and an optional right-hand y axis (yyaxis)."
+right_now = "Figure '{figure}', subplot {index} of a {rows} × {cols} grid, {kind}."
+watch_out = "Plotting every sample of a long recording makes a heavy SVG; crop or downsample first for publication figures."
+keywords = ["plot", "figure", "subplot", "line", "scatter", "stem", "stairs", "area", "bar", "semilogx", "semilogy", "loglog", "hold on", "linespec"]
+
+[[entry]]
+id = "plot.spectrum"
+name = "Plot spectrum"
+what = "Draws a spectrum (periodogram, Welch, multitaper, AR, Lomb–Scargle, coherence) in a subplot, in decibels by default."
+purpose = "Spectrum figures with log or linear frequency axes."
+right_now = "Figure '{figure}', subplot {index}; decibels: {db}."
+keywords = ["plot", "spectrum", "psd", "pow2db", "semilogx"]
+
+[[entry]]
+id = "plot.xy"
+name = "Plot y against x (second input)"
+what = "Draws this branch's signal against another signal (another node or channel) sample by sample."
+purpose = "Phase portraits, Lissajous figures, ECG-vs-PPG relationships (MATLAB plot(x, y), scatter(x, y))."
+watch_out = "Both signals must share the sampling rate; the shorter one sets the number of points."
+keywords = ["xy", "scatter", "phase portrait", "lissajous", "plot(x,y)"]
+
+[[entry]]
+id = "plot.histogram"
+name = "Histogram plot"
+what = "Counts the input values in bins and draws them as bars in a subplot."
+purpose = "Distributions of RR intervals, sample values or curve points (MATLAB histogram)."
+right_now = "{bins} bins, {normalization}."
+keywords = ["histogram", "distribution", "bins", "bar"]
+
+[[entry]]
+id = "plot.errorbar"
+name = "Error-bar plot (mean ± spread per window)"
+what = "Splits the input into windows, draws each window's mean as a point and its spread as a vertical bar."
+purpose = "Summarising variability over time (MATLAB errorbar)."
+right_now = "{window_s} s windows, spread = {spread}."
+keywords = ["errorbar", "mean", "std", "sem", "windows"]
+
+[[entry]]
+id = "plot.image"
+name = "Image / heat map plot"
+what = "Draws a matrix (spectrogram, scalogram, connectivity, epochs, MRI slice) or a multi-channel value as a colour image with a colour bar."
+purpose = "MATLAB imagesc / image / heatmap with a chosen colormap and colour limits."
+right_now = "Colour map {colormap}; colour bar: {colorbar}."
+keywords = ["imagesc", "image", "heatmap", "colormap", "colorbar", "spectrogram", "pcolor"]
+
+[[entry]]
+id = "plot.polar"
+name = "Polar plot / rose plot"
+what = "Draws a rose plot (polar histogram) of the input's phase, or a curve in polar coordinates."
+purpose = "Phase distributions and directional data (MATLAB polarhistogram, polarplot, rose)."
+keywords = ["polar", "rose", "polarhistogram", "phase", "compass"]
+
+[[entry]]
+id = "plot.reference"
+name = "Reference lines and text (xline / yline / text)"
+what = "Adds vertical and horizontal reference lines and text labels to a subplot, optionally one line per event."
+purpose = "Marking thresholds, band edges, onsets and events (MATLAB xline, yline, text, annotation)."
+keywords = ["xline", "yline", "text", "annotation", "reference line", "events"]
+
+[[entry]]
+id = "plot.figure"
+name = "Figure properties (size, font, palette)"
+what = "Sets the exported size in millimetres, the font size, the colour palette, a figure title and axis linking for one figure."
+purpose = "Publication figures at journal sizes with colour-blind-safe colours (MATLAB figure, sgtitle, colororder, linkaxes, exportgraphics)."
+right_now = "Figure '{figure}': {size}, {font_pt} pt, palette {palette}."
+keywords = ["figure", "size", "mm", "font", "palette", "sgtitle", "linkaxes", "exportgraphics", "saveas", "print"]
+
+[[entry]]
+id = "plot.signal.kind"
+name = "Plot type"
+what = "Line, scatter (markers only), stem (vertical lines to each sample), stairs (steps), area (filled under the line) or bar."
+purpose = "The MATLAB plot, scatter, stem, stairs, area and bar commands in one setting."
+keywords = ["plot", "scatter", "stem", "stairs", "area", "bar"]
+
+[[entry]]
+id = "plot.xy.kind"
+name = "Plot type"
+what = "Scatter (one marker per sample pair) or a line joining the pairs in time order."
+purpose = "Phase portraits are lines; relationships between two variables are scatters."
+keywords = ["scatter", "line", "xy"]
+
+[[entry]]
+id = "plot.polar.mode"
+name = "Polar mode"
+what = "Rose: a polar histogram of the input's instantaneous phase (or of its values as angles). Line: the input curve drawn with x as the angle and y as the radius."
+purpose = "Phase distributions (rose) and polar curves (MATLAB polarhistogram, polarplot)."
+keywords = ["rose", "polar", "phase histogram", "polarplot"]
+
+[[entry]]
+id = "plot.boxplot"
+name = "Box plot"
+what = "Draws one box per channel, per time window of a signal, or per matrix row: the box spans the first to third quartile, the line inside is the median, the whiskers reach the furthest values within 1.5 interquartile ranges, and points beyond them are marked as outliers."
+purpose = "Comparing distributions between channels, conditions or periods at a glance (MATLAB boxplot, boxchart)."
+right_now = "Figure '{figure}', subplot {index}; whisker length {whisker} × IQR."
+watch_out = "A box hides the shape of the distribution; with few values (under about 10) show the points instead."
+keywords = ["boxplot", "box plot", "boxchart", "quartile", "whisker", "outliers"]
+
+[[entry]]
+id = "plot.pie"
+name = "Pie chart"
+what = "Draws the share of each value as a wedge: one slice per scalar, per channel (by energy) or per value band of a signal, with the percentage beside each slice."
+purpose = "Showing how a total splits into parts, for example time spent in each sleep stage or energy per frequency band (MATLAB pie)."
+right_now = "Figure '{figure}', subplot {index}; at most {max_slices} slices."
+watch_out = "Pie charts make small differences hard to judge; a bar chart is better for comparing values."
+keywords = ["pie", "pie chart", "share", "percentage", "wedge"]
+
+[[entry]]
+id = "plot.quiver"
+name = "Arrow plot"
+what = "Draws arrows whose horizontal and vertical lengths come from the input signal and the second input: along the time axis (quiver), from a common origin (compass), or chained head to tail (trajectory)."
+purpose = "Showing two-component quantities such as x/y motion, eye position change or in-phase and quadrature components (MATLAB quiver, compass)."
+right_now = "Figure '{figure}', mode {mode}, {max_arrows} arrows at most."
+keywords = ["quiver", "compass", "arrows", "vector plot", "trajectory"]
+
+[[entry]]
+id = "plot.boxplot.whisker"
+name = "Whisker length"
+what = "Whiskers extend to the furthest value within this many interquartile ranges of the box (MATLAB default 1.5). Values beyond are outliers."
+keywords = ["whisker length", "iqr"]
+
+[[entry]]
+id = "plot.boxplot.show_outliers"
+name = "Show outliers"
+what = "Marks the values beyond the whiskers with a red plus sign."
+keywords = ["show outliers"]
+
+[[entry]]
+id = "plot.boxplot.window_s"
+name = "Window (s)"
+what = "For a single signal or RR series: one box per window of this length, placed at the window's centre time. 0 draws one box for the whole input."
+keywords = ["window", "box per window"]
+
+[[entry]]
+id = "plot.pie.explode"
+name = "Explode"
+what = "Slice names or numbers (comma-separated) to pull slightly out of the pie for emphasis."
+keywords = ["explode", "emphasis"]
+
+[[entry]]
+id = "plot.pie.max_slices"
+name = "Maximum slices"
+what = "Smaller values beyond this count are merged into one 'other' slice so that the chart stays readable."
+keywords = ["maximum slices", "other"]
+
+[[entry]]
+id = "plot.pie.bins"
+name = "Value bands"
+what = "For a signal input: the number of equal value bands whose time shares make the slices."
+keywords = ["value bands", "bins"]
+
+[[entry]]
+id = "plot.quiver.mode"
+name = "Arrow mode"
+what = "time: arrows start on the time axis; compass: all arrows start at the origin; trajectory: each arrow starts where the previous one ended."
+keywords = ["arrow mode", "compass", "trajectory"]
+
+[[entry]]
+id = "plot.quiver.arrow_scale"
+name = "Arrow scale"
+what = "Multiplies both arrow components before drawing."
+keywords = ["arrow scale"]
+
+[[entry]]
+id = "plot.quiver.max_arrows"
+name = "Maximum arrows"
+what = "Samples are thinned evenly so that no more than this many arrows are drawn."
+keywords = ["maximum arrows"]
+
+[[entry]]
+id = "param.right_axis"
+name = "Right y axis"
+what = "Draws this series against a second y axis on the right-hand side with its own scale (MATLAB yyaxis right). Series without this flag use the left axis."
+purpose = "Two quantities with different units in one subplot, such as ECG and respiration."
+watch_out = "Two scales in one plot can suggest relationships that are not there; label both axes clearly."
+keywords = ["right y axis", "yyaxis", "second axis", "two y axes"]
+
+[[entry]]
+id = "param.y2_label"
+name = "Right axis label"
+what = "Label of the right-hand y axis, used when any series in the subplot is drawn against it."
+keywords = ["right axis label", "yyaxis"]

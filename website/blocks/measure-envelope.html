@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envelopes and time-varying descriptors | Fiduwave</title>
+<meta name="description" content="Draws the upper and lower envelope of the signal (analytic, RMS or peak method) or tracks its instantaneous bandwidth, spectral entropy or spectral kurtosis over time.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#measurements">Measurements</a></nav><h1>Envelopes and time-varying descriptors</h1><p class="lead">Draws the upper and lower envelope of the signal (analytic, RMS or peak method) or tracks its instantaneous bandwidth, spectral entropy or spectral kurtosis over time.</p><p class="meta"><code>measure.envelope</code> · takes a signal · gives several channels</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-measure-envelope.webp" aria-label="The block Envelopes and time-varying descriptors at work"><source src="../media/block-measure-envelope.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Seeing the amplitude outline of bursts (EMG, audio, PCG) or how spread the spectrum is from moment to moment.</p></section><section class="watch-out"><h2>Watch out</h2><p>The analytic envelope wraps around the mean; remove offsets first. Spectral entropy near 1 means noise-like content.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Method</strong><br><code>method</code></td><td><code>analytic</code></td><td><code>analytic</code> <code>rms</code> <code>peak</code> <code>instbw</code> <code>pentropy</code> <code>pkurtosis</code></td><td>Which algorithm variant to use. <span class="also">The robustness test also tries <code>rms</code>, <code>peak</code>.</span></td></tr><tr><td><strong>Window length (s)</strong><br><code>window_s</code></td><td><code>0.25</code></td><td>0.00100 to 600</td><td>How long each analysis window is, in seconds. <span class="also">The robustness test also tries <code>0.1</code>, <code>0.5</code>.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Mean envelope</strong><br><code>envelope_mean</code></td><td>Average of the upper envelope.</td></tr><tr><td><strong>Mean instantaneous bandwidth (Hz)</strong><br><code>mean_instbw</code></td><td>Average spread of the spectrum around its instantaneous centre over time.</td></tr><tr><td><strong>Mean spectral entropy</strong><br><code>mean_pentropy</code></td><td>Average normalised spectral entropy over time (1 = white noise).</td></tr><tr><td><strong>Mean spectral kurtosis</strong><br><code>mean_pkurtosis</code></td><td>Average spectral kurtosis over time; high values mark transients.</td></tr></table></div><h2>In the methods text</h2><blockquote>Envelopes and time-varying descriptors, with method = analytic, window s = 0.25.</blockquote><h2>Source</h2><p>MATLAB envelope, instbw, pentropy, pkurtosis</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/math-transforms.html">Envelope, autocorrelation, derivative</a></li><li><a href="../tutorials/math-measurements.html">Measure pulses, edges and changes</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#signal_measurements">Signal measurements</a></li><li><a href="../templates.html#figure_gallery">Figure gallery: box, pie, two axes</a></li></ul></section></div><h2>More from Measurements</h2><p class="chips"><a class="chip" href="../blocks/measure-levels.html">Signal levels</a><a class="chip" href="../blocks/measure-transitions.html">Transitions and pulses</a><a class="chip" href="../blocks/measure-spectral.html">Spectral measurements</a><a class="chip" href="../blocks/measure-change-points.html">Change points and CUSUM</a><a class="chip" href="../blocks/measure-alignment.html">Align two signals</a><a class="chip" href="../blocks/measure-window-metrics.html">Window as a signal with its metrics</a><a class="chip" href="../blocks/measure-ridge.html">Time–frequency ridge</a><a class="chip" href="../blocks/measure-event-table.html">Table of events with signal values</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

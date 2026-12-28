@@ -1,0 +1,68 @@
+title: Blood oxygen in the brain
+group: Brain
+order: 506
+level: Researcher
+summary: From raw light to oxygenated and deoxygenated haemoglobin, with a check of the contact, the average answer to a task, and a statistical model.
+learn: convert light to haemoglobin | check the contact | average the task blocks | fit a model of the blood response
+blocks: fnirs.optical_density, fnirs.mbll, fnirs.sci, fnirs.motion_correct, fnirs.short_channel, fnirs.block_average, fnirs.glm, fnirs.hrf
+setup: open sample-data/synthetic/fnirs.csv
+setup: tab analyse
+setup: clear
+setup: add fnirs.optical_density as density after input
+setup: add fnirs.sci as contact after density
+setup: add fnirs.motion_correct as steady after density window_s=2
+setup: add fnirs.mbll as blood after steady
+setup: add multi.select as hbo after blood index=1
+setup: add filter.bandpass as slow after hbo low_hz=0.01 high_hz=0.2 order=2
+setup: add fnirs.block_average as answer after slow before_s=5 after_s=20
+setup: add fnirs.glm as model after hbo conditions=task duration_s=10
+setup: run
+setup: fit
+---
+## From light to blood
+say Red light goes through the skin and the skull. How much comes back depends on the oxygen in the blood.
+click node:density
+click "All"
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say The first step turns light into optical density. The heartbeat and slow waves of the scalp are in it too.
+zoom out
+zoom canvas 1.8
+wait 1.4
+## Is the contact good?
+say A sensor that touches the skin sees the heartbeat in both colours. The scalp coupling index measures that: 0.98 is very good.
+zoom out
+click node:contact
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.6
+## Two kinds of blood
+say The Beer-Lambert law with two colours gives two curves. In every task the oxygenated blood rises, and the other one falls.
+zoom out
+click node:blood
+click tab:timeline
+wait 0.4
+zoom pane:timeline
+wait 1.8
+say The yellow marks are the tasks, ten seconds each. The blood follows a few seconds later.
+do view 45 95
+wait 1.8
+## The answer to the task
+say The average of all nine blocks shows the typical answer: a slow rise, and a slow way back.
+zoom out
+click node:answer
+click tab:curve
+wait 0.4
+zoom pane:curve
+wait 1.8
+say A model says the same in numbers. The answer is 1.1 micromolar high, and 21 times larger than its uncertainty.
+zoom out
+click node:model
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.8
+note The true height in this synthetic recording is 1.1 micromolar. The model accounts for slow noise, so its t value is not too large.
+zoom out

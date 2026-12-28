@@ -1,0 +1,39 @@
+title: Events and markers
+group: Import
+order: 320
+level: Beginner
+summary: Triggers, tasks and annotations come with the recording or from a file beside it. Use them to jump around and to cut your analysis.
+learn: load events | jump to an event | use events in a step
+blocks: math.segment, eeg.erp, eda.event_related
+setup: open sample-data/synthetic/eeg.csv
+setup: tab import
+---
+## Load
+say Events come from the file, or from a small table beside it with the ending _events.tsv.
+note The table follows the BIDS standard: the columns are onset, duration and trial_type. Annotations inside WFDB and EDF+ files are read too.
+zoom pane:timeline
+say The yellow marks at the top of the timeline are the events.
+wait 0.8
+## Jump
+say The Signals pane lists them all. Click one, and the timeline goes there.
+zoom out
+scroll pane:signals -400
+zoom pane:signals
+wait 0.6
+click "O1"
+wait 0.4
+click "eyes open"
+wait 0.3
+zoom out
+zoom pane:timeline
+say At this moment the eyes open. The regular alpha waves at the back of the head disappear at once.
+wait 1.2
+## Use
+say Many steps use events: averages around a stimulus, task blocks, or windows cut around a marker.
+zoom out
+do tab analyse
+click library-search
+type "event"
+wait 0.4
+zoom pane:library
+wait 1

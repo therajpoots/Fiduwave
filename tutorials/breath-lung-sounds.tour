@@ -1,0 +1,61 @@
+title: Lung sounds
+group: Breath and voice
+order: 563
+level: Researcher
+summary: Crackles are short clicks, wheezes are musical tones. Find both, see them on the recording, and count the breaths.
+learn: see breath sounds | detect crackles | detect wheezes | count breaths from the sound
+blocks: lung.adventitious, lung.breath_cycles, timefreq.spectrogram
+setup: open sample-data/synthetic/lungs.csv
+setup: tab analyse
+setup: clear
+setup: add filter.bandpass as band after input low_hz=80 high_hz=1500
+setup: add timefreq.spectrogram as spectrogram after band window_s=0.1 max_hz=1200
+setup: add lung.adventitious as findings after band
+setup: add lung.breath_cycles as breaths after band
+setup: run
+setup: fit
+---
+## Listen with the eyes
+say Six breaths, as an electronic stethoscope records them. Breathing in is louder than breathing out.
+click node:band
+click "All"
+wait 0.4
+zoom pane:timeline
+wait 1.6
+say In the spectrogram a breath is a soft cloud. The thin bright lines are wheezes: a tone near 420 hertz with an overtone.
+zoom out
+click node:spectrogram
+wait 0.5
+zoom pane:heatmap
+wait 1.8
+## Crackles
+say A crackle is a click of a few milliseconds, as if a small airway pops open. Here are seven of them, one after the other.
+zoom out
+click node:findings
+click tab:timeline
+do view 8.7 9.5
+wait 0.4
+zoom pane:timeline
+wait 1.8
+## Wheezes
+say A wheeze is a musical tone. The step marks where it starts and how long it lasts.
+do view 5.5 8
+wait 1.8
+## Count them
+say 14 crackles and 2 wheezes, with their pitch. The test recording holds exactly as many.
+zoom out
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.8
+## Breaths
+say The sound swells with every breath. From that the last step finds six breaths, about 16 a minute.
+zoom out
+click node:breaths
+click tab:values
+wait 0.4
+zoom pane:values
+wait 1.4
+note This recording is synthetic. Its crackles and wheezes lie at known places, so you can check the detector before you trust it with your own files.
+wait 1
+zoom out

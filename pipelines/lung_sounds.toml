@@ -1,0 +1,33 @@
+# Lung sounds: crackles and wheezes, breath cycles and the spectrogram.
+[pipeline]
+name = "Lung sounds"
+version = 1
+description = "Band-pass 100-1500 Hz, crackles and wheezes with their times and pitch, breath cycles from the loudness, and a spectrogram."
+target = "adventitious.crackle_count"
+
+[[step]]
+id = "band"
+block = "filter.bandpass"
+input = "input"
+[step.params]
+low_hz = 100.0
+high_hz = 1500.0
+order = 4
+
+[[step]]
+id = "adventitious"
+block = "lung.adventitious"
+input = "band"
+
+[[step]]
+id = "breaths"
+block = "lung.breath_cycles"
+input = "band"
+
+[[step]]
+id = "spectrogram"
+block = "timefreq.spectrogram"
+input = "band"
+[step.params]
+window_s = 0.1
+max_hz = 1500.0

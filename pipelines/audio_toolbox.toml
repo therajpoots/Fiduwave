@@ -1,0 +1,42 @@
+# Audio Toolbox measurements on a sound recording.
+[pipeline]
+name = "Audio toolbox (descriptors, pitch methods, loudness, bands)"
+version = 1
+description = "Spectral descriptors per frame, pitch by the pitch estimation filter with harmonic ratio, BS.1770 integrated loudness, A-weighted level and third-octave band levels, plus gammatone cepstral coefficients with deltas."
+target = "loud.integrated_lufs"
+
+[[step]]
+id = "desc"
+block = "audio.descriptors"
+input = "input"
+
+[[step]]
+id = "pitch"
+block = "audio.pitch_methods"
+input = "input"
+[step.params]
+method = "pef"
+
+[[step]]
+id = "loud"
+block = "audio.loudness_bs1770"
+input = "input"
+
+[[step]]
+id = "aweight"
+block = "audio.weighting"
+input = "input"
+[step.params]
+weighting = "A"
+
+[[step]]
+id = "bands"
+block = "audio.bands"
+input = "input"
+[step.params]
+bands = "third_octave"
+
+[[step]]
+id = "gtcc"
+block = "audio.gtcc"
+input = "input"

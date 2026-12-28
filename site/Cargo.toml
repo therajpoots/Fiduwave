@@ -1,0 +1,22 @@
+[package]
+name = "fiduwave-site"
+description = "Development tool: writes the website of Fiduwave from the program itself: tutorials, blocks, functions, rules"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+fiduwave-tour = { workspace = true }
+fiduwave-pipeline = { workspace = true }
+fiduwave-help = { workspace = true }
+fiduwave-rules = { workspace = true }
+fiduwave-mlang = { workspace = true }
+fiduwave-provenance = { workspace = true }
+fiduwave-signal-model = { workspace = true }
+fiduwave-io = { workspace = true }
+serde_json = { workspace = true }
+rayon = { workspace = true }
+clap = { workspace = true }
+anyhow = { workspace = true }

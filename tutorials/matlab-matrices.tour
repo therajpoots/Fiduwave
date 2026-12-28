@@ -1,0 +1,61 @@
+title: Matrices
+group: MATLAB language
+order: 1010
+level: Beginner
+summary: Make matrices, index them, multiply, solve equations and find eigenvalues.
+learn: write matrices | index rows and columns | solve linear equations | compute eigenvalues | see your variables
+setup: tab script
+setup: focus
+---
+## Write one
+say Spaces or commas separate columns, semicolons separate rows. A colon makes a series of numbers.
+double tab:console
+wait 0.4
+click console-input
+zoom pane:console@0.31,0.66 1.6
+type "A = [2 1 0; 1 3 1; 0 1 4]"
+key Enter
+wait 0.5
+type "v = 1:3"
+key Enter
+wait 1
+## Pick parts
+say Round brackets pick elements. A colon means all, end means the last, and a condition picks what fulfils it.
+type "A(:, 1)'"
+key Enter
+wait 0.6
+type "A(end, end)"
+key Enter
+wait 0.6
+type "A(A > 1)'"
+key Enter
+wait 1
+## Calculate
+say A star multiplies matrices. With a dot in front it multiplies element by element.
+type "A * A"
+key Enter
+wait 0.8
+type "A .* A"
+key Enter
+wait 1.2
+say The backslash solves linear equations: here all three unknowns are one. Multiplying back gives the right side again.
+type "x = A \\ [3; 5; 5]"
+key Enter
+wait 0.8
+type "(A * x)'"
+key Enter
+wait 1.2
+say Eigenvalues, the determinant and the inverse are one word away.
+type "eig(A)'"
+key Enter
+wait 0.6
+type "det(A)"
+key Enter
+wait 1.2
+## Look at them
+say The Variables pane lists everything you made, with its value, size and class.
+zoom out
+click "Back to the workspace"
+wait 0.4
+zoom pane:workspace
+wait 1.8

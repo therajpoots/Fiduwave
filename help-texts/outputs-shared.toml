@@ -1,0 +1,2641 @@
+# Shared hover help for results (L2): id = "out.<name>". Used when no "<block>.out.<name>" entry exists.
+
+[[entry]]
+id = "out.active_fraction"
+name = "Active fraction"
+what = "Share of the recording where sound or voice was detected."
+keywords = ["active fraction"]
+
+[[entry]]
+id = "out.af_like_irregularity"
+name = "AF-like irregularity flag"
+what = "Yes when the intervals between beats are both highly irregular and random-looking, as in atrial fibrillation."
+purpose = "A screening flag, not a diagnosis."
+keywords = ["af like irregularity"]
+
+[[entry]]
+id = "out.alff"
+name = "ALFF"
+what = "Mean amplitude of the BOLD spectrum in the low-frequency band."
+keywords = ["alff"]
+
+[[entry]]
+id = "out.alpha_abs"
+name = "Alpha power (absolute)"
+what = "Power in the 8–13 Hz band."
+keywords = ["alpha abs"]
+
+[[entry]]
+id = "out.alpha_beta_ratio"
+name = "Alpha/beta ratio"
+what = "Alpha power divided by beta power."
+keywords = ["alpha beta ratio"]
+
+[[entry]]
+id = "out.alpha_peak_hz"
+name = "Alpha peak (Hz)"
+what = "Frequency of the strongest point between 7 and 14 Hz."
+keywords = ["alpha peak hz"]
+
+[[entry]]
+id = "out.alpha_rel"
+name = "Alpha power (relative)"
+what = "Alpha power as a fraction of the total."
+keywords = ["alpha rel"]
+
+[[entry]]
+id = "out.amplitude_bandwidth_hz"
+name = "Amplitude bandwidth (Hz)"
+what = "Width of the amplitude band used for coupling."
+keywords = ["amplitude bandwidth hz"]
+
+[[entry]]
+id = "out.amplitude_bandwidth_needed_hz"
+name = "Amplitude bandwidth needed (Hz)"
+what = "Twice the highest phase frequency: the minimum width that holds the sidebands."
+keywords = ["amplitude bandwidth needed hz"]
+
+[[entry]]
+id = "out.amplitude_cv"
+name = "Amplitude variability (CV)"
+what = "Standard deviation of the amplitudes divided by their mean."
+keywords = ["amplitude cv"]
+
+[[entry]]
+id = "out.anova_p"
+name = "ANOVA p-value"
+what = "Probability of the observed F if all groups had the same mean."
+keywords = ["anova p"]
+
+[[entry]]
+id = "out.apen"
+name = "Approximate entropy"
+what = "Regularity measure (Pincus); lower means more regular."
+watch_out = "Biased for short series; sample entropy is preferred."
+keywords = ["apen"]
+
+[[entry]]
+id = "out.approximate_cutoff_hz"
+name = "Approximate cutoff (Hz)"
+what = "Frequency below which the wavelet baseline removal acts."
+keywords = ["approximate cutoff hz"]
+
+[[entry]]
+id = "out.artifact_events"
+name = "Artifact events"
+what = "Number of artifact events found."
+keywords = ["artifact events"]
+
+[[entry]]
+id = "out.artifact_time_pct"
+name = "Artifact time (%)"
+what = "Share of the recording covered by artifact events."
+keywords = ["artifact time pct"]
+
+[[entry]]
+id = "out.asymmetry_ln_right_minus_left"
+name = "Asymmetry (ln R − ln L)"
+what = "Natural-log ratio of right to left band power; positive means more power on the right."
+keywords = ["asymmetry ln right minus left"]
+
+[[entry]]
+id = "out.augmentation_index"
+name = "Augmentation index"
+what = "Height of the second (diastolic) peak relative to the first, both measured from the resting level before the pulse."
+keywords = ["augmentation index"]
+
+[[entry]]
+id = "out.bad_fraction"
+name = "Bad fraction"
+what = "Share of samples inside flagged segments."
+keywords = ["bad fraction"]
+
+[[entry]]
+id = "out.band_abs"
+name = "Band power (absolute)"
+what = "Integrated power within the band, in units²."
+keywords = ["band abs"]
+
+[[entry]]
+id = "out.band_peak_hz"
+name = "Band peak (Hz)"
+what = "Frequency of the strongest point inside the band."
+keywords = ["band peak hz"]
+
+[[entry]]
+id = "out.band_ratio"
+name = "Band ratio"
+what = "Upper band edge divided by the lower edge; about 2 or less means narrow-band."
+keywords = ["band ratio"]
+
+[[entry]]
+id = "out.band_rel"
+name = "Band power (relative)"
+what = "Band power divided by the total over all bands."
+keywords = ["band rel"]
+
+[[entry]]
+id = "out.bandwidth_3db_hz"
+name = "3 dB bandwidth (Hz)"
+what = "Width of the spectral peak at half its power."
+keywords = ["bandwidth 3db hz"]
+
+[[entry]]
+id = "out.bandwidth_hz"
+name = "Spectral bandwidth (Hz)"
+what = "Power-weighted spread of frequencies around the centroid."
+keywords = ["bandwidth hz"]
+
+[[entry]]
+id = "out.beats_used"
+name = "Beats used"
+what = "Number of R-peaks used for the template."
+keywords = ["beats used"]
+
+[[entry]]
+id = "out.best_lag_s"
+name = "Best lag (s)"
+what = "Delay at which the two signals match best; positive means the second lags the first."
+keywords = ["best lag s"]
+
+[[entry]]
+id = "out.best_r"
+name = "Best correlation"
+what = "Correlation at the best lag."
+keywords = ["best r"]
+
+[[entry]]
+id = "out.beta_abs"
+name = "Beta power (absolute)"
+what = "Power in the 13–30 Hz band."
+keywords = ["beta abs"]
+
+[[entry]]
+id = "out.beta_condition"
+name = "Beta (per condition)"
+what = "Height of the fitted response to the task at its highest point, in the unit of the signal."
+keywords = ["beta condition"]
+
+[[entry]]
+id = "out.beta_rel"
+name = "Beta power (relative)"
+what = "Beta power as a fraction of the total."
+keywords = ["beta rel"]
+
+[[entry]]
+id = "out.bias"
+name = "Bias"
+what = "Mean difference between the two methods (first minus second)."
+keywords = ["bias"]
+
+[[entry]]
+id = "out.bias_ci_high"
+name = "Bias CI upper"
+what = "Upper 95% confidence limit of the bias."
+keywords = ["bias ci high"]
+
+[[entry]]
+id = "out.bias_ci_low"
+name = "Bias CI lower"
+what = "Lower 95% confidence limit of the bias."
+keywords = ["bias ci low"]
+
+[[entry]]
+id = "out.bins_replaced"
+name = "Bins replaced"
+what = "Number of spectral bins replaced by interpolation."
+keywords = ["bins replaced"]
+
+[[entry]]
+id = "out.bradycardia_pct"
+name = "Bradycardia (%)"
+what = "Share of beats with heart rate below 50 bpm."
+keywords = ["bradycardia pct"]
+
+[[entry]]
+id = "out.cci"
+name = "Co-contraction index"
+what = "Rudolph's index: mean of (lower/higher) × (lower + higher) over time."
+keywords = ["cci"]
+
+[[entry]]
+id = "out.centroid_hz"
+name = "Spectral centroid (Hz)"
+what = "Power-weighted mean frequency: the 'centre of mass' of the spectrum."
+keywords = ["centroid hz"]
+
+[[entry]]
+id = "out.clipped_samples_pct"
+name = "Clipped samples (%)"
+what = "Share of samples at full scale."
+keywords = ["clipped samples pct"]
+
+[[entry]]
+id = "out.coefficient"
+name = "Taylor coefficient"
+what = "Coefficient c_k of (x − centre)^k in the Taylor polynomial."
+keywords = ["coefficient"]
+
+[[entry]]
+id = "out.coefficients_for_90pct_energy"
+name = "Coefficients for 90% energy"
+what = "How many leading DCT coefficients hold 90% of the energy."
+keywords = ["coefficients for 90pct energy"]
+
+[[entry]]
+id = "out.cols"
+name = "Columns"
+what = "Number of columns of the image or matrix."
+keywords = ["cols"]
+
+[[entry]]
+id = "out.complexity_index"
+name = "Complexity index"
+what = "Sum of sample entropy over all scales."
+keywords = ["complexity index"]
+
+[[entry]]
+id = "out.concordance_ccc"
+name = "Concordance (CCC)"
+what = "Lin's concordance correlation: agreement including bias and scale, 1 = perfect."
+keywords = ["concordance ccc"]
+
+[[entry]]
+id = "out.converged"
+name = "Converged"
+what = "Yes when the search reached its tolerance; no when it stopped at the largest number of steps."
+keywords = ["converged"]
+
+[[entry]]
+id = "out.corrected_time_pct"
+name = "Corrected time (%)"
+what = "Share of the signal replaced by interpolation."
+keywords = ["corrected time pct"]
+
+[[entry]]
+id = "out.crackle_count"
+name = "Crackle count"
+what = "Number of crackles detected."
+keywords = ["crackle count"]
+
+[[entry]]
+id = "out.crackles_per_min"
+name = "Crackles per minute"
+what = "Crackle count divided by the duration in minutes."
+keywords = ["crackles per min"]
+
+[[entry]]
+id = "out.crest"
+name = "Spectral crest"
+what = "Peak power divided by the mean power; high for tonal spectra."
+keywords = ["crest"]
+
+[[entry]]
+id = "out.crest_factor_db"
+name = "Crest factor (dB)"
+what = "Peak level minus RMS level in dB."
+keywords = ["crest factor db"]
+
+[[entry]]
+id = "out.dc"
+name = "DC component"
+what = "Magnitude at zero frequency (the mean)."
+keywords = ["dc"]
+
+[[entry]]
+id = "out.dc_gain"
+name = "DC gain"
+what = "Filter gain at zero frequency."
+keywords = ["dc gain"]
+
+[[entry]]
+id = "out.delay_at_peak_ms"
+name = "Delay at peak (ms)"
+what = "Phase at the coherence peak converted to a time delay."
+keywords = ["delay at peak ms"]
+
+[[entry]]
+id = "out.delta_abs"
+name = "Delta power (absolute)"
+what = "Power in the 0.5–4 Hz band."
+keywords = ["delta abs"]
+
+[[entry]]
+id = "out.delta_alpha_ratio"
+name = "Delta/alpha ratio"
+what = "Delta power divided by alpha power."
+keywords = ["delta alpha ratio"]
+
+[[entry]]
+id = "out.delta_rel"
+name = "Delta power (relative)"
+what = "Delta power as a fraction of the total."
+keywords = ["delta rel"]
+
+[[entry]]
+id = "out.df"
+name = "Degrees of freedom"
+what = "Degrees of freedom of the test statistic."
+keywords = ["df"]
+
+[[entry]]
+id = "out.dfa_alpha"
+name = "DFA alpha"
+what = "Overall scaling exponent of detrended fluctuation analysis."
+keywords = ["dfa alpha"]
+
+[[entry]]
+id = "out.dfa_alpha1"
+name = "DFA alpha 1"
+what = "Short-term scaling exponent (4–16 beats)."
+keywords = ["dfa alpha1"]
+
+[[entry]]
+id = "out.dfa_alpha2"
+name = "DFA alpha 2"
+what = "Long-term scaling exponent (16–64 beats)."
+keywords = ["dfa alpha2"]
+
+[[entry]]
+id = "out.diastole_s"
+name = "Diastole (s)"
+what = "Median time from S2 to the next S1."
+keywords = ["diastole s"]
+
+[[entry]]
+id = "out.diastolic_energy_ratio"
+name = "Diastolic energy ratio"
+what = "Energy of the pause between S2 and the next S1, relative to the energy of S1."
+keywords = ["diastolic energy ratio"]
+
+[[entry]]
+id = "out.duration_h"
+name = "Duration (h)"
+what = "Length of the analysed series in hours."
+keywords = ["duration h"]
+
+[[entry]]
+id = "out.duration_s"
+name = "Duration (s)"
+what = "Length of the analysed signal in seconds."
+keywords = ["duration s"]
+
+[[entry]]
+id = "out.dvars_mean"
+name = "DVARS (mean)"
+what = "Mean root-mean-square change between consecutive volumes."
+keywords = ["dvars mean"]
+
+[[entry]]
+id = "out.edge2_3db_hz"
+name = "Second 3 dB edge (Hz)"
+what = "Upper −3 dB frequency of a band filter."
+keywords = ["edge2 3db hz"]
+
+[[entry]]
+id = "out.edge_3db_hz"
+name = "3 dB edge (Hz)"
+what = "Frequency where the gain falls to −3 dB of the peak."
+keywords = ["edge 3db hz"]
+
+[[entry]]
+id = "out.edge_95_hz"
+name = "Spectral edge 95% (Hz)"
+what = "Frequency below which 95% of the power lies."
+keywords = ["edge 95 hz"]
+
+[[entry]]
+id = "out.effect_size"
+name = "Effect size"
+what = "Cohen's d for t-tests, rank-biserial r for rank tests, η² for ANOVA."
+keywords = ["effect size"]
+
+[[entry]]
+id = "out.energy_level"
+name = "Energy per level"
+what = "Fraction of the total energy in this wavelet level."
+keywords = ["energy level"]
+
+[[entry]]
+id = "out.entropy"
+name = "Spectral entropy"
+what = "Shannon entropy of the normalised spectrum (1 = flat)."
+keywords = ["entropy"]
+
+[[entry]]
+id = "out.entropy_scale1"
+name = "Entropy at scale 1"
+what = "Sample entropy of the original series."
+keywords = ["entropy scale1"]
+
+[[entry]]
+id = "out.eta_squared"
+name = "Eta squared"
+what = "Share of variance explained by group membership."
+keywords = ["eta squared"]
+
+[[entry]]
+id = "out.events_per_hour"
+name = "Events per hour"
+what = "Event count divided by the duration in hours."
+keywords = ["events per hour"]
+
+[[entry]]
+id = "out.explained"
+name = "Explained variance (%)"
+what = "Share of the total variance carried by this component."
+keywords = ["explained"]
+
+[[entry]]
+id = "out.explained_variance"
+name = "Explained variance"
+what = "Fraction of the data variance explained by the templates."
+keywords = ["explained variance"]
+
+[[entry]]
+id = "out.exponent"
+name = "Aperiodic exponent"
+what = "Slope of the 1/f background in log–log; steeper is larger."
+keywords = ["exponent"]
+
+[[entry]]
+id = "out.f0_max_hz"
+name = "f0 maximum (Hz)"
+what = "Highest voiced pitch."
+keywords = ["f0 max hz"]
+
+[[entry]]
+id = "out.f0_mean_hz"
+name = "f0 mean (Hz)"
+what = "Mean pitch over voiced frames."
+keywords = ["f0 mean hz"]
+
+[[entry]]
+id = "out.f0_median_hz"
+name = "f0 median (Hz)"
+what = "Median pitch over voiced frames."
+keywords = ["f0 median hz"]
+
+[[entry]]
+id = "out.f0_min_hz"
+name = "f0 minimum (Hz)"
+what = "Lowest voiced pitch."
+keywords = ["f0 min hz"]
+
+[[entry]]
+id = "out.f0_sd_hz"
+name = "f0 SD (Hz)"
+what = "Standard deviation of the pitch over voiced frames."
+keywords = ["f0 sd hz"]
+
+[[entry]]
+id = "out.f_a_to_b"
+name = "F (A → B)"
+what = "F statistic for 'A Granger-causes B'."
+keywords = ["f a to b"]
+
+[[entry]]
+id = "out.f_b_to_a"
+name = "F (B → A)"
+what = "F statistic for 'B Granger-causes A'."
+keywords = ["f b to a"]
+
+[[entry]]
+id = "out.f_statistic"
+name = "F statistic"
+what = "Ratio of between-group to within-group variance."
+keywords = ["f statistic"]
+
+[[entry]]
+id = "out.falff"
+name = "fALFF"
+what = "Low-frequency amplitude as a fraction of the whole spectrum's amplitude."
+keywords = ["falff"]
+
+[[entry]]
+id = "out.fd_max_mm"
+name = "FD maximum (mm)"
+what = "Largest framewise displacement."
+keywords = ["fd max mm"]
+
+[[entry]]
+id = "out.fd_mean_mm"
+name = "FD mean (mm)"
+what = "Mean framewise displacement."
+keywords = ["fd mean mm"]
+
+[[entry]]
+id = "out.filled_samples"
+name = "Filled samples"
+what = "Samples that were interpolated."
+keywords = ["filled samples"]
+
+[[entry]]
+id = "out.final_mse"
+name = "Final MSE"
+what = "Mean squared error over the last quarter of the data."
+keywords = ["final mse"]
+
+[[entry]]
+id = "out.fine_crackles_pct"
+name = "Fine crackles (%)"
+what = "Share of crackles shorter than 10 ms."
+keywords = ["fine crackles pct"]
+
+[[entry]]
+id = "out.first_peak_lag_s"
+name = "First peak lag (s)"
+what = "Lag of the first autocorrelation peak: the dominant period."
+keywords = ["first peak lag s"]
+
+[[entry]]
+id = "out.first_peak_value"
+name = "First peak value"
+what = "Autocorrelation at that lag (1 = perfectly periodic)."
+keywords = ["first peak value"]
+
+[[entry]]
+id = "out.flagged_components"
+name = "Flagged components"
+what = "Components the heuristics marked as artifacts."
+keywords = ["flagged components"]
+
+[[entry]]
+id = "out.flatness"
+name = "Spectral flatness"
+what = "Geometric over arithmetic mean of the spectrum: 1 = white noise, near 0 = pure tone."
+keywords = ["flatness"]
+
+[[entry]]
+id = "out.formant_median_hz"
+name = "Formant median (Hz)"
+what = "Median frequency of the formant track over voiced frames."
+keywords = ["formant median hz"]
+
+[[entry]]
+id = "out.frequency_resolution_hz"
+name = "Frequency resolution (Hz)"
+what = "Spacing of the frequency rows."
+keywords = ["frequency resolution hz"]
+
+[[entry]]
+id = "out.gamma_abs"
+name = "Gamma power (absolute)"
+what = "Power in the 30–45 Hz band."
+keywords = ["gamma abs"]
+
+[[entry]]
+id = "out.gamma_rel"
+name = "Gamma power (relative)"
+what = "Gamma power as a fraction of the total."
+keywords = ["gamma rel"]
+
+[[entry]]
+id = "out.gaps"
+name = "Gaps"
+what = "Number of gaps found."
+keywords = ["gaps"]
+
+[[entry]]
+id = "out.gaps_reported_by_file"
+name = "Gaps reported by the file"
+what = "Gaps the importer detected from timestamps."
+keywords = ["gaps reported by file"]
+
+[[entry]]
+id = "out.good_coupling"
+name = "Good coupling"
+what = "Yes when the scalp coupling index is above the threshold."
+keywords = ["good coupling"]
+
+[[entry]]
+id = "out.good_pulses_pct"
+name = "Good pulses (%)"
+what = "Share of pulses matching the average shape."
+keywords = ["good pulses pct"]
+
+[[entry]]
+id = "out.group_delay_median_ms"
+name = "Group delay (median)"
+what = "Typical delay the filter adds."
+keywords = ["group delay median ms"]
+
+[[entry]]
+id = "out.group_mean"
+name = "Group mean"
+what = "Mean of one group."
+keywords = ["group mean"]
+
+[[entry]]
+id = "out.hbo_mean_um"
+name = "HbO mean (µM)"
+what = "Mean oxy-haemoglobin change."
+keywords = ["hbo mean um"]
+
+[[entry]]
+id = "out.hbr_mean_um"
+name = "HbR mean (µM)"
+what = "Mean deoxy-haemoglobin change."
+keywords = ["hbr mean um"]
+
+[[entry]]
+id = "out.heart_rate_bpm"
+name = "Heart rate (bpm)"
+what = "Beats per minute."
+keywords = ["heart rate bpm"]
+
+[[entry]]
+id = "out.hedges_g"
+name = "Hedges' g"
+what = "Cohen's d corrected for small samples."
+keywords = ["hedges g"]
+
+[[entry]]
+id = "out.hf_nu"
+name = "HF (n.u.)"
+what = "HF power as a percentage of LF + HF."
+keywords = ["hf nu"]
+
+[[entry]]
+id = "out.hf_peak_hz"
+name = "HF peak (Hz)"
+what = "Frequency of the strongest point in the HF band."
+keywords = ["hf peak hz"]
+
+[[entry]]
+id = "out.hf_power"
+name = "HF power"
+what = "Power in 0.15–0.40 Hz (ms²)."
+keywords = ["hf power"]
+
+[[entry]]
+id = "out.high_gamma_abs"
+name = "High gamma (absolute)"
+what = "Power in the 45–80 Hz band."
+keywords = ["high gamma abs"]
+
+[[entry]]
+id = "out.high_gamma_rel"
+name = "High gamma (relative)"
+what = "High gamma power as a fraction of the total."
+keywords = ["high gamma rel"]
+
+[[entry]]
+id = "out.higuchi_fd"
+name = "Higuchi fractal dimension"
+what = "Curve complexity between 1 (smooth) and 2 (space-filling)."
+keywords = ["higuchi fd"]
+
+[[entry]]
+id = "out.histogram_bins"
+name = "Histogram bins"
+what = "Number of 1/128-s bins used."
+keywords = ["histogram bins"]
+
+[[entry]]
+id = "out.hjorth_activity"
+name = "Hjorth activity"
+what = "Variance of the signal."
+keywords = ["hjorth activity"]
+
+[[entry]]
+id = "out.hjorth_complexity"
+name = "Hjorth complexity"
+what = "How the shape differs from a pure sine (1 = sine)."
+keywords = ["hjorth complexity"]
+
+[[entry]]
+id = "out.hjorth_mobility"
+name = "Hjorth mobility"
+what = "Estimate of the mean frequency."
+keywords = ["hjorth mobility"]
+
+[[entry]]
+id = "out.hrr1_bpm"
+name = "HRR1 (bpm)"
+what = "Heart-rate drop one minute after the peak."
+keywords = ["hrr1 bpm"]
+
+[[entry]]
+id = "out.hrr2_bpm"
+name = "HRR2 (bpm)"
+what = "Heart-rate drop two minutes after the peak."
+keywords = ["hrr2 bpm"]
+
+[[entry]]
+id = "out.hurst"
+name = "Hurst exponent"
+what = "Long-range dependence: 0.5 random, above 0.5 persistent."
+keywords = ["hurst"]
+
+[[entry]]
+id = "out.iemg"
+name = "Integrated EMG"
+what = "Sum of absolute values."
+keywords = ["iemg"]
+
+[[entry]]
+id = "out.imf_median_hz"
+name = "IMF median frequency (Hz)"
+what = "Median instantaneous frequency of this mode."
+keywords = ["imf median hz"]
+
+[[entry]]
+id = "out.intercept"
+name = "Intercept"
+what = "Value of the fitted line at zero."
+keywords = ["intercept"]
+
+[[entry]]
+id = "out.interval_sd_s"
+name = "Breath interval SD (s)"
+what = "Variability of the time between breaths."
+keywords = ["interval sd s"]
+
+[[entry]]
+id = "out.irregularity_cv"
+name = "RR coefficient of variation"
+what = "SD of RR divided by the mean."
+keywords = ["irregularity cv"]
+
+[[entry]]
+id = "out.irregularity_rmssd_ms"
+name = "RR RMSSD (ms)"
+what = "Root mean square of successive differences, all beats."
+keywords = ["irregularity rmssd ms"]
+
+[[entry]]
+id = "out.iterations"
+name = "Iterations"
+what = "How many iterations ran."
+keywords = ["iterations"]
+
+[[entry]]
+id = "out.jitter_pct"
+name = "Jitter (%)"
+what = "Mean relative period change between consecutive voiced frames."
+keywords = ["jitter pct"]
+
+[[entry]]
+id = "out.k2_statistic"
+name = "K² statistic"
+what = "D'Agostino–Pearson combined skewness/kurtosis statistic."
+keywords = ["k2 statistic"]
+
+[[entry]]
+id = "out.keep_fraction"
+name = "Keep fraction"
+what = "Fraction of k-space rows kept."
+keywords = ["keep fraction"]
+
+[[entry]]
+id = "out.kept_pct"
+name = "Kept (%)"
+what = "Share of windows or items that passed the quality check."
+keywords = ["kept pct"]
+
+[[entry]]
+id = "out.kruskal_h"
+name = "Kruskal–Wallis H"
+what = "Rank-based test statistic for several groups."
+keywords = ["kruskal h"]
+
+[[entry]]
+id = "out.kruskal_p"
+name = "Kruskal–Wallis p-value"
+what = "Probability of H under equal distributions."
+keywords = ["kruskal p"]
+
+[[entry]]
+id = "out.kurtosis"
+name = "Kurtosis"
+what = "Tail weight (excess kurtosis: 0 for a normal distribution)."
+keywords = ["kurtosis"]
+
+[[entry]]
+id = "out.kurtosis_excess"
+name = "Excess kurtosis"
+what = "Kurtosis minus 3."
+keywords = ["kurtosis excess"]
+
+[[entry]]
+id = "out.late_count"
+name = "Late beats"
+what = "Beats arriving much later than expected."
+keywords = ["late count"]
+
+[[entry]]
+id = "out.late_pct"
+name = "Late beats (%)"
+what = "Share of late beats."
+keywords = ["late pct"]
+
+[[entry]]
+id = "out.left_power"
+name = "Left power"
+what = "Band power of the first (left) channel."
+keywords = ["left power"]
+
+[[entry]]
+id = "out.lempel_ziv"
+name = "Lempel–Ziv complexity"
+what = "Normalised count of distinct patterns in the binarised series."
+keywords = ["lempel ziv"]
+
+[[entry]]
+id = "out.levels"
+name = "Levels"
+what = "Number of decomposition levels used."
+keywords = ["levels"]
+
+[[entry]]
+id = "out.lf_hf"
+name = "LF/HF"
+what = "Ratio of LF to HF power."
+watch_out = "Not a simple sympathovagal balance."
+keywords = ["lf hf"]
+
+[[entry]]
+id = "out.lf_nu"
+name = "LF (n.u.)"
+what = "LF power as a percentage of LF + HF."
+keywords = ["lf nu"]
+
+[[entry]]
+id = "out.lf_power"
+name = "LF power"
+what = "Power in 0.04–0.15 Hz (ms²)."
+keywords = ["lf power"]
+
+[[entry]]
+id = "out.ln_rsa"
+name = "ln RSA"
+what = "Natural log of the peak–valley RSA."
+keywords = ["ln rsa"]
+
+[[entry]]
+id = "out.loa_lower"
+name = "Lower limit of agreement"
+what = "Bias − 1.96 SD of the differences."
+keywords = ["loa lower"]
+
+[[entry]]
+id = "out.loa_upper"
+name = "Upper limit of agreement"
+what = "Bias + 1.96 SD of the differences."
+keywords = ["loa upper"]
+
+[[entry]]
+id = "out.longest_event_s"
+name = "Longest event (s)"
+what = "Duration of the longest event."
+keywords = ["longest event s"]
+
+[[entry]]
+id = "out.mad"
+name = "MAD"
+what = "Median absolute deviation from the median."
+keywords = ["mad"]
+
+[[entry]]
+id = "out.mains_level_db"
+name = "Mains level (dB)"
+what = "Power at the mains frequency relative to its neighbourhood."
+keywords = ["mains level db"]
+
+[[entry]]
+id = "out.matched_beats"
+name = "Matched beats"
+what = "R-peaks with a pulse found in the delay window."
+keywords = ["matched beats"]
+
+[[entry]]
+id = "out.mav"
+name = "Mean absolute value"
+what = "Mean of the absolute samples."
+keywords = ["mav"]
+
+[[entry]]
+id = "out.max"
+name = "Maximum"
+what = "Largest value."
+keywords = ["max"]
+
+[[entry]]
+id = "out.max_connectivity"
+name = "Maximum connectivity"
+what = "Largest off-diagonal entry."
+keywords = ["max connectivity"]
+
+[[entry]]
+id = "out.max_correlation"
+name = "Maximum correlation"
+what = "Largest cross-correlation value."
+keywords = ["max correlation"]
+
+[[entry]]
+id = "out.max_error_in_range"
+name = "Maximum error in range"
+what = "Largest absolute difference between the function and its Taylor polynomial over the plotted range."
+keywords = ["max error in range"]
+
+[[entry]]
+id = "out.max_hr"
+name = "Maximum heart rate (bpm)"
+what = "Highest instantaneous heart rate."
+keywords = ["max hr"]
+
+[[entry]]
+id = "out.max_hr_bpm"
+name = "Maximum heart rate (bpm)"
+what = "Highest heart rate over five beats in a row."
+keywords = ["max hr bpm"]
+
+[[entry]]
+id = "out.max_pole_radius"
+name = "Maximum pole radius"
+what = "Largest |z| of the poles; must be below 1 for stability."
+keywords = ["max pole radius"]
+
+[[entry]]
+id = "out.max_r"
+name = "Maximum r"
+what = "Largest seed correlation."
+keywords = ["max r"]
+
+[[entry]]
+id = "out.mdf_change_pct"
+name = "MDF change (%)"
+what = "Relative change of the median frequency from start to end."
+keywords = ["mdf change pct"]
+
+[[entry]]
+id = "out.mdf_end_hz"
+name = "MDF end (Hz)"
+what = "Median frequency in the last window."
+keywords = ["mdf end hz"]
+
+[[entry]]
+id = "out.mdf_slope_hz_per_min"
+name = "MDF slope (Hz/min)"
+what = "Rate of change of the median frequency; negative with fatigue."
+keywords = ["mdf slope hz per min"]
+
+[[entry]]
+id = "out.mdf_slope_r"
+name = "MDF slope r"
+what = "Correlation of the median frequency with time."
+keywords = ["mdf slope r"]
+
+[[entry]]
+id = "out.mdf_start_hz"
+name = "MDF start (Hz)"
+what = "Median frequency in the first window."
+keywords = ["mdf start hz"]
+
+[[entry]]
+id = "out.mean"
+name = "Mean"
+what = "Arithmetic mean."
+keywords = ["mean"]
+
+[[entry]]
+id = "out.mean_a"
+name = "Mean A"
+what = "Mean of the first set."
+keywords = ["mean a"]
+
+[[entry]]
+id = "out.mean_amplitude"
+name = "Mean amplitude"
+what = "Average peak-to-trough size."
+keywords = ["mean amplitude"]
+
+[[entry]]
+id = "out.mean_amplitude_all"
+name = "Mean amplitude (all events)"
+what = "Mean SCR amplitude counting non-responses as 0."
+keywords = ["mean amplitude all"]
+
+[[entry]]
+id = "out.mean_amplitude_responded"
+name = "Mean amplitude (responses)"
+what = "Mean SCR amplitude over events with a response."
+keywords = ["mean amplitude responded"]
+
+[[entry]]
+id = "out.mean_b"
+name = "Mean B"
+what = "Mean of the second set."
+keywords = ["mean b"]
+
+[[entry]]
+id = "out.mean_coherence_in_band"
+name = "Mean coherence in band"
+what = "Average coherence over the chosen band."
+keywords = ["mean coherence in band"]
+
+[[entry]]
+id = "out.mean_confidence"
+name = "Mean confidence"
+what = "Average pitch confidence over frames."
+keywords = ["mean confidence"]
+
+[[entry]]
+id = "out.mean_connectivity"
+name = "Mean connectivity"
+what = "Average off-diagonal entry."
+keywords = ["mean connectivity"]
+
+[[entry]]
+id = "out.mean_cycle_s"
+name = "Mean cycle (s)"
+what = "Average breath cycle length."
+keywords = ["mean cycle s"]
+
+[[entry]]
+id = "out.mean_envelope"
+name = "Mean envelope"
+what = "Average of the analytic envelope."
+keywords = ["mean envelope"]
+
+[[entry]]
+id = "out.mean_frequency_hz"
+name = "Mean frequency (Hz)"
+what = "Power-weighted mean frequency (MNF)."
+keywords = ["mean frequency hz"]
+
+[[entry]]
+id = "out.mean_hr"
+name = "Mean heart rate (bpm)"
+what = "Average heart rate."
+keywords = ["mean hr"]
+
+[[entry]]
+id = "out.mean_hr_bpm"
+name = "Mean heart rate (bpm)"
+what = "Average beat-to-beat heart rate."
+keywords = ["mean hr bpm"]
+
+[[entry]]
+id = "out.mean_instantaneous_frequency_hz"
+name = "Instantaneous frequency (median)"
+what = "Median of the instantaneous frequency."
+keywords = ["mean instantaneous frequency hz"]
+
+[[entry]]
+id = "out.mean_intensity"
+name = "Mean intensity"
+what = "Average pixel value of the slice."
+keywords = ["mean intensity"]
+
+[[entry]]
+id = "out.mean_r"
+name = "Mean r"
+what = "Average seed correlation."
+keywords = ["mean r"]
+
+[[entry]]
+id = "out.mean_rate_bpm"
+name = "Mean rate (breaths/min)"
+what = "Average breathing rate."
+keywords = ["mean rate bpm"]
+
+[[entry]]
+id = "out.mean_rise_time_s"
+name = "Mean rise time (s)"
+what = "Average time from foot to peak."
+keywords = ["mean rise time s"]
+
+[[entry]]
+id = "out.mean_rr_ms"
+name = "Mean RR (ms)"
+what = "Average beat interval."
+keywords = ["mean rr ms"]
+
+[[entry]]
+id = "out.mean_te_s"
+name = "Mean expiration (s)"
+what = "Average expiration time."
+keywords = ["mean te s"]
+
+[[entry]]
+id = "out.mean_ti_s"
+name = "Mean inspiration (s)"
+what = "Average inspiration time."
+keywords = ["mean ti s"]
+
+[[entry]]
+id = "out.mean_width_half_s"
+name = "Mean width at half height (s)"
+what = "Average pulse width at half amplitude."
+keywords = ["mean width half s"]
+
+[[entry]]
+id = "out.median"
+name = "Median"
+what = "Middle value."
+keywords = ["median"]
+
+[[entry]]
+id = "out.median_a"
+name = "Median A"
+what = "Median of the first set."
+keywords = ["median a"]
+
+[[entry]]
+id = "out.median_b"
+name = "Median B"
+what = "Median of the second set."
+keywords = ["median b"]
+
+[[entry]]
+id = "out.median_frequency_hz"
+name = "Median frequency (Hz)"
+what = "Frequency that splits the power in half (MDF)."
+keywords = ["median frequency hz"]
+
+[[entry]]
+id = "out.median_hr_bpm"
+name = "Median heart rate (bpm)"
+what = "Median beat-to-beat heart rate."
+keywords = ["median hr bpm"]
+
+[[entry]]
+id = "out.median_ridge_hz"
+name = "Median ridge (Hz)"
+what = "Median of the strongest frequency over time."
+keywords = ["median ridge hz"]
+
+[[entry]]
+id = "out.min"
+name = "Minimum"
+what = "Smallest value."
+keywords = ["min"]
+
+[[entry]]
+id = "out.min_hr"
+name = "Minimum heart rate (bpm)"
+what = "Lowest instantaneous heart rate."
+keywords = ["min hr"]
+
+[[entry]]
+id = "out.min_hr_bpm"
+name = "Minimum heart rate (bpm)"
+what = "Lowest heart rate over five beats in a row."
+keywords = ["min hr bpm"]
+
+[[entry]]
+id = "out.min_phase"
+name = "Minimum phase"
+what = "Yes when all zeros lie inside or on the unit circle."
+keywords = ["min phase"]
+
+[[entry]]
+id = "out.missing_pct"
+name = "Missing (%)"
+what = "Share of missing samples."
+keywords = ["missing pct"]
+
+[[entry]]
+id = "out.missing_samples"
+name = "Missing samples"
+what = "Count of non-finite samples."
+keywords = ["missing samples"]
+
+[[entry]]
+id = "out.mode_centre_hz"
+name = "Mode centre frequency (Hz)"
+what = "Centre frequency of this VMD mode."
+keywords = ["mode centre hz"]
+
+[[entry]]
+id = "out.modulation_index"
+name = "Modulation index"
+what = "Tort's MI: KL divergence of the phase–amplitude distribution from uniform, normalised."
+keywords = ["modulation index"]
+
+[[entry]]
+id = "out.mutual_information_bits"
+name = "Mutual information (bits)"
+what = "Information shared between the two signals."
+keywords = ["mutual information bits"]
+
+[[entry]]
+id = "out.n"
+name = "n"
+what = "Number of values."
+keywords = ["n"]
+
+[[entry]]
+id = "out.n1"
+name = "n (A)"
+what = "Size of the first set."
+keywords = ["n1"]
+
+[[entry]]
+id = "out.n2"
+name = "n (B)"
+what = "Size of the second set."
+keywords = ["n2"]
+
+[[entry]]
+id = "out.n_5min_segments"
+name = "5-minute segments"
+what = "Number of 5-minute segments used."
+keywords = ["n 5min segments"]
+
+[[entry]]
+id = "out.n_bad"
+name = "Bad channels"
+what = "Number of channels flagged."
+keywords = ["n bad"]
+
+[[entry]]
+id = "out.n_beats"
+name = "Beats"
+what = "Number of beats detected."
+keywords = ["n beats"]
+
+[[entry]]
+id = "out.n_blocks"
+name = "Blocks"
+what = "Number of blocks averaged."
+keywords = ["n blocks"]
+
+[[entry]]
+id = "out.n_breaths"
+name = "Breaths"
+what = "Number of breaths detected."
+keywords = ["n breaths"]
+
+[[entry]]
+id = "out.n_channels"
+name = "Channels"
+what = "Number of channels."
+keywords = ["n channels"]
+
+[[entry]]
+id = "out.n_cycles"
+name = "Cycles"
+what = "Number of breath cycles."
+keywords = ["n cycles"]
+
+[[entry]]
+id = "out.n_epochs"
+name = "Epochs"
+what = "Number of epochs averaged."
+keywords = ["n epochs"]
+
+[[entry]]
+id = "out.n_events"
+name = "Events"
+what = "Number of events."
+keywords = ["n events"]
+
+[[entry]]
+id = "out.n_frames"
+name = "Frames"
+what = "Number of time frames."
+keywords = ["n frames"]
+
+[[entry]]
+id = "out.n_good"
+name = "Good channels"
+what = "Number of channels kept."
+keywords = ["n good"]
+
+[[entry]]
+id = "out.n_groups"
+name = "Groups"
+what = "Number of groups compared."
+keywords = ["n groups"]
+
+[[entry]]
+id = "out.n_imfs"
+name = "IMFs"
+what = "Number of intrinsic mode functions."
+keywords = ["n imfs"]
+
+[[entry]]
+id = "out.n_kept"
+name = "Kept"
+what = "Number of epochs kept."
+keywords = ["n kept"]
+
+[[entry]]
+id = "out.n_kind"
+name = "Count by kind"
+what = "Number of artifact events of this kind."
+keywords = ["n kind"]
+
+[[entry]]
+id = "out.n_muscles"
+name = "Muscles"
+what = "Number of muscle channels."
+keywords = ["n muscles"]
+
+[[entry]]
+id = "out.n_peaks"
+name = "Peaks"
+what = "Number of peaks above the aperiodic fit."
+keywords = ["n peaks"]
+
+[[entry]]
+id = "out.n_pulses"
+name = "Pulses"
+what = "Number of complete pulses."
+keywords = ["n pulses"]
+
+[[entry]]
+id = "out.n_regions"
+name = "Regions"
+what = "Number of regions."
+keywords = ["n regions"]
+
+[[entry]]
+id = "out.n_rejected"
+name = "Rejected"
+what = "Number of items rejected."
+keywords = ["n rejected"]
+
+[[entry]]
+id = "out.n_s1"
+name = "S1 count"
+what = "Number of first heart sounds."
+keywords = ["n s1"]
+
+[[entry]]
+id = "out.n_s2"
+name = "S2 count"
+what = "Number of second heart sounds."
+keywords = ["n s2"]
+
+[[entry]]
+id = "out.n_samples"
+name = "Samples"
+what = "Number of generated samples."
+keywords = ["n samples"]
+
+[[entry]]
+id = "out.n_searchback"
+name = "Search-back beats"
+what = "Beats recovered by the search-back step."
+keywords = ["n searchback"]
+
+[[entry]]
+id = "out.n_segments"
+name = "Segments"
+what = "Number of segments."
+keywords = ["n segments"]
+
+[[entry]]
+id = "out.n_significant_adjusted"
+name = "Significant after correction"
+what = "Tests significant at alpha after adjustment."
+keywords = ["n significant adjusted"]
+
+[[entry]]
+id = "out.n_significant_raw"
+name = "Significant before correction"
+what = "Tests significant at alpha before adjustment."
+keywords = ["n significant raw"]
+
+[[entry]]
+id = "out.n_tests"
+name = "Tests"
+what = "Number of p-values corrected."
+keywords = ["n tests"]
+
+[[entry]]
+id = "out.n_windows"
+name = "Windows"
+what = "Number of windows."
+keywords = ["n windows"]
+
+[[entry]]
+id = "out.n_zeros"
+name = "Zeros"
+what = "Number of zeros of the polynomial."
+keywords = ["n zeros"]
+
+[[entry]]
+id = "out.negative_peak_amplitude"
+name = "Negative peak amplitude"
+what = "Most negative value after the event."
+keywords = ["negative peak amplitude"]
+
+[[entry]]
+id = "out.negative_peak_latency_ms"
+name = "Negative peak latency (ms)"
+what = "Time of the negative peak after the event."
+keywords = ["negative peak latency ms"]
+
+[[entry]]
+id = "out.net_te_a_to_b_bits"
+name = "Net transfer entropy (bits)"
+what = "TE A→B minus TE B→A; positive means A drives B more."
+keywords = ["net te a to b bits"]
+
+[[entry]]
+id = "out.noise_sd"
+name = "Noise SD"
+what = "Standard deviation of the added noise."
+keywords = ["noise sd"]
+
+[[entry]]
+id = "out.normal_count"
+name = "Normal beats"
+what = "Beats with regular timing and shape."
+keywords = ["normal count"]
+
+[[entry]]
+id = "out.normal_pct"
+name = "Normal beats (%)"
+what = "Share of normal beats."
+keywords = ["normal pct"]
+
+[[entry]]
+id = "out.notch_detected_pct"
+name = "Notch detected (%)"
+what = "Share of pulses with a dicrotic notch found."
+keywords = ["notch detected pct"]
+
+[[entry]]
+id = "out.notches_applied"
+name = "Notches applied"
+what = "Number of harmonic notches that fit below Nyquist."
+keywords = ["notches applied"]
+
+[[entry]]
+id = "out.nuisance_regressors"
+name = "Nuisance regressors"
+what = "Number of series regressed out."
+keywords = ["nuisance regressors"]
+
+[[entry]]
+id = "out.offset_log10"
+name = "Aperiodic offset"
+what = "Intercept of the 1/f fit in log10 power."
+keywords = ["offset log10"]
+
+[[entry]]
+id = "out.order"
+name = "Order"
+what = "Model order used."
+keywords = ["order"]
+
+[[entry]]
+id = "out.outliers_iqr"
+name = "Outliers (IQR rule)"
+what = "Values beyond 1.5 × IQR from the quartiles."
+keywords = ["outliers iqr"]
+
+[[entry]]
+id = "out.overlap_fraction"
+name = "Overlap fraction"
+what = "Mean of 2·min/(a+b): time-weighted co-activation."
+keywords = ["overlap fraction"]
+
+[[entry]]
+id = "out.p_a_to_b"
+name = "p (A → B)"
+what = "p-value for A Granger-causing B."
+keywords = ["p a to b"]
+
+[[entry]]
+id = "out.p_adjusted"
+name = "Adjusted p"
+what = "p-value after correction."
+keywords = ["p adjusted"]
+
+[[entry]]
+id = "out.p_b_to_a"
+name = "p (B → A)"
+what = "p-value for B Granger-causing A."
+keywords = ["p b to a"]
+
+[[entry]]
+id = "out.p_bonferroni"
+name = "Bonferroni p"
+what = "p-value multiplied by the number of comparisons (capped at 1)."
+keywords = ["p bonferroni"]
+
+[[entry]]
+id = "out.p_raw"
+name = "Raw p"
+what = "p-value before correction."
+keywords = ["p raw"]
+
+[[entry]]
+id = "out.p_value"
+name = "p-value"
+what = "Probability of a result at least this extreme if there were no effect."
+watch_out = "Not the probability that the hypothesis is true."
+keywords = ["p value"]
+
+[[entry]]
+id = "out.parameter"
+name = "Fitted parameter"
+what = "One estimated parameter of the model."
+keywords = ["parameter"]
+
+[[entry]]
+id = "out.pat_foot_mean_ms"
+name = "PAT to foot (mean)"
+what = "Average delay from R-peak to pulse foot."
+keywords = ["pat foot mean ms"]
+
+[[entry]]
+id = "out.pat_peak_mean_ms"
+name = "PAT to peak (mean)"
+what = "Average delay from R-peak to systolic peak."
+keywords = ["pat peak mean ms"]
+
+[[entry]]
+id = "out.pat_sd_ms"
+name = "PAT SD (ms)"
+what = "Variability of the foot delay."
+keywords = ["pat sd ms"]
+
+[[entry]]
+id = "out.pauses_over_2s"
+name = "Pauses over 2 s"
+what = "Beat intervals longer than 2 s."
+keywords = ["pauses over 2s"]
+
+[[entry]]
+id = "out.peak_bandwidth_hz"
+name = "Peak bandwidth (Hz)"
+what = "Width of the peak above the aperiodic fit at half height."
+keywords = ["peak bandwidth hz"]
+
+[[entry]]
+id = "out.peak_coherence"
+name = "Peak coherence"
+what = "Largest coherence in the band."
+keywords = ["peak coherence"]
+
+[[entry]]
+id = "out.peak_coherence_hz"
+name = "Peak coherence frequency (Hz)"
+what = "Frequency of the largest coherence."
+keywords = ["peak coherence hz"]
+
+[[entry]]
+id = "out.peak_dbfs"
+name = "Peak level (dBFS)"
+what = "Largest absolute sample in dB relative to full scale."
+keywords = ["peak dbfs"]
+
+[[entry]]
+id = "out.peak_frequency_hz"
+name = "Peak frequency (Hz)"
+what = "Frequency with the most power."
+keywords = ["peak frequency hz"]
+
+[[entry]]
+id = "out.peak_height_log10"
+name = "Peak height (log10)"
+what = "Height of the peak above the aperiodic fit."
+keywords = ["peak height log10"]
+
+[[entry]]
+id = "out.peak_hr_bpm"
+name = "Peak heart rate (bpm)"
+what = "Highest 10-s average heart rate."
+keywords = ["peak hr bpm"]
+
+[[entry]]
+id = "out.peak_hz"
+name = "Peak (Hz)"
+what = "Centre frequency of a detected peak."
+keywords = ["peak hz"]
+
+[[entry]]
+id = "out.peak_latency_s"
+name = "Peak latency (s)"
+what = "Time of the response peak after onset."
+keywords = ["peak latency s"]
+
+[[entry]]
+id = "out.peak_magnitude"
+name = "Peak magnitude"
+what = "Amplitude of the strongest frequency component."
+keywords = ["peak magnitude"]
+
+[[entry]]
+id = "out.peak_pitch_hz"
+name = "Peak pitch (Hz)"
+what = "Sampling rate divided by the peak quefrency."
+keywords = ["peak pitch hz"]
+
+[[entry]]
+id = "out.peak_power"
+name = "Peak power"
+what = "Power at the peak frequency."
+keywords = ["peak power"]
+
+[[entry]]
+id = "out.peak_quefrency_s"
+name = "Peak quefrency (s)"
+what = "Delay of the cepstral peak (the period)."
+keywords = ["peak quefrency s"]
+
+[[entry]]
+id = "out.peak_response"
+name = "Peak response"
+what = "Largest value of the averaged response after onset."
+keywords = ["peak response"]
+
+[[entry]]
+id = "out.peak_value"
+name = "Peak value"
+what = "Cepstrum value at the peak."
+keywords = ["peak value"]
+
+[[entry]]
+id = "out.pearson_p"
+name = "Pearson p-value"
+what = "Two-sided p-value of Pearson's r."
+keywords = ["pearson p"]
+
+[[entry]]
+id = "out.pearson_r"
+name = "Pearson r"
+what = "Linear correlation, −1 to 1."
+keywords = ["pearson r"]
+
+[[entry]]
+id = "out.periodicity_hz"
+name = "Periodicity (Hz)"
+what = "1 / first peak lag."
+keywords = ["periodicity hz"]
+
+[[entry]]
+id = "out.permutation_entropy"
+name = "Permutation entropy"
+what = "Entropy of ordinal patterns (Bandt & Pompe), normalised."
+keywords = ["permutation entropy"]
+
+[[entry]]
+id = "out.phase_at_peak_rad"
+name = "Phase at peak (rad)"
+what = "Cross-spectral phase at the coherence peak."
+keywords = ["phase at peak rad"]
+
+[[entry]]
+id = "out.phase_band_centre_hz"
+name = "Phase band centre (Hz)"
+what = "Centre of the slow band."
+keywords = ["phase band centre hz"]
+
+[[entry]]
+id = "out.pli"
+name = "Phase lag index"
+what = "Consistency of the sign of the phase difference, 0–1; ignores zero-lag coupling."
+keywords = ["pli"]
+
+[[entry]]
+id = "out.plv"
+name = "Phase locking value"
+what = "Consistency of the phase difference, 0–1."
+keywords = ["plv"]
+
+[[entry]]
+id = "out.plv_surrogate"
+name = "PLV surrogate"
+what = "PLV after shifting one signal by a quarter of the record: a baseline for chance."
+keywords = ["plv surrogate"]
+
+[[entry]]
+id = "out.poor_windows"
+name = "Poor windows"
+what = "Windows rated poor or missing."
+keywords = ["poor windows"]
+
+[[entry]]
+id = "out.positive_peak_amplitude"
+name = "Positive peak amplitude"
+what = "Largest value after the event."
+keywords = ["positive peak amplitude"]
+
+[[entry]]
+id = "out.positive_peak_latency_ms"
+name = "Positive peak latency (ms)"
+what = "Time of the positive peak after the event."
+keywords = ["positive peak latency ms"]
+
+[[entry]]
+id = "out.power_20_450_hz"
+name = "Power 20–450 Hz"
+what = "EMG band power."
+keywords = ["power 20 450 hz"]
+
+[[entry]]
+id = "out.pr_ms"
+name = "PR interval (ms)"
+what = "From P onset to QRS onset on the average beat."
+keywords = ["pr ms"]
+
+[[entry]]
+id = "out.prediction_error"
+name = "Prediction error"
+what = "Residual variance of the AR model."
+keywords = ["prediction error"]
+
+[[entry]]
+id = "out.preferred_phase_rad"
+name = "Preferred phase (rad)"
+what = "Phase of the slow rhythm where the fast amplitude is largest."
+keywords = ["preferred phase rad"]
+
+[[entry]]
+id = "out.premature_beats_pct"
+name = "Premature beats (%)"
+what = "Share of beats arriving early."
+keywords = ["premature beats pct"]
+
+[[entry]]
+id = "out.premature_count"
+name = "Premature beats"
+what = "Beats arriving early."
+keywords = ["premature count"]
+
+[[entry]]
+id = "out.premature_pct"
+name = "Premature beats (%)"
+what = "Share of premature beats."
+keywords = ["premature pct"]
+
+[[entry]]
+id = "out.premature_wide_count"
+name = "Premature wide beats"
+what = "Early beats with a different shape and a pause after."
+keywords = ["premature wide count"]
+
+[[entry]]
+id = "out.premature_wide_pct"
+name = "Premature wide beats (%)"
+what = "Share of premature wide beats."
+keywords = ["premature wide pct"]
+
+[[entry]]
+id = "out.proportional_bias_p"
+name = "Proportional bias p"
+what = "p-value of the slope of difference against mean."
+keywords = ["proportional bias p"]
+
+[[entry]]
+id = "out.proportional_bias_slope"
+name = "Proportional bias slope"
+what = "Slope of the difference against the mean; non-zero means the bias changes with level."
+keywords = ["proportional bias slope"]
+
+[[entry]]
+id = "out.q1"
+name = "First quartile"
+what = "25th percentile."
+keywords = ["q1"]
+
+[[entry]]
+id = "out.q3"
+name = "Third quartile"
+what = "75th percentile."
+keywords = ["q3"]
+
+[[entry]]
+id = "out.q_factor"
+name = "Q factor"
+what = "Peak frequency divided by its 3 dB bandwidth."
+keywords = ["q factor"]
+
+[[entry]]
+id = "out.qrs_ms"
+name = "QRS duration (ms)"
+what = "Width of the QRS complex on the average beat."
+keywords = ["qrs ms"]
+
+[[entry]]
+id = "out.qt_ms"
+name = "QT interval (ms)"
+what = "From QRS onset to T end on the average beat."
+keywords = ["qt ms"]
+
+[[entry]]
+id = "out.qtc_bazett_ms"
+name = "QTc Bazett (ms)"
+what = "QT divided by the square root of the RR interval in seconds."
+keywords = ["qtc bazett ms"]
+
+[[entry]]
+id = "out.qtc_fridericia_ms"
+name = "QTc Fridericia (ms)"
+what = "QT divided by the cube root of the RR interval in seconds."
+keywords = ["qtc fridericia ms"]
+
+[[entry]]
+id = "out.r"
+name = "r"
+what = "Correlation coefficient."
+keywords = ["r"]
+
+[[entry]]
+id = "out.r_squared"
+name = "R²"
+what = "Share of variance explained by the fit."
+keywords = ["r squared"]
+
+[[entry]]
+id = "out.radius_estimate"
+name = "Radius of convergence (estimate)"
+what = "Ratio-test estimate of how far from the centre the series converges."
+keywords = ["radius estimate"]
+
+[[entry]]
+id = "out.rate_bpm"
+name = "Rate (per minute)"
+what = "Events per minute."
+keywords = ["rate bpm"]
+
+[[entry]]
+id = "out.rate_spectral_bpm"
+name = "Rate from spectrum (per minute)"
+what = "Breathing rate from the dominant spectral peak."
+keywords = ["rate spectral bpm"]
+
+[[entry]]
+id = "out.ratio"
+name = "Ratio"
+what = "Ratio of the first two bands' absolute power."
+keywords = ["ratio"]
+
+[[entry]]
+id = "out.ratio_of_ratios_mean"
+name = "Ratio of ratios (mean)"
+what = "Mean R = (AC/DC red)/(AC/DC infrared)."
+keywords = ["ratio of ratios mean"]
+
+[[entry]]
+id = "out.reference_value"
+name = "Reference value"
+what = "The amplitude used as 100%."
+keywords = ["reference value"]
+
+[[entry]]
+id = "out.reflection_index"
+name = "Reflection index"
+what = "Height of the notch between the two peaks relative to the pulse amplitude."
+keywords = ["reflection index"]
+
+[[entry]]
+id = "out.refused_samples"
+name = "Refused samples"
+what = "Missing samples left unfilled because the gap was too long."
+keywords = ["refused samples"]
+
+[[entry]]
+id = "out.regression_beta"
+name = "Regression beta"
+what = "Scaling of the short channel removed from the long one."
+keywords = ["regression beta"]
+
+[[entry]]
+id = "out.relative_error"
+name = "Relative error"
+what = "Frobenius error of the reconstruction relative to the data."
+keywords = ["relative error"]
+
+[[entry]]
+id = "out.relaxation_time_ms"
+name = "Relaxation time (ms)"
+what = "Fitted T2* or T1."
+keywords = ["relaxation time ms"]
+
+[[entry]]
+id = "out.removed_components"
+name = "Removed components"
+what = "Number of ICA components removed."
+keywords = ["removed components"]
+
+[[entry]]
+id = "out.removed_energy_fraction"
+name = "Removed energy fraction"
+what = "Energy of the removed part relative to the input."
+keywords = ["removed energy fraction"]
+
+[[entry]]
+id = "out.removed_fraction"
+name = "Removed fraction"
+what = "Relative size of what was removed."
+keywords = ["removed fraction"]
+
+[[entry]]
+id = "out.replaced_pct"
+name = "Replaced (%)"
+what = "Share of samples replaced."
+keywords = ["replaced pct"]
+
+[[entry]]
+id = "out.replaced_samples"
+name = "Replaced samples"
+what = "Samples replaced by the local median."
+keywords = ["replaced samples"]
+
+[[entry]]
+id = "out.resolution_hz"
+name = "Resolution (Hz)"
+what = "Frequency spacing of the spectrum."
+keywords = ["resolution hz"]
+
+[[entry]]
+id = "out.response_rate"
+name = "Response rate"
+what = "Share of events followed by a response."
+keywords = ["response rate"]
+
+[[entry]]
+id = "out.rhr_lowest_window_bpm"
+name = "Resting HR (lowest window)"
+what = "Lowest average heart rate over any window."
+keywords = ["rhr lowest window bpm"]
+
+[[entry]]
+id = "out.rhr_percentile5_bpm"
+name = "Resting HR (5th percentile)"
+what = "5th percentile of beat-to-beat heart rate."
+keywords = ["rhr percentile5 bpm"]
+
+[[entry]]
+id = "out.rhr_window_start_s"
+name = "Lowest window start (s)"
+what = "When the lowest window begins."
+keywords = ["rhr window start s"]
+
+[[entry]]
+id = "out.right_power"
+name = "Right power"
+what = "Band power of the second (right) channel."
+keywords = ["right power"]
+
+[[entry]]
+id = "out.rms"
+name = "RMS"
+what = "Root mean square."
+keywords = ["rms"]
+
+[[entry]]
+id = "out.rms_dbfs"
+name = "RMS level (dBFS)"
+what = "RMS in dB relative to full scale."
+keywords = ["rms dbfs"]
+
+[[entry]]
+id = "out.rmse"
+name = "RMSE"
+what = "Root mean squared error of the fit."
+keywords = ["rmse"]
+
+[[entry]]
+id = "out.rmssd_max"
+name = "RMSSD maximum (ms)"
+what = "Largest windowed RMSSD."
+keywords = ["rmssd max"]
+
+[[entry]]
+id = "out.rmssd_min"
+name = "RMSSD minimum (ms)"
+what = "Smallest windowed RMSSD."
+keywords = ["rmssd min"]
+
+[[entry]]
+id = "out.rolloff_hz"
+name = "Roll-off (Hz)"
+what = "Frequency below which 85% of the power lies."
+keywords = ["rolloff hz"]
+
+[[entry]]
+id = "out.rows"
+name = "Rows"
+what = "Number of rows of the image or matrix."
+keywords = ["rows"]
+
+[[entry]]
+id = "out.rqa_determinism"
+name = "RQA determinism"
+what = "Share of recurrent points forming diagonal lines."
+keywords = ["rqa determinism"]
+
+[[entry]]
+id = "out.rqa_laminarity"
+name = "RQA laminarity"
+what = "Share of recurrent points forming vertical lines."
+keywords = ["rqa laminarity"]
+
+[[entry]]
+id = "out.rsa_peak_valley_ms"
+name = "RSA peak–valley (ms)"
+what = "Mean RR range within each breath."
+keywords = ["rsa peak valley ms"]
+
+[[entry]]
+id = "out.s0"
+name = "S0"
+what = "Fitted signal at time zero."
+keywords = ["s0"]
+
+[[entry]]
+id = "out.sampen"
+name = "Sample entropy"
+what = "Richman & Moorman regularity measure; lower is more regular."
+keywords = ["sampen"]
+
+[[entry]]
+id = "out.samples_per_channel_squared"
+name = "Samples per channel²"
+what = "Data length divided by the square of the channel count (ICA sufficiency)."
+keywords = ["samples per channel squared"]
+
+[[entry]]
+id = "out.sci"
+name = "Scalp coupling index"
+what = "Cardiac-band correlation between the two wavelengths."
+keywords = ["sci"]
+
+[[entry]]
+id = "out.scl_max"
+name = "SCL maximum"
+what = "Highest tonic level."
+keywords = ["scl max"]
+
+[[entry]]
+id = "out.scl_mean"
+name = "SCL mean"
+what = "Mean tonic skin conductance level."
+keywords = ["scl mean"]
+
+[[entry]]
+id = "out.scl_min"
+name = "SCL minimum"
+what = "Lowest tonic level."
+keywords = ["scl min"]
+
+[[entry]]
+id = "out.scl_slope_per_min"
+name = "SCL slope (per minute)"
+what = "Trend of the tonic level."
+keywords = ["scl slope per min"]
+
+[[entry]]
+id = "out.scr_count"
+name = "SCR count"
+what = "Number of responses."
+keywords = ["scr count"]
+
+[[entry]]
+id = "out.scr_max_amplitude"
+name = "SCR maximum amplitude"
+what = "Largest response."
+keywords = ["scr max amplitude"]
+
+[[entry]]
+id = "out.scr_mean_amplitude"
+name = "SCR mean amplitude"
+what = "Average response size."
+keywords = ["scr mean amplitude"]
+
+[[entry]]
+id = "out.scr_mean_rise_s"
+name = "SCR mean rise (s)"
+what = "Average onset-to-peak time."
+keywords = ["scr mean rise s"]
+
+[[entry]]
+id = "out.scr_per_min"
+name = "SCRs per minute"
+what = "Response rate."
+keywords = ["scr per min"]
+
+[[entry]]
+id = "out.scrub_pct"
+name = "Scrubbed (%)"
+what = "Share of volumes to censor."
+keywords = ["scrub pct"]
+
+[[entry]]
+id = "out.scrubbed_volumes"
+name = "Scrubbed volumes"
+what = "Volumes marked missing."
+keywords = ["scrubbed volumes"]
+
+[[entry]]
+id = "out.sd_of_differences"
+name = "SD of differences"
+what = "Spread of the method differences."
+keywords = ["sd of differences"]
+
+[[entry]]
+id = "out.sdann_ms"
+name = "SDANN (ms)"
+what = "SD of 5-minute mean RR intervals."
+keywords = ["sdann ms"]
+
+[[entry]]
+id = "out.sdnn_index_ms"
+name = "SDNN index (ms)"
+what = "Mean of 5-minute SDNN values."
+keywords = ["sdnn index ms"]
+
+[[entry]]
+id = "out.segment_length_s"
+name = "Segment length (s)"
+what = "Length of each segment."
+keywords = ["segment length s"]
+
+[[entry]]
+id = "out.segments_corrected"
+name = "Segments corrected"
+what = "Number of motion segments interpolated."
+keywords = ["segments corrected"]
+
+[[entry]]
+id = "out.shannon_entropy"
+name = "Shannon entropy"
+what = "Entropy of the value histogram."
+keywords = ["shannon entropy"]
+
+[[entry]]
+id = "out.shannon_entropy_rr"
+name = "Shannon entropy of RR"
+what = "Entropy of the RR histogram."
+keywords = ["shannon entropy rr"]
+
+[[entry]]
+id = "out.shimmer_pct"
+name = "Shimmer (%)"
+what = "Mean relative amplitude change between consecutive voiced frames."
+keywords = ["shimmer pct"]
+
+[[entry]]
+id = "out.skewness"
+name = "Skewness"
+what = "Asymmetry of the distribution."
+keywords = ["skewness"]
+
+[[entry]]
+id = "out.slope"
+name = "Slope"
+what = "Change in y per unit x."
+keywords = ["slope"]
+
+[[entry]]
+id = "out.slope_per_min"
+name = "Slope per minute"
+what = "Trend per minute."
+keywords = ["slope per min"]
+
+[[entry]]
+id = "out.slope_per_s"
+name = "Slope per second"
+what = "Trend per second."
+keywords = ["slope per s"]
+
+[[entry]]
+id = "out.slope_sign_changes"
+name = "Slope sign changes"
+what = "Count of direction changes above the threshold."
+keywords = ["slope sign changes"]
+
+[[entry]]
+id = "out.slow_wave_count"
+name = "Slow waves"
+what = "Number of slow waves."
+keywords = ["slow wave count"]
+
+[[entry]]
+id = "out.slow_waves_per_min"
+name = "Slow waves per minute"
+what = "Slow-wave rate."
+keywords = ["slow waves per min"]
+
+[[entry]]
+id = "out.snr_after_db"
+name = "SNR after (dB)"
+what = "Signal-to-noise estimate after denoising."
+keywords = ["snr after db"]
+
+[[entry]]
+id = "out.snr_before_db"
+name = "SNR before (dB)"
+what = "Signal-to-noise estimate before denoising."
+keywords = ["snr before db"]
+
+[[entry]]
+id = "out.snr_db"
+name = "SNR (dB)"
+what = "Signal-to-noise ratio."
+keywords = ["snr db"]
+
+[[entry]]
+id = "out.snr_estimate_db"
+name = "SNR estimate (dB)"
+what = "Loudest over quietest 10% of frames."
+keywords = ["snr estimate db"]
+
+[[entry]]
+id = "out.spearman_p"
+name = "Spearman p-value"
+what = "Two-sided p-value of Spearman's rho."
+keywords = ["spearman p"]
+
+[[entry]]
+id = "out.spearman_rho"
+name = "Spearman rho"
+what = "Rank correlation, −1 to 1."
+keywords = ["spearman rho"]
+
+[[entry]]
+id = "out.spectral_edge_95_hz"
+name = "Spectral edge 95% (Hz)"
+what = "Frequency below which 95% of the power lies."
+keywords = ["spectral edge 95 hz"]
+
+[[entry]]
+id = "out.spindle_count"
+name = "Spindles"
+what = "Number of spindles."
+keywords = ["spindle count"]
+
+[[entry]]
+id = "out.spindle_mean_duration_s"
+name = "Spindle mean duration (s)"
+what = "Average spindle length."
+keywords = ["spindle mean duration s"]
+
+[[entry]]
+id = "out.spindle_mean_frequency_hz"
+name = "Spindle mean frequency (Hz)"
+what = "Average spindle frequency."
+keywords = ["spindle mean frequency hz"]
+
+[[entry]]
+id = "out.spindles_per_min"
+name = "Spindles per minute"
+what = "Spindle rate."
+keywords = ["spindles per min"]
+
+[[entry]]
+id = "out.spo2_mean_pct"
+name = "SpO2 mean (%)"
+what = "Average estimated saturation."
+keywords = ["spo2 mean pct"]
+
+[[entry]]
+id = "out.spo2_min_pct"
+name = "SpO2 minimum (%)"
+what = "Lowest estimated saturation."
+keywords = ["spo2 min pct"]
+
+[[entry]]
+id = "out.st_level"
+name = "ST level"
+what = "Level 80 ms after the J point relative to the PR baseline."
+keywords = ["st level"]
+
+[[entry]]
+id = "out.stable"
+name = "Stable"
+what = "Yes when every pole lies inside the unit circle: the output dies away by itself."
+keywords = ["stable"]
+
+[[entry]]
+id = "out.state_coverage"
+name = "State coverage"
+what = "Share of time in this microstate."
+keywords = ["state coverage"]
+
+[[entry]]
+id = "out.state_duration_ms"
+name = "State duration (ms)"
+what = "Mean run length of this microstate."
+keywords = ["state duration ms"]
+
+[[entry]]
+id = "out.statistic"
+name = "Test statistic"
+what = "The test's statistic (t, U, W …)."
+keywords = ["statistic"]
+
+[[entry]]
+id = "out.std"
+name = "Standard deviation"
+what = "Spread around the mean (sample SD)."
+keywords = ["std"]
+
+[[entry]]
+id = "out.stderr_slope"
+name = "Slope standard error"
+what = "Uncertainty of the slope."
+keywords = ["stderr slope"]
+
+[[entry]]
+id = "out.strength_a_to_b"
+name = "Strength (A → B)"
+what = "log(variance ratio) Granger strength."
+keywords = ["strength a to b"]
+
+[[entry]]
+id = "out.strength_b_to_a"
+name = "Strength (B → A)"
+what = "log(variance ratio) Granger strength."
+keywords = ["strength b to a"]
+
+[[entry]]
+id = "out.systole_s"
+name = "Systole (s)"
+what = "Median time from S1 to S2."
+keywords = ["systole s"]
+
+[[entry]]
+id = "pcg.s1s2.out.periodicity"
+name = "Likeness of the beats"
+what = "How much the loudness of one beat is like that of the next, from 0 to 1."
+purpose = "Clean recordings reach 0.3 and more. Below 0.12 the rhythm could be chance."
+keywords = ["periodicity", "quality", "regular"]
+
+[[entry]]
+id = "out.systolic_centroid_hz"
+name = "Systolic centroid (Hz)"
+what = "Average frequency of the sound in the pause between S1 and S2, weighted by strength."
+keywords = ["systolic centroid hz"]
+
+[[entry]]
+id = "out.systolic_energy_ratio"
+name = "Systolic energy ratio"
+what = "Energy of the pause between S1 and S2, relative to the energy of S1. A systolic murmur raises it."
+keywords = ["systolic energy ratio"]
+
+[[entry]]
+id = "out.t_condition"
+name = "t (per condition)"
+what = "The fitted height divided by its uncertainty. Far from zero means that the signal follows the task."
+keywords = ["t condition"]
+
+[[entry]]
+id = "out.tachycardia_pct"
+name = "Tachycardia (%)"
+what = "Share of beats with heart rate above 100 bpm."
+keywords = ["tachycardia pct"]
+
+[[entry]]
+id = "out.taps"
+name = "Taps"
+what = "Number of filter coefficients."
+keywords = ["taps"]
+
+[[entry]]
+id = "out.te_a_to_b_bits"
+name = "Transfer entropy A → B (bits)"
+what = "Information the past of A adds about the future of B."
+keywords = ["te a to b bits"]
+
+[[entry]]
+id = "out.te_b_to_a_bits"
+name = "Transfer entropy B → A (bits)"
+what = "Information the past of B adds about the future of A."
+keywords = ["te b to a bits"]
+
+[[entry]]
+id = "out.template_corr_mean"
+name = "Template correlation (mean)"
+what = "Average correlation of pulses with the mean pulse."
+keywords = ["template corr mean"]
+
+[[entry]]
+id = "out.theta_abs"
+name = "Theta power (absolute)"
+what = "Power in the 4–8 Hz band."
+keywords = ["theta abs"]
+
+[[entry]]
+id = "out.theta_beta_ratio"
+name = "Theta/beta ratio"
+what = "Theta power divided by beta power."
+keywords = ["theta beta ratio"]
+
+[[entry]]
+id = "out.theta_rel"
+name = "Theta power (relative)"
+what = "Theta power as a fraction of the total."
+keywords = ["theta rel"]
+
+[[entry]]
+id = "out.ti_te_ratio"
+name = "Ti/Te ratio"
+what = "Inspiration over expiration time."
+keywords = ["ti te ratio"]
+
+[[entry]]
+id = "out.time_resolution_s"
+name = "Time resolution (s)"
+what = "Spacing of the time columns."
+keywords = ["time resolution s"]
+
+[[entry]]
+id = "out.tinn_ms"
+name = "TINN (ms)"
+what = "Baseline width of the triangle fitted to the RR histogram."
+keywords = ["tinn ms"]
+
+[[entry]]
+id = "out.total_active_s"
+name = "Total active time (s)"
+what = "Sum of active segment durations."
+keywords = ["total active s"]
+
+[[entry]]
+id = "out.total_event_time_s"
+name = "Total event time (s)"
+what = "Sum of event durations."
+keywords = ["total event time s"]
+
+[[entry]]
+id = "out.total_power"
+name = "Total power"
+what = "Integrated power over the analysed range."
+keywords = ["total power"]
+
+[[entry]]
+id = "out.triangular_index"
+name = "HRV triangular index"
+what = "Number of intervals divided by the histogram's peak count."
+keywords = ["triangular index"]
+
+[[entry]]
+id = "out.true_order"
+name = "True order"
+what = "Order of the final filter (band filters double, zero-phase doubles again)."
+keywords = ["true order"]
+
+[[entry]]
+id = "out.turning_point_ratio"
+name = "Turning point ratio"
+what = "Share of beats that are local extrema; about 0.67 for a random series."
+keywords = ["turning point ratio"]
+
+[[entry]]
+id = "out.ulf_power"
+name = "ULF power"
+what = "Power below 0.003 Hz (ms²)."
+watch_out = "Needs about 24 hours of data."
+keywords = ["ulf power"]
+
+[[entry]]
+id = "out.vaf"
+name = "Variance accounted for"
+what = "Share of the envelope variance explained by the synergies."
+keywords = ["vaf"]
+
+[[entry]]
+id = "out.variance"
+name = "Variance"
+what = "Mean squared deviation from the mean."
+keywords = ["variance"]
+
+[[entry]]
+id = "out.vlf_power"
+name = "VLF power"
+what = "Power in 0.003–0.04 Hz (ms²)."
+keywords = ["vlf power"]
+
+[[entry]]
+id = "out.voiced_fraction"
+name = "Voiced fraction"
+what = "Share of frames with a confident pitch."
+keywords = ["voiced fraction"]
+
+[[entry]]
+id = "out.volumes_to_scrub"
+name = "Volumes to scrub"
+what = "Volumes above the FD threshold (with neighbours)."
+keywords = ["volumes to scrub"]
+
+[[entry]]
+id = "out.waveform_length"
+name = "Waveform length"
+what = "Sum of absolute differences between consecutive samples."
+keywords = ["waveform length"]
+
+[[entry]]
+id = "out.wheeze_count"
+name = "Wheezes"
+what = "Number of wheezes."
+keywords = ["wheeze count"]
+
+[[entry]]
+id = "out.wheeze_mean_frequency_hz"
+name = "Wheeze frequency (mean)"
+what = "Average wheeze pitch."
+keywords = ["wheeze mean frequency hz"]
+
+[[entry]]
+id = "out.wheeze_time_pct"
+name = "Wheeze time (%)"
+what = "Share of the recording covered by wheezes."
+keywords = ["wheeze time pct"]
+
+[[entry]]
+id = "out.wide_premature_beats_pct"
+name = "Wide premature beats (%)"
+what = "Share of early beats with a different shape."
+keywords = ["wide premature beats pct"]
+
+[[entry]]
+id = "out.willison_amplitude"
+name = "Willison amplitude"
+what = "Count of consecutive differences above a threshold."
+keywords = ["willison amplitude"]
+
+[[entry]]
+id = "out.zero_crossings"
+name = "Zero crossings"
+what = "Number of sign changes."
+keywords = ["zero crossings"]
+
+[[entry]]
+id = "out.zero_lag_r"
+name = "Zero-lag r"
+what = "Correlation at zero delay."
+keywords = ["zero lag r"]
+
+[[entry]]
+id = "out.zeros_on_unit_circle"
+name = "Zeros on the unit circle"
+what = "Zeros with |z| within 2% of 1."
+keywords = ["zeros on unit circle"]
+
+[[entry]]
+id = "spectrum.aperiodic.out.peak_hz"
+name = "Peak frequency (Hz)"
+what = "Centre of a rhythm that stands above the falling background of the spectrum."
+keywords = ["peak", "rhythm"]
+
+[[entry]]
+id = "spectrum.aperiodic.out.peak_height_log10"
+name = "Peak height (log10)"
+what = "How far the rhythm stands above the background, in powers of ten."
+keywords = ["peak height"]
+
+[[entry]]
+id = "spectrum.aperiodic.out.peak_bandwidth_hz"
+name = "Peak width (Hz)"
+what = "Width of the rhythm: narrow for a steady rhythm, wide for a changing one."
+keywords = ["bandwidth"]
+
+[[entry]]
+id = "stats.anova.out.group_mean"
+name = "Group mean"
+what = "Mean value of one group."
+keywords = ["group", "mean"]
+
+[[entry]]
+id = "stats.correct_pvalues.out.p_raw"
+name = "p value (as given)"
+what = "The p value before the correction."
+keywords = ["p value"]
+
+[[entry]]
+id = "stats.correct_pvalues.out.p_adjusted"
+name = "p value (corrected)"
+what = "The p value after the correction. Compare this one with your limit, such as 0.05."
+keywords = ["p value", "correction"]
+
+[[entry]]
+id = "out.delta_peak_hz"
+name = "Delta peak (Hz)"
+what = "Frequency of the strongest point in the delta band."
+keywords = ["delta"]
+
+[[entry]]
+id = "out.theta_peak_hz"
+name = "Theta peak (Hz)"
+what = "Frequency of the strongest point in the theta band."
+keywords = ["theta"]
+
+[[entry]]
+id = "out.beta_peak_hz"
+name = "Beta peak (Hz)"
+what = "Frequency of the strongest point in the beta band."
+keywords = ["beta"]
+
+[[entry]]
+id = "out.gamma_peak_hz"
+name = "Gamma peak (Hz)"
+what = "Frequency of the strongest point in the gamma band."
+keywords = ["gamma"]
+
+[[entry]]
+id = "out.delta_theta_ratio"
+name = "Delta/theta ratio"
+what = "Delta power divided by theta power."
+keywords = ["ratio"]

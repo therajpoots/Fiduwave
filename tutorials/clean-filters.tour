@@ -1,0 +1,49 @@
+title: Filters you can see through
+group: Clean the signal
+order: 400
+level: Beginner
+summary: Add a band-pass filter, look at what it removes, and see its response, delay, poles and zeros.
+learn: choose a band | compare before and after | read a frequency response | understand order and zero-phase
+blocks: filter.bandpass, filter.lowpass, filter.highpass, filter.bandstop, filter.fir
+setup: open sample-data/real/eeg-imagined-fists.edf
+setup: channel T7
+setup: tab clean
+setup: clear
+---
+## Add a filter
+say A real EEG. It drifts up and down, hums with the mains and is noisy.
+zoom pane:timeline
+wait 0.8
+say A band-pass filter keeps only what lies between two frequencies. Add one and run it.
+zoom out
+click library-search
+type "band-pass"
+wait 0.4
+click block:filter.bandpass
+click "Run"
+wait run
+click node:bandpass
+zoom pane:timeline
+say Blue is the filtered signal, orange is what was taken away: drift, hum and noise.
+wait 1
+## Look inside
+say The Response view shows how much of each frequency passes. Left the size, right the phase and the delay.
+zoom out
+click tab:freqresp
+wait 0.3
+zoom pane:freqresp
+wait 1
+say Poles and zeros tell the same story. All poles lie inside the circle, so the filter is stable.
+zoom out
+click tab:polezero
+wait 0.3
+zoom pane:polezero
+wait 0.8
+## The true order
+say Filtering forwards and backwards keeps peaks in place, but it doubles the order. The rules tell you.
+zoom out
+click "Expert"
+click tab:findings
+wait 0.4
+zoom pane:findings
+wait 1.2

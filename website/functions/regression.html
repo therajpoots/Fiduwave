@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: regression | Fiduwave</title>
+<meta name="description" content="Fit models, group data and measure agreement.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html" aria-current="page">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../functions/index.html">Functions</a></nav><h1>Regression</h1><p class="lead">Fit models, group data and measure agreement.</p><nav class="names" aria-label="Functions"><a href="#approxentropy">approxentropy</a><a href="#blandaltman">blandaltman</a><a href="#cluster">cluster</a><a href="#confusionmat">confusionmat</a><a href="#crossval_knn">crossval_knn</a><a href="#dbscan">dbscan</a><a href="#dfa">dfa</a><a href="#entropy">entropy</a><a href="#fitlm">fitlm</a><a href="#glmfit">glmfit</a><a href="#grangertest">grangertest</a><a href="#hjorth">hjorth</a><a href="#icc">icc</a><a href="#interp1q">interp1q</a><a href="#kappa">kappa</a><a href="#linkage">linkage</a><a href="#lsqcurvefit">lsqcurvefit</a><a href="#mutualinfo">mutualinfo</a><a href="#pentropy_signal">pentropy_signal</a><a href="#plv">plv</a><a href="#regress">regress</a><a href="#robustfit">robustfit</a><a href="#sampen">sampen</a><a href="#silhouette">silhouette</a></nav><article class="function" id="approxentropy"><h2><code>approxentropy</code></h2><p>Approximate entropy.</p><p class="calls"><code>approxentropy(x, m, r)</code></p><pre data-language="matlab"><code>rng(1);
+approxentropy(randn(500, 1), 2, 0.2)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.4700</samp></pre></article><article class="function" id="blandaltman"><h2><code>blandaltman</code></h2><p>Bland-Altman bias and limits of agreement.</p><p class="calls"><code>[bias, loa_low, loa_high] = blandaltman(a, b)</code></p><pre data-language="matlab"><code>[bias, low, high] = blandaltman([70 65 80 75], [72 66 79 78])</code></pre>
+<pre class="answer"><samp>bias =
+
+   -1.2500
+
+low =
+
+   -4.5973
+
+high =
+
+    2.0973</samp></pre></article><article class="function" id="cluster"><h2><code>cluster</code></h2><p>Cut a linkage tree into k clusters.</p><p class="calls"><code>c = cluster(Z, 'maxclust', k)</code></p><pre data-language="matlab"><code>cluster(linkage([1; 2; 6; 7; 20], 'average'), 'maxclust', 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+     2
+     2
+     2
+     2
+     1</samp></pre></article><article class="function" id="confusionmat"><h2><code>confusionmat</code></h2><p>Confusion matrix.</p><p class="calls"><code>C = confusionmat(truth, predicted)</code></p><pre data-language="matlab"><code>confusionmat([1 1 2 2 2], [1 2 2 2 1])</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     1
+     1     2</samp></pre></article><article class="function" id="crossval_knn"><h2><code>crossval_knn</code></h2><p>Cross-validated accuracy of a k-nearest-neighbour classifier.</p><p class="calls"><code>acc = crossval_knn(X, labels, k, folds)</code></p><pre data-language="matlab"><code>rng(1);
+X = [randn(30, 2); randn(30, 2) + 3];
+acc = crossval_knn(X, [ones(30, 1); 2 * ones(30, 1)], 3, 5)</code></pre>
+<pre class="answer"><samp>acc =
+
+    0.9500</samp></pre></article><article class="function" id="dbscan"><h2><code>dbscan</code></h2><p>Density-based clustering (-1 for noise).</p><p class="calls"><code>idx = dbscan(X, eps, minpts)</code></p><pre data-language="matlab"><code>dbscan([1 1; 1.1 1; 1 1.1; 8 8; 8.1 8; 30 30], 0.5, 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+     1
+     1
+     1
+     2
+     2
+    -1</samp></pre></article><article class="function" id="dfa"><h2><code>dfa</code></h2><p>Detrended fluctuation analysis exponent.</p><p class="calls"><code>alpha = dfa(x)</code></p><pre data-language="matlab"><code>rng(1);
+alpha = dfa(cumsum(randn(4000, 1)))</code></pre>
+<pre class="answer"><samp>alpha =
+
+    1.4953</samp></pre></article><article class="function" id="entropy"><h2><code>entropy</code></h2><p>Shannon entropy of the value histogram (bits).</p><p class="calls"><code>entropy(x)</code></p><pre data-language="matlab"><code>rng(1);
+entropy(randn(1000, 1))</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.8527</samp></pre></article><article class="function" id="fitlm"><h2><code>fitlm</code></h2><p>Linear model with intercept (a struct with Coefficients, Rsquared, Residuals, ...).</p><p class="calls"><code>mdl = fitlm(X, y)</code></p><pre data-language="matlab"><code>mdl = fitlm((1:5)', [2.1; 3.9; 6.2; 8.1; 9.8]);
+mdl.Rsquared</code></pre>
+<pre class="answer"><samp>ans =
+
+  struct with fields:
+
+    Ordinary: 0.9976
+    Adjusted: 0.9968</samp></pre></article><article class="function" id="glmfit"><h2><code>glmfit</code></h2><p>Generalised linear model (intercept first).</p><p class="calls"><code>b = glmfit(X, y, 'binomial'|'poisson'|'normal')</code></p><pre data-language="matlab"><code>b = glmfit((1:6)', [0 0 1 0 1 1]', 'binomial')</code></pre>
+<pre class="answer"><samp>b =
+
+   -4.2491
+    1.2140</samp></pre></article><article class="function" id="grangertest"><h2><code>grangertest</code></h2><p>Granger causality from x to y.</p><p class="calls"><code>[F, p] = grangertest(x, y, order)</code></p><pre data-language="matlab"><code>rng(1);
+x = randn(500, 1);
+y = [0; x(1:end-1)] + 0.3 * randn(500, 1);
+[F, p] = grangertest(x, y, 2)</code></pre>
+<pre class="answer"><samp>F =
+
+   2.9329e+03
+
+p =
+
+     0</samp></pre></article><article class="function" id="hjorth"><h2><code>hjorth</code></h2><p>Hjorth parameters.</p><p class="calls"><code>[activity, mobility, complexity] = hjorth(x)</code></p><pre data-language="matlab"><code>[activity, mobility, complexity] = hjorth(sin(0.1 * (1:1000)))</code></pre>
+<pre class="answer"><samp>activity =
+
+    0.5023
+
+mobility =
+
+    0.0995
+
+complexity =
+
+    1.0109</samp></pre></article><article class="function" id="icc"><h2><code>icc</code></h2><p>Intraclass correlation ICC(2,1) (rows: subjects, columns: raters).</p><p class="calls"><code>icc(ratings)</code></p><pre data-language="matlab"><code>icc([9 8; 6 5; 8 8; 7 6; 10 9])</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.8621</samp></pre></article><article class="function" id="interp1q"><h2><code>interp1q</code></h2><p>Quick linear interpolation.</p><p class="calls"><code>interp1q(x, y, xi)</code></p><pre data-language="matlab"><code>interp1q([1 2 3]', [10 20 30]', 2.5)</code></pre>
+<pre class="answer"><samp>ans =
+
+    25</samp></pre></article><article class="function" id="kappa"><h2><code>kappa</code></h2><p>Cohen's kappa between two label vectors.</p><p class="calls"><code>kappa(a, b)</code></p><pre data-language="matlab"><code>kappa([1 1 2 2 3 3], [1 1 2 3 3 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.7500</samp></pre></article><article class="function" id="linkage"><h2><code>linkage</code></h2><p>Hierarchical clustering tree (rows: cluster a, cluster b, distance).</p><p class="calls"><code>Z = linkage(X, 'average'|'single'|'complete'|'ward')</code></p><pre data-language="matlab"><code>Z = linkage([1; 2; 6; 7; 20], 'average')</code></pre>
+<pre class="answer"><samp>Z =
+
+     1     2     1
+     3     4     1
+     6     7     5
+     8     5    16</samp></pre></article><article class="function" id="lsqcurvefit"><h2><code>lsqcurvefit</code></h2><p>Nonlinear least-squares curve fit (Nelder-Mead on the squared error).</p><p class="calls"><code>p = lsqcurvefit(@(p, x) model, p0, xdata, ydata)</code></p><pre data-language="matlab"><code>x = 0:5;
+p = lsqcurvefit(@(p, x) p(1) * exp(-p(2) * x), [1 1], x, 3 * exp(-0.5 * x))</code></pre>
+<pre class="answer"><samp>p =
+
+    3.0000    0.5000</samp></pre></article><article class="function" id="mutualinfo"><h2><code>mutualinfo</code></h2><p>Mutual information in bits.</p><p class="calls"><code>mutualinfo(x, y, bins)</code></p><pre data-language="matlab"><code>rng(1);
+x = randn(1000, 1);
+mutualinfo(x, x + 0.3 * randn(1000, 1), 16)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.5889</samp></pre></article><article class="function" id="pentropy_signal"><h2><code>pentropy_signal</code></h2><p>Spectral entropy over time.</p><p class="calls"><code>pentropy_signal(x, fs)</code></p><pre data-language="matlab"><code>fs = 200;
+t = 0:1/fs:5;
+plot(pentropy_signal(chirp(t, 5, 5, 60), fs))</code></pre>
+<img class="figure" src="../assets/figures/pentropy_signal.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="plv"><h2><code>plv</code></h2><p>Phase-locking value between two signals.</p><p class="calls"><code>plv(x, y)</code></p><pre data-language="matlab"><code>t = 0:0.01:10;
+plv(sin(2*pi*t), sin(2*pi*t + 1))</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.0000</samp></pre></article><article class="function" id="regress"><h2><code>regress</code></h2><p>Multiple linear regression (no intercept unless X has a column of ones).</p><p class="calls"><code>[b, bint, r, rint, stats] = regress(y, X)</code></p><pre data-language="matlab"><code>x = (1:5)';
+b = regress([2.1; 3.9; 6.2; 8.1; 9.8], [ones(5, 1), x])</code></pre>
+<pre class="answer"><samp>b =
+
+    0.1400
+    1.9600</samp></pre></article><article class="function" id="robustfit"><h2><code>robustfit</code></h2><p>Robust regression (bisquare); the first coefficient is the intercept.</p><p class="calls"><code>b = robustfit(X, y)</code></p><pre data-language="matlab"><code>b = robustfit((1:6)', [2 4 6 8 10 60]')</code></pre>
+<pre class="answer"><samp>b =
+
+  -14.7964
+    8.3566</samp></pre></article><article class="function" id="sampen"><h2><code>sampen</code></h2><p>Sample entropy (m = 2, r = 0.2 std by default).</p><p class="calls"><code>sampen(x, m, r)</code></p><pre data-language="matlab"><code>rng(1);
+sampen(randn(500, 1), 2, 0.2), sampen(sin(0.1 * (1:500)), 2, 0.2)</code></pre>
+<pre class="answer"><samp>ans =
+
+    2.4305
+
+ans =
+
+    0.2054</samp></pre></article><article class="function" id="silhouette"><h2><code>silhouette</code></h2><p>Silhouette values of a clustering.</p><p class="calls"><code>silhouette(X, idx)</code></p><pre data-language="matlab"><code>rng(1);
+X = [randn(20, 2); randn(20, 2) + 4];
+mean(silhouette(X, kmeans(X, 2)))</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.7176</samp></pre></article>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

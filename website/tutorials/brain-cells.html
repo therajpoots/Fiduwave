@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two cells behind one electrode | Fiduwave</title>
+<meta name="description" content="A thin electrode hears two nerve cells at once. Find their spikes, sort them by shape, and ask which cell answers to a light.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#brain">Brain</a></nav><h1>Two cells behind one electrode</h1><p class="lead">A thin electrode hears two nerve cells at once. Find their spikes, sort them by shape, and ask which cell answers to a light.</p><p class="meta">Researcher · 0:22</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/brain-cells.webp" aria-label="Two cells behind one electrode"><source src="../media/brain-cells.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.30"><time>0:02</time>Spikes</button></li><li><button type="button" data-at="5.78"><time>0:06</time>Sort them</button></li><li><button type="button" data-at="13.75"><time>0:14</time>Which one sees the light?</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/brain-cells.mp4" download>Film (MP4, 3.3 MB)</a> <a class="button small" href="../media/brain-cells.gif" download>Animated picture (GIF, 3.1 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>find spikes</li><li>sort them by their shape</li><li>check the sorting</li><li>count spikes after a stimulus</li></ul></section><section><h2>Try it yourself</h2><p>Make a test signal of the kind <em>spikes</em>, or let the program show the tutorial: <em>Tutorials</em>, then <em>Two cells behind one electrode</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>Spikes</h3><p data-from="2.30">An electrode close to two cells. Every thin line is one spike, a thousandth of a second long.</p><h3>Sort them</h3><p data-from="5.78">The two cells differ in the shape of their spikes. The step finds two groups by itself.</p><p data-from="9.68">257 spikes come from the first cell and 168 from the second. None follow each other too soon, so each group can be one cell.</p><h3>Which one sees the light?</h3><p data-from="13.75">Count the spikes around every flash. The first cell answers after 30 milliseconds, twenty times faster than before.</p><p data-from="17.65">The intervals between its spikes: in bursts they are short, otherwise long.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/spikes-detect.html">Spike detection</a><a class="chip" href="../blocks/spikes-sort.html">Spike sorting into units</a><a class="chip" href="../blocks/spikes-train.html">Spike train statistics</a><a class="chip" href="../blocks/spikes-psth.html">Answer to an event</a></p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/brain-imagined.html"><small>Before</small>Read imagined movements</a><a class="next" href="../tutorials/brain-fnirs.html"><small>Next</small>Blood oxygen in the brain</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

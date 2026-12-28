@@ -1,0 +1,37 @@
+# From the raw signal of an electrode to single cells and their answer to a stimulus.
+[pipeline]
+name = "Nerve cells: spikes, units and answers"
+version = 1
+description = "Spikes are found, sorted into units by their shape, checked as a train and lined up with a stimulus."
+target = "answer.latency_ms"
+
+[[step]]
+id = "spikes"
+block = "spikes.detect"
+input = "input"
+[step.params]
+low_hz = 300.0
+high_hz = 3000.0
+threshold_sd = 4.5
+
+[[step]]
+id = "units"
+block = "spikes.sort"
+input = "spikes"
+
+[[step]]
+id = "train"
+block = "spikes.train"
+input = "spikes"
+[step.params]
+unit = "unit 1"
+
+[[step]]
+id = "answer"
+block = "spikes.psth"
+input = "spikes"
+[step.params]
+event_label = "light"
+unit = "unit 1"
+before_s = 0.3
+after_s = 0.5

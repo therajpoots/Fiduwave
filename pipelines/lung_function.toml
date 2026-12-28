@@ -1,0 +1,28 @@
+# FEV1, FVC and the quality of a forced breath.
+[pipeline]
+name = "Lung function test"
+version = 1
+description = "The forced breath out is measured and checked against the rules of ATS and ERS."
+target = "test.fev1_fvc_pct"
+
+[[step]]
+id = "test"
+block = "resp.spirometry"
+input = "input"
+[step.params]
+positive_is = "out"
+
+[[step]]
+id = "quiet"
+block = "math.crop"
+input = "input"
+[step.params]
+start_s = 0.0
+end_s = 12.0
+
+[[step]]
+id = "breaths"
+block = "resp.volumes"
+input = "quiet"
+[step.params]
+positive_is = "out"

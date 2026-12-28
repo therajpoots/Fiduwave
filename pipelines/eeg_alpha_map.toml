@@ -1,0 +1,47 @@
+# Where on the head is the alpha rhythm? One map with closed eyes, one with open eyes.
+[pipeline]
+name = "EEG: map of the alpha rhythm"
+version = 1
+description = "Power from 8 to 13 Hz at every electrode while the eyes are closed and while they are open, with the spectrum of the chosen channel."
+target = "closed.strongest_value"
+
+[[step]]
+id = "all"
+block = "source.all_channels"
+input = "input"
+[step.params]
+signal_type = "eeg"
+
+[[step]]
+id = "closed"
+block = "eeg.topography"
+input = "all"
+[step.params]
+measure = "band_power"
+low_hz = 8.0
+high_hz = 13.0
+event_label = "eyes closed"
+
+[[step]]
+id = "open"
+block = "eeg.topography"
+input = "all"
+[step.params]
+measure = "band_power"
+low_hz = 8.0
+high_hz = 13.0
+event_label = "eyes open"
+
+[[step]]
+id = "spectrum"
+block = "spectrum.welch_full"
+input = "input"
+[step.params]
+segment_s = 4.0
+
+[[step]]
+id = "map"
+block = "timefreq.spectrogram"
+input = "input"
+[step.params]
+window_s = 2.0
