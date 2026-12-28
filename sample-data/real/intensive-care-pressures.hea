@@ -1,0 +1,37 @@
+intensive-care-pressures 8 360 108000
+intensive-care-pressures.dat 212 750(0)/mV 12 0 216 -2949 0 ECG I
+intensive-care-pressures.dat 212 750(0)/mV 12 0 33 -12991 0 ECG II
+intensive-care-pressures.dat 212 750(0)/mV 12 0 -153 23062 0 ECG V
+intensive-care-pressures.dat 212 12.32(-1227)/mmHg 12 0 -197 5223 0 Arterial pressure
+intensive-care-pressures.dat 212 20.96(-1037)/mmHg 12 0 -825 -11285 0 Pulmonary artery pressure
+intensive-care-pressures.dat 212 20.9(-1012)/mmHg 12 0 -1013 -5657 0 Central venous pressure
+intensive-care-pressures.dat 212 1000/NU 12 0 -446 -10817 0 Respiration
+intensive-care-pressures.dat 212 1000/NU 12 0 347 -12945 0 CO2
+# MGH/MF Waveform Database, record mgh016, minutes 20 to 25
+#<age>: 82 <sex>: M <diagnoses>: Abdominal aortic aneurysm resection and grafting
+# PERTINENT HISTORY:
+#   Coronary disease (MI, angina)
+#   Carotid disease
+#   Smoking
+# PHARMACOLOGIC SUPPORT:
+#   TNG @ 60 mcg/min
+# ELECTROCARDIOGRAPHIC DATA:
+# UNDERLYING RHYTHM:
+#   1: 1 ventricular pacing @ 50 bpm for tachy-brady syndrome
+# PACEMAKER DATA:
+#   Permanent ventricular demand pacer
+#   Specifics unavailable
+# ECG INTERPRETATION:
+#   Non-specific STT wave changes
+#   ? Old infarct
+# HEMODYNAMIC DATA:
+#   ART: 150/70   	MEAN: 83
+#   PAP: 20/8   	PCW: 6 (@ 11 min, 15 min, 41 min, 44 min)
+#   RAP: 3   	CO: 3.5
+# WAVEFORM PATTERNS:
+#   Respiratory variation
+# RESPIRATORY DATA:
+# RATE:   2/18 bpm
+# MODE OF VENTILATION:
+#   Intermittent mandatory ventilation
+# CO2 RECORDING

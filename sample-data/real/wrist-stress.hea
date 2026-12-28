@@ -1,0 +1,11 @@
+wrist-stress 5 8 18343
+wrist-stress.dat 16 19679.8798799(-21943)/g 16 0 -6986 17497 0 Acc x
+wrist-stress.dat 16 24093.3823529(11082)/g 16 0 -9879 57979 0 Acc y
+wrist-stress.dat 16 23239.0070922(11851)/g 16 0 9527 2729 0 Acc z
+wrist-stress.dat 16 17245.7894737(-551865)/degC 16 0 -32766 37954 0 Temperature
+wrist-stress.dat 16 25361.4551084(-34770)/uS 16 0 -32664 31215 0 EDA
+# Non-EEG Dataset, subject 1
+# age: 30
+# gender: M
+# height/cm: 177
+# weight/kg: 94
