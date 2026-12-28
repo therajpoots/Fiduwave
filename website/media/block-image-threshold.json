@@ -1,0 +1,1 @@
+{"captions":[[1.1,"Binarises with Otsu's global threshold or an adaptive local threshold, then optionally erodes, dilates, opens, closes or top-hats the mask with a disk or square structuring element."],[5.87,"For: Segmenting bright structures and cleaning the mask."]],"seconds":8.77}
