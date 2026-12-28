@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first trustworthy result | Fiduwave</title>
+<meta name="description" content="Open a real EEG, run a ready pipeline and find out whether you can believe the number.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#start-here">Start here</a></nav><h1>Your first trustworthy result</h1><p class="lead">Open a real EEG, run a ready pipeline and find out whether you can believe the number.</p><p class="meta">Beginner · 0:33</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/start-first-result.webp" aria-label="Your first trustworthy result"><source src="../media/start-first-result.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.30"><time>0:02</time>Open a recording</button></li><li><button type="button" data-at="8.65"><time>0:09</time>Load a pipeline</button></li><li><button type="button" data-at="15.83"><time>0:16</time>Run it</button></li><li><button type="button" data-at="22.85"><time>0:23</time>Read the trust card</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/start-first-result.mp4" download>Film (MP4, 3.7 MB)</a> <a class="button small" href="../media/start-first-result.gif" download>Animated picture (GIF, 2.8 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>open a recording</li><li>load and run a pipeline</li><li>read the trust card</li><li>test the robustness</li></ul></section><section><h2>Try it yourself</h2><p>The program shows this tutorial in your own window: <em>Tutorials</em>, then <em>Your first trustworthy result</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>Open a recording</h3><p data-from="2.30">Fiduwave starts here. Open a recording, make a test signal, or try a recording of a real person.</p><p class="note">The recordings of people come from public databases and are in the folder sample-data. There are EEG, EMG, ECG, blood pressure, breathing, sleep, voice, movement, glucose and more.</p><p data-from="5.60">One minute of a real EEG with 64 electrodes. The strip below shows the whole recording.</p><h3>Load a pipeline</h3><p data-from="8.65">A pipeline is a chain of steps. Templates are ready pipelines for common tasks, in groups for every signal of the body.</p><p data-from="12.58">Each box is one step. The signal flows from left to right, from cleaning to the final numbers.</p><h3>Run it</h3><p data-from="15.83">Choose electrode Oz at the back of the head, and press Run. Every step checks its input before it computes anything.</p><p data-from="19.68">Two thirds of the power is in the alpha band, around 10 hertz. That is what closed eyes do.</p><h3>Read the trust card</h3><p data-from="22.85">Now the question that many tools skip: can you believe this number?</p><p data-from="25.58">It has not been tested yet. One click repeats the analysis with other sensible settings.</p><p data-from="28.67">Every dot is one of these runs, and the line is yours. All of them agree: this result is stable.</p><p class="note">The robustness test changes one setting at a time to an alternative that is also defensible, such as another filter limit. The settings that move the result most are listed below the picture, so you know what to justify in your methods.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/source-all-channels.html">All channels</a><a class="chip" href="../blocks/preprocess-rereference.html">Re-reference channels</a><a class="chip" href="../blocks/eeg-band-powers.html">EEG band powers &amp; Hjorth</a><a class="chip" href="../blocks/spectrum-welch-full.html">Welch PSD</a></p></section><nav class="beside" aria-label="Next and previous"><a class="next" href="../tutorials/start-window.html"><small>Next</small>A tour of the window</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

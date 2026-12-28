@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The command line | Fiduwave</title>
+<meta name="description" content="Everything also works without the window. Look at a file, choose a template, run it, and read the trust card as text.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#command-line">Command line</a></nav><h1>The command line</h1><p class="lead">Everything also works without the window. Look at a file, choose a template, run it, and read the trust card as text.</p><p class="meta">Researcher · 0:18</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/cli-first.webp" aria-label="The command line"><source src="../media/cli-first.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.30"><time>0:02</time>Look at a file</button></li><li><button type="button" data-at="6.17"><time>0:06</time>Choose an analysis</button></li><li><button type="button" data-at="9.87"><time>0:10</time>Run it</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/cli-first.mp4" download>Film (MP4, 820 kB)</a> <a class="button small" href="../media/cli-first.gif" download>Animated picture (GIF, 1.3 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>inspect a file</li><li>list the templates</li><li>run a pipeline</li><li>write the report</li></ul></section><section><h2>Try it yourself</h2><p>Open a terminal in the folder of the program. The sample recordings are in <code>sample-data</code>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>Look at a file</h3><p data-from="2.30">The program fiduwave does everything without a window. First: what is in this file?</p><h3>Choose an analysis</h3><p data-from="6.17">The same templates as in the window are ready.</p><h3>Run it</h3><p data-from="9.87">Run one on a recording. All results come as text, and the last lines are the trust card.</p><p data-from="14.47">The folder holds the report, all numbers, the pipeline and a Python script that repeats it.</p><h3>All commands</h3><pre data-language="powershell"><code>fiduwave import sample-data/synthetic/wearable.csv
+fiduwave templates
+fiduwave run hrv_short_term sample-data/mitdb/100.hea --out report
+dir report</code></pre>
+</section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/share-batch.html"><small>Before</small>One pipeline, many recordings</a><a class="next" href="../tutorials/cli-batch.html"><small>Next</small>Batch runs and checks</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

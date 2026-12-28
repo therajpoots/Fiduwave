@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wavelet and scaling functions, filters and centre frequency | Fiduwave</title>
+<meta name="description" content="Draws the scaling and wavelet functions of a discrete wavelet (cascade algorithm) or a continuous wavelet, lists the four filters and reports the centre frequency and the pseudo-frequency of a scale.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#wavelets">Wavelets</a></nav><h1>Wavelet and scaling functions, filters and centre frequency</h1><p class="lead">Draws the scaling and wavelet functions of a discrete wavelet (cascade algorithm) or a continuous wavelet, lists the four filters and reports the centre frequency and the pseudo-frequency of a scale.</p><p class="meta"><code>wavelet.function</code> · takes anything · gives several channels</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-wavelet-function.webp" aria-label="The block Wavelet and scaling functions, filters and centre frequency at work"><source src="../media/block-wavelet-function.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Understanding what a wavelet looks like and converting a scale to a frequency in Hz.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Wavelet</strong><br><code>wavelet</code></td><td><code>db4</code></td><td><code>haar</code> <code>db2</code> <code>db4</code> <code>db8</code> <code>sym4</code> <code>sym8</code> <code>coif2</code> <code>coif5</code> <code>bior2.2</code> <code>bior4.4</code> <code>bior6.8</code> <code>dmey</code> <code>fk8</code> <code>morse</code> <code>morlet</code> <code>bump</code> <code>ricker</code></td><td>Which wavelet family to use. <span class="also">The robustness test also tries <code>sym4</code>, <code>morse</code>.</span></td></tr><tr><td><strong>Iterations</strong> <span class="tag">expert</span><br><code>iterations</code></td><td><code>8</code></td><td>1 to 12</td><td>Robustness iterations of LOWESS.</td></tr><tr><td><strong>Axis scale</strong><br><code>scale</code></td><td><code>1</code></td><td>1.00e-9 to 1.00e9</td><td>Linear axes, or logarithmic x (semilogx), y (semilogy) or both (loglog). <span class="careful">Values that are zero or negative cannot be shown on a log axis and are dropped.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Centre frequency</strong><br><code>centre_frequency</code></td><td>Dominant frequency of the wavelet in cycles per unit scale.</td></tr><tr><td><strong>Pseudo-frequency (Hz)</strong><br><code>pseudo_frequency_hz</code></td><td>Frequency that corresponds to the given scale at the signal's sampling rate.</td></tr><tr><td><strong>Filter length</strong><br><code>filter_length</code></td><td>Number of taps of the wavelet filters.</td></tr><tr><td><strong>Vanishing moments</strong><br><code>vanishing_moments</code></td><td>Number of polynomial degrees the wavelet ignores; more means smoother wavelets and longer filters.</td></tr></table></div><h2>In the methods text</h2><blockquote>Wavelet and scaling functions, filters and centre frequency, with iterations = 8, scale = 1, wavelet = db4.</blockquote><h2>Source</h2><p>MATLAB wavefun, wfilters, centfrq, scal2frq, morlet, mexihat, morsewavf</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/math-wavelets.html">The world of wavelets</a></li></ul></section></div><h2>More from Wavelets</h2><p class="chips"><a class="chip" href="../blocks/wavelet-decompose.html">Wavelet decomposition</a><a class="chip" href="../blocks/wavelet-denoise.html">Wavelet denoising</a><a class="chip" href="../blocks/wavelet-modwt.html">MODWT / SWT and multiresolution analysis</a><a class="chip" href="../blocks/wavelet-packets.html">Wavelet packets and best basis</a><a class="chip" href="../blocks/wavelet-cwt.html">Continuous wavelet transform</a><a class="chip" href="../blocks/wavelet-coherence.html">Wavelet coherence between two signals</a><a class="chip" href="../blocks/wavelet-synchrosqueeze.html">Wavelet synchrosqueezed transform</a><a class="chip" href="../blocks/wavelet-image.html">2-D wavelet transform and denoising of an image</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

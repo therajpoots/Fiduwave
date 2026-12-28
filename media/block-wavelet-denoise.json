@@ -1,0 +1,1 @@
+{"captions":[[1.1,"Removes noise by thresholding the detail coefficients with the universal, SURE, heuristic SURE or minimax rule, hard or soft, with the noise level estimated once or per level."],[5.87,"For: Cleaning signals with sharp features (spikes, QRS, steps) that smoothing filters would blur."]],"seconds":9.9}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear programming (simplex) | Fiduwave</title>
+<meta name="description" content="Solves min cᵀx subject to A x ≤ b and x ≥ 0 with the simplex method.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#math-interpolation">Math &amp; interpolation</a></nav><h1>Linear programming (simplex)</h1><p class="lead">Solves min cᵀx subject to A x ≤ b and x ≥ 0 with the simplex method.</p><p class="meta"><code>math.linprog</code> · takes anything · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-math-linprog.webp" aria-label="The block Linear programming (simplex) at work"><source src="../media/block-math-linprog.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Resource allocation, scheduling and other linear optimisation problems.</p></section><section class="watch-out"><h2>Watch out</h2><p>Write ≥ constraints by negating both sides; equality constraints as two inequalities.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Cost vector c</strong><br><code>cost</code></td><td><code>-3, -2</code></td><td>text</td><td>Comma-separated coefficients of the objective cᵀx (negate to maximise).</td></tr><tr><td><strong>Constraint matrix A</strong><br><code>a</code></td><td><code>1, 1, 1, 3</code></td><td>text</td><td>Coefficients of A row by row, m × n numbers.</td></tr><tr><td><strong>Right-hand side b</strong><br><code>b</code></td><td><code>4, 6</code></td><td>text</td><td>Comma-separated limits of the m constraints A x ≤ b.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>x1</strong><br><code>x1</code></td><td>First coordinate of the solution.</td></tr><tr><td><strong>x2</strong><br><code>x2</code></td><td>Second coordinate of the solution.</td></tr><tr><td><strong>x3</strong><br><code>x3</code></td><td>Third coordinate of the solution.</td></tr><tr><td><strong>Objective value</strong><br><code>value</code></td><td>Value of the objective at the solution.</td></tr></table></div><h2>In the methods text</h2><blockquote>Linear programming, with a = 1, 1, 1, 3, b = 4, 6, cost = -3, -2.</blockquote><h2>Source</h2><p>MATLAB linprog</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/math-optimise.html">Find the best value</a></li></ul></section></div><h2>More from Math &amp; interpolation</h2><p class="chips"><a class="chip" href="../blocks/math-expression.html">Expression</a><a class="chip" href="../blocks/math-taylor.html">Taylor series</a><a class="chip" href="../blocks/math-arithmetic.html">Arithmetic</a><a class="chip" href="../blocks/math-pointwise.html">Point-wise function</a><a class="chip" href="../blocks/math-normalize.html">Normalise</a><a class="chip" href="../blocks/math-interpolate.html">Interpolate / change rate</a><a class="chip" href="../blocks/math-fill-gaps.html">Fill gaps</a><a class="chip" href="../blocks/math-curve-fit.html">Curve fit</a><a class="chip" href="../blocks/math-segment.html">Segment into windows</a><a class="chip" href="../blocks/math-histogram.html">Histogram</a><a class="chip" href="../blocks/math-describe.html">Descriptive statistics</a><a class="chip" href="../blocks/math-crop.html">Crop in time</a><a class="chip" href="../blocks/multi-select.html">Select one channel</a><a class="chip" href="../blocks/multi-combine.html">Combine channels</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

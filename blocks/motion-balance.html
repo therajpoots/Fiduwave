@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance (centre of pressure) | Fiduwave</title>
+<meta name="description" content="Measures how much the centre of pressure moves while a person stands on a force plate.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#movement-gait">Movement &amp; gait</a></nav><h1>Balance (centre of pressure)</h1><p class="lead">Measures how much the centre of pressure moves while a person stands on a force plate.</p><p class="meta"><code>motion.balance</code> · takes a signal · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-motion-balance.webp" aria-label="The block Balance (centre of pressure) at work"><source src="../media/block-motion-balance.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Risk of falling, effects of age, disease and training.</p></section><section class="watch-out"><h2>Watch out</h2><p>Path and area grow with the length of the recording; compare equal lengths only.</p></section></div><section class="text"><p>The path is the sum of all small moves after a low-pass filter. The ellipse holds 95 of 100 points; its area is</p>
+<p><code>2 pi F sqrt(sx^2 sy^2 - sxy^2)</code> with F from the F distribution. Reference: Prieto et al. 1996.</p>
+</section><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Channel of the other direction</strong><br><code>other_channel</code></td><td><em>empty</em></td><td>a channel or column</td><td>The front-to-back channel when the input is the side-to-side one, or the other way round.</td></tr><tr><td><strong>Direction of the input</strong><br><code>input_is</code></td><td><code>auto</code></td><td><code>auto</code> <code>side</code> <code>front</code></td><td>Side: the input moves from side to side; front: from front to back; auto: the names of the channels decide. <span class="careful">When the names say nothing, auto takes the input as side to side and tells you so.</span></td></tr><tr><td><strong>Stretch</strong><br><code>event_label</code></td><td><em>empty</em></td><td>text</td><td>The label of an event with a duration, such as eyes closed. Empty means all of the recording.</td></tr><tr><td><strong>Cutoff (Hz)</strong><br><code>cutoff_hz</code></td><td><code>10</code></td><td>0.500 to 200</td><td>Everything faster is noise of the plate, which would make the path longer. <span class="also">The robustness test also tries <code>5</code>.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Speed</strong><br><code>speed_mm_per_s</code></td><td>Path divided by time: the most reliable single number of balance.</td></tr><tr><td><strong>Area (95% ellipse)</strong><br><code>area_mm2</code></td><td>The ellipse that holds 95 of 100 points.</td></tr><tr><td><strong>Path</strong><br><code>path_mm</code></td><td>Length of the whole way. It grows with time.</td></tr><tr><td><strong>Sway side to side</strong><br><code>rms_side_mm</code></td><td>Standard deviation of the side direction.</td></tr><tr><td><strong>Sway front to back</strong><br><code>rms_front_mm</code></td><td>Standard deviation of the other direction.</td></tr><tr><td><strong>Range side to side</strong><br><code>range_side_mm</code></td><td>From the leftmost to the rightmost point.</td></tr><tr><td><strong>Range front to back</strong><br><code>range_front_mm</code></td><td>From the hindmost to the foremost point.</td></tr><tr><td><strong>Mean frequency of the sway</strong><br><code>mean_frequency_hz</code></td><td>How often in a second the body would go around a circle of the same size.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#MOT-007">MOT-007</a> The path grows with every second, and slow sway shows only after half a minute.</li></ul><h2>In the methods text</h2><blockquote>Balance, with cutoff hz = 10, input is = auto.</blockquote><h2>Source</h2><p>Prieto et al. 1996</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/move-balance.html">Standing still and jumping</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#balance">Balance with open and closed eyes</a></li></ul></section></div><h2>More from Movement &amp; gait</h2><p class="chips"><a class="chip" href="../blocks/motion-strength.html">Movement strength</a><a class="chip" href="../blocks/motion-steps.html">Steps and cadence</a><a class="chip" href="../blocks/motion-gait.html">Regularity and symmetry of walking</a><a class="chip" href="../blocks/motion-activity.html">Activity levels</a><a class="chip" href="../blocks/motion-tremor.html">Tremor</a><a class="chip" href="../blocks/motion-posture.html">Posture</a><a class="chip" href="../blocks/motion-jump.html">Jump height and power</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

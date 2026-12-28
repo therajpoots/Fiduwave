@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re-reference channels | Fiduwave</title>
+<meta name="description" content="Subtracts a reference from every channel: the common average, one channel, or the mean of linked channels (mastoids).">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#preprocessing">Preprocessing</a></nav><h1>Re-reference channels</h1><p class="lead">Subtracts a reference from every channel: the common average, one channel, or the mean of linked channels (mastoids).</p><p class="meta"><code>preprocess.rereference</code> · takes anything · gives several channels</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-preprocess-rereference.webp" aria-label="The block Re-reference channels at work"><source src="../media/block-preprocess-rereference.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Standard EEG referencing before spectra, ERPs or ICA.</p></section><section class="watch-out"><h2>Watch out</h2><p>Average referencing reduces the rank by one; tell ICA to use one component fewer.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Reference</strong><br><code>reference</code></td><td><code>average</code></td><td><code>average</code> <code>channel</code> <code>linked</code></td><td>Average, one channel, or linked channels. <span class="also">The robustness test also tries <code>channel</code>.</span></td></tr><tr><td><strong>Other channel</strong><br><code>other_channel</code></td><td><em>empty</em></td><td>a channel or column</td><td>The name of another channel of the recording.</td></tr><tr><td><strong>Linked channels</strong><br><code>linked_channels</code></td><td><em>empty</em></td><td>text</td><td>Channel names averaged as the reference, comma separated.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Channels</strong><br><code>n_channels</code></td><td>Number of channels.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#EEG-001">EEG-001</a> ICA needs enough samples for the channel count; the rank falls after average referencing or interpolation.</li></ul><h2>In the methods text</h2><blockquote>Re-reference channels, with reference = average.</blockquote><h2>Source</h2><p>Nunez &amp; Srinivasan 2006</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/start-first-result.html">Your first trustworthy result</a></li><li><a href="../tutorials/brain-rhythms.html">Rhythms of the brain</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#eeg_bands">Band powers and connectivity</a></li></ul></section></div><h2>More from Preprocessing</h2><p class="chips"><a class="chip" href="../blocks/baseline-remove.html">Baseline removal</a><a class="chip" href="../blocks/smooth.html">Smoothing</a><a class="chip" href="../blocks/resample.html">Resample</a><a class="chip" href="../blocks/preprocess-detrend.html">Detrend</a><a class="chip" href="../blocks/preprocess-outliers.html">Outlier repair</a><a class="chip" href="../blocks/preprocess-lowess.html">LOWESS smoothing</a><a class="chip" href="../blocks/preprocess-ewma.html">Exponential smoothing</a><a class="chip" href="../blocks/preprocess-units.html">Convert units / apply gain</a><a class="chip" href="../blocks/preprocess-rectify.html">Rectify</a><a class="chip" href="../blocks/timefreq-wavelet-denoise.html">Wavelet denoise</a><a class="chip" href="../blocks/timefreq-wavelet-baseline.html">Wavelet baseline removal</a><a class="chip" href="../blocks/preprocess-rate.html">Rate conversion</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

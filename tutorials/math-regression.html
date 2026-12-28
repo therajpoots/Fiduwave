@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regression, clusters and classifiers | Fiduwave</title>
+<meta name="description" content="Fit a trend to a tiring muscle, group pieces of EEG without labels, and train a classifier that is tested on data it has never seen.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#mathematics">Mathematics</a></nav><h1>Regression, clusters and classifiers</h1><p class="lead">Fit a trend to a tiring muscle, group pieces of EEG without labels, and train a classifier that is tested on data it has never seen.</p><p class="meta">Expert · 0:26</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/math-regression.webp" aria-label="Regression, clusters and classifiers"><source src="../media/math-regression.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.53"><time>0:03</time>A trend</button></li><li><button type="button" data-at="11.82"><time>0:12</time>Features</button></li><li><button type="button" data-at="15.45"><time>0:15</time>Without labels</button></li><li><button type="button" data-at="18.30"><time>0:18</time>With labels</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/math-regression.mp4" download>Film (MP4, 3.6 MB)</a> <a class="button small" href="../media/math-regression.gif" download>Animated picture (GIF, 3.1 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>fit a robust trend</li><li>judge the residuals</li><li>find clusters</li><li>cross-validate a classifier</li><li>read a confusion matrix</li></ul></section><section><h2>Try it yourself</h2><p>Open <code>sample-data/synthetic/emg.csv</code>, which comes with the program, or let the program show the tutorial: <em>Tutorials</em>, then <em>Regression, clusters and classifiers</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>A trend</h3><p data-from="2.53">A muscle works for half a minute and tires. Its median frequency, once per second, slowly falls.</p><p data-from="5.83">Robust regression draws the line. Single points far away hardly pull on it.</p><p data-from="8.73">The slope is minus 1.15 hertz per second, and its p value says that this is no accident.</p><h3>Features</h3><p data-from="11.82">Now brain waves. A short script turns two minutes of EEG into a table: one row for every two seconds.</p><p class="note">The columns are the power of alpha and beta waves, and whether the eyes were open.</p><h3>Without labels</h3><p data-from="15.45">Clustering finds two groups by itself. They turn out to be closed and open eyes.</p><h3>With labels</h3><p data-from="18.30">The classifier learns from four fifths of the rows and is tested on the rest, five times.</p><p data-from="21.40">The confusion matrix counts hits and misses. Here there are no misses, because the test signal is an easy one.</p><p class="note">With several people in the table, choose the column with the person as the group: then nobody is in the training and in the test set at the same time.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/stats-regression.html">Regression</a><a class="chip" href="../blocks/stats-trend.html">Trend over time</a><a class="chip" href="../blocks/stats-mixed-model.html">Linear mixed model with a random intercept per subject</a><a class="chip" href="../blocks/stats-correlation.html">Correlation</a><a class="chip" href="../blocks/stats-correlation-more.html">Kendall, partial and canonical correlation</a><a class="chip" href="../blocks/stats-cluster.html">Clustering</a><a class="chip" href="../blocks/stats-classify.html">Classifier with cross-validation</a><a class="chip" href="../blocks/stats-factor-analysis.html">Factor analysis</a><a class="chip" href="../blocks/math-segment.html">Segment into windows</a><a class="chip" href="../blocks/script-matlab.html">MATLAB script</a><a class="chip" href="../blocks/generator-mvnrnd.html">Multivariate normal random channels</a></p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/math-statistics.html"><small>Before</small>Is the difference real?</a><a class="next" href="../tutorials/math-coupling.html"><small>Next</small>Do two signals belong together?</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

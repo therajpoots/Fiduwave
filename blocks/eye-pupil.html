@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pupil: blinks out, answer to events | Fiduwave</title>
+<meta name="description" content="Takes blinks out of a pupil recording and averages the answer of the pupil to an event.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#eyes">Eyes</a></nav><h1>Pupil: blinks out, answer to events</h1><p class="lead">Takes blinks out of a pupil recording and averages the answer of the pupil to an event.</p><p class="meta"><code>eye.pupil</code> · takes a signal · gives a signal</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-eye-pupil.webp" aria-label="The block Pupil: blinks out, answer to events at work"><source src="../media/block-eye-pupil.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Reactions to light, and to effort and surprise.</p></section><section class="watch-out"><h2>Watch out</h2><p>Light changes the pupil far more than thinking does; keep the brightness of the screen constant.</p></section></div><section class="text"><p>Samples that are missing, zero or change faster than a pupil can are removed with 50 ms around them. Gaps shorter than the limit are bridged by a straight line; longer ones stay empty. For an event the mean of the time before it is subtracted from every trial. Reference: Kret &amp; Sjak-Shie 2019.</p>
+</section><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Event</strong><br><code>event_label</code></td><td><em>empty</em></td><td>text</td><td>The label of the events whose answer is averaged, such as light. Empty means that only the cleaning is done.</td></tr><tr><td><strong>Before (s)</strong><br><code>before_s</code></td><td><code>0.5</code></td><td>0.020 to 60</td><td>How much time to include before each event. <span class="also">The robustness test also tries <code>0.2</code>.</span></td></tr><tr><td><strong>After (s)</strong><br><code>after_s</code></td><td><code>5</code></td><td>0.100 to 120</td><td>How much time to include after each event.</td></tr><tr><td><strong>Limit of the speed</strong> <span class="tag">expert</span><br><code>speed_mad</code></td><td><code>16</code></td><td>1 to 200</td><td>Changes faster than so many times the usual spread are taken out. <span class="also">The robustness test also tries <code>10</code>.</span></td></tr><tr><td><strong>Longest bridged gap (ms)</strong><br><code>max_gap_ms</code></td><td><code>600</code></td><td>10 to 10000</td><td>Shorter gaps are bridged by a straight line, longer ones stay empty. <span class="also">The robustness test also tries <code>400</code>.</span></td></tr><tr><td><strong>Smoothing (Hz)</strong><br><code>smooth_hz</code></td><td><code>4</code></td><td>0 to 100</td><td>The pupil is slow: everything faster is noise. 0 switches this off. <span class="also">The robustness test also tries <code>6</code>.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Valid samples</strong><br><code>valid_pct</code></td><td>Share of the samples that were kept.</td></tr><tr><td><strong>Mean size</strong><br><code>mean_size</code></td><td>Average size of the pupil without blinks.</td></tr><tr><td><strong>Largest change</strong><br><code>largest_change</code></td><td>How far the average answer goes from the level before the event. Negative means narrower.</td></tr><tr><td><strong>Latency</strong><br><code>latency_ms</code></td><td>Time until a tenth of the largest change is reached.</td></tr><tr><td><strong>Time of the largest change</strong><br><code>time_to_peak_ms</code></td><td>Milliseconds from the event.</td></tr><tr><td><strong>Events</strong><br><code>n_events</code></td><td>Number of events.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#EYE-004">EYE-004</a> After taking out blinks and lost samples too little is left.</li></ul><h2>In the methods text</h2><blockquote>Pupil: blinks out, answer to events, with after s = 5, before s = 0.5, max gap ms = 600, smooth hz = 4, speed mad = 16.</blockquote><h2>Source</h2><p>Kret &amp; Sjak-Shie 2019</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/eyes-follow.html">Where the eyes jump</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#pupil_light">Pupil and light</a></li></ul></section></div><h2>More from Eyes</h2><p class="chips"><a class="chip" href="../blocks/eye-blinks.html">Blinks</a><a class="chip" href="../blocks/eye-saccades.html">Saccades and fixations</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

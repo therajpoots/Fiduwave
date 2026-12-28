@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer function H(z) = B(z)/A(z) | Fiduwave</title>
+<meta name="description" content="Applies a filter from numerator b and denominator a coefficients and shows its poles and zeros.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#transforms-z-domain">Transforms &amp; z-domain</a></nav><h1>Transfer function H(z) = B(z)/A(z)</h1><p class="lead">Applies a filter from numerator b and denominator a coefficients and shows its poles and zeros.</p><p class="meta"><code>zdomain.transfer_function</code> · takes a signal · gives a signal</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-zdomain-transfer-function.webp" aria-label="The block Transfer function H(z) = B(z)/A(z) at work"><source src="../media/block-zdomain-transfer-function.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Teaching and testing z-domain systems, or applying coefficients from a paper.</p></section><section class="watch-out"><h2>Watch out</h2><p>A pole outside the unit circle makes the filter unstable; the block refuses it.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Numerator b</strong><br><code>numerator_b</code></td><td><code>1, -1</code></td><td>text</td><td>Coefficients of B(z), comma separated.</td></tr><tr><td><strong>Denominator a</strong><br><code>denominator_a</code></td><td><code>1, -0.9</code></td><td>text</td><td>Coefficients of A(z), comma separated (a0 first). <span class="careful">Poles outside the unit circle make the filter unstable.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>True order</strong><br><code>true_order</code></td><td>Order of the final filter (band filters double, zero-phase doubles again).</td></tr><tr><td><strong>Maximum pole radius</strong><br><code>max_pole_radius</code></td><td>Largest |z| of the poles; must be below 1 for stability.</td></tr><tr><td><strong>Stable</strong><br><code>stable</code></td><td>Yes when every pole lies inside the unit circle: the output dies away by itself.</td></tr><tr><td><strong>DC gain</strong><br><code>dc_gain</code></td><td>Filter gain at zero frequency.</td></tr><tr><td><strong>3 dB edge (Hz)</strong><br><code>edge_3db_hz</code></td><td>Frequency where the gain falls to −3 dB of the peak.</td></tr><tr><td><strong>Second 3 dB edge (Hz)</strong><br><code>edge2_3db_hz</code></td><td>Upper −3 dB frequency of a band filter.</td></tr><tr><td><strong>Group delay (median)</strong><br><code>group_delay_median_ms</code></td><td>Typical delay the filter adds.</td></tr></table></div><h2>In the methods text</h2><blockquote>Transfer function H(z) = B(z)/A(z), with denominator a = 1, -0.9, numerator b = 1, -1.</blockquote><h2>Source</h2><p>Oppenheim &amp; Schafer</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/math-zdomain.html">Poles, zeros and transfer functions</a></li></ul></section></div><h2>More from Transforms &amp; z-domain</h2><p class="chips"><a class="chip" href="../blocks/fft-spectrum.html">FFT</a><a class="chip" href="../blocks/transform-dct.html">Discrete cosine transform</a><a class="chip" href="../blocks/transform-hilbert.html">Hilbert: envelope / phase / frequency</a><a class="chip" href="../blocks/transform-cepstrum.html">Real cepstrum</a><a class="chip" href="../blocks/transform-autocorrelation.html">Autocorrelation</a><a class="chip" href="../blocks/transform-cross-correlation.html">Cross-correlation</a><a class="chip" href="../blocks/transform-convolve.html">Convolution</a><a class="chip" href="../blocks/transform-derivative.html">Derivative</a><a class="chip" href="../blocks/transform-integrate.html">Integral</a><a class="chip" href="../blocks/zdomain-filter-design.html">Filter designer</a><a class="chip" href="../blocks/zdomain-signal-zeros.html">Zeros of a signal's z-transform</a><a class="chip" href="../blocks/zdomain-impulse-step.html">Impulse &amp; step response</a><a class="chip" href="../blocks/zdomain-response-table.html">Frequency response table</a><a class="chip" href="../blocks/sysid-identify.html">Fit a transfer function to a response</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

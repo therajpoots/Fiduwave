@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: statistics | Fiduwave</title>
+<meta name="description" content="Describe data, find outliers and fill gaps.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html" aria-current="page">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../functions/index.html">Functions</a></nav><h1>Statistics</h1><p class="lead">Describe data, find outliers and fill gaps.</p><nav class="names" aria-label="Functions"><a href="#bootstrp">bootstrp</a><a href="#corr">corr</a><a href="#corrcoef">corrcoef</a><a href="#cov">cov</a><a href="#fillmissing">fillmissing</a><a href="#filloutliers">filloutliers</a><a href="#fitdist">fitdist</a><a href="#geomean">geomean</a><a href="#harmmean">harmmean</a><a href="#histogram_counts">histogram_counts</a><a href="#iqr">iqr</a><a href="#isoutlier">isoutlier</a><a href="#ksdensity">ksdensity</a><a href="#kurtosis">kurtosis</a><a href="#mad">mad</a><a href="#moment">moment</a><a href="#normalize">normalize</a><a href="#prctile">prctile</a><a href="#quantile">quantile</a><a href="#rescale">rescale</a><a href="#rmoutliers">rmoutliers</a><a href="#skewness">skewness</a><a href="#tabulate">tabulate</a><a href="#trimmean">trimmean</a><a href="#zscore">zscore</a></nav><article class="function" id="bootstrp"><h2><code>bootstrp</code></h2><p>Bootstrap statistics (one row per resample).</p><p class="calls"><code>bootstrp(nboot, @fun, data)</code></p><pre data-language="matlab"><code>rng(1);
+m = bootstrp(500, @mean, [3 5 4 6 8 5]);
+std(m)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.6462</samp></pre></article><article class="function" id="corr"><h2><code>corr</code></h2><p>Linear or rank correlation.</p><p class="calls"><code>corr(x, y), corr(X, 'Type', 'Spearman'|'Kendall')</code></p><pre data-language="matlab"><code>corr([1 2 3 4 5]', [1 4 9 16 25]', 'Type', 'Spearman')</code></pre>
+<pre class="answer"><samp>ans =
+
+     1</samp></pre></article><article class="function" id="corrcoef"><h2><code>corrcoef</code></h2><p>Correlation coefficients.</p><p class="calls"><code>R = corrcoef(x, y), [R, P] = corrcoef(X)</code></p><pre data-language="matlab"><code>rng(1);
+x = randn(100, 1);
+R = corrcoef(x, 2*x + randn(100, 1))</code></pre>
+<pre class="answer"><samp>R =
+
+    1.0000    0.8887
+    0.8887    1.0000</samp></pre></article><article class="function" id="cov"><h2><code>cov</code></h2><p>Covariance.</p><p class="calls"><code>cov(x), cov(x, y), cov(X)</code></p><pre data-language="matlab"><code>cov([1 2 3 4], [2 4 6 9])</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.6667    3.8333
+    3.8333    8.9167</samp></pre></article><article class="function" id="fillmissing"><h2><code>fillmissing</code></h2><p>Replace NaN values.</p><p class="calls"><code>fillmissing(x, 'linear'|'previous'|'next'|'nearest'|'constant', v)</code></p><pre data-language="matlab"><code>fillmissing([1 NaN 3 NaN NaN 6], 'linear')</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     2     3     4     5     6</samp></pre></article><article class="function" id="filloutliers"><h2><code>filloutliers</code></h2><p>Replace outliers (linear interpolation by default).</p><p class="calls"><code>filloutliers(x, 'linear'|'center'|'clip')</code></p><pre data-language="matlab"><code>filloutliers([5 6 5 7 60 6], 'linear')</code></pre>
+<pre class="answer"><samp>ans =
+
+    5.0000    6.0000    5.0000    7.0000    6.5000    6.0000</samp></pre></article><article class="function" id="fitdist"><h2><code>fitdist</code></h2><p>Fit a distribution (a struct with the parameters, mean and variance).</p><p class="calls"><code>pd = fitdist(x, 'Normal'|'Lognormal'|'Exponential'|'Gamma'|'Weibull'|...)</code></p><pre data-language="matlab"><code>rng(1);
+pd = fitdist(5 + 2 * randn(500, 1), 'Normal')</code></pre>
+<pre class="answer"><samp>pd =
+
+  struct with fields:
+
+    DistributionName: 'normal'
+                  mu: 4.9921
+               sigma: 1.9719
+                mean: 4.9921
+                 var: 3.8884
+                 AIC: 2.1009e+03
+                 BIC: 2.1094e+03</samp></pre></article><article class="function" id="geomean"><h2><code>geomean</code></h2><p>Geometric mean.</p><p class="calls"><code>geomean(x)</code></p><pre data-language="matlab"><code>geomean([1 10 100])</code></pre>
+<pre class="answer"><samp>ans =
+
+   10.0000</samp></pre></article><article class="function" id="harmmean"><h2><code>harmmean</code></h2><p>Harmonic mean.</p><p class="calls"><code>harmmean(x)</code></p><pre data-language="matlab"><code>harmmean([40 60])</code></pre>
+<pre class="answer"><samp>ans =
+
+   48.0000</samp></pre></article><article class="function" id="histogram_counts"><h2><code>histogram_counts</code></h2><p>Bin counts and edges (see histcounts).</p><p class="calls"><code>histogram_counts(x, nbins)</code></p><pre data-language="matlab"><code>[n, edges] = histogram_counts([1 2 2 3 3 3], 3)</code></pre>
+<pre class="answer"><samp>n =
+
+     1     2     3
+
+edges =
+
+    1.0000    1.6667    2.3333    3.0000</samp></pre></article><article class="function" id="iqr"><h2><code>iqr</code></h2><p>Interquartile range.</p><p class="calls"><code>iqr(x)</code></p><pre data-language="matlab"><code>iqr([2 4 4 5 7 9])</code></pre>
+<pre class="answer"><samp>ans =
+
+    2.5000</samp></pre></article><article class="function" id="isoutlier"><h2><code>isoutlier</code></h2><p>True for outliers (scaled MAD by default).</p><p class="calls"><code>isoutlier(x), isoutlier(x, 'median'|'mean'|'quartiles')</code></p><pre data-language="matlab"><code>isoutlier([5 6 5 7 60 6])</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×6 logical array
+
+   0   0   0   0   1   0</samp></pre></article><article class="function" id="ksdensity"><h2><code>ksdensity</code></h2><p>Kernel density estimate.</p><p class="calls"><code>[f, xi] = ksdensity(x), ksdensity(x, xi)</code></p><pre data-language="matlab"><code>rng(1);
+[f, xi] = ksdensity(randn(200, 1));
+plot(xi, f)</code></pre>
+<img class="figure" src="../assets/figures/ksdensity.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="kurtosis"><h2><code>kurtosis</code></h2><p>Kurtosis (biased; 3 for a normal distribution).</p><p class="calls"><code>kurtosis(x)</code></p><pre data-language="matlab"><code>rng(1);
+kurtosis(randn(1, 10000))</code></pre>
+<pre class="answer"><samp>ans =
+
+    3.0292</samp></pre></article><article class="function" id="mad"><h2><code>mad</code></h2><p>Mean absolute deviation (median absolute deviation with flag 1).</p><p class="calls"><code>mad(x), mad(x, 1)</code></p><pre data-language="matlab"><code>mad([1 2 3 4 100]), mad([1 2 3 4 100], 1)</code></pre>
+<pre class="answer"><samp>ans =
+
+   31.2000
+
+ans =
+
+     1</samp></pre></article><article class="function" id="moment"><h2><code>moment</code></h2><p>Central moment of order k.</p><p class="calls"><code>moment(x, k)</code></p><pre data-language="matlab"><code>moment([1 2 3 4], 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.2500</samp></pre></article><article class="function" id="normalize"><h2><code>normalize</code></h2><p>Normalise data (z-score by default).</p><p class="calls"><code>normalize(x), normalize(x, 'range'|'center'|'scale'|'norm'|'medianiqr')</code></p><pre data-language="matlab"><code>normalize([2 4 6 8], 'range')</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0000    0.3333    0.6667    1.0000</samp></pre></article><article class="function" id="prctile"><h2><code>prctile</code></h2><p>Percentiles (MATLAB definition).</p><p class="calls"><code>prctile(x, p), prctile(x, p, dim)</code></p><pre data-language="matlab"><code>prctile(1:100, [5 50 95])</code></pre>
+<pre class="answer"><samp>ans =
+
+    5.5000   50.5000   95.5000</samp></pre></article><article class="function" id="quantile"><h2><code>quantile</code></h2><p>Quantiles for probabilities 0..1.</p><p class="calls"><code>quantile(x, q)</code></p><pre data-language="matlab"><code>quantile([2 4 4 5 7 9], [0.25 0.5 0.75])</code></pre>
+<pre class="answer"><samp>ans =
+
+    4.0000    4.5000    7.0000</samp></pre></article><article class="function" id="rescale"><h2><code>rescale</code></h2><p>Scale into [0, 1] or [a, b].</p><p class="calls"><code>rescale(x), rescale(x, a, b)</code></p><pre data-language="matlab"><code>rescale([2 4 6 8], -1, 1)</code></pre>
+<pre class="answer"><samp>ans =
+
+   -1.0000   -0.3333    0.3333    1.0000</samp></pre></article><article class="function" id="rmoutliers"><h2><code>rmoutliers</code></h2><p>Remove outliers (scaled MAD).</p><p class="calls"><code>rmoutliers(x)</code></p><pre data-language="matlab"><code>rmoutliers([5 6 5 7 60 6])</code></pre>
+<pre class="answer"><samp>ans =
+
+     5     6     5     7     6</samp></pre></article><article class="function" id="skewness"><h2><code>skewness</code></h2><p>Skewness (biased, as MATLAB's default).</p><p class="calls"><code>skewness(x)</code></p><pre data-language="matlab"><code>skewness([1 1 2 3 10])</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.3286</samp></pre></article><article class="function" id="tabulate"><h2><code>tabulate</code></h2><p>Value, count and percentage of each distinct value.</p><p class="calls"><code>tabulate(x)</code></p><pre data-language="matlab"><code>tabulate([1 1 2 3 3 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.0000    2.0000   33.3333
+    2.0000    1.0000   16.6667
+    3.0000    3.0000   50.0000</samp></pre></article><article class="function" id="trimmean"><h2><code>trimmean</code></h2><p>Mean after removing the extreme percent of values.</p><p class="calls"><code>trimmean(x, percent)</code></p><pre data-language="matlab"><code>trimmean([1 2 3 4 100], 40)</code></pre>
+<pre class="answer"><samp>ans =
+
+     3</samp></pre></article><article class="function" id="zscore"><h2><code>zscore</code></h2><p>Standardise to zero mean and unit standard deviation.</p><p class="calls"><code>zscore(x)</code></p><pre data-language="matlab"><code>zscore([2 4 6])</code></pre>
+<pre class="answer"><samp>ans =
+
+   -1.2247    0.0000    1.2247</samp></pre></article>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

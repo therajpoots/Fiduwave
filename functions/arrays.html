@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: arrays | Fiduwave</title>
+<meta name="description" content="Make, join, turn and measure matrices.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html" aria-current="page">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../functions/index.html">Functions</a></nav><h1>Arrays</h1><p class="lead">Make, join, turn and measure matrices.</p><nav class="names" aria-label="Functions"><a href="#accumarray">accumarray</a><a href="#blkdiag">blkdiag</a><a href="#cat">cat</a><a href="#circshift">circshift</a><a href="#colon">colon</a><a href="#diag">diag</a><a href="#eye">eye</a><a href="#flip">flip</a><a href="#fliplr">fliplr</a><a href="#flipud">flipud</a><a href="#horzcat">horzcat</a><a href="#iscolumn">iscolumn</a><a href="#isempty">isempty</a><a href="#ismatrix">ismatrix</a><a href="#isrow">isrow</a><a href="#isscalar">isscalar</a><a href="#issquare">issquare</a><a href="#isvector">isvector</a><a href="#kron">kron</a><a href="#length">length</a><a href="#linspace">linspace</a><a href="#logspace">logspace</a><a href="#magic">magic</a><a href="#meshgrid">meshgrid</a><a href="#ndgrid">ndgrid</a><a href="#ndims">ndims</a><a href="#numel">numel</a><a href="#ones">ones</a><a href="#peaks">peaks</a><a href="#permute">permute</a><a href="#rand">rand</a><a href="#randi">randi</a><a href="#randn">randn</a><a href="#randperm">randperm</a><a href="#repmat">repmat</a><a href="#reshape">reshape</a><a href="#rng">rng</a><a href="#rot90">rot90</a><a href="#size">size</a><a href="#squeeze">squeeze</a><a href="#tril">tril</a><a href="#triu">triu</a><a href="#vertcat">vertcat</a><a href="#zeros">zeros</a></nav><article class="function" id="accumarray"><h2><code>accumarray</code></h2><p>Sum values into bins given by subscripts.</p><p class="calls"><code>accumarray(subs, vals)</code></p><pre data-language="matlab"><code>accumarray([1; 2; 1; 3], [10; 20; 30; 40])</code></pre>
+<pre class="answer"><samp>ans =
+
+    40
+    20
+    40</samp></pre></article><article class="function" id="blkdiag"><h2><code>blkdiag</code></h2><p>Block diagonal matrix.</p><p class="calls"><code>blkdiag(A, B, ...)</code></p><pre data-language="matlab"><code>blkdiag([1 2; 3 4], 5)</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     2     0
+     3     4     0
+     0     0     5</samp></pre></article><article class="function" id="cat"><h2><code>cat</code></h2><p>Concatenate along a dimension.</p><p class="calls"><code>cat(dim, A, B, ...)</code></p><pre data-language="matlab"><code>cat(1, [1 2], [3 4])</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     2
+     3     4</samp></pre></article><article class="function" id="circshift"><h2><code>circshift</code></h2><p>Shift elements circularly.</p><p class="calls"><code>circshift(A, k), circshift(A, [r c])</code></p><pre data-language="matlab"><code>circshift(1:5, 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+     4     5     1     2     3</samp></pre></article><article class="function" id="colon"><h2><code>colon</code></h2><p>The range a:b or a:s:b.</p><p class="calls"><code>colon(a, b), colon(a, s, b)</code></p><pre data-language="matlab"><code>colon(1, 2, 9)</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     3     5     7     9</samp></pre></article><article class="function" id="diag"><h2><code>diag</code></h2><p>A diagonal matrix from a vector, or the diagonal of a matrix.</p><p class="calls"><code>diag(v), diag(A), diag(A, k)</code></p><pre data-language="matlab"><code>diag([1 2 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     0     0
+     0     2     0
+     0     0     3</samp></pre></article><article class="function" id="eye"><h2><code>eye</code></h2><p>The identity matrix.</p><p class="calls"><code>eye(n), eye(m, n)</code></p><pre data-language="matlab"><code>eye(3)</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     0     0
+     0     1     0
+     0     0     1</samp></pre></article><article class="function" id="flip"><h2><code>flip</code></h2><p>Flip along the first non-singleton dimension or along dim.</p><p class="calls"><code>flip(A), flip(A, dim)</code></p><pre data-language="matlab"><code>flip([1 2 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+     3     2     1</samp></pre></article><article class="function" id="fliplr"><h2><code>fliplr</code></h2><p>Flip left to right.</p><p class="calls"><code>fliplr(A)</code></p><pre data-language="matlab"><code>fliplr([1 2 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+     3     2     1</samp></pre></article><article class="function" id="flipud"><h2><code>flipud</code></h2><p>Flip upside down.</p><p class="calls"><code>flipud(A)</code></p><pre data-language="matlab"><code>flipud([1; 2; 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+     3
+     2
+     1</samp></pre></article><article class="function" id="horzcat"><h2><code>horzcat</code></h2><p>Concatenate side by side, like [A, B].</p><p class="calls"><code>horzcat(A, B, ...)</code></p><pre data-language="matlab"><code>horzcat([1; 2], [3; 4])</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     3
+     2     4</samp></pre></article><article class="function" id="iscolumn"><h2><code>iscolumn</code></h2><p>True for an n-by-1 array.</p><p class="calls"><code>iscolumn(A)</code></p><pre data-language="matlab"><code>iscolumn([1; 2; 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="isempty"><h2><code>isempty</code></h2><p>True when A has no elements.</p><p class="calls"><code>isempty(A)</code></p><pre data-language="matlab"><code>isempty([])</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="ismatrix"><h2><code>ismatrix</code></h2><p>True for a 2-D array.</p><p class="calls"><code>ismatrix(A)</code></p><pre data-language="matlab"><code>ismatrix([1 2; 3 4])</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="isrow"><h2><code>isrow</code></h2><p>True for a 1-by-n array.</p><p class="calls"><code>isrow(A)</code></p><pre data-language="matlab"><code>isrow([1 2 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="isscalar"><h2><code>isscalar</code></h2><p>True for a 1-by-1 value.</p><p class="calls"><code>isscalar(A)</code></p><pre data-language="matlab"><code>isscalar(5)</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="issquare"><h2><code>issquare</code></h2><p>True when rows equal columns.</p><p class="calls"><code>issquare(A)</code></p><pre data-language="matlab"><code>issquare(eye(3))</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="isvector"><h2><code>isvector</code></h2><p>True for a 1-by-n or n-by-1 array with n &gt;= 1.</p><p class="calls"><code>isvector(A)</code></p><pre data-language="matlab"><code>isvector([1 2 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="kron"><h2><code>kron</code></h2><p>Kronecker product.</p><p class="calls"><code>kron(A, B)</code></p><pre data-language="matlab"><code>kron([1 2], [1; 1])</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     2
+     1     2</samp></pre></article><article class="function" id="length"><h2><code>length</code></h2><p>The largest dimension (0 for empty).</p><p class="calls"><code>length(A)</code></p><pre data-language="matlab"><code>length([1 2 3 4])</code></pre>
+<pre class="answer"><samp>ans =
+
+     4</samp></pre></article><article class="function" id="linspace"><h2><code>linspace</code></h2><p>n points evenly spaced from a to b (100 by default).</p><p class="calls"><code>linspace(a, b, n)</code></p><pre data-language="matlab"><code>linspace(0, 1, 5)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0000    0.2500    0.5000    0.7500    1.0000</samp></pre></article><article class="function" id="logspace"><h2><code>logspace</code></h2><p>n points logarithmically spaced from 10^a to 10^b.</p><p class="calls"><code>logspace(a, b, n)</code></p><pre data-language="matlab"><code>logspace(0, 3, 4)</code></pre>
+<pre class="answer"><samp>ans =
+
+           1          10         100        1000</samp></pre></article><article class="function" id="magic"><h2><code>magic</code></h2><p>A magic square: the numbers 1 to n^2 with equal sums of rows, columns and diagonals.</p><p class="calls"><code>magic(n)</code></p><pre data-language="matlab"><code>magic(4)</code></pre>
+<pre class="answer"><samp>ans =
+
+    16     2     3    13
+     5    11    10     8
+     9     7     6    12
+     4    14    15     1</samp></pre></article><article class="function" id="meshgrid"><h2><code>meshgrid</code></h2><p>2-D grid coordinates from vectors.</p><p class="calls"><code>[X, Y] = meshgrid(x, y)</code></p><pre data-language="matlab"><code>[X, Y] = meshgrid(1:3, 1:2)</code></pre>
+<pre class="answer"><samp>X =
+
+     1     2     3
+     1     2     3
+
+Y =
+
+     1     1     1
+     2     2     2</samp></pre></article><article class="function" id="ndgrid"><h2><code>ndgrid</code></h2><p>Grid coordinates in matrix (row, column) order.</p><p class="calls"><code>[X, Y] = ndgrid(x, y)</code></p><pre data-language="matlab"><code>[X, Y] = ndgrid(1:3, 1:2)</code></pre>
+<pre class="answer"><samp>X =
+
+     1     1
+     2     2
+     3     3
+
+Y =
+
+     1     2
+     1     2
+     1     2</samp></pre></article><article class="function" id="ndims"><h2><code>ndims</code></h2><p>Number of dimensions (always 2 here).</p><p class="calls"><code>ndims(A)</code></p><pre data-language="matlab"><code>ndims(zeros(3, 5))</code></pre>
+<pre class="answer"><samp>ans =
+
+     2</samp></pre></article><article class="function" id="numel"><h2><code>numel</code></h2><p>Number of elements.</p><p class="calls"><code>numel(A)</code></p><pre data-language="matlab"><code>numel(zeros(3, 5))</code></pre>
+<pre class="answer"><samp>ans =
+
+    15</samp></pre></article><article class="function" id="ones"><h2><code>ones</code></h2><p>An array of ones.</p><p class="calls"><code>ones(n), ones(m, n)</code></p><pre data-language="matlab"><code>5 * ones(2)</code></pre>
+<pre class="answer"><samp>ans =
+
+     5     5
+     5     5</samp></pre></article><article class="function" id="peaks"><h2><code>peaks</code></h2><p>MATLAB's sample surface of Gaussian peaks on a grid over [-3, 3] (49 points by default).</p><p class="calls"><code>Z = peaks(n), [X, Y, Z] = peaks(n)</code></p><pre data-language="matlab"><code>surf(peaks(25));
+title('peaks')</code></pre>
+<img class="figure" src="../assets/figures/peaks.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="permute"><h2><code>permute</code></h2><p>Rearrange dimensions (2-D: a transpose).</p><p class="calls"><code>permute(A, [2 1])</code></p><pre data-language="matlab"><code>permute([1 2; 3 4], [2 1])</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     3
+     2     4</samp></pre></article><article class="function" id="rand"><h2><code>rand</code></h2><p>Uniform random numbers in (0, 1).</p><p class="calls"><code>rand(n), rand(m, n)</code></p><pre data-language="matlab"><code>rng(1);
+rand(1, 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.9126    0.2195    0.4262</samp></pre></article><article class="function" id="randi"><h2><code>randi</code></h2><p>Uniform random integers.</p><p class="calls"><code>randi(imax, n), randi([lo hi], m, n)</code></p><pre data-language="matlab"><code>rng(1);
+randi(6, 1, 5)</code></pre>
+<pre class="answer"><samp>ans =
+
+     6     2     3     5     5</samp></pre></article><article class="function" id="randn"><h2><code>randn</code></h2><p>Standard normal random numbers.</p><p class="calls"><code>randn(n), randn(m, n)</code></p><pre data-language="matlab"><code>rng(1);
+randn(1, 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0815   -0.3599    0.5810</samp></pre></article><article class="function" id="randperm"><h2><code>randperm</code></h2><p>A random permutation of 1..n.</p><p class="calls"><code>randperm(n), randperm(n, k)</code></p><pre data-language="matlab"><code>rng(1);
+randperm(5)</code></pre>
+<pre class="answer"><samp>ans =
+
+     4     3     2     1     5</samp></pre></article><article class="function" id="repmat"><h2><code>repmat</code></h2><p>Tile an array.</p><p class="calls"><code>repmat(A, m, n)</code></p><pre data-language="matlab"><code>repmat([1 2], 2, 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     2     1     2
+     1     2     1     2</samp></pre></article><article class="function" id="reshape"><h2><code>reshape</code></h2><p>Change the shape of an array, keeping column-major order.</p><p class="calls"><code>reshape(A, m, n), reshape(A, [], n)</code></p><pre data-language="matlab"><code>reshape(1:6, 2, 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     3     5
+     2     4     6</samp></pre></article><article class="function" id="rng"><h2><code>rng</code></h2><p>Seed the random number generator.</p><p class="calls"><code>rng(seed), rng('default')</code></p><pre data-language="matlab"><code>rng(7);
+a = rand;
+rng(7);
+a == rand</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="rot90"><h2><code>rot90</code></h2><p>Rotate a matrix by 90 degrees counterclockwise k times.</p><p class="calls"><code>rot90(A), rot90(A, k)</code></p><pre data-language="matlab"><code>rot90([1 2; 3 4])</code></pre>
+<pre class="answer"><samp>ans =
+
+     2     4
+     1     3</samp></pre></article><article class="function" id="size"><h2><code>size</code></h2><p>Array dimensions.</p><p class="calls"><code>size(A), [m, n] = size(A), size(A, dim)</code></p><pre data-language="matlab"><code>[rows, cols] = size(zeros(3, 5))</code></pre>
+<pre class="answer"><samp>rows =
+
+     3
+
+cols =
+
+     5</samp></pre></article><article class="function" id="squeeze"><h2><code>squeeze</code></h2><p>Remove singleton dimensions (no effect on 2-D arrays).</p><p class="calls"><code>squeeze(A)</code></p><pre data-language="matlab"><code>size(squeeze(ones(1, 5)))</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     5</samp></pre></article><article class="function" id="tril"><h2><code>tril</code></h2><p>Lower triangular part.</p><p class="calls"><code>tril(A), tril(A, k)</code></p><pre data-language="matlab"><code>tril(magic(3))</code></pre>
+<pre class="answer"><samp>ans =
+
+     8     0     0
+     3     5     0
+     4     9     2</samp></pre></article><article class="function" id="triu"><h2><code>triu</code></h2><p>Upper triangular part.</p><p class="calls"><code>triu(A), triu(A, k)</code></p><pre data-language="matlab"><code>triu(magic(3))</code></pre>
+<pre class="answer"><samp>ans =
+
+     8     1     6
+     0     5     7
+     0     0     2</samp></pre></article><article class="function" id="vertcat"><h2><code>vertcat</code></h2><p>Concatenate vertically, like [A; B].</p><p class="calls"><code>vertcat(A, B, ...)</code></p><pre data-language="matlab"><code>vertcat([1 2], [3 4])</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     2
+     3     4</samp></pre></article><article class="function" id="zeros"><h2><code>zeros</code></h2><p>An array of zeros.</p><p class="calls"><code>zeros(n), zeros(m, n)</code></p><pre data-language="matlab"><code>zeros(2, 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+     0     0     0
+     0     0     0</samp></pre></article>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

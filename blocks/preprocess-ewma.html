@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exponential smoothing | Fiduwave</title>
+<meta name="description" content="A one-pole low-pass: each output is a weighted average of the new sample and the previous output.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#preprocessing">Preprocessing</a></nav><h1>Exponential smoothing</h1><p class="lead">A one-pole low-pass: each output is a weighted average of the new sample and the previous output.</p><p class="meta"><code>preprocess.ewma</code> · takes a signal · gives a signal</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-preprocess-ewma.webp" aria-label="The block Exponential smoothing at work"><source src="../media/block-preprocess-ewma.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Simple causal smoothing with a chosen time constant, as used in real-time systems.</p></section><section class="watch-out"><h2>Watch out</h2><p>It delays the signal by about the time constant.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Time constant (s)</strong><br><code>time_constant_s</code></td><td><code>0.1</code></td><td>0.000100 to 10000</td><td>Time for the smoother to reach 63% of a step. <span class="also">The robustness test also tries <code>0.05</code>, <code>0.2</code>.</span></td></tr></table></div><h2>In the methods text</h2><blockquote>Exponential smoothing, with time constant s = 0.1.</blockquote><h2>More from Preprocessing</h2><p class="chips"><a class="chip" href="../blocks/baseline-remove.html">Baseline removal</a><a class="chip" href="../blocks/smooth.html">Smoothing</a><a class="chip" href="../blocks/resample.html">Resample</a><a class="chip" href="../blocks/preprocess-detrend.html">Detrend</a><a class="chip" href="../blocks/preprocess-outliers.html">Outlier repair</a><a class="chip" href="../blocks/preprocess-lowess.html">LOWESS smoothing</a><a class="chip" href="../blocks/preprocess-units.html">Convert units / apply gain</a><a class="chip" href="../blocks/preprocess-rereference.html">Re-reference channels</a><a class="chip" href="../blocks/preprocess-rectify.html">Rectify</a><a class="chip" href="../blocks/timefreq-wavelet-denoise.html">Wavelet denoise</a><a class="chip" href="../blocks/timefreq-wavelet-baseline.html">Wavelet baseline removal</a><a class="chip" href="../blocks/preprocess-rate.html">Rate conversion</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

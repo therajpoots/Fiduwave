@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do two signals belong together? | Fiduwave</title>
+<meta name="description" content="Coherence, delay and direction between two signals, shown on the heart and the pulse at the wrist.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#mathematics">Mathematics</a></nav><h1>Do two signals belong together?</h1><p class="lead">Coherence, delay and direction between two signals, shown on the heart and the pulse at the wrist.</p><p class="meta">Researcher · 0:20</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/math-coupling.webp" aria-label="Do two signals belong together?"><source src="../media/math-coupling.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.30"><time>0:02</time>Two inputs</button></li><li><button type="button" data-at="8.15"><time>0:08</time>At which speed?</button></li><li><button type="button" data-at="11.83"><time>0:12</time>How late?</button></li><li><button type="button" data-at="15.13"><time>0:15</time>Who leads?</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/math-coupling.mp4" download>Film (MP4, 2.8 MB)</a> <a class="button small" href="../media/math-coupling.gif" download>Animated picture (GIF, 2.5 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>compute coherence</li><li>find the delay</li><li>test the direction</li><li>know the traps</li></ul></section><section><h2>Try it yourself</h2><p>Open <code>sample-data/synthetic/wearable.csv</code>, which comes with the program, or let the program show the tutorial: <em>Tutorials</em>, then <em>Do two signals belong together?</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>Two inputs</h3><p data-from="2.30">A minute and a half of rest, from a watch that records the heart and the pulse.</p><p data-from="5.13">Every step has one input. The second signal is chosen in the settings: here the pulse.</p><h3>At which speed?</h3><p data-from="8.15">Coherence is close to one where both share a rhythm: at the heart rate and its multiples, up to about 6 hertz.</p><p class="note">The lower panel shows the phase, but only where the coherence is high enough for a phase to mean something.</p><h3>How late?</h3><p data-from="11.83">Shift one signal against the other, and correlate at every delay. The peak lies at 0.36 seconds.</p><p class="note">The moving spread of the ECG is used here, because the sharp spikes themselves hardly correlate with a round pulse wave. The answer is right: in this test recording the top of the pulse was placed 0.36 seconds behind the heartbeat.</p><h3>Who leads?</h3><p data-from="15.13">Transfer entropy asks which signal helps to predict the other. The difference between both directions is what counts.</p><p class="note">Filtering before Granger causality distorts it, and neighbouring EEG electrodes always look coupled. Rules warn you about both.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/coupling-coherence.html">Coherence</a><a class="chip" href="../blocks/coupling-lagged-correlation.html">Lagged correlation</a><a class="chip" href="../blocks/coupling-granger.html">Granger causality</a><a class="chip" href="../blocks/coupling-phase-sync.html">Phase locking</a><a class="chip" href="../blocks/coupling-pac.html">Phase–amplitude coupling</a><a class="chip" href="../blocks/coupling-information.html">Mutual information &amp; transfer entropy</a><a class="chip" href="../blocks/transform-cross-correlation.html">Cross-correlation</a><a class="chip" href="../blocks/measure-alignment.html">Align two signals</a><a class="chip" href="../blocks/wavelet-coherence.html">Wavelet coherence between two signals</a></p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/math-regression.html"><small>Before</small>Regression, clusters and classifiers</a><a class="next" href="../tutorials/math-measurements.html"><small>Next</small>Measure pulses, edges and changes</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

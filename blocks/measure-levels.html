@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal levels (peak-to-peak, RMS, crest, state levels, zero-crossing rate) | Fiduwave</title>
+<meta name="description" content="Measures the size of the signal: peak-to-peak, RMS, peak-to-RMS (crest factor), root-sum-of-squares and the two state levels of a bilevel waveform.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#measurements">Measurements</a></nav><h1>Signal levels (peak-to-peak, RMS, crest, state levels, zero-crossing rate)</h1><p class="lead">Measures the size of the signal: peak-to-peak, RMS, peak-to-RMS (crest factor), root-sum-of-squares and the two state levels of a bilevel waveform.</p><p class="meta"><code>measure.levels</code> · takes a signal · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-measure-levels.webp" aria-label="The block Signal levels (peak-to-peak, RMS, crest, state levels, zero-crossing rate) at work"><source src="../media/block-measure-levels.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Checking amplitude, clipping margins and the high and low states of pulses before measuring edges.</p></section><section class="watch-out"><h2>Watch out</h2><p>State levels assume a signal that switches between two values; on a sine they are just the two histogram modes.</p></section></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Peak-to-peak</strong><br><code>peak2peak</code></td><td>Difference between the largest and smallest sample.</td></tr><tr><td><strong>Peak-to-RMS</strong><br><code>peak2rms</code></td><td>Largest absolute value divided by the RMS (the crest factor as a ratio).</td></tr><tr><td><strong>Root sum of squares</strong><br><code>rssq</code></td><td>Square root of the sum of squared samples (RMS × √n).</td></tr><tr><td><strong>RMS</strong><br><code>rms</code></td><td>Root mean square.</td></tr><tr><td><strong>Crest factor (dB)</strong><br><code>crest_factor_db</code></td><td>Peak level minus RMS level in dB.</td></tr><tr><td><strong>Low state level</strong><br><code>state_low</code></td><td>Level of the lower state of a bilevel signal (histogram mode).</td></tr><tr><td><strong>High state level</strong><br><code>state_high</code></td><td>Level of the upper state of a bilevel signal (histogram mode).</td></tr><tr><td><strong>Maximum</strong><br><code>max</code></td><td>Largest value.</td></tr><tr><td><strong>Minimum</strong><br><code>min</code></td><td>Smallest value.</td></tr><tr><td><strong>Zero-crossing rate</strong><br><code>zerocrossrate</code></td><td>Fraction of consecutive sample pairs that change sign (MATLAB zerocrossrate). A quick measure of how noisy or how high-pitched a signal is.</td></tr><tr><td><strong>Zero crossings per second</strong><br><code>zero_crossings_per_s</code></td><td>The zero-crossing rate multiplied by the sampling rate: crossings per second.</td></tr></table></div><h2>In the methods text</h2><blockquote>Signal levels, with default settings.</blockquote><h2>Source</h2><p>MATLAB peak2peak, peak2rms, rssq, rms, statelevels, zerocrossrate</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/math-measurements.html">Measure pulses, edges and changes</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#signal_measurements">Signal measurements</a></li><li><a href="../templates.html#figure_gallery">Figure gallery: box, pie, two axes</a></li><li><a href="../templates.html#figure_3d">Figures in 3-D</a></li></ul></section></div><h2>More from Measurements</h2><p class="chips"><a class="chip" href="../blocks/measure-transitions.html">Transitions and pulses</a><a class="chip" href="../blocks/measure-spectral.html">Spectral measurements</a><a class="chip" href="../blocks/measure-change-points.html">Change points and CUSUM</a><a class="chip" href="../blocks/measure-alignment.html">Align two signals</a><a class="chip" href="../blocks/measure-envelope.html">Envelopes and time-varying descriptors</a><a class="chip" href="../blocks/measure-window-metrics.html">Window as a signal with its metrics</a><a class="chip" href="../blocks/measure-ridge.html">Time–frequency ridge</a><a class="chip" href="../blocks/measure-event-table.html">Table of events with signal values</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

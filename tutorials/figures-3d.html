@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surfaces and 3-D lines | Fiduwave</title>
+<meta name="description" content="Turn a spectrogram into a surface, draw contours and trajectories, rotate them, and change kind and colours.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#figures">Figures</a></nav><h1>Surfaces and 3-D lines</h1><p class="lead">Turn a spectrogram into a surface, draw contours and trajectories, rotate them, and change kind and colours.</p><p class="meta">Researcher · 0:25</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/figures-3d.webp" aria-label="Surfaces and 3-D lines"><source src="../media/figures-3d.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.53"><time>0:03</time>Four views</button></li><li><button type="button" data-at="6.17"><time>0:06</time>Turn it</button></li><li><button type="button" data-at="11.53"><time>0:12</time>One surface</button></li><li><button type="button" data-at="17.18"><time>0:17</time>Kind and colours</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/figures-3d.mp4" download>Film (MP4, 2.6 MB)</a> <a class="button small" href="../media/figures-3d.gif" download>Animated picture (GIF, 2.2 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>draw a surface</li><li>draw filled contours</li><li>turn a 3-D view with the mouse</li><li>plot a trajectory</li><li>choose the kind and the colours</li></ul></section><section><h2>Try it yourself</h2><p>Open <code>sample-data/mitdb/100.hea</code>, which comes with the program, or let the program show the tutorial: <em>Tutorials</em>, then <em>Surfaces and 3-D lines</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>Four views</h3><p data-from="2.53">Ten seconds of an ECG in four pictures: a surface, contours, a line in space, and a trajectory of two leads.</p><h3>Turn it</h3><p data-from="6.17">Drag a picture to turn it, or use the sliders above it.</p><h3>One surface</h3><p data-from="11.53">Every plot step has its own place. In a figure of its own the surface fills the window: each ridge is one heartbeat.</p><h3>Kind and colours</h3><p data-from="17.18">The same step also draws a wire mesh or contour lines, in the colour maps known from MATLAB and Python.</p><p class="note">Scripts can do the same with surf, mesh, contourf and plot3. The picture can be saved as SVG or PNG.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/plot-surface.html">Surface, mesh and contour plots of a matrix</a><a class="chip" href="../blocks/plot-plot3.html">3-D line plot</a><a class="chip" href="../blocks/plot-image.html">Image / heat map plot</a></p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/figures-subplots.html"><small>Before</small>Figures with subplots</a><a class="next" href="../tutorials/figures-export.html"><small>Next</small>Figures for a paper</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jump height and power | Fiduwave</title>
+<meta name="description" content="Height, speed and power of a vertical jump from the force on the ground.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#movement-gait">Movement &amp; gait</a></nav><h1>Jump height and power</h1><p class="lead">Height, speed and power of a vertical jump from the force on the ground.</p><p class="meta"><code>motion.jump</code> · takes a signal · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-motion-jump.webp" aria-label="The block Jump height and power at work"><source src="../media/block-motion-jump.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Sports science and rehabilitation of the legs.</p></section><section class="watch-out"><h2>Watch out</h2><p>The person must stand still first. Landing with bent knees makes the time in the air too long.</p></section></div><section class="text"><p>The force above the body weight, added up over the push, gives the speed at take-off: <code>v = integral((F - mg) dt) / m</code>, and the height</p>
+<p><code>v^2 / (2 g)</code>. The time in the air gives a second estimate, <code>g t^2 / 8</code>. The power is force times speed. Reference: Linthorne 2001.</p>
+</section><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Standing still at the start (s)</strong><br><code>still_s</code></td><td><code>1</code></td><td>0.050 to 60</td><td>The body weight is measured in these seconds. <span class="careful">Any movement then gives a wrong weight and a wrong height.</span> <span class="also">The robustness test also tries <code>0.5</code>.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Height from the push</strong><br><code>height_impulse_cm</code></td><td>From the speed at take-off. The better value when the person stood still first.</td></tr><tr><td><strong>Height from the time in the air</strong><br><code>height_flight_cm</code></td><td>Too large when the knees are bent at the landing.</td></tr><tr><td><strong>Time in the air</strong><br><code>flight_time_ms</code></td><td>From take-off to landing.</td></tr><tr><td><strong>Speed at take-off</strong><br><code>takeoff_speed</code></td><td>Upward speed when the feet leave the ground.</td></tr><tr><td><strong>Highest force</strong><br><code>peak_force</code></td><td>Largest force on the ground before take-off.</td></tr><tr><td><strong>Highest power</strong><br><code>peak_power</code></td><td>Largest product of force and speed during the push.</td></tr><tr><td><strong>Time of the push</strong><br><code>push_time_ms</code></td><td>From the first movement to take-off.</td></tr><tr><td><strong>Body mass</strong><br><code>mass_kg</code></td><td>From the force while standing still.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#MOT-006">MOT-006</a> The push and the time in the air give the height in two ways. A difference comes from bent knees, from movement in the quiet second or from slow sampling.</li></ul><h2>In the methods text</h2><blockquote>Jump height and power, with still s = 1.</blockquote><h2>Source</h2><p>Linthorne 2001</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/move-balance.html">Standing still and jumping</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#jump">Jump on a force plate</a></li></ul></section></div><h2>More from Movement &amp; gait</h2><p class="chips"><a class="chip" href="../blocks/motion-strength.html">Movement strength</a><a class="chip" href="../blocks/motion-steps.html">Steps and cadence</a><a class="chip" href="../blocks/motion-gait.html">Regularity and symmetry of walking</a><a class="chip" href="../blocks/motion-activity.html">Activity levels</a><a class="chip" href="../blocks/motion-tremor.html">Tremor</a><a class="chip" href="../blocks/motion-posture.html">Posture</a><a class="chip" href="../blocks/motion-balance.html">Balance</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

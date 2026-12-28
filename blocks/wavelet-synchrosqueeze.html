@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wavelet synchrosqueezed transform | Fiduwave</title>
+<meta name="description" content="Reassigns the CWT energy to the instantaneous frequency of each component, giving sharp ridges, and reports the median ridge frequency.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#wavelets">Wavelets</a></nav><h1>Wavelet synchrosqueezed transform</h1><p class="lead">Reassigns the CWT energy to the instantaneous frequency of each component, giving sharp ridges, and reports the median ridge frequency.</p><p class="meta"><code>wavelet.synchrosqueeze</code> · takes a signal · gives a matrix, such as a map or a picture</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-wavelet-synchrosqueeze.webp" aria-label="The block Wavelet synchrosqueezed transform at work"><source src="../media/block-wavelet-synchrosqueeze.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Tracking frequencies that change over time (breathing, heart rate, tremor) more precisely than a scalogram.</p></section><section class="watch-out"><h2>Watch out</h2><p>Components closer than about a quarter of an octave merge; noise produces scattered specks.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Lowest frequency (Hz)</strong><br><code>f_min_hz</code></td><td><code>0.5</code></td><td>1.00e-6 to 1000000</td><td>Where the frequency axis starts.</td></tr><tr><td><strong>Highest frequency (Hz)</strong><br><code>f_max_hz</code></td><td><code>50</code></td><td>1.00e-6 to 1000000</td><td>Where the frequency axis ends. <span class="careful">Cannot exceed half the sampling rate.</span></td></tr><tr><td><strong>Voices per octave</strong><br><code>voices_per_octave</code></td><td><code>16</code></td><td>1 to 48</td><td>Number of frequencies per octave; synchrosqueezing benefits from 16 or more.</td></tr><tr><td><strong>Maximum columns</strong> <span class="tag">expert</span><br><code>max_columns</code></td><td><code>2000</code></td><td>100 to 20000</td><td>Display decimation in time.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Median ridge (Hz)</strong><br><code>median_ridge_hz</code></td><td>Median of the strongest frequency over time.</td></tr></table></div><h2>In the methods text</h2><blockquote>Wavelet synchrosqueezed transform, with f max hz = 50, f min hz = 0.5, max columns = 2000, voices per octave = 16.</blockquote><h2>Source</h2><p>MATLAB wsst, wsstridge</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/math-time-frequency.html">When does which frequency happen?</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#wavelet_toolbox">Wavelet toolbox</a></li></ul></section></div><h2>More from Wavelets</h2><p class="chips"><a class="chip" href="../blocks/wavelet-decompose.html">Wavelet decomposition</a><a class="chip" href="../blocks/wavelet-denoise.html">Wavelet denoising</a><a class="chip" href="../blocks/wavelet-modwt.html">MODWT / SWT and multiresolution analysis</a><a class="chip" href="../blocks/wavelet-packets.html">Wavelet packets and best basis</a><a class="chip" href="../blocks/wavelet-cwt.html">Continuous wavelet transform</a><a class="chip" href="../blocks/wavelet-coherence.html">Wavelet coherence between two signals</a><a class="chip" href="../blocks/wavelet-function.html">Wavelet and scaling functions, filters and centre frequency</a><a class="chip" href="../blocks/wavelet-image.html">2-D wavelet transform and denoising of an image</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

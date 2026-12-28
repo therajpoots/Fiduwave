@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ensemble EMD | Fiduwave</title>
+<meta name="description" content="EMD averaged over many noisy copies of the signal, which reduces mode mixing.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#decomposition">Decomposition</a></nav><h1>Ensemble EMD</h1><p class="lead">EMD averaged over many noisy copies of the signal, which reduces mode mixing.</p><p class="meta"><code>decomp.eemd</code> · takes a signal · gives several channels</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-decomp-eemd.webp" aria-label="The block Ensemble EMD at work"><source src="../media/block-decomp-eemd.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>A more stable version of EMD.</p></section><section class="watch-out"><h2>Watch out</h2><p>Slower than EMD; the ensemble size trades time for stability.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Noise fraction</strong><br><code>noise_fraction</code></td><td><code>0.2</code></td><td>0.00100 to 2</td><td>Added noise SD as a fraction of the signal SD. <span class="also">The robustness test also tries <code>0.1</code>, <code>0.3</code>.</span></td></tr><tr><td><strong>Ensemble size</strong><br><code>ensemble</code></td><td><code>20</code></td><td>1 to 500</td><td>How many noisy copies to average.</td></tr><tr><td><strong>Maximum IMFs</strong><br><code>max_imfs</code></td><td><code>8</code></td><td>1 to 30</td><td>The most intrinsic mode functions to extract.</td></tr><tr><td><strong>Random seed</strong> <span class="tag">expert</span><br><code>seed</code></td><td><code>1</code></td><td>0 to 1000000</td><td>The starting number of the pseudo-random generator.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>IMFs</strong><br><code>n_imfs</code></td><td>Number of intrinsic mode functions.</td></tr></table></div><h2>In the methods text</h2><blockquote>Ensemble EMD, with ensemble = 20, max imfs = 8, noise fraction = 0.2, seed = 1.</blockquote><h2>Source</h2><p>Wu &amp; Huang 2009</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/math-decomposition.html">Take a signal apart</a></li></ul></section></div><h2>More from Decomposition</h2><p class="chips"><a class="chip" href="../blocks/decomp-pca.html">PCA</a><a class="chip" href="../blocks/decomp-ica.html">ICA</a><a class="chip" href="../blocks/decomp-ica-clean.html">ICA artifact removal</a><a class="chip" href="../blocks/decomp-emd.html">Empirical mode decomposition</a><a class="chip" href="../blocks/decomp-vmd.html">Variational mode decomposition</a><a class="chip" href="../blocks/decomp-nmf.html">Non-negative matrix factorisation</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

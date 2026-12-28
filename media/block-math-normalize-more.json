@@ -1,0 +1,1 @@
+{"captions":[[1.1,"Rescales the signal by z-score, to a range, by centring, by its standard deviation, to unit norm, by median and interquartile range, or by its largest absolute value."],[5.87,"For: Putting signals of different scales on a common footing before comparison or machine learning."]],"seconds":9.97}

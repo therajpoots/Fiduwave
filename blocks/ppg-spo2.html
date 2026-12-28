@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpO2 (red + infrared) | Fiduwave</title>
+<meta name="description" content="Ratio-of-ratios oxygen saturation from red and infrared PPG with a linear calibration.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#ppg">PPG</a></nav><h1>SpO2 (red + infrared)</h1><p class="lead">Ratio-of-ratios oxygen saturation from red and infrared PPG with a linear calibration.</p><p class="meta"><code>ppg.spo2</code> · takes a signal · gives a signal</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-ppg-spo2.webp" aria-label="The block SpO2 (red + infrared) at work"><source src="../media/block-ppg-spo2.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Estimating SpO2 from dual-wavelength recordings.</p></section><section class="watch-out"><h2>Watch out</h2><p>Uses a generic calibration unless you enter the device's coefficients; not validated for clinical use.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Second input</strong><br><code>second_input</code></td><td><em>empty</em></td><td>another step</td><td>The id of another step whose output is this block's second input. <span class="careful">The step must come before this one and be enabled.</span></td></tr><tr><td><strong>Other channel</strong><br><code>other_channel</code></td><td><em>empty</em></td><td>a channel or column</td><td>The name of another channel of the recording.</td></tr><tr><td><strong>Window length (s)</strong><br><code>window_s</code></td><td><code>4</code></td><td>0.500 to 60</td><td>How long each analysis window is, in seconds. <span class="also">The robustness test also tries <code>2</code>, <code>8</code>.</span></td></tr><tr><td><strong>Calibration a</strong><br><code>calib_a</code></td><td><code>110</code></td><td>50 to 200</td><td>Intercept of SpO2 = a − b·R.</td></tr><tr><td><strong>Calibration b</strong><br><code>calib_b</code></td><td><code>25</code></td><td>0 to 100</td><td>Slope of SpO2 = a − b·R.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>SpO2 mean (%)</strong><br><code>spo2_mean_pct</code></td><td>Average estimated saturation.</td></tr><tr><td><strong>SpO2 minimum (%)</strong><br><code>spo2_min_pct</code></td><td>Lowest estimated saturation.</td></tr><tr><td><strong>Ratio of ratios (mean)</strong><br><code>ratio_of_ratios_mean</code></td><td>Mean R = (AC/DC red)/(AC/DC infrared).</td></tr></table></div><h2>In the methods text</h2><blockquote>SpO2, with calib a = 110, calib b = 25, window s = 4.</blockquote><h2>Source</h2><p>Ratio-of-ratios (Webster, Design of Pulse Oximeters 1997)</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/heart-pulse.html">The pulse wave</a></li></ul></section></div><h2>More from PPG</h2><p class="chips"><a class="chip" href="../blocks/ppg-pulses.html">Pulse detection</a><a class="chip" href="../blocks/ppg-morphology.html">Pulse morphology</a><a class="chip" href="../blocks/ppg-quality.html">Pulse quality</a><a class="chip" href="../blocks/ppg-pat.html">Pulse arrival time</a><a class="chip" href="../blocks/ppg-derived-respiration.html">Respiration from PPG</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

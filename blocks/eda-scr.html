@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skin conductance responses | Fiduwave</title>
+<meta name="description" content="Detects SCRs in the phasic signal with onset, amplitude, rise and recovery, plus SCL statistics.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#eda">EDA</a></nav><h1>Skin conductance responses</h1><p class="lead">Detects SCRs in the phasic signal with onset, amplitude, rise and recovery, plus SCL statistics.</p><p class="meta"><code>eda.scr</code> · takes a signal · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-eda-scr.webp" aria-label="The block Skin conductance responses at work"><source src="../media/block-eda-scr.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Counting and sizing responses.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Method</strong><br><code>method</code></td><td><code>smooth_median</code></td><td><code>smooth_median</code> <code>highpass</code></td><td>Which algorithm variant to use. <span class="also">The robustness test also tries <code>highpass</code>.</span></td></tr><tr><td><strong>Cutoff (Hz)</strong> <span class="tag">expert</span><br><code>cutoff_hz</code></td><td><code>0.05</code></td><td>0.00100 to 2</td><td>The frequency where the filter starts to act. <span class="also">The robustness test also tries <code>0.03</code>, <code>0.1</code>.</span></td></tr><tr><td><strong>Median window (s)</strong> <span class="tag">expert</span><br><code>median_s</code></td><td><code>8</code></td><td>0.500 to 120</td><td>Length of the running median in seconds. <span class="also">The robustness test also tries <code>4</code>, <code>16</code>.</span></td></tr><tr><td><strong>Minimum amplitude</strong><br><code>min_amplitude</code></td><td><code>0.02</code></td><td>0.00100 to 10</td><td>Smallest response amplitude that counts. <span class="also">The robustness test also tries <code>0.01</code>, <code>0.05</code>.</span></td></tr><tr><td><strong>Minimum distance (s)</strong><br><code>min_distance_s</code></td><td><code>1</code></td><td>0.100 to 60</td><td>Minimum time between detected responses.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>SCR count</strong><br><code>scr_count</code></td><td>Number of responses.</td></tr><tr><td><strong>SCRs per minute</strong><br><code>scr_per_min</code></td><td>Response rate.</td></tr><tr><td><strong>SCR mean amplitude</strong><br><code>scr_mean_amplitude</code></td><td>Average response size.</td></tr><tr><td><strong>SCR maximum amplitude</strong><br><code>scr_max_amplitude</code></td><td>Largest response.</td></tr><tr><td><strong>SCR mean rise (s)</strong><br><code>scr_mean_rise_s</code></td><td>Average onset-to-peak time.</td></tr><tr><td><strong>SCL mean</strong><br><code>scl_mean</code></td><td>Mean tonic skin conductance level.</td></tr><tr><td><strong>SCL minimum</strong><br><code>scl_min</code></td><td>Lowest tonic level.</td></tr><tr><td><strong>SCL maximum</strong><br><code>scl_max</code></td><td>Highest tonic level.</td></tr><tr><td><strong>SCL slope (per minute)</strong><br><code>scl_slope_per_min</code></td><td>Trend of the tonic level.</td></tr></table></div><h2>In the methods text</h2><blockquote>Skin conductance responses, with cutoff hz = 0.05, median s = 8, method = smooth_median, min amplitude = 0.02, min distance s = 1.</blockquote><h2>Source</h2><p>Boucsein 2012; Society for Psychophysiological Research 2012</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/body-skin.html">Skin conductance</a></li><li><a href="../tutorials/body-wearable.html">Many sensors at once</a></li><li><a href="../tutorials/trust-robustness.html">Would other settings change the answer?</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#eda_scr">Slow level and quick responses</a></li><li><a href="../templates.html#wearable">Heart, breath, skin, movement</a></li></ul></section></div><h2>More from EDA</h2><p class="chips"><a class="chip" href="../blocks/eda-decompose.html">Tonic / phasic decomposition</a><a class="chip" href="../blocks/eda-event-related.html">Event-related SCR</a><a class="chip" href="../blocks/eda-artifacts.html">EDA artifact check</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

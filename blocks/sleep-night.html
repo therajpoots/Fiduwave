@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summary of a night (hypnogram) | Fiduwave</title>
+<meta name="description" content="Turns scored sleep stages into the numbers of a sleep report and draws the hypnogram.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#sleep-daily-rhythm">Sleep &amp; daily rhythm</a></nav><h1>Summary of a night (hypnogram)</h1><p class="lead">Turns scored sleep stages into the numbers of a sleep report and draws the hypnogram.</p><p class="meta"><code>sleep.night</code> · takes anything · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-sleep-night.webp" aria-label="The block Summary of a night (hypnogram) at work"><source src="../media/block-sleep-night.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Sleep time, how fast one falls asleep, deep and REM sleep.</p></section><section class="watch-out"><h2>Watch out</h2><p>It does not score the sleep: the stages must be in the recording as events or as a channel.</p></section></div><section class="text"><p>The recording should run from lights out to lights on. Sleep efficiency is sleep time over time in bed. The latency runs to the first epoch of sleep; REM latency from there to the first REM epoch. Stages 3 and 4 of the old rules are N3 today. Definitions: AASM manual.</p>
+</section><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Epoch (s)</strong><br><code>epoch_s</code></td><td><code>30</code></td><td>1 to 300</td><td>The length of one scored piece. The rules of sleep scoring use 30 s.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Sleep time</strong><br><code>total_sleep_min</code></td><td>Minutes in any stage of sleep.</td></tr><tr><td><strong>Sleep efficiency</strong><br><code>sleep_efficiency_pct</code></td><td>Sleep time over time in bed. Above 85% is good.</td></tr><tr><td><strong>Time to fall asleep</strong><br><code>sleep_latency_min</code></td><td>From the start of the recording to the first sleep.</td></tr><tr><td><strong>Time to the first REM sleep</strong><br><code>rem_latency_min</code></td><td>From falling asleep. About 90 minutes in adults.</td></tr><tr><td><strong>Awake after falling asleep</strong><br><code>wake_after_onset_min</code></td><td>Minutes awake from the first sleep to the end.</td></tr><tr><td><strong>Awakenings</strong><br><code>awakenings</code></td><td>How often sleep was followed by waking.</td></tr><tr><td><strong>N1</strong><br><code>n1_pct</code></td><td>Share of the lightest sleep in the sleep time.</td></tr><tr><td><strong>N2</strong><br><code>n2_pct</code></td><td>Share of light sleep in the sleep time. About half.</td></tr><tr><td><strong>N3</strong><br><code>n3_pct</code></td><td>Share of deep sleep in the sleep time.</td></tr><tr><td><strong>REM</strong><br><code>rem_pct</code></td><td>Share of REM sleep in the sleep time. About a fifth to a quarter.</td></tr><tr><td><strong>REM periods</strong><br><code>rem_periods</code></td><td>Stretches of REM sleep at least 15 minutes apart.</td></tr><tr><td><strong>Changes of stage</strong><br><code>stage_shifts_per_h</code></td><td>How often the stage changes in an hour of sleep. Many mean restless sleep.</td></tr><tr><td><strong>Time in bed</strong><br><code>time_in_bed_min</code></td><td>Length of all scored epochs.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#SLP-001">SLP-001</a> Epochs that nobody has scored count as time in bed, but not as sleep.</li><li><a href="../rules.html#SLP-002">SLP-002</a> The rules of sleep scoring look at pieces of 30 s.</li></ul><h2>In the methods text</h2><blockquote>Summary of a night, with epoch s = 30.</blockquote><h2>Source</h2><p>Berry et al., AASM manual</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/body-sleep.html">What a night is made of</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#sleep_night">A night of sleep</a></li></ul></section></div><h2>More from Sleep &amp; daily rhythm</h2><p class="chips"><a class="chip" href="../blocks/sleep-wrist.html">Sleep from wrist movement</a><a class="chip" href="../blocks/rhythm-cosinor.html">Daily rhythm</a><a class="chip" href="../blocks/rhythm-rest-activity.html">Rest and activity</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

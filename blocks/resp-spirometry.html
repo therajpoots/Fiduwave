@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lung function test (FEV1, FVC) | Fiduwave</title>
+<meta name="description" content="Measures a forced breath out: FEV1, FVC, peak flow, and whether the test was good enough.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#respiration">Respiration</a></nav><h1>Lung function test (FEV1, FVC)</h1><p class="lead">Measures a forced breath out: FEV1, FVC, peak flow, and whether the test was good enough.</p><p class="meta"><code>resp.spirometry</code> · takes a signal · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-resp-spirometry.webp" aria-label="The block Lung function test (FEV1, FVC) at work"><source src="../media/block-resp-spirometry.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Asthma, COPD and other limits of the lungs, in research and teaching.</p></section><section class="watch-out"><h2>Watch out</h2><p>Too small an FVC comes from stopping too early. Read the two checks first.</p></section></div><section class="text"><p>The start of the time is found by back-extrapolation from the steepest part of the volume. FEV1 is the volume after one second, FVC all of it, FEF25-75 the mean flow over the middle half. The start is good when less than 5% of the FVC or 0.1 L was out before it; the end is good with less than 25 ml in the last second or after 15 s. Reference: Graham et al. 2019 (ATS and ERS).</p>
+</section><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Positive values mean</strong><br><code>positive_is</code></td><td><code>out</code></td><td><code>out</code> <code>in</code></td><td>Lung laboratories draw the breath out upwards; other devices do the opposite.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>FEV1</strong><br><code>fev1</code></td><td>Air blown out in the first second.</td></tr><tr><td><strong>FVC</strong><br><code>fvc</code></td><td>All air blown out.</td></tr><tr><td><strong>FEV1 over FVC</strong><br><code>fev1_fvc_pct</code></td><td>Low when the airways are narrow. The normal limit falls with age.</td></tr><tr><td><strong>Peak flow</strong><br><code>peak_flow</code></td><td>Highest flow of the breath out.</td></tr><tr><td><strong>Flow in the middle (FEF25-75)</strong><br><code>fef25_75</code></td><td>Mean flow over the middle half of the volume.</td></tr><tr><td><strong>Time of the breath out</strong><br><code>forced_time_s</code></td><td>Length of the forced breath.</td></tr><tr><td><strong>Lost at the start</strong><br><code>back_extrapolated_ml</code></td><td>Air that was out before the count of the time began.</td></tr><tr><td><strong>Air in the last second</strong><br><code>last_second_ml</code></td><td>Below 25 ml the lungs were empty.</td></tr><tr><td><strong>Good start</strong><br><code>start_ok</code></td><td>Yes when less than 5% of the FVC or 100 ml was lost at the start.</td></tr><tr><td><strong>Good end</strong><br><code>end_ok</code></td><td>Yes when nothing came out in the last second, or after 15 s.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#RSP-002">RSP-002</a> The sum of a flow in litres a second is a volume. The sum of anything else is not.</li><li><a href="../rules.html#RSP-004">RSP-004</a> The breath must start at once and go on until nothing comes out.</li></ul><h2>In the methods text</h2><blockquote>Lung function test, with positive is = out.</blockquote><h2>Source</h2><p>Graham et al. 2019 (ATS and ERS)</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/breath-lung-function.html">A lung function test</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#lung_function">Lung function test</a></li></ul></section></div><h2>More from Respiration</h2><p class="chips"><a class="chip" href="../blocks/resp-breaths.html">Breath detection &amp; rate</a><a class="chip" href="../blocks/resp-rate-signal.html">Respiratory rate signal</a><a class="chip" href="../blocks/resp-apnoea.html">Apnoea-like events</a><a class="chip" href="../blocks/resp-volumes.html">Tidal volume and ventilation</a><a class="chip" href="../blocks/resp-capnogram.html">CO2 of every breath</a><a class="chip" href="../blocks/resp-desaturation.html">Oxygen falls</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

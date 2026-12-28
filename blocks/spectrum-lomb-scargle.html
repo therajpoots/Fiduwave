@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lomb–Scargle (uneven samples) | Fiduwave</title>
+<meta name="description" content="A spectrum for unevenly sampled data, such as RR intervals, without resampling.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#spectra">Spectra</a></nav><h1>Lomb–Scargle (uneven samples)</h1><p class="lead">A spectrum for unevenly sampled data, such as RR intervals, without resampling.</p><p class="meta"><code>spectrum.lomb_scargle</code> · takes anything · gives a spectrum</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-spectrum-lomb-scargle.webp" aria-label="The block Lomb–Scargle (uneven samples) at work"><source src="../media/block-spectrum-lomb-scargle.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Spectral HRV and any irregularly timed series.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Lowest frequency (Hz)</strong><br><code>f_min_hz</code></td><td><code>0.003</code></td><td>0 to 1000000</td><td>Where the frequency axis starts.</td></tr><tr><td><strong>Highest frequency (Hz)</strong><br><code>f_max_hz</code></td><td><code>0.5</code></td><td>0.000100 to 1000000</td><td>Where the frequency axis ends. <span class="careful">Cannot exceed half the sampling rate.</span></td></tr><tr><td><strong>Resolution (Hz)</strong><br><code>resolution_hz</code></td><td><code>0.001</code></td><td>1.00e-7 to 100000</td><td>Frequency step of the computed spectrum.</td></tr><tr><td><strong>PSD scaling</strong> <span class="tag">expert</span><br><code>psd_scaling</code></td><td>on</td><td>on, off</td><td>Scale the Lomb–Scargle power to units²/Hz.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Peak frequency (Hz)</strong><br><code>peak_frequency_hz</code></td><td>Frequency with the most power.</td></tr><tr><td><strong>Total power</strong><br><code>total_power</code></td><td>Integrated power over the analysed range.</td></tr><tr><td><strong>Resolution (Hz)</strong><br><code>resolution_hz</code></td><td>Frequency spacing of the spectrum.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#GEN-008">GEN-008</a> The spectrum step must be smaller than the narrowest band you integrate.</li></ul><h2>In the methods text</h2><blockquote>Lomb–Scargle, with f max hz = 0.5, f min hz = 0.003, psd scaling = on, resolution hz = 0.001.</blockquote><h2>Source</h2><p>Lomb 1976; Scargle 1982</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/math-spectrum.html">Which frequencies are inside?</a></li></ul></section></div><h2>More from Spectra</h2><p class="chips"><a class="chip" href="../blocks/spectrum-periodogram.html">Periodogram</a><a class="chip" href="../blocks/spectrum-welch-full.html">Welch PSD</a><a class="chip" href="../blocks/spectrum-multitaper.html">Multitaper PSD</a><a class="chip" href="../blocks/spectrum-ar.html">Autoregressive PSD</a><a class="chip" href="../blocks/spectrum-band-powers.html">Band powers</a><a class="chip" href="../blocks/spectrum-peak.html">Spectral peak &amp; SNR</a><a class="chip" href="../blocks/spectrum-shape.html">Spectral shape</a><a class="chip" href="../blocks/spectrum-aperiodic.html">Aperiodic</a><a class="chip" href="../blocks/spectrum-welch.html">Power spectrum</a><a class="chip" href="../blocks/sysid-ar-model.html">AR model</a><a class="chip" href="../blocks/sysid-convert.html">Linear prediction conversions</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

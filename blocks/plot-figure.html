@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure properties (size, font, palette) | Fiduwave</title>
+<meta name="description" content="Sets the exported size in millimetres, the font size, the colour palette, a figure title and axis linking for one figure.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#figures-plots">Figures &amp; plots</a></nav><h1>Figure properties (size, font, palette)</h1><p class="lead">Sets the exported size in millimetres, the font size, the colour palette, a figure title and axis linking for one figure.</p><p class="meta"><code>plot.figure</code> · takes anything · gives what the input was, or what the step makes of it</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-plot-figure.webp" aria-label="The block Figure properties (size, font, palette) at work"><source src="../media/block-plot-figure.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Publication figures at journal sizes with colour-blind-safe colours (MATLAB figure, sgtitle, colororder, linkaxes, exportgraphics).</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Figure</strong><br><code>figure</code></td><td><code>Figure 1</code></td><td>text</td><td>The name of the figure window this plot goes into.</td></tr><tr><td><strong>Figure size</strong><br><code>size</code></td><td><code>double_column</code></td><td><code>single_column</code> <code>one_and_half</code> <code>double_column</code> <code>slide</code> <code>custom</code></td><td>A journal size preset (single column 85 × 60 mm, 1.5 column 120 × 80 mm, double column 170 × 110 mm, slide 254 × 143 mm) or custom.</td></tr><tr><td><strong>Width (mm)</strong> <span class="tag">expert</span><br><code>width_mm</code></td><td><code>170</code></td><td>20 to 1000</td><td>Width of the exported figure in millimetres (custom size).</td></tr><tr><td><strong>Height (mm)</strong> <span class="tag">expert</span><br><code>height_mm</code></td><td><code>110</code></td><td>20 to 1000</td><td>Height of the exported figure in millimetres (custom size).</td></tr><tr><td><strong>Font size (pt)</strong><br><code>font_pt</code></td><td><code>9</code></td><td>4 to 40</td><td>Size of axis labels and tick labels in points in the exported figure.</td></tr><tr><td><strong>Colour palette</strong><br><code>palette</code></td><td><code>matlab</code></td><td><code>matlab</code> <code>okabe_ito</code> <code>grey</code></td><td>The colour order for series without an explicit colour: MATLAB's default order, the Okabe–Ito colour-blind-safe set, or greys.</td></tr><tr><td><strong>Figure title</strong><br><code>suptitle</code></td><td><em>empty</em></td><td>text</td><td>A title above all subplots.</td></tr><tr><td><strong>Link x axes</strong><br><code>link_x</code></td><td>off</td><td>on, off</td><td>Pans and zooms every subplot of the figure together along the time axis.</td></tr></table></div><h2>In the methods text</h2><blockquote>Figure properties, with figure = Figure 1, font pt = 9, height mm = 110, link x = off, palette = matlab, size = double_column, width mm = 170.</blockquote><h2>Source</h2><p>MATLAB figure, sgtitle, colororder, linkaxes, exportgraphics</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/figures-subplots.html">Figures with subplots</a></li><li><a href="../tutorials/figures-export.html">Figures for a paper</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#figure_ecg_overview">Overview figure with subplots</a></li><li><a href="../templates.html#figure_gallery">Figure gallery: box, pie, two axes</a></li><li><a href="../templates.html#figure_3d">Figures in 3-D</a></li></ul></section></div><h2>More from Figures &amp; plots</h2><p class="chips"><a class="chip" href="../blocks/plot-signal.html">Plot</a><a class="chip" href="../blocks/plot-spectrum.html">Plot spectrum</a><a class="chip" href="../blocks/plot-xy.html">Plot y against x</a><a class="chip" href="../blocks/plot-histogram.html">Histogram plot</a><a class="chip" href="../blocks/plot-errorbar.html">Error-bar plot</a><a class="chip" href="../blocks/plot-image.html">Image / heat map plot</a><a class="chip" href="../blocks/plot-polar.html">Polar plot / rose plot</a><a class="chip" href="../blocks/plot-boxplot.html">Box plot</a><a class="chip" href="../blocks/plot-pie.html">Pie chart</a><a class="chip" href="../blocks/plot-quiver.html">Arrow plot of two signals</a><a class="chip" href="../blocks/plot-plot3.html">3-D line plot</a><a class="chip" href="../blocks/plot-surface.html">Surface, mesh and contour plots of a matrix</a><a class="chip" href="../blocks/plot-reference.html">Reference lines and text</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your script as a pipeline step | Fiduwave</title>
+<meta name="description" content="Put a script into the pipeline. It gets the signal as x, gives the result back as y, and is recorded in the report like every other step.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#matlab-language">MATLAB language</a></nav><h1>Your script as a pipeline step</h1><p class="lead">Put a script into the pipeline. It gets the signal as x, gives the result back as y, and is recorded in the report like every other step.</p><p class="meta">Researcher · 0:23</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/matlab-script-block.webp" aria-label="Your script as a pipeline step"><source src="../media/matlab-script-block.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.30"><time>0:02</time>Add it</button></li><li><button type="button" data-at="5.47"><time>0:05</time>Write</button></li><li><button type="button" data-at="15.50"><time>0:16</time>Look</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/matlab-script-block.mp4" download>Film (MP4, 2.6 MB)</a> <a class="button small" href="../media/matlab-script-block.gif" download>Animated picture (GIF, 1.9 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>add a script step</li><li>hand over the signal</li><li>give back numbers</li><li>use it in a batch run</li></ul></section><section><h2>Try it yourself</h2><p>Open <code>sample-data/synthetic/emg.csv</code>, which comes with the program, or let the program show the tutorial: <em>Tutorials</em>, then <em>Your script as a pipeline step</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>Add it</h3><p data-from="2.30">Is there no block for what you need? Take the block &quot;MATLAB script&quot;, and write it yourself.</p><h3>Write</h3><p data-from="5.47">A double click opens the code. The signal comes in as x, its time as t and its rate as fs. What you store in y goes out.</p><p data-from="9.43">This script computes the Teager energy of a muscle signal: it is large where the signal is both strong and fast. The largest value becomes a number of its own.</p><h3>Look</h3><p data-from="15.50">Every contraction stands out clearly. The result is a signal like any other, and the next step can use it.</p><p data-from="19.07">And the number stands in the values, with the name that the script gave it.</p><p class="note">In a batch run over many files the same code runs on every recording, and the report contains it.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/script-matlab.html">MATLAB script</a></p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/matlab-editor.html"><small>Before</small>Scripts in the editor</a><a class="next" href="../tutorials/matlab-data.html"><small>Next</small>Text, cells, structures and functions</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normalise to MVC | Fiduwave</title>
+<meta name="description" content="Expresses the envelope as a percentage of a maximum voluntary contraction value.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#emg">EMG</a></nav><h1>Normalise to MVC</h1><p class="lead">Expresses the envelope as a percentage of a maximum voluntary contraction value.</p><p class="meta"><code>emg.normalise_mvc</code> · takes a signal · gives a signal</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-emg-normalise-mvc.webp" aria-label="The block Normalise to MVC at work"><source src="../media/block-emg-normalise-mvc.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Comparing amplitudes across people or sessions.</p></section><section class="watch-out"><h2>Watch out</h2><p>Without a true MVC it uses the recording's own 99th percentile and says so.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>MVC value</strong><br><code>mvc_value</code></td><td><code>0</code></td><td>0 to 1.00e9</td><td>Maximum voluntary contraction amplitude in the signal's units; 0 = use the recording's 99th percentile.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Reference value</strong><br><code>reference_value</code></td><td>The amplitude used as 100%.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#EMG-003">EMG-003</a> Comparing EMG amplitude between people or sessions needs normalisation.</li></ul><h2>In the methods text</h2><blockquote>Normalise to MVC, with mvc value = 0.</blockquote><h2>Source</h2><p>Besomi et al. 2020 (CEDE normalisation matrix)</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/move-emg.html">Muscle activity</a></li></ul></section></div><h2>More from EMG</h2><p class="chips"><a class="chip" href="../blocks/emg-envelope.html">EMG envelope</a><a class="chip" href="../blocks/emg-rms.html">EMG RMS</a><a class="chip" href="../blocks/emg-onsets.html">EMG onset detection</a><a class="chip" href="../blocks/emg-median-frequency.html">EMG median frequency</a><a class="chip" href="../blocks/emg-features.html">EMG feature set</a><a class="chip" href="../blocks/emg-fatigue.html">Fatigue</a><a class="chip" href="../blocks/emg-cocontraction.html">Co-contraction index</a><a class="chip" href="../blocks/emg-remove-ecg.html">Remove ECG from EMG</a><a class="chip" href="../blocks/emg-synergies.html">Muscle synergies</a><a class="chip" href="../blocks/emg-energy.html">Teager-Kaiser energy</a><a class="chip" href="../blocks/emg-cycles.html">Activity over the movement cycle</a><a class="chip" href="../blocks/emg-conduction.html">Speed along the muscle fibres</a><a class="chip" href="../blocks/emg-turns.html">Turns and amplitudes</a><a class="chip" href="../blocks/emg-evoked.html">Stimulated nerve</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

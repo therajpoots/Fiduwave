@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trend over time (linear regression) | Fiduwave</title>
+<meta name="description" content="Linear regression of the input against time: slope per second and per minute, r and p.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#statistics-agreement">Statistics &amp; agreement</a></nav><h1>Trend over time (linear regression)</h1><p class="lead">Linear regression of the input against time: slope per second and per minute, r and p.</p><p class="meta"><code>stats.trend</code> · takes anything · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-stats-trend.webp" aria-label="The block Trend over time (linear regression) at work"><source src="../media/block-stats-trend.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Is this measure drifting over the session?</p></section></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Slope per second</strong><br><code>slope_per_s</code></td><td>Trend per second.</td></tr><tr><td><strong>Slope per minute</strong><br><code>slope_per_min</code></td><td>Trend per minute.</td></tr><tr><td><strong>Intercept</strong><br><code>intercept</code></td><td>Value of the fitted line at zero.</td></tr><tr><td><strong>r</strong><br><code>r</code></td><td>Correlation coefficient.</td></tr><tr><td><strong>R²</strong><br><code>r_squared</code></td><td>Share of variance explained by the fit.</td></tr><tr><td><strong>p-value</strong><br><code>p_value</code></td><td>Probability of a result at least this extreme if there were no effect.</td></tr><tr><td><strong>Slope standard error</strong><br><code>stderr_slope</code></td><td>Uncertainty of the slope.</td></tr><tr><td><strong>n</strong><br><code>n</code></td><td>Number of values.</td></tr></table></div><h2>In the methods text</h2><blockquote>Trend over time, with default settings.</blockquote><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/math-regression.html">Regression, clusters and classifiers</a></li></ul></section></div><h2>More from Statistics &amp; agreement</h2><p class="chips"><a class="chip" href="../blocks/stats-compare.html">Compare two sets</a><a class="chip" href="../blocks/stats-correlation.html">Correlation</a><a class="chip" href="../blocks/stats-bland-altman.html">Bland–Altman &amp; concordance</a><a class="chip" href="../blocks/stats-normality.html">Normality check</a><a class="chip" href="../blocks/stats-correct-pvalues.html">Multiple-comparison correction</a><a class="chip" href="../blocks/stats-anova.html">One-way ANOVA &amp; Kruskal–Wallis</a><a class="chip" href="../blocks/stats-describe-more.html">More descriptive statistics</a><a class="chip" href="../blocks/stats-normality-more.html">Normality and goodness-of-fit tests</a><a class="chip" href="../blocks/stats-compare-more.html">More group tests</a><a class="chip" href="../blocks/stats-posthoc.html">Post-hoc pairwise comparisons</a><a class="chip" href="../blocks/stats-distribution.html">Fit a probability distribution</a><a class="chip" href="../blocks/stats-factor-analysis.html">Factor analysis</a><a class="chip" href="../blocks/stats-anovan.html">N-way ANOVA</a><a class="chip" href="../blocks/stats-resample.html">Bootstrap and jackknife of a statistic</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

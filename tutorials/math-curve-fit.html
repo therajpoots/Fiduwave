@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit a curve, fill the gaps between points | Fiduwave</title>
+<meta name="description" content="Fit your own formula to noisy data, judge the fit, smooth without a formula, and draw a curve through a few points.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#mathematics">Mathematics</a></nav><h1>Fit a curve, fill the gaps between points</h1><p class="lead">Fit your own formula to noisy data, judge the fit, smooth without a formula, and draw a curve through a few points.</p><p class="meta">Researcher · 0:26</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/math-curve-fit.webp" aria-label="Fit a curve, fill the gaps between points"><source src="../media/math-curve-fit.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.53"><time>0:03</time>Noisy data</button></li><li><button type="button" data-at="5.87"><time>0:06</time>Your own formula</button></li><li><button type="button" data-at="15.45"><time>0:15</time>Without a formula</button></li><li><button type="button" data-at="18.70"><time>0:19</time>Between the points</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/math-curve-fit.mp4" download>Film (MP4, 4.2 MB)</a> <a class="button small" href="../media/math-curve-fit.gif" download>Animated picture (GIF, 3.4 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>write a model with parameters</li><li>read values and their errors</li><li>judge the residuals</li><li>smooth with a spline</li><li>interpolate</li></ul></section><section><h2>Try it yourself</h2><p>Make a test signal of the kind <em>eeg</em>, or let the program show the tutorial: <em>Tutorials</em>, then <em>Fit a curve, fill the gaps between points</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>Noisy data</h3><p data-from="2.53">The truth is 2 plus 3 times e to the minus t over 4. Then noise was added, as in any measurement.</p><h3>Your own formula</h3><p data-from="5.87">Write the model with p0, p1 and p2 for the unknown numbers, and give a rough first guess.</p><p data-from="8.97">The fitted curve lies in the middle of the points. Nearly all points lie between the dashed limits.</p><p class="note">Look at the lower panel first. What the fit leaves over must look like pure noise. A bend in it means that the formula is wrong.</p><p data-from="12.35">The three numbers come out close to 2, 3 and 4, each with its standard error.</p><h3>Without a formula</h3><p data-from="15.45">No model at hand? A smoothing spline finds its own balance between the points and a calm line.</p><h3>Between the points</h3><p data-from="18.70">Interpolation is different: it goes through every point. These are three samples in two seconds.</p><p data-from="22.00">A spline draws the curve between them. There are ten ways to do it, from nearest to sinc.</p><p class="note">Interpolation adds points, not information. What happened faster than half the first sampling rate is lost for good, and a rule says so.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/math-curve-fit.html">Curve fit</a><a class="chip" href="../blocks/math-interpolate.html">Interpolate / change rate</a><a class="chip" href="../blocks/math-smoothing-spline.html">Smoothing spline</a><a class="chip" href="../blocks/preprocess-lowess.html">LOWESS smoothing</a><a class="chip" href="../blocks/math-interp2.html">Resample a matrix on a finer or coarser grid</a><a class="chip" href="../blocks/quality-noise-stress.html">Noise stress test</a></p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/math-calculus.html"><small>Before</small>Taylor series, integrals and equations</a><a class="next" href="../tutorials/math-statistics.html"><small>Next</small>Is the difference real?</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

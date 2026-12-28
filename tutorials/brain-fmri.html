@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Networks and tasks in fMRI | Fiduwave</title>
+<meta name="description" content="Region signals from fMRI: clean them, find the picture in which the head moved, see which regions answer a task, and which ones work together.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#brain">Brain</a></nav><h1>Networks and tasks in fMRI</h1><p class="lead">Region signals from fMRI: clean them, find the picture in which the head moved, see which regions answer a task, and which ones work together.</p><p class="meta">Researcher · 0:22</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/brain-fmri.webp" aria-label="Networks and tasks in fMRI"><source src="../media/brain-fmri.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.30"><time>0:02</time>Region signals</button></li><li><button type="button" data-at="10.62"><time>0:11</time>Did the head move?</button></li><li><button type="button" data-at="14.80"><time>0:15</time>Who answers the task?</button></li><li><button type="button" data-at="18.45"><time>0:18</time>Who works together?</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/brain-fmri.mp4" download>Film (MP4, 2.6 MB)</a> <a class="button small" href="../media/brain-fmri.gif" download>Animated picture (GIF, 2.1 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>preprocess BOLD signals</li><li>find movement of the head</li><li>fit the response to a task</li><li>see networks in a correlation matrix</li></ul></section><section><h2>Try it yourself</h2><p>Open <code>sample-data/synthetic/fmri.csv</code>, which comes with the program, or let the program show the tutorial: <em>Tutorials</em>, then <em>Networks and tasks in fMRI</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>Region signals</h3><p data-from="2.30">The motor area of the left half of the brain, one picture every two seconds. In every minute the right hand works for 20 seconds.</p><p data-from="6.50">The step removes slow drift and fast noise. The answer to the task stands out: the blood follows a few seconds after the hand.</p><h3>Did the head move?</h3><p data-from="10.62">Displacement tells how far the head moved from one picture to the next. One picture is far above the limit of half a millimetre.</p><p class="note">The step &quot;Scrub high-motion volumes&quot; marks such pictures as missing, so that later steps do not use them.</p><h3>Who answers the task?</h3><p data-from="14.80">The model of the blood response is fitted to the signal. A large t value means: this region follows the task.</p><h3>Who works together?</h3><p data-from="18.45">The correlation of every region with every other one shows two networks as two blocks.</p><p class="note">Open a NIfTI file to get region signals from the pictures themselves. The next tutorial shows images.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/fmri-preprocess.html">BOLD preprocessing</a><a class="chip" href="../blocks/fmri-motion.html">Motion metrics</a><a class="chip" href="../blocks/fmri-glm.html">Task GLM</a><a class="chip" href="../blocks/fmri-alff.html">ALFF / fALFF</a><a class="chip" href="../blocks/fmri-seed-connectivity.html">Seed-based connectivity</a><a class="chip" href="../blocks/fmri-scrub.html">Scrub high-motion volumes</a><a class="chip" href="../blocks/mri-relaxometry.html">T2* / T1 relaxometry fit</a></p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/brain-fnirs.html"><small>Before</small>Blood oxygen in the brain</a><a class="next" href="../tutorials/brain-mri.html"><small>Next</small>Pictures from an MRI file</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

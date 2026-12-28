@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: spectra | Fiduwave</title>
+<meta name="description" content="Fourier transforms, power spectra and time-frequency maps.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html" aria-current="page">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../functions/index.html">Functions</a></nav><h1>Spectra</h1><p class="lead">Fourier transforms, power spectra and time-frequency maps.</p><nav class="names" aria-label="Functions"><a href="#bandpower">bandpower</a><a href="#cpsd">cpsd</a><a href="#db">db</a><a href="#db2mag">db2mag</a><a href="#db2pow">db2pow</a><a href="#mag2db">mag2db</a><a href="#meanfreq">meanfreq</a><a href="#medfreq">medfreq</a><a href="#mscohere">mscohere</a><a href="#obw">obw</a><a href="#pburg">pburg</a><a href="#peak2peak">peak2peak</a><a href="#peak2rms">peak2rms</a><a href="#periodogram">periodogram</a><a href="#plomb">plomb</a><a href="#pmtm">pmtm</a><a href="#pow2db">pow2db</a><a href="#powerbw">powerbw</a><a href="#pwelch">pwelch</a><a href="#pyulear">pyulear</a><a href="#rms">rms</a><a href="#rssq">rssq</a><a href="#sfdr">sfdr</a><a href="#sinad">sinad</a><a href="#snr">snr</a><a href="#spectrogram">spectrogram</a><a href="#stft">stft</a><a href="#thd">thd</a></nav><article class="function" id="bandpower"><h2><code>bandpower</code></h2><p>Average power, or the power in a band.</p><p class="calls"><code>bandpower(x), bandpower(x, fs, [f1 f2])</code></p><pre data-language="matlab"><code>t = 0:0.001:4;
+bandpower(sin(2*pi*50*t), 1000, [40 60])</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.4998</samp></pre></article><article class="function" id="cpsd"><h2><code>cpsd</code></h2><p>Cross power spectral density.</p><p class="calls"><code>[pxy, f] = cpsd(x, y, window, noverlap, nfft, fs)</code></p><pre data-language="matlab"><code>rng(1);
+x = randn(1, 1000);
+[pxy, f] = cpsd(x, x, [], [], 256, 100);
+size(pxy)</code></pre>
+<pre class="answer"><samp>ans =
+
+   112     1</samp></pre></article><article class="function" id="db"><h2><code>db</code></h2><p>20 log10|x| (voltage convention).</p><p class="calls"><code>db(x)</code></p><pre data-language="matlab"><code>db(100)</code></pre>
+<pre class="answer"><samp>ans =
+
+    40</samp></pre></article><article class="function" id="db2mag"><h2><code>db2mag</code></h2><p>10^(x/20).</p><p class="calls"><code>db2mag(x)</code></p><pre data-language="matlab"><code>db2mag([0 20 -6])</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.0000   10.0000    0.5012</samp></pre></article><article class="function" id="db2pow"><h2><code>db2pow</code></h2><p>10^(x/10).</p><p class="calls"><code>db2pow(x)</code></p><pre data-language="matlab"><code>db2pow([0 10 -3])</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.0000   10.0000    0.5012</samp></pre></article><article class="function" id="mag2db"><h2><code>mag2db</code></h2><p>20 log10(x).</p><p class="calls"><code>mag2db(x)</code></p><pre data-language="matlab"><code>mag2db([1 10 0.5])</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0000   20.0000   -6.0206</samp></pre></article><article class="function" id="meanfreq"><h2><code>meanfreq</code></h2><p>Mean frequency of the power spectrum.</p><p class="calls"><code>meanfreq(x, fs)</code></p><pre data-language="matlab"><code>t = 0:0.001:4;
+meanfreq(sin(2*pi*50*t), 1000)</code></pre>
+<pre class="answer"><samp>ans =
+
+   49.9936</samp></pre></article><article class="function" id="medfreq"><h2><code>medfreq</code></h2><p>Median frequency of the power spectrum.</p><p class="calls"><code>medfreq(x, fs)</code></p><pre data-language="matlab"><code>t = 0:0.001:4;
+medfreq(sin(2*pi*50*t), 1000)</code></pre>
+<pre class="answer"><samp>ans =
+
+   49.8626</samp></pre></article><article class="function" id="mscohere"><h2><code>mscohere</code></h2><p>Magnitude-squared coherence.</p><p class="calls"><code>[cxy, f] = mscohere(x, y, window, noverlap, nfft, fs)</code></p><pre data-language="matlab"><code>rng(1);
+x = randn(1, 2000);
+y = filter([1 1], 1, x);
+[c, f] = mscohere(x, y, [], [], 256, 100);
+mean(c)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.9936</samp></pre></article><article class="function" id="obw"><h2><code>obw</code></h2><p>99% occupied bandwidth.</p><p class="calls"><code>[bw, flo, fhi, power] = obw(x, fs)</code></p><pre data-language="matlab"><code>t = 0:0.001:4;
+obw(chirp(t, 50, 4, 150), 1000)</code></pre>
+<pre class="answer"><samp>ans =
+
+   100.0612</samp></pre></article><article class="function" id="pburg"><h2><code>pburg</code></h2><p>Burg autoregressive power spectral density.</p><p class="calls"><code>[pxx, f] = pburg(x, order, nfft, fs)</code></p><pre data-language="matlab"><code>t = 0:0.01:4;
+pburg(sin(2*pi*5*t) + 0.01*randn(size(t)), 8, [], 100)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0000
+    0.0000
+    0.0000
+    0.0000
+    0.0000
+    0.0000
+    0.0000
+    0.0000
+    0.0000
+    0.0000
+    0.0000
+    0.0001
+    0.0003
+    0.0049
+    0.0001
+    0.0000
+    0.0000
+    0.0000
+    0.0000
+    0.0000
+    0.0000
+    0.0000
+...</samp></pre></article><article class="function" id="peak2peak"><h2><code>peak2peak</code></h2><p>Maximum minus minimum.</p><p class="calls"><code>peak2peak(x)</code></p><pre data-language="matlab"><code>peak2peak([3 -2 5])</code></pre>
+<pre class="answer"><samp>ans =
+
+     7</samp></pre></article><article class="function" id="peak2rms"><h2><code>peak2rms</code></h2><p>Peak to RMS ratio (crest factor).</p><p class="calls"><code>peak2rms(x)</code></p><pre data-language="matlab"><code>peak2rms([1 1 1 5])</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.8898</samp></pre></article><article class="function" id="periodogram"><h2><code>periodogram</code></h2><p>Periodogram power spectral density.</p><p class="calls"><code>[pxx, f] = periodogram(x, [], nfft, fs)</code></p><pre data-language="matlab"><code>t = 0:0.01:4;
+[p, f] = periodogram(sin(2*pi*5*t), [], [], 100);
+[m, k] = max(p);
+f(k)</code></pre>
+<pre class="answer"><samp>ans =
+
+    4.9875</samp></pre></article><article class="function" id="plomb"><h2><code>plomb</code></h2><p>Lomb-Scargle periodogram of unevenly sampled data.</p><p class="calls"><code>[p, f] = plomb(x, t)</code></p><pre data-language="matlab"><code>t = sort(10 * rand(1, 200));
+[p, f] = plomb(sin(2*pi*2*t), t);
+[m, k] = max(p);
+f(k)</code></pre>
+<pre class="answer"><samp>ans =
+
+    2.0145</samp></pre></article><article class="function" id="pmtm"><h2><code>pmtm</code></h2><p>Multitaper power spectral density.</p><p class="calls"><code>[pxx, f] = pmtm(x, nw, nfft, fs)</code></p><pre data-language="matlab"><code>t = 0:0.01:4;
+pmtm(sin(2*pi*5*t), 4, [], 100)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0000
+    0.0000
+    0.0000
+    0.0000
+    0.0000
+    0.0000
+    0.0000
+    0.0001
+    0.0001
+    0.0001
+    0.0001
+    0.0001
+    0.0001
+    0.0002
+    0.0004
+    0.0014
+    0.0275
+    0.2706
+    0.2770
+    0.2784
+    0.2784
+    0.2771
+...</samp></pre></article><article class="function" id="pow2db"><h2><code>pow2db</code></h2><p>10 log10(x).</p><p class="calls"><code>pow2db(x)</code></p><pre data-language="matlab"><code>pow2db([1 10 0.5])</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0000   10.0000   -3.0103</samp></pre></article><article class="function" id="powerbw"><h2><code>powerbw</code></h2><p>3 dB power bandwidth.</p><p class="calls"><code>[bw, flo, fhi, power] = powerbw(x, fs)</code></p><pre data-language="matlab"><code>t = 0:0.001:4;
+powerbw(chirp(t, 50, 4, 150), 1000)</code></pre>
+<pre class="answer"><samp>ans =
+
+   96.2242</samp></pre></article><article class="function" id="pwelch"><h2><code>pwelch</code></h2><p>Welch power spectral density (plots when no output is requested).</p><p class="calls"><code>[pxx, f] = pwelch(x, window, noverlap, nfft, fs)</code></p><pre data-language="matlab"><code>rng(1);
+t = 0:0.001:4;
+x = sin(2*pi*50*t) + randn(size(t));
+pwelch(x, 1000, [], [], 1000)</code></pre>
+<img class="figure" src="../assets/figures/pwelch.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="pyulear"><h2><code>pyulear</code></h2><p>Yule-Walker autoregressive power spectral density.</p><p class="calls"><code>[pxx, f] = pyulear(x, order, nfft, fs)</code></p><pre data-language="matlab"><code>t = 0:0.01:4;
+pyulear(sin(2*pi*5*t) + 0.1*randn(size(t)), 8, [], 100)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0010
+    0.0010
+    0.0010
+    0.0011
+    0.0012
+    0.0014
+    0.0017
+    0.0021
+    0.0029
+    0.0043
+    0.0075
+    0.0175
+    0.0878
+    0.6989
+    0.0314
+    0.0094
+    0.0044
+    0.0025
+    0.0016
+    0.0012
+    0.0009
+    0.0007
+...</samp></pre></article><article class="function" id="rms"><h2><code>rms</code></h2><p>Root mean square.</p><p class="calls"><code>rms(x)</code></p><pre data-language="matlab"><code>rms([3 4])</code></pre>
+<pre class="answer"><samp>ans =
+
+    3.5355</samp></pre></article><article class="function" id="rssq"><h2><code>rssq</code></h2><p>Root sum of squares.</p><p class="calls"><code>rssq(x)</code></p><pre data-language="matlab"><code>rssq([3 4])</code></pre>
+<pre class="answer"><samp>ans =
+
+     5</samp></pre></article><article class="function" id="sfdr"><h2><code>sfdr</code></h2><p>Spurious-free dynamic range in dB.</p><p class="calls"><code>sfdr(x, fs)</code></p><pre data-language="matlab"><code>t = 0:0.001:2;
+sfdr(sin(2*pi*50*t) + 0.01*sin(2*pi*120*t), 1000)</code></pre>
+<pre class="answer"><samp>ans =
+
+   40.0000</samp></pre></article><article class="function" id="sinad"><h2><code>sinad</code></h2><p>Signal to noise and distortion ratio in dB.</p><p class="calls"><code>sinad(x, fs)</code></p><pre data-language="matlab"><code>t = 0:0.001:2;
+sinad(sin(2*pi*50*t) + 0.01*sin(2*pi*100*t), 1000)</code></pre>
+<pre class="answer"><samp>ans =
+
+   40.0000</samp></pre></article><article class="function" id="snr"><h2><code>snr</code></h2><p>Signal-to-noise ratio of a sinusoidal signal, in dB.</p><p class="calls"><code>snr(x, fs)</code></p><pre data-language="matlab"><code>rng(1);
+t = 0:0.001:2;
+snr(sin(2*pi*50*t) + 0.01*randn(size(t)), 1000)</code></pre>
+<pre class="answer"><samp>ans =
+
+   37.0082</samp></pre></article><article class="function" id="spectrogram"><h2><code>spectrogram</code></h2><p>Short-time Fourier transform (plots when no output is requested).</p><p class="calls"><code>[s, f, t] = spectrogram(x, window, noverlap, nfft, fs)</code></p><pre data-language="matlab"><code>t = 0:0.001:4;
+spectrogram(chirp(t, 10, 4, 200), 256, 200, 256, 1000)</code></pre>
+<img class="figure" src="../assets/figures/spectrogram.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="stft"><h2><code>stft</code></h2><p>Short-time Fourier transform.</p><p class="calls"><code>[s, f, t] = stft(x, fs)</code></p><pre data-language="matlab"><code>t = 0:0.001:1;
+[s, f, tt] = stft(sin(2*pi*50*t), 1000);
+size(s)</code></pre>
+<pre class="answer"><samp>ans =
+
+     1   501</samp></pre></article><article class="function" id="thd"><h2><code>thd</code></h2><p>Total harmonic distortion in dB.</p><p class="calls"><code>thd(x, fs, nharm)</code></p><pre data-language="matlab"><code>t = 0:0.001:2;
+thd(sin(2*pi*50*t) + 0.01*sin(2*pi*100*t), 1000)</code></pre>
+<pre class="answer"><samp>ans =
+
+   -40.0000</samp></pre></article>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

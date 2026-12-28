@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: graphics | Fiduwave</title>
+<meta name="description" content="Lines, bars, images, surfaces and how they look.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html" aria-current="page">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../functions/index.html">Functions</a></nav><h1>Graphics</h1><p class="lead">Lines, bars, images, surfaces and how they look.</p><nav class="names" aria-label="Functions"><a href="#annotation">annotation</a><a href="#area">area</a><a href="#autumn">autumn</a><a href="#axis">axis</a><a href="#bar">bar</a><a href="#barh">barh</a><a href="#bone">bone</a><a href="#box">box</a><a href="#boxplot">boxplot</a><a href="#caxis">caxis</a><a href="#cividis">cividis</a><a href="#cla">cla</a><a href="#clf">clf</a><a href="#clim">clim</a><a href="#close">close</a><a href="#colorbar">colorbar</a><a href="#colormap">colormap</a><a href="#compass">compass</a><a href="#contour">contour</a><a href="#contourf">contourf</a><a href="#cool">cool</a><a href="#copper">copper</a><a href="#datetick">datetick</a><a href="#errorbar">errorbar</a><a href="#exportgraphics">exportgraphics</a><a href="#figure">figure</a><a href="#findall">findall</a><a href="#gca">gca</a><a href="#gcf">gcf</a><a href="#get">get</a><a href="#gray">gray</a><a href="#grid">grid</a><a href="#hist">hist</a><a href="#histogram">histogram</a><a href="#hold">hold</a><a href="#hot">hot</a><a href="#hsv">hsv</a><a href="#image">image</a><a href="#imagesc">imagesc</a><a href="#imshow">imshow</a><a href="#inferno">inferno</a><a href="#ishandle">ishandle</a><a href="#jet">jet</a><a href="#legend">legend</a><a href="#lines">lines</a><a href="#linkaxes">linkaxes</a><a href="#loglog">loglog</a><a href="#magma">magma</a><a href="#mesh">mesh</a><a href="#nexttile">nexttile</a><a href="#parula">parula</a><a href="#pcolor">pcolor</a><a href="#pie">pie</a><a href="#pink">pink</a><a href="#plasma">plasma</a><a href="#plot">plot</a><a href="#plot3">plot3</a><a href="#polar">polar</a><a href="#polarplot">polarplot</a><a href="#print">print</a><a href="#quiver">quiver</a><a href="#saveas">saveas</a><a href="#scatter">scatter</a><a href="#semilogx">semilogx</a><a href="#semilogy">semilogy</a><a href="#set">set</a><a href="#sgtitle">sgtitle</a><a href="#shg">shg</a><a href="#spectrogram_plot">spectrogram_plot</a><a href="#spring">spring</a><a href="#stairs">stairs</a><a href="#stem">stem</a><a href="#subplot">subplot</a><a href="#summer">summer</a><a href="#suptitle">suptitle</a><a href="#surf">surf</a><a href="#surface">surface</a><a href="#text">text</a><a href="#tiledlayout">tiledlayout</a><a href="#title">title</a><a href="#turbo">turbo</a><a href="#view">view</a><a href="#viridis">viridis</a><a href="#winter">winter</a><a href="#xlabel">xlabel</a><a href="#xlim">xlim</a><a href="#xline">xline</a><a href="#xticklabels">xticklabels</a><a href="#xticks">xticks</a><a href="#ylabel">ylabel</a><a href="#ylim">ylim</a><a href="#yline">yline</a><a href="#yticklabels">yticklabels</a><a href="#yticks">yticks</a><a href="#yyaxis">yyaxis</a><a href="#zlabel">zlabel</a><a href="#zlim">zlim</a></nav><article class="function" id="annotation"><h2><code>annotation</code></h2><p>Accepted; no annotation is drawn.</p><p class="calls"><code>annotation(...)</code></p><pre data-language="matlab"><code>plot(1:5);
+annotation('textbox')</code></pre>
+<img class="figure" src="../assets/figures/annotation.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="area"><h2><code>area</code></h2><p>Filled area plot.</p><p class="calls"><code>area(y), area(x, y)</code></p><pre data-language="matlab"><code>area([1 3 2 4 3])</code></pre>
+<img class="figure" src="../assets/figures/area.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="autumn"><h2><code>autumn</code></h2><p>The colour map autumn as a matrix: n rows (256 if left out) of red, green and blue from 0 to 1.</p><p class="calls"><code>autumn, autumn(n)</code></p><pre data-language="matlab"><code>imagesc(peaks(60));
+colormap(autumn(64));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/autumn.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="axis"><h2><code>axis</code></h2><p>Axis limits and appearance.</p><p class="calls"><code>axis([x0 x1 y0 y1]), axis equal|tight|off|square</code></p><pre data-language="matlab"><code>plot(1:5);
+axis([0 6 0 10])</code></pre>
+<img class="figure" src="../assets/figures/axis.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="bar"><h2><code>bar</code></h2><p>Bar chart.</p><p class="calls"><code>bar(y), bar(x, y)</code></p><pre data-language="matlab"><code>bar([3 5 2 4])</code></pre>
+<img class="figure" src="../assets/figures/bar.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="barh"><h2><code>barh</code></h2><p>Horizontal bar chart.</p><p class="calls"><code>barh(y)</code></p><pre data-language="matlab"><code>barh([3 5 2 4])</code></pre>
+<img class="figure" src="../assets/figures/barh.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="bone"><h2><code>bone</code></h2><p>The colour map bone as a matrix: n rows (256 if left out) of red, green and blue from 0 to 1.</p><p class="calls"><code>bone, bone(n)</code></p><pre data-language="matlab"><code>imagesc(peaks(60));
+colormap(bone(64));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/bone.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="box"><h2><code>box</code></h2><p>Accepted; axes always have a frame.</p><p class="calls"><code>box on, box off</code></p><pre data-language="matlab"><code>plot(1:5);
+box on</code></pre>
+<img class="figure" src="../assets/figures/box.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="boxplot"><h2><code>boxplot</code></h2><p>Box plot, one box per column or group.</p><p class="calls"><code>boxplot(X), boxplot(x, group), boxplot(X, labels)</code></p><pre data-language="matlab"><code>rng(1);
+boxplot([randn(50, 1), randn(50, 1) + 1])</code></pre>
+<img class="figure" src="../assets/figures/boxplot.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="caxis"><h2><code>caxis</code></h2><p>Colour limits.</p><p class="calls"><code>caxis([lo hi])</code></p><pre data-language="matlab"><code>imagesc(peaks(50));
+caxis([-3 3]);
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/caxis.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="cividis"><h2><code>cividis</code></h2><p>The colour map cividis as a matrix: n rows (256 if left out) of red, green and blue from 0 to 1.</p><p class="calls"><code>cividis, cividis(n)</code></p><pre data-language="matlab"><code>imagesc(peaks(60));
+colormap(cividis(64));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/cividis.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="cla"><h2><code>cla</code></h2><p>Clear the current axes.</p><p class="calls"><code>cla</code></p><pre data-language="matlab"><code>plot(1:3);
+cla;
+plot([3 1 2])</code></pre>
+<img class="figure" src="../assets/figures/cla.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="clf"><h2><code>clf</code></h2><p>Clear the current figure.</p><p class="calls"><code>clf</code></p><pre data-language="matlab"><code>plot(1:3);
+clf;
+plot([3 1 2])</code></pre>
+<img class="figure" src="../assets/figures/clf.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="clim"><h2><code>clim</code></h2><p>Colour limits.</p><p class="calls"><code>clim([lo hi])</code></p><pre data-language="matlab"><code>imagesc(peaks(50));
+clim([0 5]);
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/clim.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="close"><h2><code>close</code></h2><p>Close figures.</p><p class="calls"><code>close, close all, close(n)</code></p><pre data-language="matlab"><code>figure(2);
+plot(1:3);
+close(2);
+figure(1);
+plot([1 4 9])</code></pre>
+<img class="figure" src="../assets/figures/close.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="colorbar"><h2><code>colorbar</code></h2><p>Show the colour scale.</p><p class="calls"><code>colorbar</code></p><pre data-language="matlab"><code>imagesc(magic(5));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/colorbar.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="colormap"><h2><code>colormap</code></h2><p>Colour map of the axes: a name such as parula, turbo, jet, hot, gray or viridis, or a matrix with one colour (red, green, blue) per row.</p><p class="calls"><code>colormap(name), colormap(M), M = colormap</code></p><pre data-language="matlab"><code>imagesc(peaks(50));
+colormap turbo</code></pre>
+<img class="figure" src="../assets/figures/colormap.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="compass"><h2><code>compass</code></h2><p>Arrows from the origin.</p><p class="calls"><code>compass(u, v)</code></p><pre data-language="matlab"><code>compass([1 0.5 -1], [0 1 1])</code></pre>
+<img class="figure" src="../assets/figures/compass.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="contour"><h2><code>contour</code></h2><p>Contour plot.</p><p class="calls"><code>contour(Z), contour(X, Y, Z, n)</code></p><pre data-language="matlab"><code>contour(peaks(40))</code></pre>
+<img class="figure" src="../assets/figures/contour.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="contourf"><h2><code>contourf</code></h2><p>Filled contour plot.</p><p class="calls"><code>contourf(Z), contourf(X, Y, Z, n)</code></p><pre data-language="matlab"><code>contourf(peaks(40));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/contourf.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="cool"><h2><code>cool</code></h2><p>The colour map cool as a matrix: n rows (256 if left out) of red, green and blue from 0 to 1.</p><p class="calls"><code>cool, cool(n)</code></p><pre data-language="matlab"><code>imagesc(peaks(60));
+colormap(cool(64));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/cool.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="copper"><h2><code>copper</code></h2><p>The colour map copper as a matrix: n rows (256 if left out) of red, green and blue from 0 to 1.</p><p class="calls"><code>copper, copper(n)</code></p><pre data-language="matlab"><code>imagesc(peaks(60));
+colormap(copper(64));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/copper.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="datetick"><h2><code>datetick</code></h2><p>Accepted; no date axis.</p><p class="calls"><code>datetick</code></p><pre data-language="matlab"><code>plot(1:5);
+datetick</code></pre>
+<img class="figure" src="../assets/figures/datetick.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="errorbar"><h2><code>errorbar</code></h2><p>Line plot with error bars.</p><p class="calls"><code>errorbar(x, y, err)</code></p><pre data-language="matlab"><code>errorbar(1:4, [2 3 5 4], [0.2 0.4 0.3 0.5])</code></pre>
+<img class="figure" src="../assets/figures/errorbar.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="exportgraphics"><h2><code>exportgraphics</code></h2><p>Export a figure as SVG when the script finishes.</p><p class="calls"><code>exportgraphics(gcf, 'figure.svg')</code></p><pre data-language="matlab"><code>plot(1:5);
+exportgraphics(gcf, 'line.svg')</code></pre>
+<img class="figure" src="../assets/figures/exportgraphics.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="figure"><h2><code>figure</code></h2><p>Create or select a figure.</p><p class="calls"><code>figure, figure(n), figure('Name', 'title')</code></p><pre data-language="matlab"><code>figure(2);
+plot([1 4 9]);
+title('the second figure')</code></pre>
+<img class="figure" src="../assets/figures/figure.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="findall"><h2><code>findall</code></h2><p>Accepted; returns an empty list.</p><p class="calls"><code>findall(h)</code></p><pre data-language="matlab"><code>isempty(findall(gcf))</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="gca"><h2><code>gca</code></h2><p>A handle to the current axes.</p><p class="calls"><code>gca</code></p><pre data-language="matlab"><code>plot(1:3);
+set(gca, 'XScale', 'log')</code></pre>
+<img class="figure" src="../assets/figures/gca.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="gcf"><h2><code>gcf</code></h2><p>The current figure number.</p><p class="calls"><code>gcf</code></p><pre data-language="matlab"><code>figure(3);
+gcf</code></pre>
+<pre class="answer"><samp>ans =
+
+     3</samp></pre></article><article class="function" id="get"><h2><code>get</code></h2><p>Read a property of the current axes: XLim, YLim, XTick, YTick, Title, XLabel or YLabel. get(gcf, 'Number') gives the number of the figure.</p><p class="calls"><code>get(gca, 'XLim')</code></p><pre data-language="matlab"><code>figure(2);
+get(gcf, 'Number')</code></pre>
+<pre class="answer"><samp>ans =
+
+     2</samp></pre></article><article class="function" id="gray"><h2><code>gray</code></h2><p>The colour map gray as a matrix: n rows (256 if left out) of red, green and blue from 0 to 1.</p><p class="calls"><code>gray, gray(n)</code></p><pre data-language="matlab"><code>imagesc(peaks(60));
+colormap(gray(64));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/gray.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="grid"><h2><code>grid</code></h2><p>Grid lines.</p><p class="calls"><code>grid on, grid off, grid minor</code></p><pre data-language="matlab"><code>plot((1:5).^2);
+grid on</code></pre>
+<img class="figure" src="../assets/figures/grid.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="hist"><h2><code>hist</code></h2><p>Histogram (older interface).</p><p class="calls"><code>hist(x), hist(x, nbins)</code></p><pre data-language="matlab"><code>rng(1);
+hist(randn(500, 1), 20)</code></pre>
+<img class="figure" src="../assets/figures/hist.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="histogram"><h2><code>histogram</code></h2><p>Histogram.</p><p class="calls"><code>histogram(x), histogram(x, nbins), histogram(x, edges, 'Normalization', 'pdf')</code></p><pre data-language="matlab"><code>rng(1);
+histogram(randn(1000, 1), 30)</code></pre>
+<img class="figure" src="../assets/figures/histogram.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="hold"><h2><code>hold</code></h2><p>Keep existing series when plotting again.</p><p class="calls"><code>hold on, hold off, hold all</code></p><pre data-language="matlab"><code>plot(1:5);
+hold on;
+plot((1:5).^2, 'r--')</code></pre>
+<img class="figure" src="../assets/figures/hold.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="hot"><h2><code>hot</code></h2><p>The colour map hot as a matrix: n rows (256 if left out) of red, green and blue from 0 to 1.</p><p class="calls"><code>hot, hot(n)</code></p><pre data-language="matlab"><code>imagesc(peaks(60));
+colormap(hot(64));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/hot.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="hsv"><h2><code>hsv</code></h2><p>The colour map hsv as a matrix: n rows (256 if left out) of red, green and blue from 0 to 1.</p><p class="calls"><code>hsv, hsv(n)</code></p><pre data-language="matlab"><code>imagesc(peaks(60));
+colormap(hsv(64));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/hsv.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="image"><h2><code>image</code></h2><p>Colour image of a matrix.</p><p class="calls"><code>image(C)</code></p><pre data-language="matlab"><code>image(magic(8))</code></pre>
+<img class="figure" src="../assets/figures/image.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="imagesc"><h2><code>imagesc</code></h2><p>Scaled colour image of a matrix.</p><p class="calls"><code>imagesc(C), imagesc(x, y, C)</code></p><pre data-language="matlab"><code>imagesc(peaks(60));
+colormap jet;
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/imagesc.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="imshow"><h2><code>imshow</code></h2><p>Show a matrix as an image.</p><p class="calls"><code>imshow(C)</code></p><pre data-language="matlab"><code>imshow(peaks(64))</code></pre>
+<img class="figure" src="../assets/figures/imshow.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="inferno"><h2><code>inferno</code></h2><p>The colour map inferno as a matrix: n rows (256 if left out) of red, green and blue from 0 to 1.</p><p class="calls"><code>inferno, inferno(n)</code></p><pre data-language="matlab"><code>imagesc(peaks(60));
+colormap(inferno(64));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/inferno.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="ishandle"><h2><code>ishandle</code></h2><p>True for a graphics handle value.</p><p class="calls"><code>ishandle(h)</code></p><pre data-language="matlab"><code>h = figure;
+ishandle(h)</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="jet"><h2><code>jet</code></h2><p>The colour map jet as a matrix: n rows (256 if left out) of red, green and blue from 0 to 1.</p><p class="calls"><code>jet, jet(n)</code></p><pre data-language="matlab"><code>imagesc(peaks(60));
+colormap(jet(64));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/jet.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="legend"><h2><code>legend</code></h2><p>Legend of the current axes.</p><p class="calls"><code>legend('a', 'b'), legend({'a', 'b'}), legend('show'|'off')</code></p><pre data-language="matlab"><code>plot([1 2 3; 3 2 1]');
+legend('up', 'down')</code></pre>
+<img class="figure" src="../assets/figures/legend.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="lines"><h2><code>lines</code></h2><p>The colours that successive lines get, as a matrix with one colour per row.</p><p class="calls"><code>lines(n)</code></p><pre data-language="matlab"><code>lines(3)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0000    0.4470    0.7410
+    0.8500    0.3250    0.0980
+    0.9290    0.6940    0.1250</samp></pre></article><article class="function" id="linkaxes"><h2><code>linkaxes</code></h2><p>Link the x axes of the subplots.</p><p class="calls"><code>linkaxes(axes, 'x')</code></p><pre data-language="matlab"><code>a = subplot(2, 1, 1);
+plot(1:9);
+b = subplot(2, 1, 2);
+plot(9:-1:1);
+linkaxes([a b], 'x')</code></pre>
+<img class="figure" src="../assets/figures/linkaxes.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="loglog"><h2><code>loglog</code></h2><p>Line plot with logarithmic axes.</p><p class="calls"><code>loglog(x, y)</code></p><pre data-language="matlab"><code>f = logspace(0, 3, 50);
+loglog(f, 1 ./ f.^2)</code></pre>
+<img class="figure" src="../assets/figures/loglog.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="magma"><h2><code>magma</code></h2><p>The colour map magma as a matrix: n rows (256 if left out) of red, green and blue from 0 to 1.</p><p class="calls"><code>magma, magma(n)</code></p><pre data-language="matlab"><code>imagesc(peaks(60));
+colormap(magma(64));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/magma.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="mesh"><h2><code>mesh</code></h2><p>Wireframe surface plot.</p><p class="calls"><code>mesh(Z), mesh(X, Y, Z)</code></p><pre data-language="matlab"><code>[x, y] = meshgrid(-3:0.3:3);
+mesh(x, y, sin(x) .* cos(y))</code></pre>
+<img class="figure" src="../assets/figures/mesh.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="nexttile"><h2><code>nexttile</code></h2><p>Move to the next tile of a tiledlayout.</p><p class="calls"><code>nexttile</code></p><pre data-language="matlab"><code>tiledlayout(2, 1);
+nexttile;
+plot(1:5);
+nexttile;
+plot(5:-1:1)</code></pre>
+<img class="figure" src="../assets/figures/nexttile.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="parula"><h2><code>parula</code></h2><p>The colour map parula as a matrix: n rows (256 if left out) of red, green and blue from 0 to 1.</p><p class="calls"><code>parula, parula(n)</code></p><pre data-language="matlab"><code>imagesc(peaks(60));
+colormap(parula(64));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/parula.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="pcolor"><h2><code>pcolor</code></h2><p>Pseudocolour plot.</p><p class="calls"><code>pcolor(C)</code></p><pre data-language="matlab"><code>pcolor(magic(6));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/pcolor.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="pie"><h2><code>pie</code></h2><p>Pie chart.</p><p class="calls"><code>pie(x), pie(x, labels)</code></p><pre data-language="matlab"><code>pie([40 35 25], {'rest', 'walk', 'run'})</code></pre>
+<img class="figure" src="../assets/figures/pie.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="pink"><h2><code>pink</code></h2><p>The colour map pink as a matrix: n rows (256 if left out) of red, green and blue from 0 to 1.</p><p class="calls"><code>pink, pink(n)</code></p><pre data-language="matlab"><code>imagesc(peaks(60));
+colormap(pink(64));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/pink.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="plasma"><h2><code>plasma</code></h2><p>The colour map plasma as a matrix: n rows (256 if left out) of red, green and blue from 0 to 1.</p><p class="calls"><code>plasma, plasma(n)</code></p><pre data-language="matlab"><code>imagesc(peaks(60));
+colormap(plasma(64));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/plasma.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="plot"><h2><code>plot</code></h2><p>2-D line plot.</p><p class="calls"><code>plot(y), plot(x, y), plot(x, y, 'r--o'), plot(x1, y1, x2, y2), plot(..., 'LineWidth', 2)</code></p><pre data-language="matlab"><code>x = linspace(0, 2*pi, 100);
+plot(x, sin(x), x, cos(x), 'r--');
+legend('sin', 'cos')</code></pre>
+<img class="figure" src="../assets/figures/plot.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="plot3"><h2><code>plot3</code></h2><p>3-D line plot.</p><p class="calls"><code>plot3(x, y, z)</code></p><pre data-language="matlab"><code>t = linspace(0, 6*pi, 300);
+plot3(cos(t), sin(t), t)</code></pre>
+<img class="figure" src="../assets/figures/plot3.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="polar"><h2><code>polar</code></h2><p>Polar line plot.</p><p class="calls"><code>polar(theta, rho)</code></p><pre data-language="matlab"><code>t = linspace(0, 2*pi, 200);
+polar(t, 1 + cos(t))</code></pre>
+<img class="figure" src="../assets/figures/polar.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="polarplot"><h2><code>polarplot</code></h2><p>Polar line plot.</p><p class="calls"><code>polarplot(theta, rho)</code></p><pre data-language="matlab"><code>t = linspace(0, 2*pi, 200);
+polarplot(t, abs(sin(2 * t)))</code></pre>
+<img class="figure" src="../assets/figures/polarplot.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="print"><h2><code>print</code></h2><p>Export the current figure as SVG.</p><p class="calls"><code>print('figure.svg', '-dsvg')</code></p><pre data-language="matlab"><code>plot(1:5);
+print('line.svg', '-dsvg')</code></pre>
+<img class="figure" src="../assets/figures/print.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="quiver"><h2><code>quiver</code></h2><p>Arrow plot.</p><p class="calls"><code>quiver(x, y, u, v)</code></p><pre data-language="matlab"><code>[x, y] = meshgrid(-2:0.5:2);
+quiver(x, y, -y, x)</code></pre>
+<img class="figure" src="../assets/figures/quiver.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="saveas"><h2><code>saveas</code></h2><p>Save a figure as SVG (or PNG from the window) when the script finishes.</p><p class="calls"><code>saveas(gcf, 'figure.svg')</code></p><pre data-language="matlab"><code>plot(1:5);
+saveas(gcf, 'line.svg')</code></pre>
+<img class="figure" src="../assets/figures/saveas.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="scatter"><h2><code>scatter</code></h2><p>Scatter plot.</p><p class="calls"><code>scatter(x, y), scatter(x, y, size, color)</code></p><pre data-language="matlab"><code>rng(1);
+scatter(randn(100, 1), randn(100, 1))</code></pre>
+<img class="figure" src="../assets/figures/scatter.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="semilogx"><h2><code>semilogx</code></h2><p>Line plot with a logarithmic x axis.</p><p class="calls"><code>semilogx(x, y)</code></p><pre data-language="matlab"><code>f = logspace(0, 4, 200);
+semilogx(f, 1 ./ sqrt(1 + (f / 100).^2))</code></pre>
+<img class="figure" src="../assets/figures/semilogx.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="semilogy"><h2><code>semilogy</code></h2><p>Line plot with a logarithmic y axis.</p><p class="calls"><code>semilogy(x, y)</code></p><pre data-language="matlab"><code>semilogy(0:10, exp(-(0:10)))</code></pre>
+<img class="figure" src="../assets/figures/semilogy.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="set"><h2><code>set</code></h2><p>Set properties of a series or of the axes.</p><p class="calls"><code>set(h, 'LineWidth', 2), set(gca, 'XScale', 'log')</code></p><pre data-language="matlab"><code>h = plot(1:5);
+set(h, 'LineWidth', 4)</code></pre>
+<img class="figure" src="../assets/figures/set.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="sgtitle"><h2><code>sgtitle</code></h2><p>Title above all subplots.</p><p class="calls"><code>sgtitle('text')</code></p><pre data-language="matlab"><code>subplot(1, 2, 1);
+plot(1:3);
+subplot(1, 2, 2);
+plot(3:-1:1);
+sgtitle('Two views')</code></pre>
+<img class="figure" src="../assets/figures/sgtitle.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="shg"><h2><code>shg</code></h2><p>Accepted; the Figures window shows the current figure.</p><p class="calls"><code>shg</code></p><pre data-language="matlab"><code>plot(1:5);
+shg</code></pre>
+<img class="figure" src="../assets/figures/shg.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="spectrogram_plot"><h2><code>spectrogram_plot</code></h2><p>Spectrogram image of a signal.</p><p class="calls"><code>spectrogram_plot(x, fs)</code></p><pre data-language="matlab"><code>fs = 500;
+t = 0:1/fs:4;
+spectrogram_plot(chirp(t, 5, 4, 100), fs)</code></pre>
+<img class="figure" src="../assets/figures/spectrogram_plot.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="spring"><h2><code>spring</code></h2><p>The colour map spring as a matrix: n rows (256 if left out) of red, green and blue from 0 to 1.</p><p class="calls"><code>spring, spring(n)</code></p><pre data-language="matlab"><code>imagesc(peaks(60));
+colormap(spring(64));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/spring.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="stairs"><h2><code>stairs</code></h2><p>Stairstep plot.</p><p class="calls"><code>stairs(y), stairs(x, y)</code></p><pre data-language="matlab"><code>stairs([1 3 2 4 4 1])</code></pre>
+<img class="figure" src="../assets/figures/stairs.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="stem"><h2><code>stem</code></h2><p>Stem plot.</p><p class="calls"><code>stem(y), stem(x, y)</code></p><pre data-language="matlab"><code>stem(0:20, 0.8.^(0:20))</code></pre>
+<img class="figure" src="../assets/figures/stem.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="subplot"><h2><code>subplot</code></h2><p>Select a tile of a grid of axes.</p><p class="calls"><code>subplot(m, n, p), subplot(mnp)</code></p><pre data-language="matlab"><code>subplot(1, 2, 1);
+plot(1:5);
+subplot(1, 2, 2);
+bar([3 1 2])</code></pre>
+<img class="figure" src="../assets/figures/subplot.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="summer"><h2><code>summer</code></h2><p>The colour map summer as a matrix: n rows (256 if left out) of red, green and blue from 0 to 1.</p><p class="calls"><code>summer, summer(n)</code></p><pre data-language="matlab"><code>imagesc(peaks(60));
+colormap(summer(64));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/summer.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="suptitle"><h2><code>suptitle</code></h2><p>Title above all subplots.</p><p class="calls"><code>suptitle('text')</code></p><pre data-language="matlab"><code>subplot(1, 2, 1);
+plot(1:3);
+subplot(1, 2, 2);
+plot(3:-1:1);
+suptitle('Two views')</code></pre>
+<img class="figure" src="../assets/figures/suptitle.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="surf"><h2><code>surf</code></h2><p>Surface plot.</p><p class="calls"><code>surf(Z), surf(X, Y, Z)</code></p><pre data-language="matlab"><code>surf(peaks(30));
+colormap parula;
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/surf.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="surface"><h2><code>surface</code></h2><p>Surface plot.</p><p class="calls"><code>surface(Z)</code></p><pre data-language="matlab"><code>surface(peaks(20))</code></pre>
+<img class="figure" src="../assets/figures/surface.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="text"><h2><code>text</code></h2><p>Text at a data position.</p><p class="calls"><code>text(x, y, 'label')</code></p><pre data-language="matlab"><code>plot(1:5);
+text(2, 4, 'a note')</code></pre>
+<img class="figure" src="../assets/figures/text.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="tiledlayout"><h2><code>tiledlayout</code></h2><p>Prepare an m-by-n grid for nexttile.</p><p class="calls"><code>tiledlayout(m, n)</code></p><pre data-language="matlab"><code>tiledlayout(1, 2);
+nexttile;
+plot(1:5);
+nexttile;
+stem([3 1 2])</code></pre>
+<img class="figure" src="../assets/figures/tiledlayout.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="title"><h2><code>title</code></h2><p>Axes title.</p><p class="calls"><code>title('text')</code></p><pre data-language="matlab"><code>plot(1:5);
+title('Heart rate')</code></pre>
+<img class="figure" src="../assets/figures/title.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="turbo"><h2><code>turbo</code></h2><p>The colour map turbo as a matrix: n rows (256 if left out) of red, green and blue from 0 to 1.</p><p class="calls"><code>turbo, turbo(n)</code></p><pre data-language="matlab"><code>imagesc(peaks(60));
+colormap(turbo(64));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/turbo.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="view"><h2><code>view</code></h2><p>Viewpoint of 3-D axes.</p><p class="calls"><code>view(az, el), view(2), view(3)</code></p><pre data-language="matlab"><code>surf(peaks(25));
+view(45, 60)</code></pre>
+<img class="figure" src="../assets/figures/view.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="viridis"><h2><code>viridis</code></h2><p>The colour map viridis as a matrix: n rows (256 if left out) of red, green and blue from 0 to 1.</p><p class="calls"><code>viridis, viridis(n)</code></p><pre data-language="matlab"><code>imagesc(peaks(60));
+colormap(viridis(64));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/viridis.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="winter"><h2><code>winter</code></h2><p>The colour map winter as a matrix: n rows (256 if left out) of red, green and blue from 0 to 1.</p><p class="calls"><code>winter, winter(n)</code></p><pre data-language="matlab"><code>imagesc(peaks(60));
+colormap(winter(64));
+colorbar</code></pre>
+<img class="figure" src="../assets/figures/winter.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="xlabel"><h2><code>xlabel</code></h2><p>x-axis label.</p><p class="calls"><code>xlabel('text')</code></p><pre data-language="matlab"><code>plot(0:5);
+xlabel('time (s)')</code></pre>
+<img class="figure" src="../assets/figures/xlabel.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="xlim"><h2><code>xlim</code></h2><p>x-axis limits.</p><p class="calls"><code>xlim([a b])</code></p><pre data-language="matlab"><code>plot(1:10);
+xlim([3 7])</code></pre>
+<img class="figure" src="../assets/figures/xlim.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="xline"><h2><code>xline</code></h2><p>Vertical reference line.</p><p class="calls"><code>xline(x), xline(x, '--', 'label')</code></p><pre data-language="matlab"><code>plot(1:10);
+xline(4, '--', 'stimulus')</code></pre>
+<img class="figure" src="../assets/figures/xline.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="xticklabels"><h2><code>xticklabels</code></h2><p>Words instead of numbers at the marks of the x axis. Without xticks they belong to 1, 2, 3 and so on.</p><p class="calls"><code>xticklabels({'a', 'b'}), xticklabels('auto')</code></p><pre data-language="matlab"><code>bar([62 71 95]);
+xticks(1:3);
+xticklabels({'rest', 'walk', 'run'})</code></pre>
+<img class="figure" src="../assets/figures/xticklabels.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="xticks"><h2><code>xticks</code></h2><p>Places of the marks on the x axis.</p><p class="calls"><code>xticks(v), xticks('auto'), v = xticks</code></p><pre data-language="matlab"><code>x = linspace(0, 2*pi, 100);
+plot(x, sin(x));
+xticks([0 pi 2*pi]);
+xticklabels({'0', 'pi', '2 pi'})</code></pre>
+<img class="figure" src="../assets/figures/xticks.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="ylabel"><h2><code>ylabel</code></h2><p>y-axis label.</p><p class="calls"><code>ylabel('text')</code></p><pre data-language="matlab"><code>plot(0:5);
+ylabel('voltage (mV)')</code></pre>
+<img class="figure" src="../assets/figures/ylabel.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="ylim"><h2><code>ylim</code></h2><p>y-axis limits.</p><p class="calls"><code>ylim([a b])</code></p><pre data-language="matlab"><code>plot(1:10);
+ylim([0 20])</code></pre>
+<img class="figure" src="../assets/figures/ylim.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="yline"><h2><code>yline</code></h2><p>Horizontal reference line.</p><p class="calls"><code>yline(y), yline(y, '--', 'label')</code></p><pre data-language="matlab"><code>plot([3 5 4 8 2]);
+yline(6, 'r--', 'limit')</code></pre>
+<img class="figure" src="../assets/figures/yline.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="yticklabels"><h2><code>yticklabels</code></h2><p>Words instead of numbers at the marks of the y axis. Without yticks they belong to 1, 2, 3 and so on.</p><p class="calls"><code>yticklabels({'a', 'b'}), yticklabels('auto')</code></p><pre data-language="matlab"><code>plot([1 2 3]);
+yticks([1 2 3]);
+yticklabels({'low', 'middle', 'high'})</code></pre>
+<img class="figure" src="../assets/figures/yticklabels.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="yticks"><h2><code>yticks</code></h2><p>Places of the marks on the y axis.</p><p class="calls"><code>yticks(v), yticks('auto'), v = yticks</code></p><pre data-language="matlab"><code>plot([1 5 3]);
+yticks([1 3 5])</code></pre>
+<img class="figure" src="../assets/figures/yticks.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="yyaxis"><h2><code>yyaxis</code></h2><p>Choose the side for the following plots.</p><p class="calls"><code>yyaxis left, yyaxis right</code></p><pre data-language="matlab"><code>yyaxis left;
+plot(1:5);
+yyaxis right;
+plot((1:5).^3)</code></pre>
+<img class="figure" src="../assets/figures/yyaxis.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="zlabel"><h2><code>zlabel</code></h2><p>z-axis label.</p><p class="calls"><code>zlabel('text')</code></p><pre data-language="matlab"><code>surf(peaks(20));
+zlabel('height')</code></pre>
+<img class="figure" src="../assets/figures/zlabel.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article><article class="function" id="zlim"><h2><code>zlim</code></h2><p>Limits of the vertical axis of a 3-D plot.</p><p class="calls"><code>zlim([a b])</code></p><pre data-language="matlab"><code>surf(peaks(20));
+zlim([-5 5])</code></pre>
+<img class="figure" src="../assets/figures/zlim.svg" alt="The figure that this example draws" width="454" height="287" loading="lazy"></article>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

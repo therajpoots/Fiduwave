@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily rhythm (cosinor) | Fiduwave</title>
+<meta name="description" content="Fits a wave of 24 hours to a long recording.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#sleep-daily-rhythm">Sleep &amp; daily rhythm</a></nav><h1>Daily rhythm (cosinor)</h1><p class="lead">Fits a wave of 24 hours to a long recording.</p><p class="meta"><code>rhythm.cosinor</code> · takes a signal · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-rhythm-cosinor.webp" aria-label="The block Daily rhythm (cosinor) at work"><source src="../media/block-rhythm-cosinor.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>The time of day at which temperature, movement or heart rate is highest, and by how much.</p></section><section class="watch-out"><h2>Watch out</h2><p>A wave is fitted to anything; look at R squared and p before you believe in a rhythm.</p></section></div><section class="text"><p>Least squares of <code>y = M + A cos(2 pi (t - peak) / period)</code>. M (mesor) is the mean level of the wave, A half of its swing. The p-value is that of an F test against no rhythm at all; it is too optimistic when neighbouring values resemble each other, as they do in most recordings. Reference: Cornelissen 2014.</p>
+</section><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Period (h)</strong><br><code>period_h</code></td><td><code>24</code></td><td>0.050 to 1000</td><td>The length of one wave: 24 for a day. <span class="also">The robustness test also tries <code>23.5</code>, <code>24.5</code>.</span></td></tr><tr><td><strong>Hour of the start</strong><br><code>start_hour</code></td><td><code>-1</code></td><td>-1 to 24</td><td>The time of the day at which the recording starts, such as 21.5 for half past nine in the evening.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Mean level (mesor)</strong><br><code>mesor</code></td><td>The middle of the fitted wave.</td></tr><tr><td><strong>Amplitude</strong><br><code>amplitude</code></td><td>Half of the swing of the fitted wave.</td></tr><tr><td><strong>Peak at</strong><br><code>peak_hour</code></td><td>Time of the top of the fitted wave.</td></tr><tr><td><strong>R²</strong><br><code>r_squared</code></td><td>Share of variance explained by the fit.</td></tr><tr><td><strong>p-value</strong><br><code>p_value</code></td><td>Probability of a result at least this extreme if there were no effect.</td></tr><tr><td><strong>Length</strong><br><code>days</code></td><td>Length of the recording in days.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#SLP-004">SLP-004</a> A wave can be fitted to half a day, but it says nothing about the other half.</li></ul><h2>In the methods text</h2><blockquote>Daily rhythm, with period h = 24, start hour = -1.</blockquote><h2>Source</h2><p>Cornelissen 2014</p><div class="two"><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#wrist_week">A week on the wrist</a></li></ul></section></div><h2>More from Sleep &amp; daily rhythm</h2><p class="chips"><a class="chip" href="../blocks/sleep-night.html">Summary of a night</a><a class="chip" href="../blocks/sleep-wrist.html">Sleep from wrist movement</a><a class="chip" href="../blocks/rhythm-rest-activity.html">Rest and activity</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

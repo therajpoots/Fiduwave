@@ -1,0 +1,1 @@
+{"captions":[[1.1,"Designs an IIR (Butterworth, Chebyshev, elliptic, Bessel) or FIR (window, least-squares, equiripple) filter, applies it, and exposes the design for the pole–zero and frequency-response windows."],[5.87,"For: Seeing what a filter really does before trusting it: magnitude, phase, group delay, poles and zeros."]],"seconds":10.13}

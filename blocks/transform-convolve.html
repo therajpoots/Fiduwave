@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convolution | Fiduwave</title>
+<meta name="description" content="Convolves the signal with a kernel: a list of numbers or a second signal.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#transforms-z-domain">Transforms &amp; z-domain</a></nav><h1>Convolution</h1><p class="lead">Convolves the signal with a kernel: a list of numbers or a second signal.</p><p class="meta"><code>transform.convolve</code> · takes a signal · gives a signal</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-transform-convolve.webp" aria-label="The block Convolution at work"><source src="../media/block-transform-convolve.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Applying any FIR response, smoothing kernels or matched filters.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Kernel</strong><br><code>kernel</code></td><td><code>1, 2, 1</code></td><td>text</td><td>The convolution kernel as a list of numbers.</td></tr><tr><td><strong>Second input</strong><br><code>second_input</code></td><td><em>empty</em></td><td>another step</td><td>The id of another step whose output is this block's second input. <span class="careful">The step must come before this one and be enabled.</span></td></tr><tr><td><strong>Normalise kernel</strong><br><code>normalise</code></td><td>on</td><td>on, off</td><td>Scale the kernel so its coefficients sum to 1.</td></tr><tr><td><strong>Mode</strong> <span class="tag">expert</span><br><code>mode</code></td><td><code>same</code></td><td><code>same</code> <code>full</code></td><td>The variant of the operation.</td></tr></table></div><h2>In the methods text</h2><blockquote>Convolution, with kernel = 1, 2, 1, mode = same, normalise = on.</blockquote><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/math-transforms.html">Envelope, autocorrelation, derivative</a></li></ul></section></div><h2>More from Transforms &amp; z-domain</h2><p class="chips"><a class="chip" href="../blocks/fft-spectrum.html">FFT</a><a class="chip" href="../blocks/transform-dct.html">Discrete cosine transform</a><a class="chip" href="../blocks/transform-hilbert.html">Hilbert: envelope / phase / frequency</a><a class="chip" href="../blocks/transform-cepstrum.html">Real cepstrum</a><a class="chip" href="../blocks/transform-autocorrelation.html">Autocorrelation</a><a class="chip" href="../blocks/transform-cross-correlation.html">Cross-correlation</a><a class="chip" href="../blocks/transform-derivative.html">Derivative</a><a class="chip" href="../blocks/transform-integrate.html">Integral</a><a class="chip" href="../blocks/zdomain-filter-design.html">Filter designer</a><a class="chip" href="../blocks/zdomain-transfer-function.html">Transfer function H(z) = B(z)/A(z)</a><a class="chip" href="../blocks/zdomain-signal-zeros.html">Zeros of a signal's z-transform</a><a class="chip" href="../blocks/zdomain-impulse-step.html">Impulse &amp; step response</a><a class="chip" href="../blocks/zdomain-response-table.html">Frequency response table</a><a class="chip" href="../blocks/sysid-identify.html">Fit a transfer function to a response</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

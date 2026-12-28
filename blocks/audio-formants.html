@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formants (LPC) | Fiduwave</title>
+<meta name="description" content="Follows the three lowest resonances of the mouth and throat, F1 to F3, with linear prediction.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#audio-speech">Audio &amp; speech</a></nav><h1>Formants (LPC)</h1><p class="lead">Follows the three lowest resonances of the mouth and throat, F1 to F3, with linear prediction.</p><p class="meta"><code>audio.formants</code> · takes a signal · gives several channels</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-audio-formants.webp" aria-label="The block Formants (LPC) at work"><source src="../media/block-audio-formants.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Telling vowels apart: F1 falls when the mouth closes, F2 rises when the tongue moves forward.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Highest formant (Hz)</strong><br><code>highest_formant_hz</code></td><td><code>5000</code></td><td>2000 to 20000</td><td>The program looks for formants below this frequency, and brings the sound to twice this rate first. <span class="careful">Far too high or too low a value makes the model miss a formant or invent one.</span> <span class="also">The robustness test also tries <code>4500</code>, <code>5500</code>.</span></td></tr><tr><td><strong>Frame length (s)</strong><br><code>frame_s</code></td><td><code>0.03</code></td><td>0.00500 to 1</td><td>Length of each short analysis frame in seconds.</td></tr><tr><td><strong>Hop (s)</strong><br><code>hop_s</code></td><td><code>0.01</code></td><td>0.000500 to 1</td><td>Time step between consecutive frames in seconds.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Formant median (Hz)</strong><br><code>formant_median_hz</code></td><td>Median frequency of the formant track over voiced frames.</td></tr></table></div><h2>In the methods text</h2><blockquote>Formants, with frame s = 0.03, highest formant hz = 5000, hop s = 0.01.</blockquote><h2>Source</h2><p>Markel &amp; Gray 1976</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/breath-voice.html">A voice under the microscope</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#audio_speech">Voice: pitch, formants, loudness</a></li></ul></section></div><h2>More from Audio &amp; speech</h2><p class="chips"><a class="chip" href="../blocks/audio-features.html">Frame features</a><a class="chip" href="../blocks/audio-mfcc.html">MFCC</a><a class="chip" href="../blocks/audio-pitch.html">Pitch</a><a class="chip" href="../blocks/audio-activity.html">Voice / sound activity</a><a class="chip" href="../blocks/audio-loudness.html">Loudness &amp; clipping</a><a class="chip" href="../blocks/audio-denoise.html">Spectral subtraction denoise</a><a class="chip" href="../blocks/audio-gtcc.html">Gammatone cepstral coefficients with deltas</a><a class="chip" href="../blocks/audio-descriptors.html">Spectral descriptors per frame</a><a class="chip" href="../blocks/audio-pitch-methods.html">Pitch by PEF, cepstrum, LHS or SRH with harmonic ratio</a><a class="chip" href="../blocks/audio-loudness-bs1770.html">Integrated loudness</a><a class="chip" href="../blocks/audio-weighting.html">Frequency weighting</a><a class="chip" href="../blocks/audio-bands.html">Octave and third-octave band levels</a><a class="chip" href="../blocks/audio-filterbank.html">Auditory filter banks</a><a class="chip" href="../blocks/audio-time-pitch.html">Time stretch / pitch shift</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

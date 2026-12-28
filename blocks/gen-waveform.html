@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waveform generator | Fiduwave</title>
+<meta name="description" content="Makes a test signal: sine, square, triangle, sawtooth, chirp, impulse, step, white or pink noise.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#signal-generators">Signal generators</a></nav><h1>Waveform generator</h1><p class="lead">Makes a test signal: sine, square, triangle, sawtooth, chirp, impulse, step, white or pink noise.</p><p class="meta"><code>gen.waveform</code> · takes anything · gives a signal</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-gen-waveform.webp" aria-label="The block Waveform generator at work"><source src="../media/block-gen-waveform.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Trying blocks on a known signal, or building test inputs for a filter.</p></section><section class="watch-out"><h2>Watch out</h2><p>It ignores its input except to copy the sampling rate and duration when you leave those at 0.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Waveform</strong><br><code>waveform</code></td><td><code>sine</code></td><td><code>sine</code> <code>square</code> <code>triangle</code> <code>sawtooth</code> <code>chirp</code> <code>impulse</code> <code>step</code> <code>white_noise</code> <code>pink_noise</code> <code>dc</code></td><td>The shape of the generated signal.</td></tr><tr><td><strong>Frequency (Hz)</strong><br><code>frequency_hz</code></td><td><code>1</code></td><td>0 to 1000000</td><td>Cycles per second of the generated waveform.</td></tr><tr><td><strong>Amplitude</strong><br><code>amplitude</code></td><td><code>1</code></td><td>0 to 1.00e9</td><td>The peak value of the generated signal.</td></tr><tr><td><strong>Sampling rate (Hz)</strong><br><code>fs</code></td><td><code>0</code></td><td>0 to 10000000</td><td>Samples per second; 0 copies the input's rate.</td></tr><tr><td><strong>Duration (s)</strong><br><code>duration_s</code></td><td><code>0</code></td><td>0 to 1000000</td><td>How many seconds to generate; 0 copies the input's duration.</td></tr><tr><td><strong>Offset</strong> <span class="tag">expert</span><br><code>offset</code></td><td><code>0</code></td><td>-1.00e9 to 1.00e9</td><td>A constant added to every sample.</td></tr><tr><td><strong>Phase (degrees)</strong> <span class="tag">expert</span><br><code>phase_deg</code></td><td><code>0</code></td><td>-360 to 360</td><td>The starting phase of the waveform.</td></tr><tr><td><strong>End frequency (Hz)</strong> <span class="tag">expert</span><br><code>end_frequency_hz</code></td><td><code>10</code></td><td>0 to 1000000</td><td>The frequency at the end of a chirp.</td></tr><tr><td><strong>Duty cycle</strong> <span class="tag">expert</span><br><code>duty</code></td><td><code>0.5</code></td><td>0 to 1</td><td>Fraction of each period that a square wave is high.</td></tr><tr><td><strong>At (s)</strong> <span class="tag">expert</span><br><code>at_s</code></td><td><code>0</code></td><td>0 to 1000000</td><td>Time of the impulse or step.</td></tr><tr><td><strong>Random seed</strong> <span class="tag">expert</span><br><code>seed</code></td><td><code>1</code></td><td>0 to 1000000</td><td>The starting number of the pseudo-random generator.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Samples</strong><br><code>n_samples</code></td><td>Number of generated samples.</td></tr></table></div><h2>In the methods text</h2><blockquote>Waveform generator, with amplitude = 1, at s = 0, duration s = 0, duty = 0.5, end frequency hz = 10, frequency hz = 1, fs = 0, offset = 0, phase deg = 0, seed = 1, waveform = sine.</blockquote><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/math-time-frequency.html">When does which frequency happen?</a></li></ul></section></div><h2>More from Signal generators</h2><p class="chips"><a class="chip" href="../blocks/gen-expression.html">Expression generator</a><a class="chip" href="../blocks/source-channel.html">Pick a channel</a><a class="chip" href="../blocks/source-all-channels.html">All channels</a><a class="chip" href="../blocks/generator-waveforms.html">Pulse, oscillator and noise generators</a><a class="chip" href="../blocks/generator-wnoise.html">Wavelet test signals</a><a class="chip" href="../blocks/generator-mvnrnd.html">Multivariate normal random channels</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

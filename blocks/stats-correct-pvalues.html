@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiple-comparison correction | Fiduwave</title>
+<meta name="description" content="Adjusts a list of p-values by Bonferroni, Holm or Benjamini–Hochberg FDR.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#statistics-agreement">Statistics &amp; agreement</a></nav><h1>Multiple-comparison correction</h1><p class="lead">Adjusts a list of p-values by Bonferroni, Holm or Benjamini–Hochberg FDR.</p><p class="meta"><code>stats.correct_pvalues</code> · takes anything · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-stats-correct-pvalues.webp" aria-label="The block Multiple-comparison correction at work"><source src="../media/block-stats-correct-pvalues.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Controlling false positives when many tests are run.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>p-values</strong><br><code>p_values</code></td><td><code>0.01, 0.04, 0.03, 0.2</code></td><td>text</td><td>A comma-separated list of p-values to correct.</td></tr><tr><td><strong>Method</strong><br><code>method</code></td><td><code>holm</code></td><td><code>bonferroni</code> <code>holm</code> <code>fdr</code></td><td>Which algorithm variant to use. <span class="also">The robustness test also tries <code>fdr</code>, <code>bonferroni</code>.</span></td></tr><tr><td><strong>Alpha</strong><br><code>alpha</code></td><td><code>0.05</code></td><td>0.000100 to 0.500</td><td>The bandwidth constraint of VMD.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>p value (as given)</strong><br><code>p_raw</code></td><td>The p value before the correction.</td></tr><tr><td><strong>p value (corrected)</strong><br><code>p_adjusted</code></td><td>The p value after the correction. Compare this one with your limit, such as 0.05.</td></tr><tr><td><strong>Significant before correction</strong><br><code>n_significant_raw</code></td><td>Tests significant at alpha before adjustment.</td></tr><tr><td><strong>Significant after correction</strong><br><code>n_significant_adjusted</code></td><td>Tests significant at alpha after adjustment.</td></tr><tr><td><strong>Tests</strong><br><code>n_tests</code></td><td>Number of p-values corrected.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#GEN-013">GEN-013</a> Many tests need multiple-comparison correction.</li></ul><h2>In the methods text</h2><blockquote>Multiple-comparison correction, with alpha = 0.05, method = holm, p values = 0.01, 0.04, 0.03, 0.2.</blockquote><h2>Source</h2><p>Bonferroni; Holm 1979; Benjamini &amp; Hochberg 1995</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/math-statistics.html">Is the difference real?</a></li></ul></section></div><h2>More from Statistics &amp; agreement</h2><p class="chips"><a class="chip" href="../blocks/stats-compare.html">Compare two sets</a><a class="chip" href="../blocks/stats-correlation.html">Correlation</a><a class="chip" href="../blocks/stats-trend.html">Trend over time</a><a class="chip" href="../blocks/stats-bland-altman.html">Bland–Altman &amp; concordance</a><a class="chip" href="../blocks/stats-normality.html">Normality check</a><a class="chip" href="../blocks/stats-anova.html">One-way ANOVA &amp; Kruskal–Wallis</a><a class="chip" href="../blocks/stats-describe-more.html">More descriptive statistics</a><a class="chip" href="../blocks/stats-normality-more.html">Normality and goodness-of-fit tests</a><a class="chip" href="../blocks/stats-compare-more.html">More group tests</a><a class="chip" href="../blocks/stats-posthoc.html">Post-hoc pairwise comparisons</a><a class="chip" href="../blocks/stats-distribution.html">Fit a probability distribution</a><a class="chip" href="../blocks/stats-factor-analysis.html">Factor analysis</a><a class="chip" href="../blocks/stats-anovan.html">N-way ANOVA</a><a class="chip" href="../blocks/stats-resample.html">Bootstrap and jackknife of a statistic</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

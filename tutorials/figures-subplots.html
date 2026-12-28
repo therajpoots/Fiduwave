@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figures with subplots | Fiduwave</title>
+<meta name="description" content="Plot steps build a figure with several panels: signal, spectrum, histogram and error bars, all from the pipeline.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#figures">Figures</a></nav><h1>Figures with subplots</h1><p class="lead">Plot steps build a figure with several panels: signal, spectrum, histogram and error bars, all from the pipeline.</p><p class="meta">Beginner · 0:22</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/figures-subplots.webp" aria-label="Figures with subplots"><source src="../media/figures-subplots.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.30"><time>0:02</time>One figure, four panels</button></li><li><button type="button" data-at="8.47"><time>0:08</time>Where a panel comes from</button></li><li><button type="button" data-at="14.90"><time>0:15</time>Change something</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/figures-subplots.mp4" download>Film (MP4, 2.2 MB)</a> <a class="button small" href="../media/figures-subplots.gif" download>Animated picture (GIF, 1.7 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>add a plot step</li><li>place it in a grid of panels</li><li>put two curves into one panel</li><li>see the figure in full size</li></ul></section><section><h2>Try it yourself</h2><p>Open <code>sample-data/mitdb/100.hea</code>, which comes with the program, or let the program show the tutorial: <em>Tutorials</em>, then <em>Figures with subplots</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>One figure, four panels</h3><p data-from="2.30">This figure was drawn by the pipeline. A double click on the tab gives it the whole window.</p><p data-from="5.47">Run the pipeline on another recording, and the same figure appears with the new data.</p><h3>Where a panel comes from</h3><p data-from="8.47">Every plot step says which figure, how many rows and columns, and which panel it draws.</p><p data-from="11.72">Plot steps with the same panel number share it: raw in grey, filtered in blue, beats in red.</p><h3>Change something</h3><p data-from="14.90">Change the kind of a plot and run again: the raw signal becomes a filled area.</p><p class="note">A histogram can show counts or probabilities, error bars can show the spread or the error of the mean, and every panel can have its own limits.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/plot-signal.html">Plot</a><a class="chip" href="../blocks/plot-spectrum.html">Plot spectrum</a><a class="chip" href="../blocks/plot-histogram.html">Histogram plot</a><a class="chip" href="../blocks/plot-errorbar.html">Error-bar plot</a><a class="chip" href="../blocks/plot-reference.html">Reference lines and text</a><a class="chip" href="../blocks/plot-figure.html">Figure properties</a><a class="chip" href="../blocks/plot-xy.html">Plot y against x</a><a class="chip" href="../blocks/plot-boxplot.html">Box plot</a><a class="chip" href="../blocks/plot-pie.html">Pie chart</a><a class="chip" href="../blocks/plot-polar.html">Polar plot / rose plot</a><a class="chip" href="../blocks/plot-quiver.html">Arrow plot of two signals</a></p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/math-formula.html"><small>Before</small>Write your own formula</a><a class="next" href="../tutorials/figures-3d.html"><small>Next</small>Surfaces and 3-D lines</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

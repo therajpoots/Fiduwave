@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The pulse wave | Fiduwave</title>
+<meta name="description" content="Find the pulses in a PPG, keep the good ones, measure their shape, and the time a pulse needs from the heart to the wrist.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#heart-and-blood">Heart and blood</a></nav><h1>The pulse wave</h1><p class="lead">Find the pulses in a PPG, keep the good ones, measure their shape, and the time a pulse needs from the heart to the wrist.</p><p class="meta">Beginner · 0:33</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/heart-pulse.webp" aria-label="The pulse wave"><source src="../media/heart-pulse.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.53"><time>0:03</time>Pulses</button></li><li><button type="button" data-at="9.63"><time>0:10</time>When the arm moves</button></li><li><button type="button" data-at="16.78"><time>0:17</time>The shape</button></li><li><button type="button" data-at="20.45"><time>0:20</time>From heart to wrist</button></li><li><button type="button" data-at="24.85"><time>0:25</time>Breathing</button></li><li><button type="button" data-at="28.73"><time>0:29</time>The right name</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/heart-pulse.mp4" download>Film (MP4, 3.7 MB)</a> <a class="button small" href="../media/heart-pulse.gif" download>Animated picture (GIF, 3.1 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>detect pulses</li><li>leave out pulses that movement has bent</li><li>measure the shape of a pulse</li><li>compute the pulse arrival time</li><li>why PRV is not HRV</li></ul></section><section><h2>Try it yourself</h2><p>Open <code>sample-data/synthetic/wearable.csv</code>, which comes with the program, or let the program show the tutorial: <em>Tutorials</em>, then <em>The pulse wave</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>Pulses</h3><p data-from="2.53">A PPG shines light into the skin. Every heartbeat sends a wave of blood through it, and less light comes back.</p><p data-from="6.22">The step marks the top of every pulse. The small second hill is the wave that returns from the body.</p><h3>When the arm moves</h3><p data-from="9.63">At second 99 this person starts to walk. The swinging arm bends the pulses, and swings are counted as heartbeats.</p><p data-from="13.40">So the next step compares every pulse with the typical one, and keeps only those that look like it.</p><h3>The shape</h3><p data-from="16.78">From the good pulses it measures how fast a pulse rises, how wide it is, and how high the second hill is.</p><h3>From heart to wrist</h3><p data-from="20.45">With an ECG beside it, the program measures how long each pulse travels, to its foot and to its peak.</p><p class="note">This is a synthetic recording, and its true time from the R peak to the top of the pulse is 360 milliseconds. Bent pulses are left out by themselves.</p><h3>Breathing</h3><p data-from="24.85">Breathing changes the height of the pulses. From that alone the step finds 15 breaths a minute.</p><h3>The right name</h3><p data-from="28.73">Variability from pulses is called PRV, not HRV. Put an HRV step behind the pulses, and a rule tells you.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/ppg-pulses.html">Pulse detection</a><a class="chip" href="../blocks/ppg-quality.html">Pulse quality</a><a class="chip" href="../blocks/ppg-morphology.html">Pulse morphology</a><a class="chip" href="../blocks/ppg-pat.html">Pulse arrival time</a><a class="chip" href="../blocks/ppg-derived-respiration.html">Respiration from PPG</a><a class="chip" href="../blocks/ppg-spo2.html">SpO2</a></p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/heart-intervals.html"><small>Before</small>Heartbeats from a strap or a watch</a><a class="next" href="../tutorials/heart-pressure.html"><small>Next</small>Blood pressure of every beat</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

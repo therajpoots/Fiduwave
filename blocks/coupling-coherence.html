@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coherence | Fiduwave</title>
+<meta name="description" content="Magnitude-squared coherence between two signals per frequency, with the cross-spectral phase.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#coupling-connectivity">Coupling &amp; connectivity</a></nav><h1>Coherence</h1><p class="lead">Magnitude-squared coherence between two signals per frequency, with the cross-spectral phase.</p><p class="meta"><code>coupling.coherence</code> · takes a signal · gives a spectrum</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-coupling-coherence.webp" aria-label="The block Coherence at work"><source src="../media/block-coupling-coherence.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>How strongly two signals share a rhythm, and the delay between them.</p></section><section class="watch-out"><h2>Watch out</h2><p>Between EEG electrodes, part of the coherence is volume conduction.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Second input</strong><br><code>second_input</code></td><td><em>empty</em></td><td>another step</td><td>The id of another step whose output is this block's second input. <span class="careful">The step must come before this one and be enabled.</span></td></tr><tr><td><strong>Other channel</strong><br><code>other_channel</code></td><td><em>empty</em></td><td>a channel or column</td><td>The name of another channel of the recording.</td></tr><tr><td><strong>Segment length (s)</strong><br><code>segment_s</code></td><td><code>2</code></td><td>0.010 to 10000</td><td>Length of each averaged segment in seconds. <span class="also">The robustness test also tries <code>1</code>, <code>4</code>.</span></td></tr><tr><td><strong>Lower frequency (Hz)</strong><br><code>low_hz</code></td><td><code>0</code></td><td>0 to 1000000</td><td>The lower edge of the band in hertz. <span class="careful">Must be below the upper edge and below half the sampling rate.</span></td></tr><tr><td><strong>Upper frequency (Hz)</strong><br><code>high_hz</code></td><td><code>100</code></td><td>0 to 1000000</td><td>The upper edge of the band in hertz. <span class="careful">Must be below half the sampling rate.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Mean coherence in band</strong><br><code>mean_coherence_in_band</code></td><td>Average coherence over the chosen band.</td></tr><tr><td><strong>Peak coherence</strong><br><code>peak_coherence</code></td><td>Largest coherence in the band.</td></tr><tr><td><strong>Peak coherence frequency (Hz)</strong><br><code>peak_coherence_hz</code></td><td>Frequency of the largest coherence.</td></tr><tr><td><strong>Phase at peak (rad)</strong><br><code>phase_at_peak_rad</code></td><td>Cross-spectral phase at the coherence peak.</td></tr><tr><td><strong>Delay at peak (ms)</strong><br><code>delay_at_peak_ms</code></td><td>Phase at the coherence peak converted to a time delay.</td></tr><tr><td><strong>Segments</strong><br><code>n_segments</code></td><td>Number of segments.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#EEG-004">EEG-004</a> Sensor-level connectivity can reflect volume conduction.</li></ul><h2>In the methods text</h2><blockquote>Coherence, with high hz = 100, low hz = 0, segment s = 2.</blockquote><h2>Source</h2><p>Welch 1967; Carter 1987</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/math-coupling.html">Do two signals belong together?</a></li></ul></section></div><h2>More from Coupling &amp; connectivity</h2><p class="chips"><a class="chip" href="../blocks/coupling-phase-sync.html">Phase locking</a><a class="chip" href="../blocks/coupling-pac.html">Phase–amplitude coupling</a><a class="chip" href="../blocks/coupling-information.html">Mutual information &amp; transfer entropy</a><a class="chip" href="../blocks/coupling-granger.html">Granger causality</a><a class="chip" href="../blocks/coupling-lagged-correlation.html">Lagged correlation</a><a class="chip" href="../blocks/coupling-connectivity.html">Connectivity matrix</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

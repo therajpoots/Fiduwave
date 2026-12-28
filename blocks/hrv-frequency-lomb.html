@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frequency-domain HRV (Lomb–Scargle) | Fiduwave</title>
+<meta name="description" content="Spectral HRV computed directly on the uneven RR series, without resampling.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#hrv">HRV</a></nav><h1>Frequency-domain HRV (Lomb–Scargle)</h1><p class="lead">Spectral HRV computed directly on the uneven RR series, without resampling.</p><p class="meta"><code>hrv.frequency_lomb</code> · takes intervals between beats · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-hrv-frequency-lomb.webp" aria-label="The block Frequency-domain HRV (Lomb–Scargle) at work"><source src="../media/block-hrv-frequency-lomb.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>A check against the resampled Welch estimate.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Lowest frequency (Hz)</strong><br><code>f_min_hz</code></td><td><code>0.003</code></td><td>0 to 1</td><td>Where the frequency axis starts.</td></tr><tr><td><strong>Highest frequency (Hz)</strong><br><code>f_max_hz</code></td><td><code>0.5</code></td><td>0.010 to 2</td><td>Where the frequency axis ends. <span class="careful">Cannot exceed half the sampling rate.</span></td></tr><tr><td><strong>Resolution (Hz)</strong><br><code>resolution_hz</code></td><td><code>0.001</code></td><td>1.00e-5 to 0.100</td><td>Frequency step of the computed spectrum. <span class="also">The robustness test also tries <code>0.002</code>.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>ULF power</strong><br><code>ulf_power</code></td><td>Power below 0.003 Hz (ms²).</td></tr><tr><td><strong>VLF power</strong><br><code>vlf_power</code></td><td>Power in 0.003–0.04 Hz (ms²).</td></tr><tr><td><strong>LF power</strong><br><code>lf_power</code></td><td>Power in 0.04–0.15 Hz (ms²).</td></tr><tr><td><strong>HF power</strong><br><code>hf_power</code></td><td>Power in 0.15–0.40 Hz (ms²).</td></tr><tr><td><strong>Total power</strong><br><code>total_power</code></td><td>Integrated power over the analysed range.</td></tr><tr><td><strong>LF/HF</strong><br><code>lf_hf</code></td><td>Ratio of LF to HF power.</td></tr><tr><td><strong>LF (n.u.)</strong><br><code>lf_nu</code></td><td>LF power as a percentage of LF + HF.</td></tr><tr><td><strong>HF (n.u.)</strong><br><code>hf_nu</code></td><td>HF power as a percentage of LF + HF.</td></tr><tr><td><strong>HF peak (Hz)</strong><br><code>hf_peak_hz</code></td><td>Frequency of the strongest point in the HF band.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#ECG-003">ECG-003</a> HRV describes sinus rhythm; it must not be computed during atrial fibrillation or with many ectopic beats.</li><li><a href="../rules.html#ECG-004">ECG-004</a> LF power needs about 2 minutes of data; 5 minutes is the standard.</li><li><a href="../rules.html#ECG-007">ECG-007</a> If breathing is slower than 0.15 Hz or faster than 0.40 Hz, the standard HF band is misleading.</li><li><a href="../rules.html#ECG-008">ECG-008</a> LF/HF should not be presented as a simple sympathetic-to-parasympathetic balance.</li></ul><h2>In the methods text</h2><blockquote>Frequency-domain HRV, with f max hz = 0.5, f min hz = 0.003, resolution hz = 0.001.</blockquote><h2>Source</h2><p>Lomb 1976; Scargle 1982; Clifford &amp; Tarassenko 2005</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/heart-hrv-advanced.html">HRV beyond RMSSD</a></li></ul></section></div><h2>More from HRV</h2><p class="chips"><a class="chip" href="../blocks/hrv-clean.html">RR artifact correction</a><a class="chip" href="../blocks/hrv-time-domain.html">Time-domain HRV</a><a class="chip" href="../blocks/hrv-frequency-domain.html">Frequency-domain HRV</a><a class="chip" href="../blocks/hrv-nonlinear.html">Nonlinear HRV</a><a class="chip" href="../blocks/hrv-geometric.html">Geometric HRV</a><a class="chip" href="../blocks/hrv-nonlinear-extended.html">Nonlinear HRV</a><a class="chip" href="../blocks/hrv-mse.html">Multiscale entropy</a><a class="chip" href="../blocks/hrv-time-varying.html">Time-varying HRV</a><a class="chip" href="../blocks/hrv-long-term.html">Long-term HRV</a><a class="chip" href="../blocks/hrv-rsa.html">Respiratory sinus arrhythmia</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

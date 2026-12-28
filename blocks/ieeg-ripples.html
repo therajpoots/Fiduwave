@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fast oscillations (ripples, HFO) | Fiduwave</title>
+<meta name="description" content="Finds short bursts of fast waves, 80 to 500 a second, in electrodes inside the brain.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#nerve-cells">Nerve cells</a></nav><h1>Fast oscillations (ripples, HFO)</h1><p class="lead">Finds short bursts of fast waves, 80 to 500 a second, in electrodes inside the brain.</p><p class="meta"><code>ieeg.ripples</code> · takes a signal · gives marked beats or peaks</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-ieeg-ripples.webp" aria-label="The block Fast oscillations (ripples, HFO) at work"><source src="../media/block-ieeg-ripples.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Research on memory (ripples of the hippocampus) and on epilepsy.</p></section><section class="watch-out"><h2>Watch out</h2><p>A sharp spike becomes an oscillation when it is filtered. Look at the raw signal of every event.</p></section></div><section class="text"><p>The signal is band-passed, its RMS is taken over 3 ms, and an event is a stretch of at least 6 ms above the mean plus five standard deviations with at least six single waves. Reference: Staba et al. 2002. The effect of the filter on sharp spikes is described by Bénar et al. 2010.</p>
+</section><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Lower frequency (Hz)</strong><br><code>low_hz</code></td><td><code>80</code></td><td>20 to 1000</td><td>The lower edge of the band in hertz. <span class="careful">Must be below the upper edge and below half the sampling rate.</span> <span class="also">The robustness test also tries <code>100</code>.</span></td></tr><tr><td><strong>Upper frequency (Hz)</strong><br><code>high_hz</code></td><td><code>500</code></td><td>40 to 5000</td><td>The upper edge of the band in hertz. <span class="careful">Must be below half the sampling rate.</span> <span class="also">The robustness test also tries <code>250</code>.</span></td></tr><tr><td><strong>Limit (standard deviations)</strong><br><code>threshold_sd</code></td><td><code>5</code></td><td>1 to 50</td><td>How far the strength must rise above its mean. <span class="careful">In a recording full of events the standard deviation grows, and the limit with it; lower it then.</span> <span class="also">The robustness test also tries <code>4</code>, <code>6</code>.</span></td></tr><tr><td><strong>Shortest event (ms)</strong> <span class="tag">expert</span><br><code>min_ms</code></td><td><code>6</code></td><td>1 to 200</td><td>Shorter rises are ignored.</td></tr><tr><td><strong>Join events closer than (ms)</strong> <span class="tag">expert</span><br><code>join_ms</code></td><td><code>10</code></td><td>0 to 200</td><td>Two rises with a shorter gap are one event.</td></tr><tr><td><strong>Fewest waves</strong> <span class="tag">expert</span><br><code>min_peaks</code></td><td><code>6</code></td><td>2 to 50</td><td>So many half waves must be clearly above the noise. <span class="also">The robustness test also tries <code>4</code>, <code>8</code>.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Events</strong><br><code>n_events</code></td><td>Number of events.</td></tr><tr><td><strong>Events per minute</strong><br><code>events_per_min</code></td><td>How often a fast oscillation happens.</td></tr><tr><td><strong>Mean frequency</strong><br><code>mean_frequency_hz</code></td><td>Average frequency of the waves inside the events.</td></tr><tr><td><strong>Mean duration</strong><br><code>mean_duration_ms</code></td><td>Average length of an event.</td></tr><tr><td><strong>Mean strength</strong><br><code>mean_strength</code></td><td>RMS of the filtered signal inside the events.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#SPK-003">SPK-003</a> A band-pass filter answers to every sharp edge with a short oscillation.</li><li><a href="../rules.html#SPK-004">SPK-004</a> To show waves of 500 Hz well, a recording needs about four samples for each of them.</li></ul><h2>In the methods text</h2><blockquote>Fast oscillations, with high hz = 500, join ms = 10, low hz = 80, min ms = 6, min peaks = 6, threshold sd = 5.</blockquote><h2>Source</h2><p>Staba et al. 2002</p><div class="two"><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#brain_ripples">Fast oscillations (ripples)</a></li></ul></section></div><h2>More from Nerve cells</h2><p class="chips"><a class="chip" href="../blocks/spikes-detect.html">Spike detection</a><a class="chip" href="../blocks/spikes-sort.html">Spike sorting into units</a><a class="chip" href="../blocks/spikes-train.html">Spike train statistics</a><a class="chip" href="../blocks/spikes-psth.html">Answer to an event</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

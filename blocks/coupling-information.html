@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mutual information &amp; transfer entropy | Fiduwave</title>
+<meta name="description" content="Information shared between two signals and the directed information flow from each to the other.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#coupling-connectivity">Coupling &amp; connectivity</a></nav><h1>Mutual information &amp; transfer entropy</h1><p class="lead">Information shared between two signals and the directed information flow from each to the other.</p><p class="meta"><code>coupling.information</code> · takes a signal · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-coupling-information.webp" aria-label="The block Mutual information &amp; transfer entropy at work"><source src="../media/block-coupling-information.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Nonlinear dependence and direction without a linear model.</p></section><section class="watch-out"><h2>Watch out</h2><p>Binned estimates need many samples and depend on the bin count.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Second input</strong><br><code>second_input</code></td><td><em>empty</em></td><td>another step</td><td>The id of another step whose output is this block's second input. <span class="careful">The step must come before this one and be enabled.</span></td></tr><tr><td><strong>Other channel</strong><br><code>other_channel</code></td><td><em>empty</em></td><td>a channel or column</td><td>The name of another channel of the recording.</td></tr><tr><td><strong>Bins</strong><br><code>bins</code></td><td><code>8</code></td><td>2 to 64</td><td>Number of bins (intervals) used for histograms or probability estimates. <span class="also">The robustness test also tries <code>6</code>, <code>12</code>.</span></td></tr><tr><td><strong>Lag (samples)</strong><br><code>lag_samples</code></td><td><code>1</code></td><td>1 to 10000</td><td>Delay used for transfer entropy.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Mutual information (bits)</strong><br><code>mutual_information_bits</code></td><td>Information shared between the two signals.</td></tr><tr><td><strong>Transfer entropy A → B (bits)</strong><br><code>te_a_to_b_bits</code></td><td>Information the past of A adds about the future of B.</td></tr><tr><td><strong>Transfer entropy B → A (bits)</strong><br><code>te_b_to_a_bits</code></td><td>Information the past of B adds about the future of A.</td></tr><tr><td><strong>Net transfer entropy (bits)</strong><br><code>net_te_a_to_b_bits</code></td><td>TE A→B minus TE B→A; positive means A drives B more.</td></tr></table></div><h2>In the methods text</h2><blockquote>Mutual information &amp; transfer entropy, with bins = 8, lag samples = 1.</blockquote><h2>Source</h2><p>Shannon 1948; Schreiber 2000</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/math-coupling.html">Do two signals belong together?</a></li></ul></section></div><h2>More from Coupling &amp; connectivity</h2><p class="chips"><a class="chip" href="../blocks/coupling-coherence.html">Coherence</a><a class="chip" href="../blocks/coupling-phase-sync.html">Phase locking</a><a class="chip" href="../blocks/coupling-pac.html">Phase–amplitude coupling</a><a class="chip" href="../blocks/coupling-granger.html">Granger causality</a><a class="chip" href="../blocks/coupling-lagged-correlation.html">Lagged correlation</a><a class="chip" href="../blocks/coupling-connectivity.html">Connectivity matrix</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

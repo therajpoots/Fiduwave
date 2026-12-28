@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User guide | Fiduwave</title>
+<meta name="description" content="How to work with Fiduwave: the window, pipelines, trust, scripts, figures and reports.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="tutorials/index.html">Tutorials</a><a href="blocks/index.html">Blocks</a><a href="functions/index.html">Functions</a><a href="rules.html">Rules</a><a href="guide.html" aria-current="page">Guide</a><a href="get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<div class="document"><aside><nav aria-label="On this page"><strong>On this page</strong><ul><li><a href="#tutorial-controls">Tutorial controls</a></li><li><a href="#the-window">The window</a></li><li><a href="#open-a-recording">Open a recording</a></li><li><a href="#build-a-pipeline">Build a pipeline</a></li><li><a href="#run-it">Run it</a></li><li><a href="#can-you-trust-the-number">Can you trust the number?</a></li><li><a href="#save-and-share">Save and share</a></li><li><a href="#two-devices-two-clocks">Two devices, two clocks</a></li><li><a href="#commands-and-scripts">Commands and scripts</a></li><li><a href="#help">Help</a></li><li><a href="#the-command-line">The command line</a></li><li><a href="#what-the-program-stores">What the program stores</a></li></ul></nav></aside><article><h1 id="user-guide">User guide</h1>
+<p>This guide describes the whole program in the order in which you meet it. To learn by watching, press <strong>Tutorials</strong> in the toolbar: 97 of them play in your own window. For the first steps read</p>
+<p><code>docs/GET-STARTED.md</code>; for what the program cannot do read <code>docs/LIMITS.md</code>.</p>
+<h2 id="tutorial-controls">Tutorial controls</h2>
+<p>Playback at 1x now takes half the original time. Press <code>+</code> or <code>-</code> to change speed, Space to pause or resume, and Esc to leave the lesson. The website also has playback controls. A GIF has fixed timing; open the video for speed control.</p>
+<h2 id="the-window">The window</h2>
+<p>The first screen offers four things: open a recording, make a test signal, use the command window, watch a tutorial. Below them are sample recordings and the files you opened last. If you worked before, <em>Go on where you stopped</em> brings back the recording, the pipeline, the script and the layout.</p>
+<p>Above the panes are the menus, the toolbar and eight <strong>workspaces</strong>: Project, Import, Sync, Clean, Analyse, Script, Trust and Report. A workspace is only an arrangement of panes for one kind of work; the recording and the pipeline stay the same. The line at the bottom shows the <strong>main result</strong>, how much of the data was kept, and what the program did last.</p>
+<p>Every pane is a tab. Drag it to another place, pull at the gap between two panes to resize them, double-click the tab to see one pane alone. <em>View &gt; Windows</em> opens and closes panes, <em>View &gt; Reset layout</em> puts everything back. The theme is dark or light, and <code>Ctrl</code> with plus or minus changes the size of all text.</p>
+<div class="wide"><table>
+<thead><tr><th>Pane</th><th>What it shows</th></tr></thead>
+<tr><td>Signals</td><td>the channels with their kind, rate and length, the context (species, mains, electrode site), the check of the timestamps, the events</td></tr>
+<tr><td>Node library</td><td>all blocks by category, with a search</td></tr>
+<tr><td>Timeline</td><td>the raw signal, the result of the chosen step and what it removed, one above the other; events, detected points, quality</td></tr>
+<tr><td>Node editor</td><td>the pipeline</td></tr>
+<tr><td>Inspector</td><td>settings and results of the chosen step, the main result, the conclusion check</td></tr>
+<tr><td>Values</td><td>every number of the chosen step with its unit and meaning</td></tr>
+<tr><td>Figures</td><td>plots made by plot blocks, by analysis blocks and by scripts</td></tr>
+<tr><td>Heat map, Spectrum, Curve, Poincaré, Histogram, Response, Pole-zero</td><td>the view that fits the chosen step; it comes forward by itself</td></tr>
+<tr><td>Findings</td><td>what the validity rules say about this run</td></tr>
+<tr><td>Trust card</td><td>can you believe the main result?</td></tr>
+<tr><td>Report</td><td>the report before you save it</td></tr>
+<tr><td>Sync</td><td>bring a second device onto the same clock</td></tr>
+<tr><td>Commands, Script editor, Variables</td><td>the script language</td></tr>
+<tr><td>Help</td><td>explains what is under the pointer</td></tr>
+</table></div>
+<h2 id="open-a-recording">Open a recording</h2>
+<p>Press <strong>Open</strong> (<code>Ctrl+O</code>) or drop a file on the window. The program reads CSV and text, including the exports of AcqKnowledge, LabChart, OpenSignals, OpenBCI, Shimmer, Polar and Empatica; Excel; MATLAB</p>
+<p><code>.mat</code> (saved with <code>-v7</code> or older); EEGLAB <code>.set</code>; EDF, EDF+ and BDF; WFDB (PhysioNet); BrainVision; WAV; NIfTI; NumPy <code>.npy</code>; raw numbers; and its own JSON. The file itself is never changed, and its checksum goes into every report.</p>
+<p>When a file does not say how fast it was sampled, a window asks. It shows the first rows, guesses names, kinds and units, and tells which heart rate each sampling rate would give, so that a wrong one is seen at once. <em>Import settings</em> in the pane Signals opens this window again later.</p>
+<p><em>Test signal</em> makes one of 13 kinds of signal from a computer model. The true answer is known and marked, which is a good way to learn a method or to check a pipeline.</p>
+<h3 id="heartbeat-interval-files">Heartbeat interval files</h3>
+<p>A list of intervals is not a uniformly sampled waveform. Select the heartbeat interval option on import, confirm the time unit and inspect the correction percentage. On the command line use <code>--fs intervals</code> for interval lists. Do not use this option for ECG amplitudes or absolute beat timestamps.</p>
+<h2 id="build-a-pipeline">Build a pipeline</h2>
+<p>A pipeline is a chain of steps. Each step takes one input on its left and gives one result on its right. <strong>Templates</strong> holds 59 ready pipelines, grouped by signal. To build your own:</p>
+<ul>
+<li>Click a block in the node library: it comes behind the chosen step. Drag it onto the canvas to put it where you want, or onto a wire to put it in between.</li>
+<li>Or double-click the empty canvas and type what you need, such as <em>notch</em> or <em>remove mains hum</em>.</li>
+<li>Drag from the right side of a step to the left side of another to connect them. What does not fit is refused with the reason.</li>
+<li>A step that cannot use its input turns red and says what it needs. The Inspector offers the steps that would give it; one click repairs the pipeline.</li>
+<li>Double-click a step for all its options, with their explanation, default, limits and the alternatives that the robustness test tries.</li>
+<li>Some blocks compare two signals. Choose the second one in their settings; its wire is dashed.</li>
+</ul>
+<p><code>Ctrl+D</code> copies a step with its settings, <em>Enable/disable</em> leaves a step out without removing it, and</p>
+<p><code>Ctrl+Z</code> takes back anything.</p>
+<h2 id="run-it">Run it</h2>
+<p>Press <strong>Run</strong> (<code>F5</code>). With <strong>Live</strong> switched on, every change runs by itself. <em>Stop</em> ends a long job; the last result stays on the screen.</p>
+<p>Before anything is computed, the <strong>validity rules</strong> look at the pipeline and the recording. A rule can <em>note</em> something, <em>warn</em>, or <em>block</em> the run, for example when a filter limit lies above half the sampling rate. The pane Findings says what is wrong and what to do. If you have a good reason, you can override a rule; the reason is printed in the report.</p>
+<p>A step may also refuse to answer: heart rate variability is not computed during atrial fibrillation, because the number would describe the arrhythmia.</p>
+<h2 id="can-you-trust-the-number">Can you trust the number?</h2>
+<p>The <strong>trust card</strong> shows the main result with the share of the data that was used, the beats that were corrected, and the rules that were broken. The program chooses the main result itself (the first number of the last step that measures something) until you choose another one in the Inspector.</p>
+<p><strong>Robustness</strong> repeats the analysis with other settings that are also reasonable. The card then shows the range of all results and which setting moves them most: that is the choice to justify in your methods.</p>
+<p>Under <em>Conclusion check</em> you can write the sentence that matters to you, such as <em>RMSSD &gt; 20</em>. The card says in how many of the variants it holds.</p>
+<h2 id="save-and-share">Save and share</h2>
+<ul>
+<li><strong>Report</strong> writes a folder: the report, every number, the settings, the checksum of the recording, the text for your methods section, the figures and a Python script that repeats the analysis.</li>
+<li><strong>Python</strong> writes only the script. It needs NumPy and SciPy. Blocks without an equivalent there are written as comments, so that nothing is hidden.</li>
+<li><code>Ctrl+S</code> saves the pipeline as a small text file that can be read, compared and sent to others.</li>
+<li><em>File &gt; Batch run on a folder</em> runs the pipeline on every recording of a folder. One table shows the main result of each; a click on a name opens it.</li>
+<li>Figures are saved as SVG or as PNG with 150 to 600 dots per inch, in the width of a journal column.</li>
+</ul>
+<h2 id="two-devices-two-clocks">Two devices, two clocks</h2>
+<p>The workspace <strong>Sync</strong> lines up a second recording of the same heart. The program finds the difference in start time and in clock speed from the heartbeats that both recorded, and tells how exact the result is and for which analyses that is enough.</p>
+<h2 id="commands-and-scripts">Commands and scripts</h2>
+<p>The program understands the MATLAB language. The recording is there as <code>x</code> (the chosen channel), <code>t</code>,</p>
+<p><code>fs</code> and <code>rec</code>; the results of the pipeline are in <code>results.&lt;step&gt;</code>. Type into the pane Commands, or write a script and run it with <code>F9</code>. <code>Tab</code> completes names, <code>help name</code> explains a function, <code>lookfor word</code> finds one. 817 functions are built in: matrices, texts, cells and structures, files, filters, spectra, wavelets, statistics, optimisation and plots. <code>docs/MATLAB-COVERAGE.md</code> lists them, and <code>docs/LIMITS.md</code> says what is different.</p>
+<p>The block <em>MATLAB script</em> runs a script as a step of the pipeline. What it leaves in <code>y</code> goes on to the next step.</p>
+<h2 id="help">Help</h2>
+<p>Rest the pointer on anything. A box says what it is, what it is for, what it does right now with your settings, and what to watch out for. Choose at the bottom right how much you want to read: Student, Researcher, Expert or Off. <em>Search help</em> finds a tool when you know what you want but not its name. <em>Help &gt; Keyboard and mouse</em> lists every shortcut.</p>
+<p><strong>Guided</strong> mode hides the settings that are rarely needed, <strong>Expert</strong> mode shows all of them and the notes of the rules.</p>
+<h2 id="the-command-line">The command line</h2>
+<p><code>fiduwave.exe</code> does the same without a window. <code>fiduwave --help</code> and <code>fiduwave &lt;command&gt; --help</code> explain everything.</p>
+<pre><code>fiduwave import   file.csv --fs 250            what is in the file?
+fiduwave synth    ecg --duration 300 --out ecg.csv
+fiduwave templates                             fiduwave blocks        fiduwave rules
+fiduwave check    hrv_short_term ecg.csv       only the rules
+fiduwave run      hrv_short_term ecg.csv --robust --out report
+fiduwave batch    hrv_short_term folder --out reports
+fiduwave plot     figure_ecg_overview ecg.csv --out figures
+fiduwave script   analysis.m ecg.csv --out figures
+fiduwave sync     first.csv second.csv
+fiduwave export-python hrv_short_term --out repeat.py
+fiduwave bench    --dir sample-data/mitdb --method all
+fiduwave help-search remove mains hum</code></pre>
+<p>The desktop program takes options as well, for example</p>
+<p><code>fiduwave-app --open ecg.csv --template hrv_short_term --run --tab Trust</code>.</p>
+<h2 id="what-the-program-stores">What the program stores</h2>
+<p>Settings, the list of recent files and the last session are in <code>%LOCALAPPDATA%\Fiduwave</code>. The session holds the path of the recording, not its data. Nothing leaves your computer: there is no network code in the program. Delete the folder to forget everything.</p>
+</article></div>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="get-started.html">Get started</a><a href="tutorials/index.html">Tutorials</a><a href="guide.html">User guide</a><a href="command-line.html">Command line</a></div>
+<div><a href="blocks/index.html">Blocks</a><a href="functions/index.html">Functions</a><a href="templates.html">Templates</a><a href="formats.html">File formats</a></div>
+<div><a href="validation.html">Validation</a><a href="limits.html">Limits</a><a href="rules.html">Rules</a><a href="licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

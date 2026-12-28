@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit a transfer function to a response (Prony, Steiglitz–McBride, invfreqz) | Fiduwave</title>
+<meta name="description" content="Treats the input as an impulse response and fits a rational transfer function to it by Prony's method, the Steiglitz–McBride iteration or a frequency-domain least-squares fit.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#transforms-z-domain">Transforms &amp; z-domain</a></nav><h1>Fit a transfer function to a response (Prony, Steiglitz–McBride, invfreqz)</h1><p class="lead">Treats the input as an impulse response and fits a rational transfer function to it by Prony's method, the Steiglitz–McBride iteration or a frequency-domain least-squares fit.</p><p class="meta"><code>sysid.identify</code> · takes a signal · gives several channels</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-sysid-identify.webp" aria-label="The block Fit a transfer function to a response (Prony, Steiglitz–McBride, invfreqz) at work"><source src="../media/block-sysid-identify.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Modelling a measured system (an electrode, an amplifier, a mechanical response) with a few coefficients so it can be analysed or inverted.</p></section><section class="watch-out"><h2>Watch out</h2><p>The model orders are a choice; compare the fitted impulse response with the original before trusting the coefficients.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Method</strong><br><code>method</code></td><td><code>prony</code></td><td><code>prony</code> <code>stmcb</code> <code>invfreqz</code> <code>invfreqs</code></td><td>Which algorithm variant to use. <span class="also">The robustness test also tries <code>stmcb</code>.</span></td></tr><tr><td><strong>Numerator order</strong><br><code>numerator_order</code></td><td><code>2</code></td><td>0 to 50</td><td>Number of zeros of the fitted transfer function.</td></tr><tr><td><strong>Denominator order</strong><br><code>denominator_order</code></td><td><code>2</code></td><td>1 to 50</td><td>Number of poles of the fitted transfer function.</td></tr><tr><td><strong>Iterations</strong> <span class="tag">expert</span><br><code>iterations</code></td><td><code>5</code></td><td>1 to 100</td><td>Robustness iterations of LOWESS.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Relative error</strong><br><code>relative_error</code></td><td>Frobenius error of the reconstruction relative to the data.</td></tr><tr><td><strong>Order</strong><br><code>order</code></td><td>Model order used.</td></tr></table></div><h2>In the methods text</h2><blockquote>Fit a transfer function to a response, with denominator order = 2, iterations = 5, method = prony, numerator order = 2.</blockquote><h2>Source</h2><p>MATLAB prony, stmcb, invfreqz, invfreqs</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/math-control.html">Control systems</a></li></ul></section></div><h2>More from Transforms &amp; z-domain</h2><p class="chips"><a class="chip" href="../blocks/fft-spectrum.html">FFT</a><a class="chip" href="../blocks/transform-dct.html">Discrete cosine transform</a><a class="chip" href="../blocks/transform-hilbert.html">Hilbert: envelope / phase / frequency</a><a class="chip" href="../blocks/transform-cepstrum.html">Real cepstrum</a><a class="chip" href="../blocks/transform-autocorrelation.html">Autocorrelation</a><a class="chip" href="../blocks/transform-cross-correlation.html">Cross-correlation</a><a class="chip" href="../blocks/transform-convolve.html">Convolution</a><a class="chip" href="../blocks/transform-derivative.html">Derivative</a><a class="chip" href="../blocks/transform-integrate.html">Integral</a><a class="chip" href="../blocks/zdomain-filter-design.html">Filter designer</a><a class="chip" href="../blocks/zdomain-transfer-function.html">Transfer function H(z) = B(z)/A(z)</a><a class="chip" href="../blocks/zdomain-signal-zeros.html">Zeros of a signal's z-transform</a><a class="chip" href="../blocks/zdomain-impulse-step.html">Impulse &amp; step response</a><a class="chip" href="../blocks/zdomain-response-table.html">Frequency response table</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

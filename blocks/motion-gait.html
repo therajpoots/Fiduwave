@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regularity and symmetry of walking | Fiduwave</title>
+<meta name="description" content="Compares every step with the next one and every stride with the next one.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#movement-gait">Movement &amp; gait</a></nav><h1>Regularity and symmetry of walking</h1><p class="lead">Compares every step with the next one and every stride with the next one.</p><p class="meta"><code>motion.gait</code> · takes a signal · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-motion-gait.webp" aria-label="The block Regularity and symmetry of walking at work"><source src="../media/block-motion-gait.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Limping, unsteady walking and progress in rehabilitation.</p></section><section class="watch-out"><h2>Watch out</h2><p>The sensor must sit near the middle of the body, and the walk must be straight and steady.</p></section></div><section class="text"><p>The unbiased autocorrelation of the vertical acceleration has a first peak one step later (step regularity) and a second one a stride later (stride regularity). Their ratio is the symmetry: 1 when both legs do the same. The harmonic ratio divides the even harmonics of the stride by the odd ones; smooth walking gives high values. References: Moe-Nilssen &amp; Helbostad 2004; Menz et al. 2003.</p>
+</section><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Stretch of walking</strong><br><code>event_label</code></td><td><em>empty</em></td><td>text</td><td>The label of an event with a duration, such as walking. Empty means the longest stretch of movement.</td></tr><tr><td><strong>Leave out at both ends (s)</strong><br><code>trim_s</code></td><td><code>1</code></td><td>0 to 60</td><td>The first and last steps speed up and slow down; they are left out. <span class="also">The robustness test also tries <code>0.5</code>, <code>2</code>.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Step regularity</strong><br><code>step_regularity</code></td><td>Likeness of each step to the next one, 0 to 1.</td></tr><tr><td><strong>Stride regularity</strong><br><code>stride_regularity</code></td><td>Likeness of each stride (two steps) to the next one, 0 to 1.</td></tr><tr><td><strong>Symmetry</strong><br><code>symmetry</code></td><td>Step over stride regularity: 1 when the left leg does the same as the right one.</td></tr><tr><td><strong>Harmonic ratio</strong><br><code>harmonic_ratio</code></td><td>High for smooth walking, low for a limp.</td></tr><tr><td><strong>Cadence</strong><br><code>cadence_per_min</code></td><td>Steps in a minute.</td></tr><tr><td><strong>Step time</strong><br><code>step_time_ms</code></td><td>Time of one step.</td></tr><tr><td><strong>Stride time</strong><br><code>stride_time_ms</code></td><td>Time of two steps.</td></tr><tr><td><strong>Strides</strong><br><code>n_strides</code></td><td>Strides that were compared.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#MOT-001">MOT-001</a> Each step has a sharp shock and two of them come in a second.</li><li><a href="../rules.html#MOT-003">MOT-003</a> The likeness of the strides settles only after several of them.</li></ul><h2>In the methods text</h2><blockquote>Regularity and symmetry of walking, with trim s = 1.</blockquote><h2>Source</h2><p>Moe-Nilssen &amp; Helbostad 2004; Menz et al. 2003</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/move-walk.html">Walking with EMG of the leg</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#gait_emg">Walking with EMG of the leg</a></li></ul></section></div><h2>More from Movement &amp; gait</h2><p class="chips"><a class="chip" href="../blocks/motion-strength.html">Movement strength</a><a class="chip" href="../blocks/motion-steps.html">Steps and cadence</a><a class="chip" href="../blocks/motion-activity.html">Activity levels</a><a class="chip" href="../blocks/motion-tremor.html">Tremor</a><a class="chip" href="../blocks/motion-posture.html">Posture</a><a class="chip" href="../blocks/motion-balance.html">Balance</a><a class="chip" href="../blocks/motion-jump.html">Jump height and power</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

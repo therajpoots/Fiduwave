@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filters you can see through | Fiduwave</title>
+<meta name="description" content="Add a band-pass filter, look at what it removes, and see its response, delay, poles and zeros.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#clean-the-signal">Clean the signal</a></nav><h1>Filters you can see through</h1><p class="lead">Add a band-pass filter, look at what it removes, and see its response, delay, poles and zeros.</p><p class="meta">Beginner · 0:23</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/clean-filters.webp" aria-label="Filters you can see through"><source src="../media/clean-filters.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.30"><time>0:02</time>Add a filter</button></li><li><button type="button" data-at="12.33"><time>0:12</time>Look inside</button></li><li><button type="button" data-at="19.10"><time>0:19</time>The true order</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/clean-filters.mp4" download>Film (MP4, 2.8 MB)</a> <a class="button small" href="../media/clean-filters.gif" download>Animated picture (GIF, 2.6 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>choose a band</li><li>compare before and after</li><li>read a frequency response</li><li>understand order and zero-phase</li></ul></section><section><h2>Try it yourself</h2><p>Open <code>sample-data/real/eeg-imagined-fists.edf</code>, which comes with the program, or let the program show the tutorial: <em>Tutorials</em>, then <em>Filters you can see through</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>Add a filter</h3><p data-from="2.30">A real EEG. It drifts up and down, hums with the mains and is noisy.</p><p data-from="4.83">A band-pass filter keeps only what lies between two frequencies. Add one and run it.</p><p data-from="9.45">Blue is the filtered signal, orange is what was taken away: drift, hum and noise.</p><h3>Look inside</h3><p data-from="12.33">The Response view shows how much of each frequency passes. Left the size, right the phase and the delay.</p><p data-from="15.85">Poles and zeros tell the same story. All poles lie inside the circle, so the filter is stable.</p><h3>The true order</h3><p data-from="19.10">Filtering forwards and backwards keeps peaks in place, but it doubles the order. The rules tell you.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/filter-bandpass.html">Band-pass filter</a><a class="chip" href="../blocks/filter-lowpass.html">Low-pass filter</a><a class="chip" href="../blocks/filter-highpass.html">High-pass filter</a><a class="chip" href="../blocks/filter-bandstop.html">Band-stop filter</a><a class="chip" href="../blocks/filter-fir.html">FIR filter</a></p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/import-settings.html"><small>Before</small>When a file does not say everything</a><a class="next" href="../tutorials/clean-mains.html"><small>Next</small>Get rid of mains hum</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

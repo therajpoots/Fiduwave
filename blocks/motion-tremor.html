@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tremor (frequency, size) | Fiduwave</title>
+<meta name="description" content="Finds the rhythm of a trembling hand, its strength and how far the hand moves.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#movement-gait">Movement &amp; gait</a></nav><h1>Tremor (frequency, size)</h1><p class="lead">Finds the rhythm of a trembling hand, its strength and how far the hand moves.</p><p class="meta"><code>motion.tremor</code> · takes anything · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-motion-tremor.webp" aria-label="The block Tremor (frequency, size) at work"><source src="../media/block-motion-tremor.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Telling kinds of tremor apart and following a treatment.</p></section><section class="watch-out"><h2>Watch out</h2><p>A share below 50% means that no single rhythm stands out.</p></section></div><section class="text"><p>The spectra of all axes are added. The highest peak between 3 and 12 Hz is the tremor frequency. From the acceleration <code>a</code> within 1 Hz of it the movement to each side is <code>sqrt(2) a / (2 pi f)^2</code>; from a speed <code>v</code>, as a laser or a gyroscope measures it, <code>sqrt(2) v / (2 pi f)</code>. Rest tremor in Parkinson's disease lies near 4 to 6 Hz, essential tremor between 4 and 12 Hz. References: Deuschl et al. 1998; Elble &amp; McNames 2016.</p>
+</section><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Stretch</strong><br><code>event_label</code></td><td><em>empty</em></td><td>text</td><td>The label of an event with a duration, such as hand at rest. Empty means all of the recording.</td></tr><tr><td><strong>Lowest tremor (Hz)</strong><br><code>low_hz</code></td><td><code>3</code></td><td>0.500 to 30</td><td>Slower movements are not taken for tremor.</td></tr><tr><td><strong>Highest tremor (Hz)</strong><br><code>high_hz</code></td><td><code>12</code></td><td>2 to 50</td><td>Faster movements are not taken for tremor.</td></tr><tr><td><strong>Window (s)</strong><br><code>window_s</code></td><td><code>4</code></td><td>0.500 to 120</td><td>Longer windows find the frequency more exactly, shorter ones follow its changes. <span class="also">The robustness test also tries <code>2</code>, <code>8</code>.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Frequency of the tremor</strong><br><code>tremor_hz</code></td><td>The strongest rhythm between both limits.</td></tr><tr><td><strong>Size of the movement</strong><br><code>amplitude_mm</code></td><td>How far the hand moves to each side of its middle.</td></tr><tr><td><strong>Size of the turn</strong><br><code>amplitude_deg</code></td><td>How far the hand turns to each side of its middle, from a gyroscope.</td></tr><tr><td><strong>Strength</strong><br><code>tremor_rms</code></td><td>RMS within 1 Hz of the tremor, in the unit that was measured: g, m/s or degrees a second.</td></tr><tr><td><strong>Share of the movement</strong><br><code>tremor_share_pct</code></td><td>How much of all movement between 2 and 20 Hz belongs to this rhythm.</td></tr><tr><td><strong>Width of the peak</strong><br><code>width_hz</code></td><td>Narrow for a regular tremor, wide for an irregular one.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#MOT-002">MOT-002</a> A rhythm can only be seen when the recording has clearly more than two samples for each of its waves.</li></ul><h2>In the methods text</h2><blockquote>Tremor, with high hz = 12, low hz = 3, window s = 4.</blockquote><h2>Source</h2><p>Deuschl et al. 1998; Elble &amp; McNames 2016</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/move-tremor.html">Tremor with the stimulator off and on</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#tremor">Tremor of the hand</a></li></ul></section></div><h2>More from Movement &amp; gait</h2><p class="chips"><a class="chip" href="../blocks/motion-strength.html">Movement strength</a><a class="chip" href="../blocks/motion-steps.html">Steps and cadence</a><a class="chip" href="../blocks/motion-gait.html">Regularity and symmetry of walking</a><a class="chip" href="../blocks/motion-activity.html">Activity levels</a><a class="chip" href="../blocks/motion-posture.html">Posture</a><a class="chip" href="../blocks/motion-balance.html">Balance</a><a class="chip" href="../blocks/motion-jump.html">Jump height and power</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

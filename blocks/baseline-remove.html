@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baseline removal | Fiduwave</title>
+<meta name="description" content="Estimates the slow wandering line under the signal and subtracts it.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#preprocessing">Preprocessing</a></nav><h1>Baseline removal</h1><p class="lead">Estimates the slow wandering line under the signal and subtracts it.</p><p class="meta"><code>baseline.remove</code> · takes a signal · gives a signal</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-baseline-remove.webp" aria-label="The block Baseline removal at work"><source src="../media/block-baseline-remove.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Flattening the signal before measuring amplitudes or detecting beats.</p></section><section class="watch-out"><h2>Watch out</h2><p>A polynomial fit over a long recording can follow real slow changes.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Baseline method</strong><br><code>method</code></td><td><code>highpass</code></td><td><code>highpass</code> <code>polynomial</code> <code>moving_median</code></td><td>How the slow baseline is estimated. <span class="also">The robustness test also tries <code>polynomial</code>, <code>moving_median</code>.</span></td></tr><tr><td><strong>High-pass cutoff</strong><br><code>cutoff_hz</code></td><td><code>0.5</code></td><td>0.000100 to 1000</td><td>Used when the method is high-pass. <span class="also">The robustness test also tries <code>0.3</code>, <code>0.67</code>.</span></td></tr><tr><td><strong>High-pass order</strong> <span class="tag">expert</span><br><code>order</code></td><td><code>2</code></td><td>1 to 8</td><td>Steepness of the high-pass used for the baseline.</td></tr><tr><td><strong>Polynomial degree</strong> <span class="tag">expert</span><br><code>degree</code></td><td><code>3</code></td><td>1 to 12</td><td>How curvy the fitted baseline may be. <span class="careful">High degrees start following real signal.</span> <span class="also">The robustness test also tries <code>2</code>, <code>5</code>.</span></td></tr><tr><td><strong>Median window</strong> <span class="tag">expert</span><br><code>window_s</code></td><td><code>0.2</code></td><td>0.010 to 60</td><td>Length of the first moving-median window; the second is three times longer. <span class="also">The robustness test also tries <code>0.15</code>, <code>0.3</code>.</span></td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#GEN-001">GEN-001</a> A filter cannot act above half the sampling rate (the Nyquist frequency).</li><li><a href="../rules.html#GEN-007">GEN-007</a> Filtering short epochs lets edge effects contaminate each epoch.</li></ul><h2>The same in Python</h2><p>This is what the export writes for the default settings, with NumPy as <code>np</code> and SciPy.</p><pre data-language="python"><code>sos = signal.butter(2, 0.5, btype='highpass', fs=fs, output='sos')
+y = signal.sosfiltfilt(sos, x)</code></pre>
+<h2>In the methods text</h2><blockquote>Baseline removal, Baseline wander was removed with a zero-phase Butterworth high-pass (order 2, 0.5 Hz).</blockquote><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/clean-baseline-smooth.html">Straighten and smooth</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#ecg_clean">Clean ECG</a></li></ul></section></div><h2>More from Preprocessing</h2><p class="chips"><a class="chip" href="../blocks/smooth.html">Smoothing</a><a class="chip" href="../blocks/resample.html">Resample</a><a class="chip" href="../blocks/preprocess-detrend.html">Detrend</a><a class="chip" href="../blocks/preprocess-outliers.html">Outlier repair</a><a class="chip" href="../blocks/preprocess-lowess.html">LOWESS smoothing</a><a class="chip" href="../blocks/preprocess-ewma.html">Exponential smoothing</a><a class="chip" href="../blocks/preprocess-units.html">Convert units / apply gain</a><a class="chip" href="../blocks/preprocess-rereference.html">Re-reference channels</a><a class="chip" href="../blocks/preprocess-rectify.html">Rectify</a><a class="chip" href="../blocks/timefreq-wavelet-denoise.html">Wavelet denoise</a><a class="chip" href="../blocks/timefreq-wavelet-baseline.html">Wavelet baseline removal</a><a class="chip" href="../blocks/preprocess-rate.html">Rate conversion</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

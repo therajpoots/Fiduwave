@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Many sensors at once | Fiduwave</title>
+<meta name="description" content="Five sensors of one person in one pipeline. Every sensor has its own branch, and missing ones are left out.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#sleep-skin-and-metabolism">Sleep, skin and metabolism</a></nav><h1>Many sensors at once</h1><p class="lead">Five sensors of one person in one pipeline. Every sensor has its own branch, and missing ones are left out.</p><p class="meta">Beginner · 0:22</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/body-wearable.webp" aria-label="Many sensors at once"><source src="../media/body-wearable.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.03"><time>0:02</time>One recording, five branches</button></li><li><button type="button" data-at="14.00"><time>0:14</time>Another device</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/body-wearable.mp4" download>Film (MP4, 3.1 MB)</a> <a class="button small" href="../media/body-wearable.gif" download>Animated picture (GIF, 2.8 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>give every sensor its branch</li><li>see all results in one figure</li><li>use the pipeline with another device</li></ul></section><section><h2>Try it yourself</h2><p>Open <code>sample-data/synthetic/wearable.csv</code>, which comes with the program, or let the program show the tutorial: <em>Tutorials</em>, then <em>Many sensors at once</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>One recording, five branches</h3><p data-from="2.03">ECG, pulse, breathing, skin and movement of one person. The program saw several sensors and chose this pipeline by itself.</p><p data-from="6.05">All of them in one figure, on the same time axis. From minute one to minute two the person moves.</p><p data-from="10.32">Each branch has its own numbers: 70 heartbeats, 15 breaths and 2.7 answers of the skin a minute.</p><h3>Another device</h3><p data-from="14.00">A real wristband without ECG and belt. The same pipeline fits itself: what has no sensor is left out.</p><p data-from="17.43">Half an hour of rest, exercise and stress. The marks show the phases.</p><p class="note">Subject 1 of the Non-EEG Dataset for Assessment of Neurological Status on PhysioNet.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/source-channel.html">Pick a channel</a><a class="chip" href="../blocks/ecg-heart-rate.html">Heart rate signal</a><a class="chip" href="../blocks/resp-breaths.html">Breath detection &amp; rate</a><a class="chip" href="../blocks/eda-scr.html">Skin conductance responses</a><a class="chip" href="../blocks/motion-strength.html">Movement strength</a></p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/body-glucose.html"><small>Before</small>Glucose and the stomach</a><a class="next" href="../tutorials/math-spectrum.html"><small>Next</small>Which frequencies are inside?</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

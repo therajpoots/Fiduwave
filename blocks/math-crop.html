@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crop in time | Fiduwave</title>
+<meta name="description" content="Keeps only the part of the signal between two times.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#math-interpolation">Math &amp; interpolation</a></nav><h1>Crop in time</h1><p class="lead">Keeps only the part of the signal between two times.</p><p class="meta"><code>math.crop</code> · takes a signal · gives a signal</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-math-crop.webp" aria-label="The block Crop in time at work"><source src="../media/block-math-crop.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Analysing one task block or removing a bad start.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Start (s)</strong><br><code>start_s</code></td><td><code>0</code></td><td>0 to 10000000</td><td>Where the window begins, in seconds from the recording start.</td></tr><tr><td><strong>End (s)</strong><br><code>end_s</code></td><td><code>0</code></td><td>0 to 10000000</td><td>Where the window ends, in seconds; 0 = the end of the signal.</td></tr></table></div><h2>In the methods text</h2><blockquote>Crop in time, with end s = 0, start s = 0.</blockquote><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/heart-sounds.html">Heart sounds</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#brain_ripples">Fast oscillations (ripples)</a></li><li><a href="../templates.html#lung_function">Lung function test</a></li><li><a href="../templates.html#figure_3d">Figures in 3-D</a></li></ul></section></div><h2>More from Math &amp; interpolation</h2><p class="chips"><a class="chip" href="../blocks/math-expression.html">Expression</a><a class="chip" href="../blocks/math-taylor.html">Taylor series</a><a class="chip" href="../blocks/math-arithmetic.html">Arithmetic</a><a class="chip" href="../blocks/math-pointwise.html">Point-wise function</a><a class="chip" href="../blocks/math-normalize.html">Normalise</a><a class="chip" href="../blocks/math-interpolate.html">Interpolate / change rate</a><a class="chip" href="../blocks/math-fill-gaps.html">Fill gaps</a><a class="chip" href="../blocks/math-curve-fit.html">Curve fit</a><a class="chip" href="../blocks/math-segment.html">Segment into windows</a><a class="chip" href="../blocks/math-histogram.html">Histogram</a><a class="chip" href="../blocks/math-describe.html">Descriptive statistics</a><a class="chip" href="../blocks/multi-select.html">Select one channel</a><a class="chip" href="../blocks/multi-combine.html">Combine channels</a><a class="chip" href="../blocks/math-smoothing-spline.html">Smoothing spline</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

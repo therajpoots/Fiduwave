@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envelope, autocorrelation, derivative | Fiduwave</title>
+<meta name="description" content="Everyday transforms on a pulse wave: find the period, take derivatives, get the phase of every beat, and follow an envelope.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#mathematics">Mathematics</a></nav><h1>Envelope, autocorrelation, derivative</h1><p class="lead">Everyday transforms on a pulse wave: find the period, take derivatives, get the phase of every beat, and follow an envelope.</p><p class="meta">Researcher · 0:21</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/math-transforms.webp" aria-label="Envelope, autocorrelation, derivative"><source src="../media/math-transforms.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.30"><time>0:02</time>How long is the period?</button></li><li><button type="button" data-at="5.93"><time>0:06</time>Derivatives</button></li><li><button type="button" data-at="9.82"><time>0:10</time>Phase</button></li><li><button type="button" data-at="13.47"><time>0:13</time>Envelope</button></li><li><button type="button" data-at="16.88"><time>0:17</time>More</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/math-transforms.mp4" download>Film (MP4, 3.1 MB)</a> <a class="button small" href="../media/math-transforms.gif" download>Animated picture (GIF, 3.2 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>find a period with autocorrelation</li><li>take a second derivative</li><li>get the phase with Hilbert</li><li>draw an envelope</li></ul></section><section><h2>Try it yourself</h2><p>Open <code>sample-data/synthetic/ppg.csv</code>, which comes with the program, or let the program show the tutorial: <em>Tutorials</em>, then <em>Envelope, autocorrelation, derivative</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>How long is the period?</h3><p data-from="2.30">Autocorrelation compares a signal with a shifted copy of itself. It peaks whenever one more beat has passed.</p><h3>Derivatives</h3><p data-from="5.93">The second derivative shows small changes of the slope. For a pulse wave it is called the acceleration plethysmogram.</p><p class="note">Every derivative makes noise louder, so filter first. The library also has a smooth derivative by Savitzky and Golay.</p><h3>Phase</h3><p data-from="9.82">The Hilbert transform tells where in its cycle a signal is. The phase runs from minus pi to pi once per beat.</p><p class="note">Phase has a clear meaning only for a narrow band. That is why this branch keeps 0.8 to 1.8 Hz only; a rule warns you when the band is wide.</p><h3>Envelope</h3><p data-from="13.47">A tone that swells and fades: the envelope runs along its tops and its bottoms.</p><h3>More</h3><p data-from="16.88">Convolution, integrals, cosine transform, cepstrum and chirp z-transform are in the library, under Transforms.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/transform-autocorrelation.html">Autocorrelation</a><a class="chip" href="../blocks/transform-derivative.html">Derivative</a><a class="chip" href="../blocks/transform-hilbert.html">Hilbert: envelope / phase / frequency</a><a class="chip" href="../blocks/transform-cepstrum.html">Real cepstrum</a><a class="chip" href="../blocks/transform-dct.html">Discrete cosine transform</a><a class="chip" href="../blocks/transform-convolve.html">Convolution</a><a class="chip" href="../blocks/transform-integrate.html">Integral</a><a class="chip" href="../blocks/transform-cross-correlation.html">Cross-correlation</a><a class="chip" href="../blocks/transform-more.html">More transforms</a><a class="chip" href="../blocks/transform-modulate.html">Modulate / demodulate</a><a class="chip" href="../blocks/measure-envelope.html">Envelopes and time-varying descriptors</a></p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/math-zdomain.html"><small>Before</small>Poles, zeros and transfer functions</a><a class="next" href="../tutorials/math-calculus.html"><small>Next</small>Taylor series, integrals and equations</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

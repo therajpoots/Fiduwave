@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: text | Fiduwave</title>
+<meta name="description" content="Read, write, search and change text.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html" aria-current="page">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../functions/index.html">Functions</a></nav><h1>Text</h1><p class="lead">Read, write, search and change text.</p><nav class="names" aria-label="Functions"><a href="#bin2dec">bin2dec</a><a href="#blanks">blanks</a><a href="#cellstr">cellstr</a><a href="#char">char</a><a href="#compose">compose</a><a href="#contains">contains</a><a href="#datestr">datestr</a><a href="#deblank">deblank</a><a href="#dec2bin">dec2bin</a><a href="#dec2hex">dec2hex</a><a href="#disp">disp</a><a href="#display">display</a><a href="#endswith-1">endsWith</a><a href="#extractafter-1">extractAfter</a><a href="#extractbefore-1">extractBefore</a><a href="#fliplr_text">fliplr_text</a><a href="#fprintf">fprintf</a><a href="#hex2dec">hex2dec</a><a href="#int2str">int2str</a><a href="#isletter">isletter</a><a href="#isspace">isspace</a><a href="#isstrprop">isstrprop</a><a href="#join">join</a><a href="#lower">lower</a><a href="#mat2str">mat2str</a><a href="#newline">newline</a><a href="#num2cell_text">num2cell_text</a><a href="#num2str">num2str</a><a href="#pad">pad</a><a href="#regexp">regexp</a><a href="#regexpi">regexpi</a><a href="#regexprep">regexprep</a><a href="#replace">replace</a><a href="#reverse">reverse</a><a href="#split">split</a><a href="#sprintf">sprintf</a><a href="#startswith-1">startsWith</a><a href="#str2double">str2double</a><a href="#str2num">str2num</a><a href="#strcat">strcat</a><a href="#strcmp">strcmp</a><a href="#strcmpi">strcmpi</a><a href="#strfind">strfind</a><a href="#string">string</a><a href="#strip">strip</a><a href="#strjoin">strjoin</a><a href="#strlength">strlength</a><a href="#strncmp">strncmp</a><a href="#strncmpi">strncmpi</a><a href="#strrep">strrep</a><a href="#strsplit">strsplit</a><a href="#strtok">strtok</a><a href="#strtrim">strtrim</a><a href="#strvcat">strvcat</a><a href="#upper">upper</a></nav><article class="function" id="bin2dec"><h2><code>bin2dec</code></h2><p>Integer from binary text.</p><p class="calls"><code>bin2dec(s)</code></p><pre data-language="matlab"><code>bin2dec('1010')</code></pre>
+<pre class="answer"><samp>ans =
+
+    10</samp></pre></article><article class="function" id="blanks"><h2><code>blanks</code></h2><p>n spaces.</p><p class="calls"><code>blanks(n)</code></p><pre data-language="matlab"><code>['[' blanks(3) ']']</code></pre>
+<pre class="answer"><samp>ans =
+
+    '[   ]'</samp></pre></article><article class="function" id="cellstr"><h2><code>cellstr</code></h2><p>A cell array of the rows of a char array (or the input cell).</p><p class="calls"><code>cellstr(s)</code></p><pre data-language="matlab"><code>cellstr('word')</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×1 cell array
+
+    {'word'}</samp></pre></article><article class="function" id="char"><h2><code>char</code></h2><p>Character array from codes, or rows from several strings.</p><p class="calls"><code>char(x), char(c1, c2)</code></p><pre data-language="matlab"><code>char([72 105])</code></pre>
+<pre class="answer"><samp>ans =
+
+    'Hi'</samp></pre></article><article class="function" id="compose"><h2><code>compose</code></h2><p>Formatted text (same as sprintf).</p><p class="calls"><code>compose(format, a, b, ...)</code></p><pre data-language="matlab"><code>compose('%d Hz', 50)</code></pre>
+<pre class="answer"><samp>ans =
+
+    '50 Hz'</samp></pre></article><article class="function" id="contains"><h2><code>contains</code></h2><p>True when text contains the pattern (cells elementwise).</p><p class="calls"><code>contains(s, pattern)</code></p><pre data-language="matlab"><code>contains({'ecg.csv', 'notes.txt'}, '.csv')</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×2 logical array
+
+   1   0</samp></pre></article><article class="function" id="datestr"><h2><code>datestr</code></h2><p>Date text (the current date and time).</p><p class="calls"><code>datestr(now)</code></p><pre data-language="matlab"><code>datestr(now)</code></pre>
+</article><article class="function" id="deblank"><h2><code>deblank</code></h2><p>Remove trailing whitespace.</p><p class="calls"><code>deblank(s)</code></p><pre data-language="matlab"><code>['[' deblank('ecg   ') ']']</code></pre>
+<pre class="answer"><samp>ans =
+
+    '[ecg]'</samp></pre></article><article class="function" id="dec2bin"><h2><code>dec2bin</code></h2><p>Binary text of an integer.</p><p class="calls"><code>dec2bin(n), dec2bin(n, len)</code></p><pre data-language="matlab"><code>dec2bin(10)</code></pre>
+<pre class="answer"><samp>ans =
+
+    '1010'</samp></pre></article><article class="function" id="dec2hex"><h2><code>dec2hex</code></h2><p>Hexadecimal text of an integer.</p><p class="calls"><code>dec2hex(n)</code></p><pre data-language="matlab"><code>dec2hex(255)</code></pre>
+<pre class="answer"><samp>ans =
+
+    'FF'</samp></pre></article><article class="function" id="disp"><h2><code>disp</code></h2><p>Display a value without its name.</p><p class="calls"><code>disp(x)</code></p><pre data-language="matlab"><code>disp('hello');
+disp([1 2 3])</code></pre>
+<pre class="answer"><samp>hello
+     1     2     3</samp></pre></article><article class="function" id="display"><h2><code>display</code></h2><p>Display a value as the command window does.</p><p class="calls"><code>display(x)</code></p><pre data-language="matlab"><code>x = 5;
+display(x)</code></pre>
+<pre class="answer"><samp>ans =
+
+     5</samp></pre></article><article class="function" id="endswith-1"><h2><code>endsWith</code></h2><p>True when text ends with the suffix.</p><p class="calls"><code>endsWith(s, suffix)</code></p><pre data-language="matlab"><code>endsWith('sub-01.csv', '.csv')</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="extractafter-1"><h2><code>extractAfter</code></h2><p>Text after the first occurrence of the pattern.</p><p class="calls"><code>extractAfter(s, pattern)</code></p><pre data-language="matlab"><code>extractAfter('ecg.csv', '.')</code></pre>
+<pre class="answer"><samp>ans =
+
+    'csv'</samp></pre></article><article class="function" id="extractbefore-1"><h2><code>extractBefore</code></h2><p>Text before the first occurrence of the pattern.</p><p class="calls"><code>extractBefore(s, pattern)</code></p><pre data-language="matlab"><code>extractBefore('ecg.csv', '.')</code></pre>
+<pre class="answer"><samp>ans =
+
+    'ecg'</samp></pre></article><article class="function" id="fliplr_text"><h2><code>fliplr_text</code></h2><p>Reverse text.</p><p class="calls"><code>fliplr_text(s)</code></p><pre data-language="matlab"><code>fliplr_text('abc')</code></pre>
+<pre class="answer"><samp>ans =
+
+    'cba'</samp></pre></article><article class="function" id="fprintf"><h2><code>fprintf</code></h2><p>Print formatted text to the command window (fid 1 or 2) or to a file opened with fopen.</p><p class="calls"><code>fprintf(format, a, b, ...), fprintf(fid, format, ...)</code></p><pre data-language="matlab"><code>fprintf('beat %d at %.2f s\n', [1 2 3; 0.8 1.7 2.5])</code></pre>
+<pre class="answer"><samp>beat 1 at 0.80 s
+beat 2 at 1.70 s
+beat 3 at 2.50 s</samp></pre></article><article class="function" id="hex2dec"><h2><code>hex2dec</code></h2><p>Integer from hexadecimal text.</p><p class="calls"><code>hex2dec(s)</code></p><pre data-language="matlab"><code>hex2dec('FF')</code></pre>
+<pre class="answer"><samp>ans =
+
+   255</samp></pre></article><article class="function" id="int2str"><h2><code>int2str</code></h2><p>Round and convert to text.</p><p class="calls"><code>int2str(x)</code></p><pre data-language="matlab"><code>int2str(3.7)</code></pre>
+<pre class="answer"><samp>ans =
+
+    '4'</samp></pre></article><article class="function" id="isletter"><h2><code>isletter</code></h2><p>True for letters.</p><p class="calls"><code>isletter(s)</code></p><pre data-language="matlab"><code>isletter('a1b')</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×3 logical array
+
+   1   0   1</samp></pre></article><article class="function" id="isspace"><h2><code>isspace</code></h2><p>True for whitespace characters.</p><p class="calls"><code>isspace(s)</code></p><pre data-language="matlab"><code>isspace('a b')</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×3 logical array
+
+   0   1   0</samp></pre></article><article class="function" id="isstrprop"><h2><code>isstrprop</code></h2><p>Character class test.</p><p class="calls"><code>isstrprop(s, 'alpha'|'digit'|'wspace'|'upper'|'lower'|'punct'|'alphanum')</code></p><pre data-language="matlab"><code>isstrprop('a1b2', 'digit')</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×4 logical array
+
+   0   1   0   1</samp></pre></article><article class="function" id="join"><h2><code>join</code></h2><p>Join text (same as strjoin).</p><p class="calls"><code>join(c, delimiter)</code></p><pre data-language="matlab"><code>join({'a', 'b'}, ', ')</code></pre>
+<pre class="answer"><samp>ans =
+
+    'a, b'</samp></pre></article><article class="function" id="lower"><h2><code>lower</code></h2><p>Lower case.</p><p class="calls"><code>lower(s)</code></p><pre data-language="matlab"><code>lower('ECG')</code></pre>
+<pre class="answer"><samp>ans =
+
+    'ecg'</samp></pre></article><article class="function" id="mat2str"><h2><code>mat2str</code></h2><p>Matrix to text in MATLAB syntax.</p><p class="calls"><code>mat2str(A), mat2str(A, n)</code></p><pre data-language="matlab"><code>mat2str([1 2; 3 4.5])</code></pre>
+<pre class="answer"><samp>ans =
+
+    '[1 2;3 4.5]'</samp></pre></article><article class="function" id="newline"><h2><code>newline</code></h2><p>The newline character.</p><p class="calls"><code>newline</code></p><pre data-language="matlab"><code>['first' newline 'second']</code></pre>
+<pre class="answer"><samp>ans =
+
+    'first'
+    'second'</samp></pre></article><article class="function" id="num2cell_text"><h2><code>num2cell_text</code></h2><p>Numbers to a cell of texts.</p><p class="calls"><code>num2cell_text(x)</code></p><pre data-language="matlab"><code>num2cell_text([1 2 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×3 cell array
+
+    {'1'}  {'2'}  {'3'}</samp></pre></article><article class="function" id="num2str"><h2><code>num2str</code></h2><p>Number to text.</p><p class="calls"><code>num2str(x), num2str(x, precision), num2str(x, format)</code></p><pre data-language="matlab"><code>num2str(pi, 8), num2str([1 2 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+    '3.1415927'
+
+ans =
+
+    '1  2  3'</samp></pre></article><article class="function" id="pad"><h2><code>pad</code></h2><p>Pad text with spaces to n characters.</p><p class="calls"><code>pad(s, n), pad(s, n, 'left')</code></p><pre data-language="matlab"><code>['[' pad('ecg', 6) ']']</code></pre>
+<pre class="answer"><samp>ans =
+
+    '[ecg   ]'</samp></pre></article><article class="function" id="regexp"><h2><code>regexp</code></h2><p>Regular-expression search.</p><p class="calls"><code>regexp(s, pattern, 'match'|'tokens'|'start'|'split'|'once')</code></p><pre data-language="matlab"><code>regexp('sub-07_ses-02', '\d+', 'match')</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×2 cell array
+
+    {'07'}  {'02'}</samp></pre></article><article class="function" id="regexpi"><h2><code>regexpi</code></h2><p>Case-insensitive regular-expression search.</p><p class="calls"><code>regexpi(s, pattern, ...)</code></p><pre data-language="matlab"><code>regexpi('Beat beat', 'BEAT', 'start')</code></pre>
+<pre class="answer"><samp>ans =
+
+     1     6</samp></pre></article><article class="function" id="regexprep"><h2><code>regexprep</code></h2><p>Regular-expression replacement ($1 refers to groups).</p><p class="calls"><code>regexprep(s, pattern, replacement)</code></p><pre data-language="matlab"><code>regexprep('2026-12-28', '(\d+)-(\d+)-(\d+)', '$3.$2.$1')</code></pre>
+<pre class="answer"><samp>ans =
+
+    '28.12.2026'</samp></pre></article><article class="function" id="replace"><h2><code>replace</code></h2><p>Replace text (same as strrep).</p><p class="calls"><code>replace(s, old, new)</code></p><pre data-language="matlab"><code>replace('a b c', ' ', '_')</code></pre>
+<pre class="answer"><samp>ans =
+
+    'a_b_c'</samp></pre></article><article class="function" id="reverse"><h2><code>reverse</code></h2><p>Reverse the characters of text.</p><p class="calls"><code>reverse(s)</code></p><pre data-language="matlab"><code>reverse('abc')</code></pre>
+<pre class="answer"><samp>ans =
+
+    'cba'</samp></pre></article><article class="function" id="split"><h2><code>split</code></h2><p>Split text (same as strsplit without collapsing).</p><p class="calls"><code>split(s, delimiter)</code></p><pre data-language="matlab"><code>split('a-b-c', '-')</code></pre>
+<pre class="answer"><samp>ans =
+
+  3×1 cell array
+
+    {'a'}
+    {'b'}
+    {'c'}</samp></pre></article><article class="function" id="sprintf"><h2><code>sprintf</code></h2><p>Formatted text (the format cycles through all arguments).</p><p class="calls"><code>sprintf(format, a, b, ...)</code></p><pre data-language="matlab"><code>sprintf('%.2f mV at %d Hz', 1.234, 250)</code></pre>
+<pre class="answer"><samp>ans =
+
+    '1.23 mV at 250 Hz'</samp></pre></article><article class="function" id="startswith-1"><h2><code>startsWith</code></h2><p>True when text starts with the prefix.</p><p class="calls"><code>startsWith(s, prefix)</code></p><pre data-language="matlab"><code>startsWith('sub-01', 'sub')</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="str2double"><h2><code>str2double</code></h2><p>Text to a number (NaN when not numeric); cell arrays elementwise.</p><p class="calls"><code>str2double(s)</code></p><pre data-language="matlab"><code>str2double({'3.5', 'abc'})</code></pre>
+<pre class="answer"><samp>ans =
+
+    3.5000       NaN</samp></pre></article><article class="function" id="str2num"><h2><code>str2num</code></h2><p>Text to a number or matrix (evaluates the text).</p><p class="calls"><code>str2num(s), [x, ok] = str2num(s)</code></p><pre data-language="matlab"><code>str2num('[1 2 3] * 2')</code></pre>
+<pre class="answer"><samp>ans =
+
+     2     4     6</samp></pre></article><article class="function" id="strcat"><h2><code>strcat</code></h2><p>Concatenate text (trailing spaces of char arrays are removed); cells elementwise.</p><p class="calls"><code>strcat(a, b, ...)</code></p><pre data-language="matlab"><code>strcat('sub', '-', '01')</code></pre>
+<pre class="answer"><samp>ans =
+
+    'sub-01'</samp></pre></article><article class="function" id="strcmp"><h2><code>strcmp</code></h2><p>True when two texts are equal (cell arrays elementwise).</p><p class="calls"><code>strcmp(a, b)</code></p><pre data-language="matlab"><code>strcmp('ecg', {'ecg', 'eeg'})</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×2 logical array
+
+   1   0</samp></pre></article><article class="function" id="strcmpi"><h2><code>strcmpi</code></h2><p>Case-insensitive strcmp.</p><p class="calls"><code>strcmpi(a, b)</code></p><pre data-language="matlab"><code>strcmpi('ECG', 'ecg')</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="strfind"><h2><code>strfind</code></h2><p>Start positions of a pattern in text.</p><p class="calls"><code>strfind(s, pattern)</code></p><pre data-language="matlab"><code>strfind('banana', 'an')</code></pre>
+<pre class="answer"><samp>ans =
+
+     2     4</samp></pre></article><article class="function" id="string"><h2><code>string</code></h2><p>Text from a value (numbers become their text).</p><p class="calls"><code>string(x)</code></p><pre data-language="matlab"><code>string(42)</code></pre>
+<pre class="answer"><samp>ans =
+
+    '42'</samp></pre></article><article class="function" id="strip"><h2><code>strip</code></h2><p>Remove leading and/or trailing whitespace.</p><p class="calls"><code>strip(s), strip(s, 'left'|'right'|'both')</code></p><pre data-language="matlab"><code>['[' strip('  ecg  ', 'left') ']']</code></pre>
+<pre class="answer"><samp>ans =
+
+    '[ecg  ]'</samp></pre></article><article class="function" id="strjoin"><h2><code>strjoin</code></h2><p>Join a cell array of text.</p><p class="calls"><code>strjoin(c), strjoin(c, delimiter)</code></p><pre data-language="matlab"><code>strjoin({'a', 'b', 'c'}, ' + ')</code></pre>
+<pre class="answer"><samp>ans =
+
+    'a + b + c'</samp></pre></article><article class="function" id="strlength"><h2><code>strlength</code></h2><p>Number of characters.</p><p class="calls"><code>strlength(s)</code></p><pre data-language="matlab"><code>strlength('heart')</code></pre>
+<pre class="answer"><samp>ans =
+
+     5</samp></pre></article><article class="function" id="strncmp"><h2><code>strncmp</code></h2><p>Compare the first n characters.</p><p class="calls"><code>strncmp(a, b, n)</code></p><pre data-language="matlab"><code>strncmp('sub-01', 'sub-99', 4)</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="strncmpi"><h2><code>strncmpi</code></h2><p>Case-insensitive strncmp.</p><p class="calls"><code>strncmpi(a, b, n)</code></p><pre data-language="matlab"><code>strncmpi('SUB-01', 'sub-99', 4)</code></pre>
+<pre class="answer"><samp>ans =
+
+  logical
+
+   1</samp></pre></article><article class="function" id="strrep"><h2><code>strrep</code></h2><p>Replace every occurrence of old by new.</p><p class="calls"><code>strrep(s, old, new)</code></p><pre data-language="matlab"><code>strrep('sub-01', '01', '02')</code></pre>
+<pre class="answer"><samp>ans =
+
+    'sub-02'</samp></pre></article><article class="function" id="strsplit"><h2><code>strsplit</code></h2><p>Split text at delimiters into a cell array.</p><p class="calls"><code>strsplit(s), strsplit(s, delimiter)</code></p><pre data-language="matlab"><code>strsplit('a,b,c', ',')</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×3 cell array
+
+    {'a'}  {'b'}  {'c'}</samp></pre></article><article class="function" id="strtok"><h2><code>strtok</code></h2><p>First token of text and the remainder.</p><p class="calls"><code>[token, rest] = strtok(s), strtok(s, delimiters)</code></p><pre data-language="matlab"><code>[first, rest] = strtok('sampling rate')</code></pre>
+<pre class="answer"><samp>first =
+
+    'sampling'
+
+rest =
+
+    ' rate'</samp></pre></article><article class="function" id="strtrim"><h2><code>strtrim</code></h2><p>Remove leading and trailing whitespace.</p><p class="calls"><code>strtrim(s)</code></p><pre data-language="matlab"><code>['[' strtrim('  ecg  ') ']']</code></pre>
+<pre class="answer"><samp>ans =
+
+    '[ecg]'</samp></pre></article><article class="function" id="strvcat"><h2><code>strvcat</code></h2><p>Rows of text (joined with newlines here).</p><p class="calls"><code>strvcat(a, b, ...)</code></p><pre data-language="matlab"><code>strvcat('one', 'three')</code></pre>
+<pre class="answer"><samp>ans =
+
+    'one'
+    'three'</samp></pre></article><article class="function" id="upper"><h2><code>upper</code></h2><p>Upper case.</p><p class="calls"><code>upper(s)</code></p><pre data-language="matlab"><code>upper('ecg')</code></pre>
+<pre class="answer"><samp>ans =
+
+    'ECG'</samp></pre></article>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

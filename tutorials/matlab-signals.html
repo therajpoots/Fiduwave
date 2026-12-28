@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal processing with commands | Fiduwave</title>
+<meta name="description" content="Design a filter, clean the ECG, find the heartbeats and compute the heart rate, in five lines.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#matlab-language">MATLAB language</a></nav><h1>Signal processing with commands</h1><p class="lead">Design a filter, clean the ECG, find the heartbeats and compute the heart rate, in five lines.</p><p class="meta">Researcher · 0:22</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/matlab-signals.webp" aria-label="Signal processing with commands"><source src="../media/matlab-signals.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.30"><time>0:02</time>Clean</button></li><li><button type="button" data-at="6.92"><time>0:07</time>Find the beats</button></li><li><button type="button" data-at="11.63"><time>0:12</time>Draw</button></li><li><button type="button" data-at="17.87"><time>0:18</time>The spectrum</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/matlab-signals.mp4" download>Film (MP4, 2.2 MB)</a> <a class="button small" href="../media/matlab-signals.gif" download>Animated picture (GIF, 1.3 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>use butter and filtfilt</li><li>find peaks</li><li>compute a spectrum</li><li>plot the result</li></ul></section><section><h2>Try it yourself</h2><p>Open <code>sample-data/mitdb/100.hea</code>, which comes with the program, or let the program show the tutorial: <em>Tutorials</em>, then <em>Signal processing with commands</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>Clean</h3><p data-from="2.30">A Butterworth band-pass, applied forwards and backwards. The names are the ones you know from MATLAB.</p><h3>Find the beats</h3><p data-from="6.92">Findpeaks marks the heartbeats. The median interval gives the heart rate.</p><h3>Draw</h3><p data-from="11.63">Plot the first ten seconds with the marks on top.</p><h3>The spectrum</h3><p data-from="17.87">Welch's spectrum is one command as well.</p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/matlab-matrices.html"><small>Before</small>Matrices</a><a class="next" href="../tutorials/matlab-plots.html"><small>Next</small>Plots with commands</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

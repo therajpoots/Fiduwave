@@ -1,0 +1,1 @@
+{"captions":[[1.1,"Integrates y' = f(t, y) written as one expression per state with the adaptive Dormand–Prince (ode45) method and samples the solution at a fixed rate."],[5.85,"For: Simulating models (pharmacokinetics, oscillators, compartment models) and comparing them with recordings."]],"seconds":10.23}

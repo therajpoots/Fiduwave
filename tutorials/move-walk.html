@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walking with EMG of the leg | Fiduwave</title>
+<meta name="description" content="Steps and symmetry from a sensor at the back, and the average work of two muscles over one walking cycle.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#muscles-and-movement">Muscles and movement</a></nav><h1>Walking with EMG of the leg</h1><p class="lead">Steps and symmetry from a sensor at the back, and the average work of two muscles over one walking cycle.</p><p class="meta">Researcher · 0:25</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/move-walk.webp" aria-label="Walking with EMG of the leg"><source src="../media/move-walk.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.30"><time>0:02</time>Steps</button></li><li><button type="button" data-at="13.28"><time>0:13</time>Muscles</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/move-walk.mp4" download>Film (MP4, 3.7 MB)</a> <a class="button small" href="../media/move-walk.gif" download>Animated picture (GIF, 3.3 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>count steps</li><li>measure regularity and symmetry</li><li>cut EMG into walking cycles</li><li>read when a muscle works</li></ul></section><section><h2>Try it yourself</h2><p>Make a test signal of the kind <em>gait</em>, or let the program show the tutorial: <em>Tutorials</em>, then <em>Walking with EMG of the leg</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>Steps</h3><p data-from="2.30">A sensor at the back feels every heel strike. 53 steps are found, 109 a minute.</p><p data-from="5.78">Two strides look almost the same, but left and right differ: the symmetry is 0.85. In this model the right leg is weak.</p><p data-from="9.72">The autocorrelation shows it: the first hill is one step, the second and higher one a whole stride.</p><h3>Muscles</h3><p data-from="13.28">Two branches follow the calf and the shin. Their envelopes are cut at every heel strike.</p><p data-from="16.37">The calf pushes the body forwards: it works at 45 percent of the cycle, just before the foot leaves the ground.</p><p data-from="20.10">The shin muscle works at the heel strike, when it lets the foot down gently.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/motion-steps.html">Steps and cadence</a><a class="chip" href="../blocks/motion-gait.html">Regularity and symmetry of walking</a><a class="chip" href="../blocks/emg-cycles.html">Activity over the movement cycle</a><a class="chip" href="../blocks/emg-envelope.html">EMG envelope</a></p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/move-needle.html"><small>Before</small>A needle in three muscles</a><a class="next" href="../tutorials/move-tremor.html"><small>Next</small>Tremor with the stimulator off and on</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

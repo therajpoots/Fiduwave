@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A needle in three muscles | Fiduwave</title>
+<meta name="description" content="Real needle EMG of a healthy person, of one with a nerve disease and of one with a muscle disease. Turns and amplitudes tell them apart.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#muscles-and-movement">Muscles and movement</a></nav><h1>A needle in three muscles</h1><p class="lead">Real needle EMG of a healthy person, of one with a nerve disease and of one with a muscle disease. Turns and amplitudes tell them apart.</p><p class="meta">Researcher · 0:28</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/move-needle.webp" aria-label="A needle in three muscles"><source src="../media/move-needle.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.30"><time>0:02</time>A healthy muscle</button></li><li><button type="button" data-at="9.68"><time>0:10</time>A nerve disease</button></li><li><button type="button" data-at="20.47"><time>0:20</time>A muscle disease</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/move-needle.mp4" download>Film (MP4, 3.6 MB)</a> <a class="button small" href="../media/move-needle.gif" download>Animated picture (GIF, 3.2 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>open a WFDB record</li><li>count turns</li><li>compare three people</li><li>know the limits</li></ul></section><section><h2>Try it yourself</h2><p>Open <code>sample-data/real/emg-healthy.hea</code>, which comes with the program, or let the program show the tutorial: <em>Tutorials</em>, then <em>A needle in three muscles</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>A healthy muscle</h3><p data-from="2.30">A needle in the shin muscle of a healthy person who presses the foot up gently.</p><p data-from="5.78">Count how often the signal turns, and how large the steps between the turns are: 138 turns a second of 258 microvolts.</p><h3>A nerve disease</h3><p data-from="9.68">When nerve fibres die, the remaining ones take over more muscle fibres. The signals get fewer and larger.</p><p data-from="13.23">1100 microvolts for every turn: four times more than in the healthy muscle.</p><p data-from="16.87">In the signal they stand like towers.</p><h3>A muscle disease</h3><p data-from="20.47">When muscle fibres die, many small and ragged signals are left.</p><p data-from="22.85">389 turns a second, but small ones. Turns over amplitude is 1.4 here, 0.5 in the healthy muscle and 0.2 in the nerve disease.</p><p class="note">One recording each, from the Examples of Electromyograms on PhysioNet. The numbers depend on force, place and needle; they support a specialist and replace none.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/emg-turns.html">Turns and amplitudes</a><a class="chip" href="../blocks/emg-features.html">EMG feature set</a><a class="chip" href="../blocks/filter-bandpass.html">Band-pass filter</a></p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/move-emg.html"><small>Before</small>Muscle activity</a><a class="next" href="../tutorials/move-walk.html"><small>Next</small>Walking with EMG of the leg</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

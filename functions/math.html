@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: math | Fiduwave</title>
+<meta name="description" content="Elementary functions, rounding, divisors, bits and complex numbers.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html" aria-current="page">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../functions/index.html">Functions</a></nav><h1>Math</h1><p class="lead">Elementary functions, rounding, divisors, bits and complex numbers.</p><nav class="names" aria-label="Functions"><a href="#abs">abs</a><a href="#acos">acos</a><a href="#acosh">acosh</a><a href="#and">and</a><a href="#angle">angle</a><a href="#asin">asin</a><a href="#asinh">asinh</a><a href="#atan">atan</a><a href="#atan2">atan2</a><a href="#atanh">atanh</a><a href="#bitand">bitand</a><a href="#bitor">bitor</a><a href="#bitshift">bitshift</a><a href="#bitxor">bitxor</a><a href="#ceil">ceil</a><a href="#complex">complex</a><a href="#conj">conj</a><a href="#cos">cos</a><a href="#cosd">cosd</a><a href="#cosh">cosh</a><a href="#deg2rad">deg2rad</a><a href="#eq">eq</a><a href="#erf">erf</a><a href="#erfc">erfc</a><a href="#erfinv">erfinv</a><a href="#exp">exp</a><a href="#expm1">expm1</a><a href="#factorial">factorial</a><a href="#fix">fix</a><a href="#floor">floor</a><a href="#gamma">gamma</a><a href="#gammaln">gammaln</a><a href="#gcd">gcd</a><a href="#ge">ge</a><a href="#gt">gt</a><a href="#hypot">hypot</a><a href="#imag">imag</a><a href="#isprime">isprime</a><a href="#lcm">lcm</a><a href="#ldivide">ldivide</a><a href="#le">le</a><a href="#log">log</a><a href="#log10">log10</a><a href="#log1p">log1p</a><a href="#log2">log2</a><a href="#lt">lt</a><a href="#minus">minus</a><a href="#mldivide">mldivide</a><a href="#mod">mod</a><a href="#mpower">mpower</a><a href="#mrdivide">mrdivide</a><a href="#mtimes">mtimes</a><a href="#nchoosek">nchoosek</a><a href="#ne">ne</a><a href="#nextpow2">nextpow2</a><a href="#not">not</a><a href="#or">or</a><a href="#plus">plus</a><a href="#pow2">pow2</a><a href="#power">power</a><a href="#primes">primes</a><a href="#rad2deg">rad2deg</a><a href="#rdivide">rdivide</a><a href="#real">real</a><a href="#rem">rem</a><a href="#round">round</a><a href="#sign">sign</a><a href="#sin">sin</a><a href="#sind">sind</a><a href="#sinh">sinh</a><a href="#sqrt">sqrt</a><a href="#tan">tan</a><a href="#tand">tand</a><a href="#tanh">tanh</a><a href="#times">times</a><a href="#uminus">uminus</a><a href="#xor">xor</a></nav><article class="function" id="abs"><h2><code>abs</code></h2><p>Absolute value (magnitude for complex numbers).</p><p class="calls"><code>abs(x)</code></p><pre data-language="matlab"><code>abs([-2 0 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+     2     0     3</samp></pre></article><article class="function" id="acos"><h2><code>acos</code></h2><p>Inverse cosine.</p><p class="calls"><code>acos(x)</code></p><pre data-language="matlab"><code>acos(0.5) * 180 / pi</code></pre>
+<pre class="answer"><samp>ans =
+
+   60.0000</samp></pre></article><article class="function" id="acosh"><h2><code>acosh</code></h2><p>Inverse hyperbolic cosine.</p><p class="calls"><code>acosh(x)</code></p><pre data-language="matlab"><code>acosh(2)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.3170</samp></pre></article><article class="function" id="and"><h2><code>and</code></h2><p>Logical and, a &amp; b.</p><p class="calls"><code>and(a, b)</code></p><pre data-language="matlab"><code>and([1 1 0], [1 0 0])</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×3 logical array
+
+   1   0   0</samp></pre></article><article class="function" id="angle"><h2><code>angle</code></h2><p>Phase angle in radians.</p><p class="calls"><code>angle(z)</code></p><pre data-language="matlab"><code>angle(1i) * 180 / pi</code></pre>
+<pre class="answer"><samp>ans =
+
+    90</samp></pre></article><article class="function" id="asin"><h2><code>asin</code></h2><p>Inverse sine.</p><p class="calls"><code>asin(x)</code></p><pre data-language="matlab"><code>asin(0.5) * 180 / pi</code></pre>
+<pre class="answer"><samp>ans =
+
+   30.0000</samp></pre></article><article class="function" id="asinh"><h2><code>asinh</code></h2><p>Inverse hyperbolic sine.</p><p class="calls"><code>asinh(x)</code></p><pre data-language="matlab"><code>asinh(1)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.8814</samp></pre></article><article class="function" id="atan"><h2><code>atan</code></h2><p>Inverse tangent.</p><p class="calls"><code>atan(x)</code></p><pre data-language="matlab"><code>atan(1) * 4</code></pre>
+<pre class="answer"><samp>ans =
+
+    3.1416</samp></pre></article><article class="function" id="atan2"><h2><code>atan2</code></h2><p>Four-quadrant inverse tangent.</p><p class="calls"><code>atan2(y, x)</code></p><pre data-language="matlab"><code>atan2([1 1 -1], [1 -1 -1]) * 180 / pi</code></pre>
+<pre class="answer"><samp>ans =
+
+    45   135  -135</samp></pre></article><article class="function" id="atanh"><h2><code>atanh</code></h2><p>Inverse hyperbolic tangent.</p><p class="calls"><code>atanh(x)</code></p><pre data-language="matlab"><code>atanh(0.5)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.5493</samp></pre></article><article class="function" id="bitand"><h2><code>bitand</code></h2><p>Bitwise and of non-negative integers.</p><p class="calls"><code>bitand(a, b)</code></p><pre data-language="matlab"><code>bitand(12, 10)</code></pre>
+<pre class="answer"><samp>ans =
+
+     8</samp></pre></article><article class="function" id="bitor"><h2><code>bitor</code></h2><p>Bitwise or.</p><p class="calls"><code>bitor(a, b)</code></p><pre data-language="matlab"><code>bitor(12, 10)</code></pre>
+<pre class="answer"><samp>ans =
+
+    14</samp></pre></article><article class="function" id="bitshift"><h2><code>bitshift</code></h2><p>Shift bits left (k &gt; 0) or right (k &lt; 0).</p><p class="calls"><code>bitshift(a, k)</code></p><pre data-language="matlab"><code>bitshift(1, 4)</code></pre>
+<pre class="answer"><samp>ans =
+
+    16</samp></pre></article><article class="function" id="bitxor"><h2><code>bitxor</code></h2><p>Bitwise exclusive or.</p><p class="calls"><code>bitxor(a, b)</code></p><pre data-language="matlab"><code>bitxor(12, 10)</code></pre>
+<pre class="answer"><samp>ans =
+
+     6</samp></pre></article><article class="function" id="ceil"><h2><code>ceil</code></h2><p>Round towards plus infinity.</p><p class="calls"><code>ceil(x)</code></p><pre data-language="matlab"><code>ceil([-1.5 1.5])</code></pre>
+<pre class="answer"><samp>ans =
+
+    -1     2</samp></pre></article><article class="function" id="complex"><h2><code>complex</code></h2><p>Build a complex number from real and imaginary parts.</p><p class="calls"><code>complex(a, b)</code></p><pre data-language="matlab"><code>complex(1, 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+   1.0000 + 2.0000i</samp></pre></article><article class="function" id="conj"><h2><code>conj</code></h2><p>Complex conjugate.</p><p class="calls"><code>conj(z)</code></p><pre data-language="matlab"><code>conj(3 + 4i)</code></pre>
+<pre class="answer"><samp>ans =
+
+   3.0000 - 4.0000i</samp></pre></article><article class="function" id="cos"><h2><code>cos</code></h2><p>Cosine (radians).</p><p class="calls"><code>cos(x)</code></p><pre data-language="matlab"><code>cos([0 pi/3 pi])</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.0000    0.5000   -1.0000</samp></pre></article><article class="function" id="cosd"><h2><code>cosd</code></h2><p>Cosine of an angle in degrees.</p><p class="calls"><code>cosd(x)</code></p><pre data-language="matlab"><code>cosd([0 60 180])</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.0000    0.5000   -1.0000</samp></pre></article><article class="function" id="cosh"><h2><code>cosh</code></h2><p>Hyperbolic cosine.</p><p class="calls"><code>cosh(x)</code></p><pre data-language="matlab"><code>cosh(1)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.5431</samp></pre></article><article class="function" id="deg2rad"><h2><code>deg2rad</code></h2><p>Degrees to radians.</p><p class="calls"><code>deg2rad(x)</code></p><pre data-language="matlab"><code>deg2rad(180)</code></pre>
+<pre class="answer"><samp>ans =
+
+    3.1416</samp></pre></article><article class="function" id="eq"><h2><code>eq</code></h2><p>a == b.</p><p class="calls"><code>eq(a, b)</code></p><pre data-language="matlab"><code>eq([1 2 3], [1 5 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×3 logical array
+
+   1   0   1</samp></pre></article><article class="function" id="erf"><h2><code>erf</code></h2><p>Error function.</p><p class="calls"><code>erf(x)</code></p><pre data-language="matlab"><code>erf([0 0.5 1])</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0000    0.5205    0.8427</samp></pre></article><article class="function" id="erfc"><h2><code>erfc</code></h2><p>Complementary error function.</p><p class="calls"><code>erfc(x)</code></p><pre data-language="matlab"><code>erfc(2)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0047</samp></pre></article><article class="function" id="erfinv"><h2><code>erfinv</code></h2><p>Inverse error function.</p><p class="calls"><code>erfinv(y)</code></p><pre data-language="matlab"><code>erfinv(0.5)</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.4769</samp></pre></article><article class="function" id="exp"><h2><code>exp</code></h2><p>Exponential.</p><p class="calls"><code>exp(x)</code></p><pre data-language="matlab"><code>exp([0 1 2])</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.0000    2.7183    7.3891</samp></pre></article><article class="function" id="expm1"><h2><code>expm1</code></h2><p>exp(x) - 1, accurate for small x.</p><p class="calls"><code>expm1(x)</code></p><pre data-language="matlab"><code>expm1(1e-10)</code></pre>
+<pre class="answer"><samp>ans =
+
+   1.0000e-10</samp></pre></article><article class="function" id="factorial"><h2><code>factorial</code></h2><p>n! for non-negative integers.</p><p class="calls"><code>factorial(n)</code></p><pre data-language="matlab"><code>factorial([3 5 10])</code></pre>
+<pre class="answer"><samp>ans =
+
+           6         120     3628800</samp></pre></article><article class="function" id="fix"><h2><code>fix</code></h2><p>Round towards zero.</p><p class="calls"><code>fix(x)</code></p><pre data-language="matlab"><code>fix([-1.5 1.5])</code></pre>
+<pre class="answer"><samp>ans =
+
+    -1     1</samp></pre></article><article class="function" id="floor"><h2><code>floor</code></h2><p>Round towards minus infinity.</p><p class="calls"><code>floor(x)</code></p><pre data-language="matlab"><code>floor([-1.5 1.5])</code></pre>
+<pre class="answer"><samp>ans =
+
+    -2     1</samp></pre></article><article class="function" id="gamma"><h2><code>gamma</code></h2><p>Gamma function.</p><p class="calls"><code>gamma(x)</code></p><pre data-language="matlab"><code>gamma([5 0.5])</code></pre>
+<pre class="answer"><samp>ans =
+
+   24.0000    1.7725</samp></pre></article><article class="function" id="gammaln"><h2><code>gammaln</code></h2><p>Logarithm of the gamma function.</p><p class="calls"><code>gammaln(x)</code></p><pre data-language="matlab"><code>gammaln(100)</code></pre>
+<pre class="answer"><samp>ans =
+
+   359.1342</samp></pre></article><article class="function" id="gcd"><h2><code>gcd</code></h2><p>Greatest common divisor.</p><p class="calls"><code>gcd(a, b)</code></p><pre data-language="matlab"><code>gcd(12, 18)</code></pre>
+<pre class="answer"><samp>ans =
+
+     6</samp></pre></article><article class="function" id="ge"><h2><code>ge</code></h2><p>a &gt;= b.</p><p class="calls"><code>ge(a, b)</code></p><pre data-language="matlab"><code>ge([1 2 3], 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×3 logical array
+
+   0   1   1</samp></pre></article><article class="function" id="gt"><h2><code>gt</code></h2><p>a &gt; b.</p><p class="calls"><code>gt(a, b)</code></p><pre data-language="matlab"><code>gt([1 2 3], 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×3 logical array
+
+   0   0   1</samp></pre></article><article class="function" id="hypot"><h2><code>hypot</code></h2><p>sqrt(a.^2 + b.^2) without overflow.</p><p class="calls"><code>hypot(a, b)</code></p><pre data-language="matlab"><code>hypot(3, 4)</code></pre>
+<pre class="answer"><samp>ans =
+
+     5</samp></pre></article><article class="function" id="imag"><h2><code>imag</code></h2><p>Imaginary part.</p><p class="calls"><code>imag(z)</code></p><pre data-language="matlab"><code>imag(3 + 4i)</code></pre>
+<pre class="answer"><samp>ans =
+
+     4</samp></pre></article><article class="function" id="isprime"><h2><code>isprime</code></h2><p>True for prime numbers.</p><p class="calls"><code>isprime(n)</code></p><pre data-language="matlab"><code>isprime([2 4 7 9])</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×4 logical array
+
+   1   0   1   0</samp></pre></article><article class="function" id="lcm"><h2><code>lcm</code></h2><p>Least common multiple.</p><p class="calls"><code>lcm(a, b)</code></p><pre data-language="matlab"><code>lcm(4, 6)</code></pre>
+<pre class="answer"><samp>ans =
+
+    12</samp></pre></article><article class="function" id="ldivide"><h2><code>ldivide</code></h2><p>Elementwise left division, a.\b.</p><p class="calls"><code>ldivide(a, b)</code></p><pre data-language="matlab"><code>ldivide([2 4], [10 20])</code></pre>
+<pre class="answer"><samp>ans =
+
+     5     5</samp></pre></article><article class="function" id="le"><h2><code>le</code></h2><p>a &lt;= b.</p><p class="calls"><code>le(a, b)</code></p><pre data-language="matlab"><code>le([1 2 3], 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×3 logical array
+
+   1   1   0</samp></pre></article><article class="function" id="log"><h2><code>log</code></h2><p>Natural logarithm (complex for negative numbers).</p><p class="calls"><code>log(x)</code></p><pre data-language="matlab"><code>log([1 exp(1) 10])</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0000    1.0000    2.3026</samp></pre></article><article class="function" id="log10"><h2><code>log10</code></h2><p>Base-10 logarithm.</p><p class="calls"><code>log10(x)</code></p><pre data-language="matlab"><code>log10([1 100 0.001])</code></pre>
+<pre class="answer"><samp>ans =
+
+     0     2    -3</samp></pre></article><article class="function" id="log1p"><h2><code>log1p</code></h2><p>log(1 + x), accurate for small x.</p><p class="calls"><code>log1p(x)</code></p><pre data-language="matlab"><code>log1p(1e-10)</code></pre>
+<pre class="answer"><samp>ans =
+
+   1.0000e-10</samp></pre></article><article class="function" id="log2"><h2><code>log2</code></h2><p>Base-2 logarithm.</p><p class="calls"><code>log2(x)</code></p><pre data-language="matlab"><code>log2([1 8 1024])</code></pre>
+<pre class="answer"><samp>ans =
+
+     0     3    10</samp></pre></article><article class="function" id="lt"><h2><code>lt</code></h2><p>a &lt; b.</p><p class="calls"><code>lt(a, b)</code></p><pre data-language="matlab"><code>lt([1 2 3], 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×3 logical array
+
+   1   0   0</samp></pre></article><article class="function" id="minus"><h2><code>minus</code></h2><p>Difference, a - b.</p><p class="calls"><code>minus(a, b)</code></p><pre data-language="matlab"><code>minus([1 2 3], 1)</code></pre>
+<pre class="answer"><samp>ans =
+
+     0     1     2</samp></pre></article><article class="function" id="mldivide"><h2><code>mldivide</code></h2><p>Matrix left division, a \ b.</p><p class="calls"><code>mldivide(a, b)</code></p><pre data-language="matlab"><code>mldivide([2 1; 1 3], [5; 10])</code></pre>
+<pre class="answer"><samp>ans =
+
+     1
+     3</samp></pre></article><article class="function" id="mod"><h2><code>mod</code></h2><p>Remainder after division with the sign of the divisor.</p><p class="calls"><code>mod(x, m)</code></p><pre data-language="matlab"><code>mod([-1 5 7], 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+     2     2     1</samp></pre></article><article class="function" id="mpower"><h2><code>mpower</code></h2><p>Matrix power, a ^ b.</p><p class="calls"><code>mpower(a, b)</code></p><pre data-language="matlab"><code>mpower([1 1; 1 0], 10)</code></pre>
+<pre class="answer"><samp>ans =
+
+    89    55
+    55    34</samp></pre></article><article class="function" id="mrdivide"><h2><code>mrdivide</code></h2><p>Matrix right division, a / b.</p><p class="calls"><code>mrdivide(a, b)</code></p><pre data-language="matlab"><code>mrdivide([5 6], [1 2; 3 4])</code></pre>
+<pre class="answer"><samp>ans =
+
+    -1     2</samp></pre></article><article class="function" id="mtimes"><h2><code>mtimes</code></h2><p>Matrix product, a * b.</p><p class="calls"><code>mtimes(a, b)</code></p><pre data-language="matlab"><code>mtimes([1 2; 3 4], [5; 6])</code></pre>
+<pre class="answer"><samp>ans =
+
+    17
+    39</samp></pre></article><article class="function" id="nchoosek"><h2><code>nchoosek</code></h2><p>Binomial coefficient.</p><p class="calls"><code>nchoosek(n, k)</code></p><pre data-language="matlab"><code>nchoosek(49, 6)</code></pre>
+<pre class="answer"><samp>ans =
+
+    13983816</samp></pre></article><article class="function" id="ne"><h2><code>ne</code></h2><p>a ~= b.</p><p class="calls"><code>ne(a, b)</code></p><pre data-language="matlab"><code>ne([1 2 3], [1 5 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×3 logical array
+
+   0   1   0</samp></pre></article><article class="function" id="nextpow2"><h2><code>nextpow2</code></h2><p>Exponent of the next power of two.</p><p class="calls"><code>nextpow2(n)</code></p><pre data-language="matlab"><code>2^nextpow2(1000)</code></pre>
+<pre class="answer"><samp>ans =
+
+        1024</samp></pre></article><article class="function" id="not"><h2><code>not</code></h2><p>Logical negation, ~a.</p><p class="calls"><code>not(a)</code></p><pre data-language="matlab"><code>not([true false])</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×2 logical array
+
+   0   1</samp></pre></article><article class="function" id="or"><h2><code>or</code></h2><p>Logical or, a | b.</p><p class="calls"><code>or(a, b)</code></p><pre data-language="matlab"><code>or([1 1 0], [1 0 0])</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×3 logical array
+
+   1   1   0</samp></pre></article><article class="function" id="plus"><h2><code>plus</code></h2><p>Sum, a + b.</p><p class="calls"><code>plus(a, b)</code></p><pre data-language="matlab"><code>plus([1 2 3], 10)</code></pre>
+<pre class="answer"><samp>ans =
+
+    11    12    13</samp></pre></article><article class="function" id="pow2"><h2><code>pow2</code></h2><p>2.^n.</p><p class="calls"><code>pow2(n)</code></p><pre data-language="matlab"><code>pow2([0 1 10])</code></pre>
+<pre class="answer"><samp>ans =
+
+           1           2        1024</samp></pre></article><article class="function" id="power"><h2><code>power</code></h2><p>Elementwise power, a.^b.</p><p class="calls"><code>power(a, b)</code></p><pre data-language="matlab"><code>power(2, [1 2 3 10])</code></pre>
+<pre class="answer"><samp>ans =
+
+           2           4           8        1024</samp></pre></article><article class="function" id="primes"><h2><code>primes</code></h2><p>Prime numbers up to n.</p><p class="calls"><code>primes(n)</code></p><pre data-language="matlab"><code>primes(30)</code></pre>
+<pre class="answer"><samp>ans =
+
+     2     3     5     7    11    13    17    19    23    29</samp></pre></article><article class="function" id="rad2deg"><h2><code>rad2deg</code></h2><p>Radians to degrees.</p><p class="calls"><code>rad2deg(x)</code></p><pre data-language="matlab"><code>rad2deg(pi / 2)</code></pre>
+<pre class="answer"><samp>ans =
+
+    90</samp></pre></article><article class="function" id="rdivide"><h2><code>rdivide</code></h2><p>Elementwise division, a./b.</p><p class="calls"><code>rdivide(a, b)</code></p><pre data-language="matlab"><code>rdivide([10 20 30], 5)</code></pre>
+<pre class="answer"><samp>ans =
+
+     2     4     6</samp></pre></article><article class="function" id="real"><h2><code>real</code></h2><p>Real part.</p><p class="calls"><code>real(z)</code></p><pre data-language="matlab"><code>real(3 + 4i)</code></pre>
+<pre class="answer"><samp>ans =
+
+     3</samp></pre></article><article class="function" id="rem"><h2><code>rem</code></h2><p>Remainder after division with the sign of the dividend.</p><p class="calls"><code>rem(x, m)</code></p><pre data-language="matlab"><code>rem([-1 5 7], 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+    -1     2     1</samp></pre></article><article class="function" id="round"><h2><code>round</code></h2><p>Round to the nearest integer (halves away from zero) or to n decimals.</p><p class="calls"><code>round(x), round(x, n)</code></p><pre data-language="matlab"><code>round([2.5 -2.5]), round(pi, 3)</code></pre>
+<pre class="answer"><samp>ans =
+
+     3    -3
+
+ans =
+
+    3.1420</samp></pre></article><article class="function" id="sign"><h2><code>sign</code></h2><p>Sign: -1, 0 or 1.</p><p class="calls"><code>sign(x)</code></p><pre data-language="matlab"><code>sign([-2 0 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+    -1     0     1</samp></pre></article><article class="function" id="sin"><h2><code>sin</code></h2><p>Sine (radians).</p><p class="calls"><code>sin(x)</code></p><pre data-language="matlab"><code>sin([0 pi/6 pi/2])</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0000    0.5000    1.0000</samp></pre></article><article class="function" id="sind"><h2><code>sind</code></h2><p>Sine of an angle in degrees.</p><p class="calls"><code>sind(x)</code></p><pre data-language="matlab"><code>sind([0 30 90])</code></pre>
+<pre class="answer"><samp>ans =
+
+    0.0000    0.5000    1.0000</samp></pre></article><article class="function" id="sinh"><h2><code>sinh</code></h2><p>Hyperbolic sine.</p><p class="calls"><code>sinh(x)</code></p><pre data-language="matlab"><code>sinh(1)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.1752</samp></pre></article><article class="function" id="sqrt"><h2><code>sqrt</code></h2><p>Square root (complex for negative numbers).</p><p class="calls"><code>sqrt(x)</code></p><pre data-language="matlab"><code>sqrt([4 9 -1])</code></pre>
+<pre class="answer"><samp>ans =
+
+   2.0000 + 0.0000i   3.0000 + 0.0000i   0.0000 + 1.0000i</samp></pre></article><article class="function" id="tan"><h2><code>tan</code></h2><p>Tangent (radians).</p><p class="calls"><code>tan(x)</code></p><pre data-language="matlab"><code>tan(pi / 4)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.0000</samp></pre></article><article class="function" id="tand"><h2><code>tand</code></h2><p>Tangent of an angle in degrees.</p><p class="calls"><code>tand(x)</code></p><pre data-language="matlab"><code>tand(45)</code></pre>
+<pre class="answer"><samp>ans =
+
+    1.0000</samp></pre></article><article class="function" id="tanh"><h2><code>tanh</code></h2><p>Hyperbolic tangent.</p><p class="calls"><code>tanh(x)</code></p><pre data-language="matlab"><code>tanh([-2 0 2])</code></pre>
+<pre class="answer"><samp>ans =
+
+   -0.9640    0.0000    0.9640</samp></pre></article><article class="function" id="times"><h2><code>times</code></h2><p>Elementwise product, a.*b.</p><p class="calls"><code>times(a, b)</code></p><pre data-language="matlab"><code>times([1 2 3], [4 5 6])</code></pre>
+<pre class="answer"><samp>ans =
+
+     4    10    18</samp></pre></article><article class="function" id="uminus"><h2><code>uminus</code></h2><p>Negation, -a.</p><p class="calls"><code>uminus(a)</code></p><pre data-language="matlab"><code>uminus([1 -2 3])</code></pre>
+<pre class="answer"><samp>ans =
+
+    -1     2    -3</samp></pre></article><article class="function" id="xor"><h2><code>xor</code></h2><p>Logical exclusive or.</p><p class="calls"><code>xor(a, b)</code></p><pre data-language="matlab"><code>xor([1 1 0], [1 0 0])</code></pre>
+<pre class="answer"><samp>ans =
+
+  1×3 logical array
+
+   0   1   0</samp></pre></article>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

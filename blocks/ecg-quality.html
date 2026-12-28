@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECG signal quality | Fiduwave</title>
+<meta name="description" content="A score for how usable each part of the recording is.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#ecg">ECG</a></nav><h1>ECG signal quality</h1><p class="lead">A score for how usable each part of the recording is.</p><p class="meta"><code>ecg.quality</code> · takes a signal · gives a signal</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-ecg-quality.webp" aria-label="The block ECG signal quality at work"><source src="../media/block-ecg-quality.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Deciding which parts to keep.</p></section><section class="watch-out"><h2>Watch out</h2><p>Quality scores judge the waveform, not the physiology.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Quality window</strong><br><code>window_s</code></td><td><code>5</code></td><td>1 to 60</td><td>Length of each scored piece. <span class="also">The robustness test also tries <code>2</code>, <code>10</code>.</span></td></tr><tr><td><strong>Good threshold</strong> <span class="tag">expert</span><br><code>good_threshold</code></td><td><code>0.7</code></td><td>0 to 1</td><td>Score at or above which a window counts as good. <span class="also">The robustness test also tries <code>0.6</code>, <code>0.8</code>.</span></td></tr><tr><td><strong>Fair threshold</strong> <span class="tag">expert</span><br><code>fair_threshold</code></td><td><code>0.4</code></td><td>0 to 1</td><td>Score at or above which a window still counts as usable. <span class="also">The robustness test also tries <code>0.3</code>, <code>0.5</code>.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Data kept</strong><br><code>kept_pct</code></td><td>Percentage of windows that scored good or fair. Always shown beside results, because results from little data are weak.</td></tr><tr><td><strong>Mean quality score</strong><br><code>mean_score</code></td><td>Average of the per-window scores, 0 to 1. One number to compare recordings.</td></tr></table></div><h2>The same in Python</h2><p>This is what the export writes for the default settings, with NumPy as <code>np</code> and SciPy.</p><pre data-language="python"><code>y = x  # quality scoring is reported, it does not change the samples
+kept_pct = fw_ecg_kept_percent(x, fs, window_s=5.0, fair_threshold=0.4)</code></pre>
+<h2>In the methods text</h2><blockquote>ECG signal quality, Signal quality was scored in 5 s windows by template matching (likeness of each beat to the median beat) and by the noise between the beats relative to their height, with flatline and clipping checks; the percentage of usable windows is reported with every result.</blockquote><h2>Source</h2><p>Orphanidou et al. 2015, IEEE J Biomed Health Inform 19:832-838</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/clean-quality.html">How good is this signal?</a></li><li><a href="../tutorials/trust-noise.html">Test your pipeline with noise</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#hrv_short_term">Heart rate variability, five minutes</a></li><li><a href="../templates.html#ecg_clean">Clean ECG</a></li><li><a href="../templates.html#ecg_full">Beats, intervals, arrhythmia screen</a></li></ul></section></div><h2>More from ECG</h2><p class="chips"><a class="chip" href="../blocks/ecg-rpeaks.html">R-peak detection</a><a class="chip" href="../blocks/ecg-template-beat.html">Average beat</a><a class="chip" href="../blocks/ecg-respiration.html">Breathing from the ECG</a><a class="chip" href="../blocks/ecg-detect.html">R-peaks</a><a class="chip" href="../blocks/ecg-heart-rate.html">Heart rate signal</a><a class="chip" href="../blocks/ecg-resting-hr.html">Resting heart rate</a><a class="chip" href="../blocks/ecg-hr-recovery.html">Heart-rate recovery</a><a class="chip" href="../blocks/ecg-intervals.html">Intervals: QRS, QT/QTc, PR, ST</a><a class="chip" href="../blocks/ecg-classify-beats.html">Beat classification</a><a class="chip" href="../blocks/ecg-arrhythmia-screen.html">Arrhythmia screen</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

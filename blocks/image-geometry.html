@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resize, rotate, translate, transpose | Fiduwave</title>
+<meta name="description" content="Bilinear resizing by a scale factor, rotation about the centre, integer translation with zero fill, or transposition.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#image-mri-slices">Image (MRI slices)</a></nav><h1>Resize, rotate, translate, transpose</h1><p class="lead">Bilinear resizing by a scale factor, rotation about the centre, integer translation with zero fill, or transposition.</p><p class="meta"><code>image.geometry</code> · takes a matrix, such as a map or a picture · gives a matrix, such as a map or a picture</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-image-geometry.webp" aria-label="The block Resize, rotate, translate, transpose at work"><source src="../media/block-image-geometry.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Aligning and reformatting images.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Method</strong><br><code>method</code></td><td><code>resize</code></td><td><code>resize</code> <code>rotate</code> <code>translate</code> <code>transpose</code></td><td>Which algorithm variant to use. <span class="also">The robustness test also tries <code>rotate</code>.</span></td></tr><tr><td><strong>Axis scale</strong><br><code>scale</code></td><td><code>0.5</code></td><td>0.010 to 20</td><td>Linear axes, or logarithmic x (semilogx), y (semilogy) or both (loglog). <span class="careful">Values that are zero or negative cannot be shown on a log axis and are dropped.</span> <span class="also">The robustness test also tries <code>2</code>.</span></td></tr><tr><td><strong>Angle (degrees)</strong><br><code>angle_deg</code></td><td><code>90</code></td><td>-360 to 360</td><td>Counter-clockwise rotation. <span class="also">The robustness test also tries <code>45</code>.</span></td></tr><tr><td><strong>Shift rows</strong><br><code>shift_rows</code></td><td><code>0</code></td><td>-10000 to 10000</td><td>Translation down in pixels (negative = up).</td></tr><tr><td><strong>Shift columns</strong><br><code>shift_cols</code></td><td><code>0</code></td><td>-10000 to 10000</td><td>Translation right in pixels (negative = left).</td></tr></table></div><h2>In the methods text</h2><blockquote>Resize, rotate, translate, transpose, with angle deg = 90, method = resize, scale = 0.5, shift cols = 0, shift rows = 0.</blockquote><h2>Source</h2><p>MATLAB imresize, imrotate, imtranslate</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/brain-mri.html">Pictures from an MRI file</a></li></ul></section></div><h2>More from Image (MRI slices)</h2><p class="chips"><a class="chip" href="../blocks/image-filter.html">Image filter</a><a class="chip" href="../blocks/image-contrast.html">Contrast</a><a class="chip" href="../blocks/image-threshold.html">Threshold and morphology</a><a class="chip" href="../blocks/image-regions.html">Connected regions and their properties</a><a class="chip" href="../blocks/image-edges.html">Edges and gradients</a><a class="chip" href="../blocks/image-distance.html">Distance transform</a><a class="chip" href="../blocks/image-register.html">Register two images</a><a class="chip" href="../blocks/image-roi.html">Region-of-interest statistics</a><a class="chip" href="../blocks/image-histogram.html">Image histogram</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

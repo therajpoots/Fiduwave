@@ -1,0 +1,1 @@
+{"captions":[[1.1,"Draws correlated random channels from a multivariate normal distribution with the given mean vector and covariance matrix."],[5.12,"For: Simulated multichannel noise with a known correlation structure for testing connectivity and decomposition blocks (MATLAB mvnrnd)."]],"seconds":10.2}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The world of wavelets | Fiduwave</title>
+<meta name="description" content="See the shape of a wavelet, take an ECG apart into layers and packets, and compare two signals at every scale.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#mathematics">Mathematics</a></nav><h1>The world of wavelets</h1><p class="lead">See the shape of a wavelet, take an ECG apart into layers and packets, and compare two signals at every scale.</p><p class="meta">Researcher · 0:29</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/math-wavelets.webp" aria-label="The world of wavelets"><source src="../media/math-wavelets.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.30"><time>0:02</time>The shape</button></li><li><button type="button" data-at="10.97"><time>0:11</time>Layers</button></li><li><button type="button" data-at="17.28"><time>0:17</time>Packets</button></li><li><button type="button" data-at="21.32"><time>0:21</time>Two signals</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/math-wavelets.mp4" download>Film (MP4, 3.6 MB)</a> <a class="button small" href="../media/math-wavelets.gif" download>Animated picture (GIF, 3.0 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>look at a wavelet</li><li>split a signal into layers</li><li>pick the best packets</li><li>compare two signals with wavelet coherence</li></ul></section><section><h2>Try it yourself</h2><p>Open <code>sample-data/synthetic/wearable.csv</code>, which comes with the program, or let the program show the tutorial: <em>Tutorials</em>, then <em>The world of wavelets</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>The shape</h3><p data-from="2.30">A wavelet is a short wave. This is Daubechies 4, a favourite for heartbeats.</p><p data-from="5.30">Haar, Daubechies, symlets, coiflets and many more are ready. Choose another one, and the shape changes.</p><h3>Layers</h3><p data-from="10.97">A wavelet transform splits the ECG into layers, from fast to slow. The beats live in the middle layers, the drift in the last.</p><p data-from="15.08">Added together again, the layers give back every sample.</p><p class="note">The plain wavelet transform halves the number of points at every level. This one, called MODWT, keeps all points, so that events stay in place.</p><h3>Packets</h3><p data-from="17.28">Wavelet packets split the fast parts as well, and choose the split that describes the signal with the fewest large numbers.</p><h3>Two signals</h3><p data-from="21.32">Wavelet coherence shows when two signals move together, and how fast. Here: heart and pulse, for three minutes.</p><p data-from="25.03">Bright means together. During the walk the movement disturbs the pulse, and the picture gets patchy.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/wavelet-function.html">Wavelet and scaling functions, filters and centre frequency</a><a class="chip" href="../blocks/wavelet-decompose.html">Wavelet decomposition</a><a class="chip" href="../blocks/wavelet-modwt.html">MODWT / SWT and multiresolution analysis</a><a class="chip" href="../blocks/wavelet-packets.html">Wavelet packets and best basis</a><a class="chip" href="../blocks/wavelet-coherence.html">Wavelet coherence between two signals</a><a class="chip" href="../blocks/wavelet-image.html">2-D wavelet transform and denoising of an image</a><a class="chip" href="../blocks/timefreq-dwt.html">Wavelet decomposition</a><a class="chip" href="../blocks/generator-wnoise.html">Wavelet test signals</a></p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/math-time-frequency.html"><small>Before</small>When does which frequency happen?</a><a class="next" href="../tutorials/math-decomposition.html"><small>Next</small>Take a signal apart</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

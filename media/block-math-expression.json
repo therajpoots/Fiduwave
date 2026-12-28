@@ -1,0 +1,1 @@
+{"captions":[[1.1,"Applies a formula to every sample: x is the sample, t the time, plus mean, sd, min and max of the signal."],[4.65,"For: Custom transforms such as x^2, log(abs(x)+1) or (x - mean)/sd without a new block."]],"seconds":8.4}

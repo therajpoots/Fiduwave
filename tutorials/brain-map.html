@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A map of the alpha rhythm | Fiduwave</title>
+<meta name="description" content="Two real recordings of one person with 64 electrodes, eyes open and eyes closed. The map of the head shows where the alpha rhythm lives.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../tutorials/index.html">Tutorials</a> <a href="../tutorials/index.html#brain">Brain</a></nav><h1>A map of the alpha rhythm</h1><p class="lead">Two real recordings of one person with 64 electrodes, eyes open and eyes closed. The map of the head shows where the alpha rhythm lives.</p><p class="meta">Beginner · 0:28</p><div class="watch"><div><video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="../media/brain-map.webp" aria-label="A map of the alpha rhythm"><source src="../media/brain-map.mp4" type="video/mp4"></video></div><ol class="chapters" aria-label="Chapters"><li><button type="button" data-at="2.30"><time>0:02</time>Closed eyes</button></li><li><button type="button" data-at="12.18"><time>0:12</time>On the head</button></li><li><button type="button" data-at="16.30"><time>0:16</time>Open eyes</button></li></ol></div><div class="under-film"><div class="speeds" role="group" aria-label="Speed of the film" hidden><span>Speed</span><button type="button" data-speed="0.5">0.5x</button><button type="button" data-speed="0.75">0.75x</button><button type="button" data-speed="1">1x</button><button type="button" data-speed="1.5">1.5x</button><button type="button" data-speed="2">2x</button></div><p class="downloads"><a class="button small" href="../media/brain-map.mp4" download>Film (MP4, 3.1 MB)</a> <a class="button small" href="../media/brain-map.gif" download>Animated picture (GIF, 2.8 MB)</a></p></div><div class="two"><section><h2>What you learn</h2><ul class="ticks"><li>open an EEG with 64 electrodes</li><li>draw a map of the head</li><li>read a spectrum</li><li>compare two recordings</li></ul></section><section><h2>Try it yourself</h2><p>Open <code>sample-data/real/eeg-eyes-closed.edf</code>, which comes with the program, or let the program show the tutorial: <em>Tutorials</em>, then <em>A map of the alpha rhythm</em>.</p></section></div><section class="steps"><h2>Step by step</h2><h3>Closed eyes</h3><p data-from="2.30">One minute of a real EEG with 64 electrodes. The person sits still with closed eyes.</p><p data-from="5.27">At the back of the head, electrode Oz makes about ten waves a second: the alpha rhythm.</p><p data-from="8.72">In the spectrum the rhythm is a sharp hill at 10 hertz.</p><h3>On the head</h3><p data-from="12.18">The map shows the power of these waves at all electrodes, seen from above with the nose on top. The rhythm lives at the back.</p><h3>Open eyes</h3><p data-from="16.30">Now the same person with open eyes. The pipeline stays, and fits itself to the new recording.</p><p data-from="19.52">The hill is almost gone: the brain is busy with seeing.</p><p data-from="23.08">And the map has changed. The strongest power is ten times smaller than before.</p><p class="note">The recordings are runs 1 and 2 of subject 1 of the EEG Motor Movement/Imagery Dataset on PhysioNet.</p></section><section><h2>Blocks of this topic</h2><p class="chips"><a class="chip" href="../blocks/eeg-topography.html">Map of the scalp</a><a class="chip" href="../blocks/spectrum-welch-full.html">Welch PSD</a><a class="chip" href="../blocks/timefreq-spectrogram.html">Spectrogram</a><a class="chip" href="../blocks/source-all-channels.html">All channels</a></p></section><nav class="beside" aria-label="Next and previous"><a href="../tutorials/brain-rhythms.html"><small>Before</small>Rhythms of the brain</a><a class="next" href="../tutorials/brain-blinks.html"><small>Next</small>Remove eye blinks from EEG</a></nav>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

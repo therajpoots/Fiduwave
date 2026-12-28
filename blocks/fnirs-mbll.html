@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modified Beer–Lambert (HbO/HbR) | Fiduwave</title>
+<meta name="description" content="Turns two wavelengths of optical density into oxy- and deoxy-haemoglobin changes.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#fnirs">fNIRS</a></nav><h1>Modified Beer–Lambert (HbO/HbR)</h1><p class="lead">Turns two wavelengths of optical density into oxy- and deoxy-haemoglobin changes.</p><p class="meta"><code>fnirs.mbll</code> · takes a signal · gives several channels</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-fnirs-mbll.webp" aria-label="The block Modified Beer–Lambert (HbO/HbR) at work"><source src="../media/block-fnirs-mbll.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Haemoglobin signals from fNIRS.</p></section><section class="watch-out"><h2>Watch out</h2><p>The DPF and distance scale the result; use published values.</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Second input</strong><br><code>second_input</code></td><td><em>empty</em></td><td>another step</td><td>The id of another step whose output is this block's second input. <span class="careful">The step must come before this one and be enabled.</span></td></tr><tr><td><strong>Other channel</strong><br><code>other_channel</code></td><td><em>empty</em></td><td>a channel or column</td><td>The name of another channel of the recording.</td></tr><tr><td><strong>Wavelength 1 (nm)</strong><br><code>wavelength1_nm</code></td><td><code>760</code></td><td>650 to 1000</td><td>Wavelength of the first optical-density input.</td></tr><tr><td><strong>Wavelength 2 (nm)</strong><br><code>wavelength2_nm</code></td><td><code>850</code></td><td>650 to 1000</td><td>Wavelength of the second optical-density input.</td></tr><tr><td><strong>Source–detector distance (cm)</strong><br><code>distance_cm</code></td><td><code>3</code></td><td>0.100 to 10</td><td>Separation between source and detector.</td></tr><tr><td><strong>DPF 1</strong><br><code>dpf1</code></td><td><code>6</code></td><td>1 to 15</td><td>Differential path-length factor at wavelength 1. <span class="also">The robustness test also tries <code>5</code>, <code>7</code>.</span></td></tr><tr><td><strong>DPF 2</strong><br><code>dpf2</code></td><td><code>6</code></td><td>1 to 15</td><td>Differential path-length factor at wavelength 2. <span class="also">The robustness test also tries <code>5</code>, <code>7</code>.</span></td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>HbO mean (µM)</strong><br><code>hbo_mean_um</code></td><td>Mean oxy-haemoglobin change.</td></tr><tr><td><strong>HbR mean (µM)</strong><br><code>hbr_mean_um</code></td><td>Mean deoxy-haemoglobin change.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#NIR-001">NIR-001</a> The Beer–Lambert inversion separates HbO from HbR only when the two wavelengths straddle 805 nm and the path-length factor is realistic.</li></ul><h2>In the methods text</h2><blockquote>Modified Beer–Lambert, with distance cm = 3, dpf1 = 6, dpf2 = 6, wavelength1 nm = 760, wavelength2 nm = 850.</blockquote><h2>Source</h2><p>Delpy et al. 1988; Prahl 1998 (extinction coefficients)</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/brain-fnirs.html">Blood oxygen in the brain</a></li></ul></section><section><h2>Templates that use it</h2><ul><li><a href="../templates.html#fnirs_hb">HbO and HbR with quality</a></li></ul></section></div><h2>More from fNIRS</h2><p class="chips"><a class="chip" href="../blocks/fnirs-optical-density.html">Optical density</a><a class="chip" href="../blocks/fnirs-sci.html">Scalp coupling index</a><a class="chip" href="../blocks/fnirs-motion-correct.html">Motion artifact correction</a><a class="chip" href="../blocks/fnirs-short-channel.html">Short-channel regression</a><a class="chip" href="../blocks/fnirs-block-average.html">Block average</a><a class="chip" href="../blocks/fnirs-glm.html">GLM with canonical HRF</a><a class="chip" href="../blocks/fnirs-hrf.html">Canonical HRF</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>

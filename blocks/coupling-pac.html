@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase–amplitude coupling | Fiduwave</title>
+<meta name="description" content="Modulation index: how the amplitude of a fast rhythm depends on the phase of a slow one.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fiduwave</span></a>
+<input type="checkbox" id="menu-open" class="menu-open" aria-label="Show the menu">
+<label for="menu-open" class="menu-button" aria-hidden="true">Menu</label>
+<nav class="menu" aria-label="Main"><a href="../tutorials/index.html">Tutorials</a><a href="../blocks/index.html" aria-current="page">Blocks</a><a href="../functions/index.html">Functions</a><a href="../rules.html">Rules</a><a href="../guide.html">Guide</a><a href="../get-started.html">Get started</a></nav>
+<div class="search" role="search">
+<input id="search-box" type="search" placeholder="Search the site" aria-label="Search tutorials, blocks, functions and rules" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+<div id="found" class="found" hidden></div>
+</div>
+<button id="theme" class="theme" type="button" aria-label="Switch between dark and light"></button>
+</header>
+<main id="content">
+<nav class="crumbs"><a href="../blocks/index.html">Blocks</a> <a href="../blocks/index.html#coupling-connectivity">Coupling &amp; connectivity</a></nav><h1>Phase–amplitude coupling</h1><p class="lead">Modulation index: how the amplitude of a fast rhythm depends on the phase of a slow one.</p><p class="meta"><code>coupling.pac</code> · takes a signal · gives numbers</p><video class="loop" muted loop playsinline controls preload="none" width="960" height="540" poster="../media/block-coupling-pac.webp" aria-label="The block Phase–amplitude coupling at work"><source src="../media/block-coupling-pac.mp4" type="video/mp4"></video><div class="two"><section><h2>What it is for</h2><p>Theta–gamma coupling and similar nested rhythms.</p></section><section class="watch-out"><h2>Watch out</h2><p>The amplitude band must be wide enough to hold the sidebands (≥ 2 × the phase frequency).</p></section></div><h2>Settings</h2><div class="wide"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Allowed</th><th>Meaning</th></tr></thead><tr><td><strong>Second input</strong><br><code>second_input</code></td><td><em>empty</em></td><td>another step</td><td>The id of another step whose output is this block's second input. <span class="careful">The step must come before this one and be enabled.</span></td></tr><tr><td><strong>Other channel</strong><br><code>other_channel</code></td><td><em>empty</em></td><td>a channel or column</td><td>The name of another channel of the recording.</td></tr><tr><td><strong>Phase band low (Hz)</strong><br><code>phase_low_hz</code></td><td><code>4</code></td><td>0.00100 to 100000</td><td>Lower edge of the slow (phase) band.</td></tr><tr><td><strong>Phase band high (Hz)</strong><br><code>phase_high_hz</code></td><td><code>8</code></td><td>0.00100 to 100000</td><td>Upper edge of the slow (phase) band.</td></tr><tr><td><strong>Amplitude band low (Hz)</strong><br><code>amp_low_hz</code></td><td><code>30</code></td><td>0.00100 to 1000000</td><td>Lower edge of the fast (amplitude) band.</td></tr><tr><td><strong>Amplitude band high (Hz)</strong><br><code>amp_high_hz</code></td><td><code>80</code></td><td>0.00100 to 1000000</td><td>Upper edge of the fast (amplitude) band. <span class="careful">Must be wide enough to include the sidebands.</span></td></tr><tr><td><strong>Bins</strong><br><code>bins</code></td><td><code>18</code></td><td>4 to 72</td><td>Number of bins (intervals) used for histograms or probability estimates.</td></tr></table></div><h2>Numbers it gives</h2><div class="wide"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tr><td><strong>Modulation index</strong><br><code>modulation_index</code></td><td>Tort's MI: KL divergence of the phase–amplitude distribution from uniform, normalised.</td></tr><tr><td><strong>Phase band centre (Hz)</strong><br><code>phase_band_centre_hz</code></td><td>Centre of the slow band.</td></tr><tr><td><strong>Amplitude bandwidth (Hz)</strong><br><code>amplitude_bandwidth_hz</code></td><td>Width of the amplitude band used for coupling.</td></tr><tr><td><strong>Amplitude bandwidth needed (Hz)</strong><br><code>amplitude_bandwidth_needed_hz</code></td><td>Twice the highest phase frequency: the minimum width that holds the sidebands.</td></tr><tr><td><strong>Preferred phase (rad)</strong><br><code>preferred_phase_rad</code></td><td>Phase of the slow rhythm where the fast amplitude is largest.</td></tr></table></div><h2>Rules that watch over it</h2><ul><li><a href="../rules.html#EEG-005">EEG-005</a> Phase-amplitude coupling needs an amplitude filter wide enough to include the modulation sidebands.</li></ul><h2>In the methods text</h2><blockquote>Phase–amplitude coupling, with amp high hz = 80, amp low hz = 30, bins = 18, phase high hz = 8, phase low hz = 4.</blockquote><h2>Source</h2><p>Tort et al. 2010 (modulation index)</p><div class="two"><section><h2>Tutorials</h2><ul><li><a href="../tutorials/math-coupling.html">Do two signals belong together?</a></li></ul></section></div><h2>More from Coupling &amp; connectivity</h2><p class="chips"><a class="chip" href="../blocks/coupling-coherence.html">Coherence</a><a class="chip" href="../blocks/coupling-phase-sync.html">Phase locking</a><a class="chip" href="../blocks/coupling-information.html">Mutual information &amp; transfer entropy</a><a class="chip" href="../blocks/coupling-granger.html">Granger causality</a><a class="chip" href="../blocks/coupling-lagged-correlation.html">Lagged correlation</a><a class="chip" href="../blocks/coupling-connectivity.html">Connectivity matrix</a></p>
+</main>
+<footer>
+<div><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><path d="M1 12h8l3-5 3 5h4l3-11 4 22 3-11h4l3-4 3 4h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg> <strong>Fiduwave</strong><p>Signals you can trust. Free and open under the MIT licence.</p></div>
+<div><a href="../get-started.html">Get started</a><a href="../tutorials/index.html">Tutorials</a><a href="../guide.html">User guide</a><a href="../command-line.html">Command line</a></div>
+<div><a href="../blocks/index.html">Blocks</a><a href="../functions/index.html">Functions</a><a href="../templates.html">Templates</a><a href="../formats.html">File formats</a></div>
+<div><a href="../validation.html">Validation</a><a href="../limits.html">Limits</a><a href="../rules.html">Rules</a><a href="../licence.html">Licence</a></div>
+<p class="small">For research and teaching. Not a medical device: do not use it to diagnose or treat. MATLAB is a trademark of The MathWorks, Inc.; Fiduwave is not connected with it.</p>
+</footer>
+</body>
+</html>
